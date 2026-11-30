@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 3541,
- "runs": 917,
+ "cursor": 3543,
+ "runs": 918,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -26395,20 +26395,21 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1210,
-  "forum:help-and-feedback/art-design-support": 645,
-  "forum:help-and-feedback/building-support": 390,
-  "forum:resources/community-resources": 200,
-  "sketchfab:roblox": "4248",
-  "forum:resources/community-tutorials": 105,
-  "sketchfab:roblox low poly": "1680",
-  "sketchfab:roblox map": "840",
-  "devto:gamedev": 35,
-  "forum:help-and-feedback/game-design-support": 35,
-  "forum:updates/announcements": 35,
-  "sketchfab:roblox ugc": "240",
+  "forum:help-and-feedback/creations-feedback": 1245,
+  "forum:help-and-feedback/building-support": 425,
+  "forum:resources/community-resources": 235,
+  "sketchfab:roblox": "5088",
+  "devto:gamedev": 70,
+  "forum:help-and-feedback/game-design-support": 70,
+  "forum:updates/announcements": 70,
+  "sketchfab:roblox ugc": "1080",
+  "sketchfab:roblox character": "1080",
+  "forum:help-and-feedback/art-design-support": 10,
+  "forum:resources/community-tutorials": 10,
+  "sketchfab:roblox low poly": "240",
+  "sketchfab:roblox map": "240",
   "sketchfab:roblox weapon": "240",
-  "sketchfab:roblox character": "240",
+  "sketchfab:roblox building": "168",
   "sketchfab:roblox pet": "240",
   "store:decal:ui": "MTBfMV8xXzMw_41872fe8f64c2c45bac875d16b88ed95",
   "store:decal:icon": "MTBfMV8xXzMw_ac73895a948bcbb76450c2c0f26debec",
@@ -26445,8 +26446,8 @@
   "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
   "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
   "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
+  "store:mesh:furniture": "Nl8xXzFfMzA=_55d6522a5eb57c3022071c3f9ae70720"
  },
  "migrated": false,
- "updatedAt": "2026-11-30T13:18:20.192Z"
+ "updatedAt": "2026-11-30T14:11:37.096Z"
 }
