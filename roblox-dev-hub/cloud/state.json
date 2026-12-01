@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 3659,
- "runs": 952,
+ "cursor": 3664,
+ "runs": 953,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -26681,20 +26681,26 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 700,
-  "forum:help-and-feedback/game-design-support": 560,
-  "forum:help-and-feedback/art-design-support": 425,
-  "sketchfab:roblox": "9648",
-  "forum:resources/community-resources": 295,
-  "forum:help-and-feedback/building-support": 250,
-  "store:decal:aura": "MjVfMV8xXzMw_a588867b7c3c209be5c35d891d70e07a",
-  "devto:gamedev": 70,
-  "sketchfab:roblox ugc": "1080",
-  "store:decal:texture": "MjdfMV8xXzMw_8c79a03a9781053b2e0aaddf4aec9db0",
+  "forum:help-and-feedback/creations-feedback": 735,
+  "forum:help-and-feedback/art-design-support": 460,
+  "forum:resources/community-resources": 330,
+  "forum:help-and-feedback/building-support": 285,
+  "devto:gamedev": 105,
+  "sketchfab:roblox low poly": "1440",
+  "sketchfab:roblox character": "1440",
+  "forum:resources/community-tutorials": 35,
+  "forum:updates/announcements": 35,
+  "sketchfab:roblox map": "840",
+  "forum:help-and-feedback/game-design-support": 10,
+  "sketchfab:roblox": "240",
+  "sketchfab:roblox ugc": "240",
+  "sketchfab:roblox pet": "240",
+  "store:decal:texture": "MTBfMV8xXzMw_4bb7b74fd992c4011dce38ed1be687d7",
   "store:decal:vfx": "MTBfMV8xXzMw_9e4a0ac7e752347f1caab942c3b12b62",
   "store:decal:slash": "MTBfMV8xXzMw_0bd7b39e9d48a6c3043d6d4583e0819d",
   "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
   "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
+  "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
   "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
   "store:decal:emoji": "MTBfMV8xXzMw_aaaa0cbca9fc890f91773d296147e433",
   "store:decal:sky": "MTBfMV8xXzMw_6750a3db89074d543a98725d324da671",
@@ -26709,10 +26715,8 @@
   "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
   "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
   "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
-  "sketchfab:roblox low poly": "600",
-  "sketchfab:roblox character": "600"
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-01T20:34:08.821Z"
+ "updatedAt": "2026-12-01T21:27:42.078Z"
 }
