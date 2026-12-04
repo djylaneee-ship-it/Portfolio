@@ -27896,7 +27896,19 @@
   "devto:gamedev": 115,
   "forum:resources/community-tutorials": 70,
   "forum:resources/community-resources": 70,
-  "store:decal:emoji": "MzJfMV8xXzMw_686c53ec3f294fce4d999894fd25873b",
+  "store:decal:frame": "MzJfMV8xXzMw_17d23332f9282cadd0cfa04b34499941",
+  "store:decal:background": "MTBfMV8xXzMw_a574aad5f14652e7daf4c360a3130954",
+  "store:decal:texture": "MTBfMV8xXzMw_4bb7b74fd992c4011dce38ed1be687d7",
+  "store:decal:particle": "MTBfMV8xXzMw_012e3344259a06438d9fdadcbf7d975a",
+  "store:decal:slash": "MTBfMV8xXzMw_0bd7b39e9d48a6c3043d6d4583e0819d",
+  "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
+  "store:decal:fire": "MTBfMV8xXzMw_63dcaf1f99fcbd86f56123ae31899a46",
+  "store:decal:glow": "MTBfMV8xXzMw_43c8ce564a9390e04cd5bf2f7f6c9470",
+  "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
+  "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
+  "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
+  "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
+  "store:decal:emoji": "MTBfMV8xXzMw_aaaa0cbca9fc890f91773d296147e433",
   "store:decal:sky": "MTBfMV8xXzMw_6750a3db89074d543a98725d324da671",
   "store:decal:grass": "MTBfMV8xXzMw_4a97ada93c0febae009f874d9bdc506c",
   "store:decal:stone": "MTBfMV8xXzMw_aef9a78e0e6759e2cb9fa7360317906a",
@@ -27916,9 +27928,8 @@
   "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
   "forum:updates/announcements": 25,
   "sketchfab:roblox low poly": "600",
-  "sketchfab:roblox map": "600",
-  "store:decal:vfx": "MjVfMV8xXzMw_6c3c4ed227173cf45738de983f0645f0"
+  "sketchfab:roblox map": "600"
  },
  "migrated": false,
- "updatedAt": "2026-12-04T08:29:49.856Z"
+ "updatedAt": "2026-12-04T09:23:21.902Z"
 }
