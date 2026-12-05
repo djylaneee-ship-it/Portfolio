@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 3981,
- "runs": 1038,
+ "cursor": 3986,
+ "runs": 1039,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -28122,17 +28122,20 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/game-design-support": 575,
-  "forum:help-and-feedback/creations-feedback": 375,
-  "sketchfab:roblox": "5280",
-  "sketchfab:roblox low poly": "1680",
-  "forum:help-and-feedback/building-support": 45,
-  "forum:resources/community-tutorials": 45,
-  "forum:resources/community-resources": 45,
-  "sketchfab:roblox ugc": "1080",
-  "devto:gamedev": 45,
-  "sketchfab:roblox character": "840",
-  "store:decal:sparkle": "MjdfMV8xXzMw_18708a61ee27bd0b8c5457528e8bdf9c",
+  "forum:help-and-feedback/creations-feedback": 410,
+  "sketchfab:roblox": "6120",
+  "forum:help-and-feedback/building-support": 80,
+  "forum:resources/community-tutorials": 80,
+  "forum:resources/community-resources": 80,
+  "devto:gamedev": 80,
+  "forum:updates/announcements": 60,
+  "forum:help-and-feedback/art-design-support": 35,
+  "sketchfab:roblox map": "840",
+  "forum:help-and-feedback/game-design-support": 10,
+  "sketchfab:roblox low poly": "240",
+  "sketchfab:roblox ugc": "240",
+  "sketchfab:roblox pet": "240",
+  "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
   "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
   "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
   "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
@@ -28147,9 +28150,8 @@
   "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
   "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
   "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
-  "forum:updates/announcements": 25
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-05T02:23:38.186Z"
+ "updatedAt": "2026-12-05T03:17:09.321Z"
 }
