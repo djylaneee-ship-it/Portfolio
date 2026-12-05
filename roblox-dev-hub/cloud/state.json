@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 3986,
- "runs": 1039,
+ "cursor": 3993,
+ "runs": 1040,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -28118,22 +28118,165 @@
    "subscribers": "1 subscriber",
    "lastFetch": "2026-12-05T02:04:44.033Z",
    "auto": true
+  },
+  {
+   "id": "f5d6a517dda7",
+   "handle": "@Leitzzz1",
+   "name": "Leitzzz",
+   "avatar": "https://yt3.ggpht.com/ReJc-MPP-siqtPMMcFBfa1qfh0pmUZiD_SRRzyrDwiqJF55gHzMWoMxo0iJkmb0NBpdRuw0=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UChyMJk2S4NOu81pcjGDuPZA",
+   "category": "gui",
+   "subscribers": "339 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "58023d80a96c",
+   "handle": "@saanbibi",
+   "name": "Mizu",
+   "avatar": "https://yt3.ggpht.com/qBfo34Oz_FVB6o9-Ewaw_wdLnGQnZcYL522_hXwCBg_pKUJix7pFB2iXIBMeNAIz2Xv0sSpmcYM=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UC1DCdjRhRk1mOjkI_5Y7baQ",
+   "category": "gui",
+   "subscribers": "35 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "44cb0c794f3a",
+   "handle": "@LetsGamePlay-b2s",
+   "name": "Lets Game Play",
+   "avatar": "https://yt3.ggpht.com/6zJSeohGhrYwKRnINud40ca8OuXrW2BQGiEEi_1iSLf5Vhu69qkhnE2BRSj7Ozg84AnprBaA=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCcPNPF_vcrZNl_LmgFv112g",
+   "category": "gui",
+   "subscribers": "296 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "f39f66e7ad99",
+   "handle": "@BLADE_XD00",
+   "name": "BLADE_XD",
+   "avatar": "https://yt3.ggpht.com/OLHlFbI5ANpTmgdi4951hsVjjKowJ6uiXpq86P4CAxnmUyRiPy3qJ9L-Wej3hv9pBBNCqEDDhw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCM77DOYlcZb6lDp5g44NMlQ",
+   "category": "gui",
+   "subscribers": "7 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "38f64e0e1344",
+   "handle": "@SHAYADZA_Dev",
+   "name": "SHAYADZA Dev",
+   "avatar": "https://yt3.ggpht.com/_ZBiuDriVY_XnmpxJYKarpU375rMQ08bczEyStxkKJf0bAfTmpW9x6Z_5Pm5A9K03yXY4GbRrQ=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UC1AyPzcG01ypQr4wAS7_Odg",
+   "category": "gui",
+   "subscribers": "13 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "fc3a6fcf6d50",
+   "handle": "@zoltrixdev",
+   "name": "zoltrixdev",
+   "avatar": "https://yt3.ggpht.com/ytc/AIdro_nbzRIf3fBTZALt-11cyLDsofL19v2r0_gLUJIHogHFNOMqiJtHpuxCZJ4ApvjqMe48Ig=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCqo7OdwJu739RMiDPyb44Uw",
+   "category": "animation",
+   "subscribers": "1 subscriber",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "0c5d0ecdf2ed",
+   "handle": "@LEOPARDIPILOTTI",
+   "name": "LEOPARDIPILOTTI",
+   "avatar": "https://yt3.ggpht.com/wdwreMibLOY0g7lfya4EsETlWkBik084HuVz8VdwL06K-KoD3jdQgM53GLreDjeRJGy-wwwzvg=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UC8JeeVUXuh7NlEV0Kemy5LQ",
+   "category": "animation",
+   "subscribers": "10 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "7ba36de551d3",
+   "handle": "@hudstudioofficial",
+   "name": "Hud Studio",
+   "avatar": "https://yt3.ggpht.com/aYgBUX1OiMaao7xq8hBCwQcmC_vaR5cxVgPSxuX8mJW7B4SltWUOsX9sMQ_tngZiSGpRLoZ7=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCzkcb_DsjHej3EuHuznbQjQ",
+   "category": "gui",
+   "subscribers": "3 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "cae6588e5ceb",
+   "handle": "@8sleeps",
+   "name": "8Sleeps",
+   "avatar": "https://yt3.ggpht.com/CDEoY9LXOoDlfkPABIamLqIlDdchPEJI9R1qT7K9ApVs-3d1liDXF5RI7yb9o2RwENY4Go9fsw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCnPG1GtxFD9TCC2K6wNcD5g",
+   "category": "gui",
+   "subscribers": "1.55K subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "bdf2833f32ab",
+   "handle": "@JEWJITSUROBLOX",
+   "name": "JEW JITSU ROBLOX GAMES",
+   "avatar": "https://yt3.ggpht.com/hhQk7g0OcYm08Iva0Ei35PUJnILQ91T88izhOHcADjVkw9M5zmHDly4ah9NZ0ofEpjXSymk8Bw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCR6dHrC3388vVg9lqVppCoQ",
+   "category": "tools",
+   "subscribers": "1 subscriber",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "0d85bdb5a2ec",
+   "handle": "@PolyMars",
+   "name": "PolyMarsDev",
+   "avatar": "https://yt3.ggpht.com/tAfjerbQTWd7x6cTYSUPDFBKcNZwBQtsAWoIa3OLHBh0v2fCKaOqOH0tUIgDHYIUrDHoiH27=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCl7dSJloxuCa9IBFml7sakw",
+   "category": "tools",
+   "subscribers": "272K subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "804464079e82",
+   "handle": "@contronnrobloxgames1432",
+   "name": "Contronn Roblox Games",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ktrXkr_oM-M_OFQ9Vi1vNiDGxWSnWPCDzWz4dy5NAoxA=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UC_-VR4iNUiGDVJogrzlbLPg",
+   "category": "tools",
+   "subscribers": "24 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "d7da52984337",
+   "handle": "@NickRoblox58",
+   "name": "Nick Roblox",
+   "avatar": "https://yt3.ggpht.com/CAde7Qjm5_mT5GNw0utS6cn8CCV7paC6bzI8ROn0tSabSD_ENFfLSYbo8X1UOpm58UV6DW-MeTw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCnod05vu_SU5MOSY8Di-5QA",
+   "category": "tools",
+   "subscribers": "336 subscribers",
+   "lastFetch": null,
+   "auto": true
   }
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 410,
-  "sketchfab:roblox": "6120",
-  "forum:help-and-feedback/building-support": 80,
-  "forum:resources/community-tutorials": 80,
-  "forum:resources/community-resources": 80,
-  "devto:gamedev": 80,
-  "forum:updates/announcements": 60,
-  "forum:help-and-feedback/art-design-support": 35,
-  "sketchfab:roblox map": "840",
-  "forum:help-and-feedback/game-design-support": 10,
-  "sketchfab:roblox low poly": "240",
-  "sketchfab:roblox ugc": "240",
+  "forum:help-and-feedback/creations-feedback": 445,
+  "sketchfab:roblox": "6960",
+  "forum:help-and-feedback/building-support": 115,
+  "forum:resources/community-resources": 115,
+  "devto:gamedev": 115,
+  "forum:help-and-feedback/art-design-support": 70,
+  "forum:help-and-feedback/game-design-support": 45,
+  "sketchfab:roblox low poly": "1080",
+  "sketchfab:roblox ugc": "1080",
+  "sketchfab:roblox character": "840",
+  "forum:updates/announcements": 10,
+  "sketchfab:roblox map": "240",
   "sketchfab:roblox pet": "240",
   "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
   "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
@@ -28153,5 +28296,5 @@
   "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-05T03:17:09.321Z"
+ "updatedAt": "2026-12-05T04:11:01.132Z"
 }
