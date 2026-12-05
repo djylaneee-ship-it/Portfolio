@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 3975,
- "runs": 1036,
+ "cursor": 3977,
+ "runs": 1037,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -28122,24 +28122,29 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/building-support": 600,
-  "forum:help-and-feedback/art-design-support": 600,
-  "forum:help-and-feedback/game-design-support": 505,
-  "forum:resources/community-resources": 330,
-  "forum:help-and-feedback/creations-feedback": 305,
-  "sketchfab:roblox": "3600",
-  "devto:gamedev": 115,
-  "forum:resources/community-tutorials": 95,
-  "forum:updates/announcements": 45,
-  "sketchfab:roblox ugc": "960",
-  "sketchfab:roblox map": "840",
-  "sketchfab:roblox character": "840",
-  "store:mesh:low poly": "MTlfMV8xXzMw_20d87ea4e348a8d7aca74b741f9d0202",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
-  "store:mesh:egg": "MjVfMV8xXzMw_d2ee7fcd78262ce54540a46dc27577b4",
-  "store:mesh:crystal": "MjVfMV8xXzMw_133c488aeebd37a1c7766098da3211df",
-  "store:mesh:chest": "MjVfMV8xXzMw_ca76b61f635b7b7541608adc94dd5815"
+  "forum:help-and-feedback/art-design-support": 635,
+  "forum:help-and-feedback/game-design-support": 540,
+  "forum:help-and-feedback/creations-feedback": 340,
+  "sketchfab:roblox": "4440",
+  "forum:updates/announcements": 80,
+  "sketchfab:roblox low poly": "840",
+  "store:decal:stone": "MjhfMV8xXzMw_93b0570831bbd9f0f66c161d964f62fa",
+  "store:decal:wood": "MjVfMV8xXzMw_c857c3757f75c0bca0dcf9fc3f404e00",
+  "store:decal:brick": "MjVfMV8xXzMw_5da163b19fbeaf570a45051ff7e5bdbe",
+  "store:decal:anime": "MjVfMV8xXzMw_0678e316f0e394c5e6f709cc7cf5d231",
+  "store:decal:cartoon": "MjVfMV8xXzMw_6ee2ffb528f0263fd7fc177c3dfd1937",
+  "store:mesh:sword": "MjVfMV8xXzMw_0974aaf75792b2ef7aebeab5baec57f1",
+  "store:mesh:gun": "MjVfMV8xXzMw_ad28e297bc6a94ceae63c29de6f1d262",
+  "store:mesh:tree": "MjVfMV8xXzMw_edab0a182011667ed6c926dee469dafe",
+  "store:mesh:rock": "MjVfMV8xXzMw_92c847e986a6e720154c48755b26062a",
+  "forum:help-and-feedback/building-support": 10,
+  "forum:resources/community-tutorials": 10,
+  "forum:resources/community-resources": 10,
+  "sketchfab:roblox ugc": "240",
+  "sketchfab:roblox map": "240",
+  "sketchfab:roblox pet": "240",
+  "devto:gamedev": 10
  },
  "migrated": false,
- "updatedAt": "2026-12-05T00:36:45.172Z"
+ "updatedAt": "2026-12-05T01:30:18.426Z"
 }
