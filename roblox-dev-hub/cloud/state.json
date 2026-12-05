@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4059,
- "runs": 1056,
+ "cursor": 4061,
+ "runs": 1057,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -30322,16 +30322,20 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1005,
-  "forum:help-and-feedback/art-design-support": 630,
-  "sketchfab:roblox": "9960",
-  "devto:gamedev": 80,
-  "forum:resources/community-tutorials": 60,
-  "forum:help-and-feedback/building-support": 35,
-  "sketchfab:roblox low poly": "840",
-  "sketchfab:roblox ugc": "840",
-  "sketchfab:roblox map": "840",
-  "store:decal:logo": "MjJfMV8xXzMw_13e77bf0cc2bce2acce5bd9d71f3e6f0",
+  "forum:help-and-feedback/creations-feedback": 1040,
+  "devto:gamedev": 115,
+  "forum:resources/community-tutorials": 95,
+  "forum:help-and-feedback/building-support": 70,
+  "sketchfab:roblox low poly": "1680",
+  "forum:help-and-feedback/game-design-support": 60,
+  "forum:resources/community-resources": 35,
+  "forum:updates/announcements": 35,
+  "sketchfab:roblox character": "840",
+  "sketchfab:roblox": "240",
+  "sketchfab:roblox ugc": "240",
+  "sketchfab:roblox map": "240",
+  "sketchfab:roblox pet": "240",
+  "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
   "store:decal:stone": "MTBfMV8xXzMw_aef9a78e0e6759e2cb9fa7360317906a",
   "store:decal:brick": "MTBfMV8xXzMw_4c82b359dabc32806976de64b70b1f6e",
   "store:decal:anime": "MTBfMV8xXzMw_502d4d1346c77bb815e67e4e0197a035",
@@ -30340,15 +30344,8 @@
   "store:mesh:gun": "MTBfMV8xXzMw_ea1de00b6323ef2b10b517bffda19397",
   "store:mesh:house": "MTBfMV8xXzMw_2c22625097ecc99832a9a8655f2f79e4",
   "store:mesh:car": "MTBfMV8xXzMw_81fad5e80f2da6d93860ea91168c7bda",
-  "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
-  "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
-  "store:mesh:crystal": "MTBfMV8xXzMw_d4730e8d3f4a04239b88a6700e9014ce",
-  "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
-  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
-  "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
-  "forum:help-and-feedback/game-design-support": 25
+  "store:mesh:pet": "M18xXzFfMzA=_9228455f15256d5e0d672975d9b4d504"
  },
  "migrated": false,
- "updatedAt": "2026-12-05T18:27:46.897Z"
+ "updatedAt": "2026-12-05T19:21:29.797Z"
 }
