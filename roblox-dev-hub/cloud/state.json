@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4111,
- "runs": 1070,
+ "cursor": 4115,
+ "runs": 1071,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -30615,19 +30615,87 @@
    "subscribers": "14 subscribers",
    "lastFetch": "2026-12-06T05:34:40.554Z",
    "auto": true
+  },
+  {
+   "id": "6d7d4f2a7825",
+   "handle": "@RobloxScript-e8w",
+   "name": "Roblox Script",
+   "avatar": "https://yt3.ggpht.com/oEV0aJy-K5isvJYwqLpFPczk2DcEnf5sWPquhhRY1h6Apj-Xug9yl8K_MUERUEVKkR0JV7gNbw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCIxYd7fakM7EWAeT-mC7c5w",
+   "category": "scripting",
+   "subscribers": "14 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "b5a1f7e55b20",
+   "handle": "@Rchar778",
+   "name": "Archar",
+   "avatar": "https://yt3.ggpht.com/i1Efihlsf6wo04mkmnD9M1ZolRAkhqFxPwPERRQk6ULusB9zC7IPtzoqQMZpXW3_RsY5eNS-lBs=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCwPCiHg0UE1qmKhoktNgOiQ",
+   "category": "vfx",
+   "subscribers": "1.05K subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "3a61b4ec8db8",
+   "handle": "@adrshroblox",
+   "name": "Adrsh Roblox",
+   "avatar": "https://yt3.ggpht.com/-9HG_zFkxrG0OU7M-nEzaaERr4haUsk5JiuSoye2YD8nqE-AFf06CmOmzS9VvIigAdpz97iAVg=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCfliXgJLUrtQRdTqqoRmmgQ",
+   "category": "vfx",
+   "subscribers": "288K subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "13450b065ce2",
+   "handle": "@BeforeDawnRoblox",
+   "name": "Before Dawn by Entertainable",
+   "avatar": "https://yt3.ggpht.com/RKjrmfrT1FoiFYLhMnR5d49LG-2xaUrBS4J0vQ7jKEXENDLoq45RHj5grBeDAHpdreLBuPNadKo=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCBZ0OiDm9JzdzJr4rujho6w",
+   "category": "tools",
+   "subscribers": "124 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "bc93a76d9b66",
+   "handle": "@dogzundertime",
+   "name": "dogzundertime",
+   "avatar": "https://yt3.ggpht.com/ovg--y5_vDUf78xd3keSH9yk5T7c-SfZCHWpu5qwdbVgh4SMfanFQadxo_EBHhUDo5CVdJhZCA=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCh7m6NI0E2vQB4iLtgkAByg",
+   "category": "animation",
+   "subscribers": "1.08K subscribers",
+   "lastFetch": null,
+   "auto": true
   }
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1450,
-  "forum:help-and-feedback/building-support": 480,
-  "forum:help-and-feedback/game-design-support": 470,
-  "forum:help-and-feedback/art-design-support": 410,
-  "forum:resources/community-resources": 95,
-  "devto:gamedev": 85,
-  "forum:updates/announcements": 70,
-  "sketchfab:roblox character": "1440",
-  "sketchfab:roblox map": "840",
+  "forum:help-and-feedback/creations-feedback": 1485,
+  "forum:help-and-feedback/building-support": 515,
+  "forum:help-and-feedback/game-design-support": 505,
+  "forum:help-and-feedback/art-design-support": 445,
+  "forum:resources/community-resources": 130,
+  "devto:gamedev": 120,
+  "forum:resources/community-tutorials": 45,
+  "sketchfab:roblox low poly": "1080",
+  "sketchfab:roblox ugc": "1080",
+  "sketchfab:roblox": "840",
+  "store:mesh:rock": "MTlfMV8xXzMw_afe3a3acf65ad7ac20e58014db1cd54e",
+  "store:mesh:house": "MTBfMV8xXzMw_2c22625097ecc99832a9a8655f2f79e4",
+  "store:mesh:car": "MTBfMV8xXzMw_81fad5e80f2da6d93860ea91168c7bda",
+  "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
+  "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
+  "store:mesh:crystal": "MTBfMV8xXzMw_d4730e8d3f4a04239b88a6700e9014ce",
+  "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
+  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
+  "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
+  "sketchfab:roblox map": "600",
+  "sketchfab:roblox character": "600",
   "store:decal:icon": "MjVfMV8xXzMw_bde172587fad596c9c9480317dd8a5b0",
   "store:decal:button": "MjVfMV8xXzMw_cb33c955263f10ef0c51d08daae87c1b",
   "store:decal:frame": "MjVfMV8xXzMw_0492e38f71d6c1549b3e356cd1bf3f2b",
@@ -30649,13 +30717,8 @@
   "store:decal:cartoon": "MjVfMV8xXzMw_6ee2ffb528f0263fd7fc177c3dfd1937",
   "store:mesh:sword": "MjVfMV8xXzMw_0974aaf75792b2ef7aebeab5baec57f1",
   "store:mesh:gun": "MjVfMV8xXzMw_ad28e297bc6a94ceae63c29de6f1d262",
-  "store:mesh:tree": "MjVfMV8xXzMw_edab0a182011667ed6c926dee469dafe",
-  "forum:resources/community-tutorials": 10,
-  "sketchfab:roblox low poly": "240",
-  "sketchfab:roblox ugc": "240",
-  "sketchfab:roblox weapon": "240",
-  "sketchfab:roblox pet": "120"
+  "store:mesh:tree": "MjVfMV8xXzMw_edab0a182011667ed6c926dee469dafe"
  },
  "migrated": false,
- "updatedAt": "2026-12-06T06:59:18.656Z"
+ "updatedAt": "2026-12-06T07:52:46.052Z"
 }
