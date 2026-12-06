@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4081,
- "runs": 1062,
+ "cursor": 4087,
+ "runs": 1063,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -30461,20 +30461,87 @@
    "subscribers": "59 subscribers",
    "lastFetch": "2026-12-05T23:27:43.477Z",
    "auto": true
+  },
+  {
+   "id": "520ccf7f764d",
+   "handle": "@RobloxScript-w4s",
+   "name": "Roblox Script",
+   "avatar": "https://yt3.ggpht.com/ytc/AIdro_kMYxzuoALeklp701_RTTqcGyDmQBNx8RUq7hexDYiJAbjeefA32v6O8iwKUH_tJvomYg=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCWhGYjC8AKY674iaKzkN4Fw",
+   "category": "scripting",
+   "subscribers": "",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "9b9bc9902394",
+   "handle": "@robloxxscripts-m1h",
+   "name": "ROBLOX Scripts Official",
+   "avatar": "https://yt3.ggpht.com/iWxIqGqoq2vw2kjXSjfINnYttgjtrt9pqv8710QjeISvJQS3k_QxKsAWt89bcUgPRVsqSl96lHM=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCNGQ180QJD_ovoJot7CCbyQ",
+   "category": "scripting",
+   "subscribers": "5 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "eca64d3f0c23",
+   "handle": "@scriptuploader",
+   "name": "Roblox Script Uploader",
+   "avatar": "https://yt3.ggpht.com/obOfosXkpo0f_zbI5rWA75u58rotshlvQ2n8h3lRI1EJjFuH1MIPeGR2_NSqAQuCiPr79OB9ZQ=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCoC8GbB8v8GLDHWDMSeoiaQ",
+   "category": "scripting",
+   "subscribers": "6 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "eaf96e59463b",
+   "handle": "@ROBLOXSCRlPTS",
+   "name": "skull - Roblox Scripts",
+   "avatar": "https://yt3.ggpht.com/_XNrkZbdVJCKRgFN9C3dsTEPn5gm9v_71fQSFvS36PpE0LdtCIRU3oY2Qjc6Myo82TIW2HN7=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCiK_PYTmgUy2f9uj-caieyQ",
+   "category": "scripting",
+   "subscribers": "11 subscribers",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "c3a1e9898af0",
+   "handle": "@RobloxScripts-nr5sh",
+   "name": "Roblox Scripts",
+   "avatar": "https://yt3.ggpht.com/ytc/AIdro_l3eSdJrs9xkcAFM7kExUd2KzasO2x_y1BOcwBOQFRsO4jhq02GQpbHzLNdWF64M9fNlQ=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCEH_Ia9Mnc5VN0HjL3GT_mg",
+   "category": "scripting",
+   "subscribers": "",
+   "lastFetch": null,
+   "auto": true
   }
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1190,
-  "forum:help-and-feedback/building-support": 220,
-  "forum:help-and-feedback/game-design-support": 210,
-  "forum:resources/community-resources": 185,
-  "sketchfab:roblox": "3840",
-  "forum:help-and-feedback/art-design-support": 150,
-  "sketchfab:roblox ugc": "1080",
-  "sketchfab:roblox character": "1080",
-  "sketchfab:roblox low poly": "600",
-  "sketchfab:roblox map": "600",
+  "forum:help-and-feedback/creations-feedback": 1225,
+  "forum:help-and-feedback/building-support": 255,
+  "forum:help-and-feedback/game-design-support": 245,
+  "forum:resources/community-resources": 220,
+  "sketchfab:roblox": "4680",
+  "forum:help-and-feedback/art-design-support": 185,
+  "sketchfab:roblox low poly": "1440",
+  "forum:resources/community-tutorials": 35,
+  "forum:updates/announcements": 35,
+  "devto:gamedev": 35,
+  "store:decal:ui": "MjBfMV8xXzMw_31d5df3bd1ab6d1e745711b1f6041346",
+  "store:mesh:rock": "MTBfMV8xXzMw_fce304b2032c7d0deca17b7d6a8831e6",
+  "store:mesh:house": "MTBfMV8xXzMw_2c22625097ecc99832a9a8655f2f79e4",
+  "store:mesh:car": "MTBfMV8xXzMw_81fad5e80f2da6d93860ea91168c7bda",
+  "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
+  "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
+  "store:mesh:crystal": "MTBfMV8xXzMw_d4730e8d3f4a04239b88a6700e9014ce",
+  "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
+  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
+  "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
+  "sketchfab:roblox ugc": "600",
   "store:decal:fire": "MjVfMV8xXzMw_ce73f8f12ab22553e58ce828db15bd3e",
   "store:decal:glow": "MjVfMV8xXzMw_b7e0bba018fee38eae2ebf913d24a24e",
   "store:decal:sparkle": "MjVfMV8xXzMw_47ef3f9339c193d828016c960a558f8b",
@@ -30486,5 +30553,5 @@
   "store:decal:grass": "MjVfMV8xXzMw_8529e8c6eb3339b2e4a3079648f2f266"
  },
  "migrated": false,
- "updatedAt": "2026-12-05T23:50:26.553Z"
+ "updatedAt": "2026-12-06T00:44:02.545Z"
 }
