@@ -1,7 +1,7 @@
 {
   "name": "rovex-hub",
   "productName": "Rovex Hub",
-  "version": "2.32.0",
+  "version": "2.33.0",
   "description": "Rovex Hub: Roblox dev knowledge base (videos, docs, VFX, scripts, animations, GUI, GFX) connected to Claude via MCP.",
   "author": "Rovex",
   "main": "electron.js",
@@ -27,6 +27,7 @@
     "directories": { "output": "dist" },
     "files": [
       "*.js", "seed.json", "rovex.ico", "CLAUDE.md", "public/**", "blender/**", "roblox-assets/**", "skill-pack/**",
+      "build-textures/**",
       "!build-installer.js", "!cloud-crawl.js"
     ],
     "win": {

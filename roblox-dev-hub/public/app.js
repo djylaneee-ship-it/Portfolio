@@ -1499,21 +1499,25 @@ async function renderTextures(params, build = false) {
       <select class="select" id="tx-kind" ${build ? 'hidden' : ''}><option value="">${t('tx.allKinds')}</option>${['particle', 'flipbook', 'decal', 'texture'].map((k) => `<option value="${k}">${KIND[k]} ${t('tx.kind.' + k)}</option>`).join('')}</select>
       <select class="select" id="tx-grid" ${build ? 'hidden' : ''}><option value="">${t('tx.allGrids')}</option>${['2x2', '4x4', '8x8'].map((g) => `<option value="${g}">Flipbook ${g}</option>`).join('')}</select>
     </div>
-    <div class="chips tx-chips"><button class="chip on" data-g="">${t('tx.all')} · ${num(items.length)}</button>${groups.map((g) => `<button class="chip" data-g="${esc(g.id)}">${KIND[g.kind] || ''} ${esc(g.label.replace(/^Build · /, ''))} · ${g.count}</button>`).join('')}</div>
+    ${build ? `<div class="chips tx-folders">${['*', ...new Set(groups.map((g) => g.folder || ''))].map((f) => `<button class="chip" data-f="${esc(f)}">${f === '*' ? t('tx.folderAll') : `📁 ${esc(f || t('tx.folderBase'))}`} · ${num(f === '*' ? items.length : items.filter((x) => (x.folder || '') === f).length)}</button>`).join('')}</div>` : ''}
+    <div class="chips tx-chips"></div>
     ${build ? '' : `<p class="sub" style="font-size:13px;margin:6px 0 14px">${t('tx.hint')}</p>`}
     <div class="tx-grid" id="tx-grid-box"></div>
     <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="tx-more" hidden>${t('tx.more')}</button></div>`;
   let group = params.get('g') || '';
+  // Dossiers des textures de build (de base, Kiki, Anime TD…) : « * » = tous.
+  let folder = params.get('f') ?? (groups.find((g) => g.id === group) || {}).folder ?? '*';
+  const inFolder = (x) => !build || folder === '*' || (x.folder || '') === folder;
   let shown = 0;
   let list = [];
   const filter = () => {
     const q = $('#tx-q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const kind = $('#tx-kind').value;
     const grid = $('#tx-grid').value;
-    return items.filter((x) => (!group || x.groupId === group) && (!kind || x.kind === kind) && (!grid || x.flipbook === grid)
-      && q.every((w) => `${x.id} ${x.name} ${x.variant || ''} ${x.group} ${x.tip || ''}`.toLowerCase().replace(/_/g, ' ').includes(w)));
+    return items.filter((x) => inFolder(x) && (!group || x.groupId === group) && (!kind || x.kind === kind) && (!grid || x.flipbook === grid)
+      && q.every((w) => `${x.id} ${x.name} ${x.variant || ''} ${x.folder || ''} ${x.group} ${x.tip || ''} ${x.where || ''}`.toLowerCase().replace(/_/g, ' ').includes(w)));
   };
-  const card = (x) => `<button class="tx-card" data-id="${x.id}" title="rbxassetid://${x.id}">
+  const card = (x) => `<button class="tx-card" data-id="${x.id}" title="rbxassetid://${x.id}${x.where ? `\n${esc(x.where)}` : ''}">
       <span class="tx-img" data-thumb="${x.id}" data-grid="${x.flipbook || ''}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''}></span>
       ${x.flipbook ? `<span class="tx-badge">${x.flipbook}</span>` : ''}
       <b>${esc(x.name || t('tx.noName'))}${x.variant ? ` <small>${esc(x.variant)}</small>` : ''}</b>
@@ -1543,7 +1547,15 @@ async function renderTextures(params, build = false) {
     $('#tx-grid-box').innerHTML = list.length ? '' : `<div class="empty"><b>${t('tx.none')}</b></div>`;
     more();
   };
-  $$('.tx-chips .chip').forEach((b) => { b.classList.toggle('on', b.dataset.g === group); b.onclick = () => { group = b.dataset.g; $$('.tx-chips .chip').forEach((c) => c.classList.toggle('on', c === b)); draw(); }; });
+  // Groupes du dossier choisi (tous les groupes hors page build).
+  const chips = () => {
+    const gs = groups.filter(inFolder);
+    if (group && !gs.some((g) => g.id === group)) group = '';
+    $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} · ${num(items.filter(inFolder).length)}</button>${gs.map((g) => `<button class="chip" data-g="${esc(g.id)}">${KIND[g.kind] || ''} ${build && folder === '*' && g.folder ? `${esc(g.folder)} › ` : ''}${esc(g.label)} · ${g.count}</button>`).join('')}`;
+    $$('.tx-chips .chip').forEach((b) => { b.classList.toggle('on', b.dataset.g === group); b.onclick = () => { group = b.dataset.g; $$('.tx-chips .chip').forEach((c) => c.classList.toggle('on', c === b)); draw(); }; });
+  };
+  $$('.tx-folders .chip').forEach((b) => { b.classList.toggle('on', b.dataset.f === folder); b.onclick = () => { folder = b.dataset.f; $$('.tx-folders .chip').forEach((c) => c.classList.toggle('on', c === b)); chips(); draw(); }; });
+  chips();
   $('#tx-q').oninput = draw;
   $('#tx-kind').onchange = draw;
   $('#tx-grid').onchange = draw;
@@ -2872,8 +2884,8 @@ function fdPicker(fid, kind) {
     if (kind === 'texture') {
       tex = tex || (await api('/textures')).items;
       const w = q.toLowerCase().split(/\s+/).filter(Boolean);
-      rows = tex.filter((x) => w.every((k) => `${x.id} ${x.name} ${x.variant || ''} ${x.group}`.toLowerCase().includes(k))).slice(0, 60)
-        .map((x) => ({ ref: x.id, title: x.name || x.id, sub: `${x.group}${x.flipbook ? ' · ' + x.flipbook : ''}`, thumb: x.thumb, body: { kind: 'texture', ref: x.id, name: [x.name, x.variant].filter(Boolean).join(' '), flipbook: x.flipbook || '', group: x.group || '' } }));
+      rows = tex.filter((x) => w.every((k) => `${x.id} ${x.name} ${x.variant || ''} ${x.folder || ''} ${x.group}`.toLowerCase().includes(k))).slice(0, 60)
+        .map((x) => ({ ref: x.id, title: x.name || x.id, sub: `${x.folder ? x.folder + ' › ' : ''}${x.group}${x.flipbook ? ' · ' + x.flipbook : ''}`, thumb: x.thumb, body: { kind: 'texture', ref: x.id, name: [x.name, x.variant].filter(Boolean).join(' '), flipbook: x.flipbook || '', group: x.group || '' } }));
     } else {
       const r = await api(`/resources?${new URLSearchParams({ q, limit: 40 })}`);
       rows = r.items.map((x) => ({ ref: x.id, title: x.title, sub: `${typeLabel(x.type)} · ${cat(x.category).label}`, thumb: x.thumbnail, body: { kind: 'resource', ref: x.id } }));
@@ -3035,10 +3047,10 @@ async function dirTextureMenu(b, ta) {
   let rows = [];
   const draw = () => {
     const w = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
-    rows = DIR_TEX.filter((x) => w.every((k) => `${x.id} ${x.name} ${x.variant || ''} ${x.group}`.toLowerCase().includes(k)))
+    rows = DIR_TEX.filter((x) => w.every((k) => `${x.id} ${x.name} ${x.variant || ''} ${x.folder || ''} ${x.group}`.toLowerCase().includes(k)))
       .sort((a, c) => (c.kind === 'build') - (a.kind === 'build') || Boolean(c.name) - Boolean(a.name)).slice(0, 40);
     $('.dir-tex-list', menu).innerHTML = rows.length ? rows.map((x, n) => `<button type="button" data-n="${n}"><span class="dir-tex-img" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''}>${x.thumb ? '' : KIND[x.kind] || '🧩'}</span>
-      <span>${esc([x.name, x.variant].filter(Boolean).join(' ') || x.id)}<small>${KIND[x.kind] || ''} ${esc(x.group)}${x.flipbook ? ' · ' + x.flipbook : ''}</small></span></button>`).join('') : `<p>${t('tx.none')}</p>`;
+      <span>${esc([x.name, x.variant].filter(Boolean).join(' ') || x.id)}<small>${KIND[x.kind] || ''} ${x.folder ? esc(x.folder) + ' › ' : ''}${esc(x.group)}${x.flipbook ? ' · ' + x.flipbook : ''}</small></span></button>`).join('') : `<p>${t('tx.none')}</p>`;
     $$('.dir-tex-list button', menu).forEach((x) => x.onclick = (ev) => {
       ev.stopPropagation();
       const tx = rows[Number(x.dataset.n)];

@@ -350,19 +350,66 @@ function parse(text, { source = 'custom', section: startSection = 'Textures' } =
   return out;
 }
 
-const BUILTIN = parse(RAW, { source: 'builtin' });
+// Dossier d'une texture de build : « Kiki · NormalMap » → Kiki ; les textures de base (« Build · Wood ») → ''.
+function withFolder(t) {
+  if (t.kind !== 'build' || t.folder !== undefined) return t;
+  const m = t.group.match(/^(.+?) · /);
+  const folder = m && m[1] !== 'Build' ? m[1] : '';
+  const group = folder ? t.group.slice(m[0].length) : t.group.replace(/^Build · /, '');
+  return { ...t, folder, group, groupId: slug(`${folder || 'base'} ${group}`) };
+}
+
+// Relevé d'un jeu : « ID | Nom | Type de map | Emplacement | Utilisé sur | xN » sous des titres « --- Emplacement --- ».
+// Groupes par zone (Lobby, Map 4, matériaux…) ; le même ID peut aussi être dans un autre dossier.
+function zoneOf(loc) {
+  let m;
+  if ((m = loc.match(/^Assets › Maps › (\d+)/))) return `Map ${m[1]}`;
+  if (/^Assets › Scenes/.test(loc)) return 'Scenes';
+  if (/^MaterialService/.test(loc)) return 'Materials (MaterialService)';
+  if (/RovexAssets\.Environment/.test(loc)) return 'Environment (plants, rocks, trees)';
+  if (/Stadiums/.test(loc)) return 'Stadiums';
+  if (/^Workspace\.Lobby/.test(loc)) return 'Lobby';
+  if (/^Workspace\.(MapFolder|Courts)/.test(loc)) return 'Court & city';
+  return 'Other';
+}
+function parseTable(text, folder) {
+  const out = [];
+  const seen = new Set();
+  let place = '';
+  for (const raw of String(text).split('\n')) {
+    const line = raw.trim();
+    const pl = line.match(/^PLACE (\d+)/);
+    if (pl) { place = `Place ${pl[1]}`; continue; }
+    if (/^RovexAssets/.test(line)) { place = 'RovexAssets'; continue; }
+    const f = line.split(' | ');
+    if (f.length < 6 || !/^\d{6,16}$/.test(f[0]) || seen.has(f[0])) continue;
+    seen.add(f[0]);
+    const loc = f.slice(3, -2).join(' | ');
+    const group = zoneOf(loc);
+    out.push({
+      id: f[0], name: f[1], variant: f[2], section: 'Build Textures', kind: 'build', flipbook: null, source: 'builtin',
+      folder, group, groupId: slug(`${folder} ${group}`), where: [place, loc, `${f[f.length - 2]} ${f[f.length - 1]}`].filter(Boolean).join(' · '),
+    });
+  }
+  // Ordre des groupes : lobby, maps dans l'ordre, puis le reste ; « Other » à la fin.
+  const rank = (g) => (g === 'Lobby' ? 0 : g === 'Court & city' ? 1 : /^Map \d+$/.test(g) ? 1 + Number(g.slice(4)) : g === 'Other' ? 99 : 50);
+  return out.map((t, i) => ({ t, i })).sort((a, b) => rank(a.t.group) - rank(b.t.group) || a.i - b.i).map(({ t }) => t);
+}
+const tableFile = (name) => { try { return require('fs').readFileSync(require('path').join(__dirname, 'build-textures', name), 'utf8'); } catch { return ''; } };
+
+const BUILTIN = parse(RAW, { source: 'builtin' }).map(withFolder).concat(parseTable(tableFile('anime-td.txt'), 'Anime TD'));
 
 // Toutes les textures : celles de base + celles ajoutées par l'admin (partagées en ligne).
 function all(state) {
   const custom = (state && state.textures && state.textures.items) || [];
   const ids = new Set(BUILTIN.map((t) => t.id));
-  return BUILTIN.concat(custom.filter((t) => !ids.has(t.id)));
+  return BUILTIN.concat(custom.filter((t) => !ids.has(t.id)).map(withFolder));
 }
 
 function groups(list) {
   const map = new Map();
   for (const t of list) {
-    const g = map.get(t.groupId) || { id: t.groupId, label: t.group, section: t.section, kind: t.kind, count: 0 };
+    const g = map.get(t.groupId) || { id: t.groupId, label: t.group, section: t.section, kind: t.kind, ...(t.kind === 'build' && { folder: t.folder || '' }), count: 0 };
     g.count++;
     map.set(t.groupId, g);
   }
@@ -382,10 +429,10 @@ function flipbookHelp(t) {
   };
 }
 
-function search(list, { query = '', group = '', flipbook = '', kind = '', limit = 40 } = {}) {
-  const words = String(query).toLowerCase().split(/[\s,]+/).filter(Boolean);
+function search(list, { query = '', group = '', folder, flipbook = '', kind = '', limit = 40 } = {}) {
+  const words = String(query).toLowerCase().replace(/_/g, ' ').split(/[\s,]+/).filter(Boolean);
   const score = (t) => {
-    const hay = `${t.name} ${t.variant} ${t.group} ${t.section} ${t.kind} ${t.tip || ''} ${t.flipbook || ''}`.toLowerCase().replace(/_/g, ' ');
+    const hay = `${t.id} ${t.name} ${t.variant} ${t.folder || ''} ${t.group} ${t.section} ${t.kind} ${t.tip || ''} ${t.flipbook || ''} ${t.where || ''}`.toLowerCase().replace(/_/g, ' ');
     let s = 0;
     for (const w of words) {
       if (!hay.includes(w)) return -1;
@@ -394,13 +441,14 @@ function search(list, { query = '', group = '', flipbook = '', kind = '', limit 
     return s + (t.name ? 1 : 0);
   };
   return list
-    .filter((t) => (!group || t.groupId === group || t.group.toLowerCase() === String(group).toLowerCase()) && (!flipbook || t.flipbook === flipbook) && (!kind || t.kind === kind))
+    .filter((t) => (!group || t.groupId === group || t.group.toLowerCase() === String(group).toLowerCase())
+      && (folder === undefined || slug(t.folder || 'base') === slug(folder || 'base')) && (!flipbook || t.flipbook === flipbook) && (!kind || t.kind === kind))
     .map((t) => ({ t, s: score(t) }))
     .filter((x) => x.s >= 0)
     .sort((a, b) => b.s - a.s)
     .slice(0, Math.max(1, Math.min(200, Number(limit) || 40)))
     .map(({ t }) => ({
-      id: t.id, rbxassetid: `rbxassetid://${t.id}`, name: t.name || undefined, variant: t.variant || undefined, group: t.group,
+      id: t.id, rbxassetid: `rbxassetid://${t.id}`, name: t.name || undefined, variant: t.variant || undefined, folder: t.folder || undefined, group: t.group, where: t.where || undefined,
       kind: t.kind, flipbook: t.flipbook || undefined, flipbookSettings: flipbookHelp(t), tip: t.tip || undefined,
     }));
 }

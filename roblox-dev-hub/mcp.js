@@ -230,11 +230,13 @@ const TOOLS = [
   },
   {
     name: 'find_build_textures',
-    description: 'Surface textures for builds and maps from the user\'s Rovex library (ground: sand, grass; wood: wood, planks, fence; stone: cobblestone, cobblestone wall, rock…). Returns each rbxassetid with its name and group, how to apply it on parts, and SHOWS the textures as images so you can pick the right one. Use these IDs for every build texture (Texture / Decal on parts, MaterialVariant ColorMap) instead of inventing or remembering IDs. No query = all of them.',
+    description: 'Surface textures for builds and maps from the user\'s Rovex library, sorted in folders (base textures: sand, grass, wood, planks, fence, cobblestone, rock; "Kiki" and "Anime TD": every texture of those games, with their ColorMap / NormalMap / RoughnessMap / MetalnessMap, Decals, MeshPart TextureIDs, by zone). Returns each rbxassetid with its name, map type, folder, group and where it is used, how to apply it on parts, and SHOWS the textures as images so you can pick the right one. Use these IDs for every build texture (Texture / Decal on parts, MaterialVariant maps, SurfaceAppearance) instead of inventing or remembering IDs. No query and no folder = the list of folders and groups.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Words to match, e.g. "wood", "stone wall", "grass".' },
+        query: { type: 'string', description: 'Words to match, e.g. "wood", "stone wall", "grass", "palm tree normal", "brick colormap".' },
+        folder: { type: 'string', description: 'Limit to one folder: "Anime TD", "Kiki", or "base" for the base textures.' },
+        group: { type: 'string', description: 'Limit to one group (id or label from the list), e.g. "Map 4" or "Lobby".' },
         images: { type: 'boolean', description: 'Show the texture images (default true).' },
       },
     },
@@ -733,13 +735,22 @@ async function call(name, a = {}) {
     }
     case 'find_build_textures': {
       const list = textures.all(state).filter((t) => t.kind === 'build');
-      const found = a.query ? textures.search(list, { query: a.query, limit: 60 }) : textures.search(list, { limit: 200 });
+      if (!a.query && !a.folder && !a.group) {
+        const folders = {};
+        for (const g of textures.groups(list)) {
+          const f = folders[g.folder || 'base'] || (folders[g.folder || 'base'] = { folder: g.folder || 'base', count: 0, groups: [] });
+          f.count += g.count;
+          f.groups.push({ id: g.id, label: g.label, count: g.count });
+        }
+        return { total: list.length, folders: Object.values(folders), how: 'Call again with a query (e.g. "wood planks", "rock normal") and/or a folder or group to get the texture IDs and see them.' };
+      }
+      const found = textures.search(list, { query: a.query || '', folder: a.folder || undefined, group: a.group || '', limit: a.query ? 60 : 120 });
       const out = {
         count: found.length,
-        textures: found.map(({ id, rbxassetid, name, variant, group }) => ({ id, rbxassetid, name: [name, variant].filter(Boolean).join(' '), group: group.replace(/^Build · /, '') })),
+        textures: found.map(({ id, rbxassetid, name, variant, folder, group, where }) => ({ id, rbxassetid, name: [name, variant].filter(Boolean).join(' · '), folder: folder || 'base', group, ...(where && { where }) })),
         howToUse: 'On a Part: add a Texture instance per visible face (Texture.Texture = rbxassetid, Face = Top/Front..., StudsPerTileU/V around 4-8 so it tiles at the right scale, Color3 to tint). For a whole material: a MaterialVariant in MaterialService with ColorMap = rbxassetid and StudsPerTile, then Part.MaterialVariant. Decal stretches the image once on a face (signs, single pictures), not for tiling.',
       };
-      if (!found.length) out.note = 'No build texture matches: call again without a query to see all of them.';
+      if (!found.length) out.note = 'No build texture matches: call again without a query to see the folders and groups.';
       if (a.images === false || !found.length) return out;
       // Images des textures, pour que Claude les voie (miniatures Roblox 250 px, ~1,2 Mo max).
       const urls = await textures.thumbs(found.map((t) => t.id), '250x250').catch(() => ({}));

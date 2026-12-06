@@ -1,0 +1,1036 @@
+# Textures de build du jeu Anime TD (2 places + RovexAssets), relevé du 06/12/2026.
+# Format : ID | Nom | Type de map | Emplacement | Utilisé sur | Nb d utilisations. Lu par vfx-textures.js (dossier « Anime TD »).
+PLACE 129230994638464 (Place_129230994638464.rbxlx) — 449 textures
+--- Workspace.3.1 ---
+99085440228876 | 1 — Texture | MeshPart · TextureID | Workspace.3.1 | 1 | x1
+--- Workspace.3.2 ---
+133655489889507 | 2 — Texture | MeshPart · TextureID | Workspace.3.2 | 2 | x1
+--- Workspace.Courts2.Court ---
+138299089627305 | Court › CircleHome — Color/Roughness | SurfaceAppearance · Color + SurfaceAppearance · Roughness | Workspace.Courts2.Court | CircleHome ; Away ; Home | x10
+89172801815610 | 02_Bricks_ColorMap | MaterialVariant · Color + Texture | Workspace.Courts2.Court | Floor ; Matériau Bricks Pathway (Plastic) | x2
+127300343349779 | Floor — Texture | Texture | Workspace.Courts2.Court | Floor | x1
+--- Workspace.Jimothy.MAN FACE ---
+83526769827333 | MAN FACE | Decal | Workspace.Jimothy.MAN FACE | Jimothy | x1
+--- Workspace.Lobby.Limiteds ---
+135797307526776 | Basketballs — Texture | MeshPart · TextureID | Workspace.Lobby.Limiteds | Basketballs | x9
+119401459355837 | Limiteds › Main — Texture | MeshPart · TextureID | Workspace.Lobby.Limiteds | Main | x9
+--- Workspace.Lobby.Podiums ---
+114878219611791 | Podium — Texture | Texture | Workspace.Lobby.Podiums | Podium ; 6 | x11
+--- Workspace.Lobby.Spinwheel ---
+105677616755270 | ToSpin — Texture | MeshPart · TextureID | Workspace.Lobby.Spinwheel | ToSpin ; 1 | x5
+--- Workspace.Lobby.UGCs ---
+113989458352460 | UGCs › Handle — Texture | SpecialMesh · TextureId | Workspace.Lobby.UGCs | Handle | x1
+72276141332093 | UGCs › Handle — Texture | SpecialMesh · TextureId | Workspace.Lobby.UGCs | Handle | x1
+--- Workspace.Lobbyv2.BasketballDisplay ---
+96722026720453 | BasketballDisplay — Color | SurfaceAppearance · Color | Workspace.Lobbyv2.BasketballDisplay | BasketballDisplay ; Basketball | x3
+94519879051895 | BasketballDisplay — Roughness | SurfaceAppearance · Roughness | Workspace.Lobbyv2.BasketballDisplay | BasketballDisplay ; Basketball | x3
+91777655698927 | BasketballDisplay › Cube.002 — Texture | MeshPart · TextureID | Workspace.Lobbyv2.BasketballDisplay | Cube.002 | x1
+--- Workspace.Lobbyv2.BoardFrame ---
+136924146471022 | Untitled_ArcticFox_Posed (1) — Texture | MeshPart · TextureID | Workspace.Lobbyv2.BoardFrame | Untitled_ArcticFox_Posed (1) | x7
+--- Workspace.Lobbyv2.CandyCane ---
+86691442036665 | CandyCane — Texture | MeshPart · TextureID | Workspace.Lobbyv2.CandyCane | CandyCane | x2
+--- Workspace.Lobbyv2.Ceiling ---
+110068720125062 | Ceiling › Untitled — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.Ceiling | Untitled | x2
+101831987423316 | Ceiling › Untitled — Color | SurfaceAppearance · Color | Workspace.Lobbyv2.Ceiling | Untitled | x1
+--- Workspace.Lobbyv2.CeilingLight ---
+88750618610644 | CeilingLightCircle — Color | SurfaceAppearance · Color | Workspace.Lobbyv2.CeilingLight | CeilingLightCircle | x9
+--- Workspace.Lobbyv2.FestiveFence ---
+86941459188770 | FestiveFence — Texture | MeshPart · TextureID | Workspace.Lobbyv2.FestiveFence | FestiveFence | x6
+--- Workspace.Lobbyv2.HayStack ---
+128741960289607 | HayStack — Texture | MeshPart · TextureID | Workspace.Lobbyv2.HayStack | HayStack | x1
+--- Workspace.Lobbyv2.HollyBush ---
+110382348200178 | HollyBush — Texture | MeshPart · TextureID | Workspace.Lobbyv2.HollyBush | HollyBush | x4
+--- Workspace.Lobbyv2.LanternPostWood ---
+117186563790931 | LanternPostWood — Texture | MeshPart · TextureID | Workspace.Lobbyv2.LanternPostWood | LanternPostWood | x2
+--- Workspace.Lobbyv2.Locker ---
+80409009044970 | Locker › MeshPart — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Locker | MeshPart | x22
+--- Workspace.Lobbyv2.LogCabin ---
+125863637743383 | LogCabin_SmokeVent — Texture | MeshPart · TextureID | Workspace.Lobbyv2.LogCabin | LogCabin_SmokeVent ; LogCabin | x2
+--- Workspace.Lobbyv2.MerchantStand ---
+124330968428492 | MerchantStand › Plane.007 — Texture | MeshPart · TextureID | Workspace.Lobbyv2.MerchantStand | Plane.007 ; Plane.001 | x2
+--- Workspace.Lobbyv2.Meshes/1 (5) ---
+136777796616433 | 1 (5) — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.Meshes/1 (5) | 1 (5) | x2
+--- Workspace.Lobbyv2.Meshes/1_Circle ---
+72794850787690 | 1_Circle › 1_Circle.007 (1) — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.Meshes/1_Circle | 1_Circle.007 (1) ; 1_Circle.010 (1) ; 1_Circle.011 (1) | x5
+126654016608652 | 1_Circle › 1_Circle.007 (1) — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Meshes/1_Circle | 1_Circle.007 (1) | x1
+125346292156077 | 1_Circle › 1_Circle.010 (1) — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Meshes/1_Circle | 1_Circle.010 (1) | x1
+82253399988337 | 1_Circle › 1_Circle.011 (1) — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Meshes/1_Circle | 1_Circle.011 (1) | x1
+--- Workspace.Lobbyv2.Meshes/Untitled ---
+138123042996762 | Untitled — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.Meshes/Untitled | Untitled | x2
+--- Workspace.Lobbyv2.Model ---
+126085943332601 | StringLights — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Model | StringLights | x8
+--- Workspace.Lobbyv2.OrnamentRed ---
+86757247401419 | OrnamentRed — Texture | MeshPart · TextureID | Workspace.Lobbyv2.OrnamentRed | OrnamentRed | x1
+--- Workspace.Lobbyv2.PresentGreen ---
+70822574869866 | PresentGreen — Texture | MeshPart · TextureID | Workspace.Lobbyv2.PresentGreen | PresentGreen | x2
+--- Workspace.Lobbyv2.PresentRed ---
+135466095196448 | PresentRed — Texture | MeshPart · TextureID | Workspace.Lobbyv2.PresentRed | PresentRed | x2
+--- Workspace.Lobbyv2.PresentStack ---
+96917897294865 | PresentStack — Texture | MeshPart · TextureID | Workspace.Lobbyv2.PresentStack | PresentStack | x2
+--- Workspace.Lobbyv2.PresentWhite ---
+131957045411468 | PresentWhite — Texture | MeshPart · TextureID | Workspace.Lobbyv2.PresentWhite | PresentWhite | x2
+--- Workspace.Lobbyv2.SignSnow ---
+121282824233545 | Icicles — Texture | MeshPart · TextureID | Workspace.Lobbyv2.SignSnow | Icicles | x14
+127482513108084 | Xmas_SignSnowCap_D | MeshPart · TextureID | Workspace.Lobbyv2.SignSnow | SnowCap | x4
+--- Workspace.Lobbyv2.Sled ---
+85937937011361 | Sled — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Sled | Sled | x1
+--- Workspace.Lobbyv2.SmallStatue ---
+114118912898608 | SmallStatue › 1 — Texture | MeshPart · TextureID | Workspace.Lobbyv2.SmallStatue | 1 ; Papers | x3
+129076043826284 | SmallStatue › 1 (6) — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.SmallStatue | 1 (6) | x2
+--- Workspace.Lobbyv2.SnowPine ---
+108927020950695 | SnowPine — Texture | MeshPart · TextureID | Workspace.Lobbyv2.SnowPine | SnowPine | x2
+--- Workspace.Lobbyv2.SnowflakeCluster ---
+136215315758093 | Decal_SnowflakeD | Decal | Workspace.Lobbyv2.SnowflakeCluster | SnowflakeDecal | x14
+118668048444532 | Decal_SnowflakeC | Decal | Workspace.Lobbyv2.SnowflakeCluster | SnowflakeDecal | x34
+78701319592299 | Decal_SnowflakeB | Decal | Workspace.Lobbyv2.SnowflakeCluster | SnowflakeDecal | x25
+115452805872055 | Decal_SnowflakeA | Decal | Workspace.Lobbyv2.SnowflakeCluster | SnowflakeDecal | x22
+--- Workspace.Lobbyv2.Snowman ---
+118707592485460 | Snowman — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Snowman | Snowman | x1
+--- Workspace.Lobbyv2.SofaLong ---
+102726318214907 | SofaLong — Color | SurfaceAppearance · Color | Workspace.Lobbyv2.SofaLong | SofaLong | x1
+72390698794479 | SofaLong — Roughness | SurfaceAppearance · Roughness | Workspace.Lobbyv2.SofaLong | SofaLong | x1
+132277137671755 | SofaLong — Texture | MeshPart · TextureID | Workspace.Lobbyv2.SofaLong | SofaLong | x1
+--- Workspace.Lobbyv2.Story ---
+227480088 | EpicDuck233 | SpecialMesh · TextureId | Workspace.Lobbyv2.Story | TaleOfDuck | x1
+--- Workspace.Lobbyv2.WallDecalPanel ---
+10024759135 | Textures (37) | Decal | Workspace.Lobbyv2.WallDecalPanel | WallDecalPanel | x16
+--- Workspace.Lobbyv2.Walls ---
+76876282623426 | Walls › 1_Circle — Texture | Texture | Workspace.Lobbyv2.Walls | 1_Circle ; 1_Plane.002 (1) ; CeilingPanel | x3
+121855532199712 | Xmas_Wall_BrickSnowflakes | Texture | Workspace.Lobbyv2.Walls | 1_Circle.003 ; 1_Plane.017 | x9
+75944899367500 | Walls › 1_Plane.007 (1) — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Walls | 1_Plane.007 (1) ; 1_Plane.010 ; 1_Plane.021 | x3
+75331155234327 | Walls › 1_Plane.008 (1) — Texture | Texture | Workspace.Lobbyv2.Walls | 1_Plane.008 (1) ; 1_Circle.005 | x6
+138457360843856 | Walls › 1_Plane.008 (1) — Texture | Texture | Workspace.Lobbyv2.Walls | 1_Plane.008 (1) ; 1_Circle.005 | x2
+93604886556667 | Walls › 1_Plane.008 (1) — Texture | Texture | Workspace.Lobbyv2.Walls | 1_Plane.008 (1) ; 1_Circle.005 | x2
+91438779929275 | Walls › 1_Plane.008 (1) — Decal | Decal | Workspace.Lobbyv2.Walls | 1_Plane.008 (1) ; 1_Circle ; 1_Plane.002 (1) | x4
+83552105459789 | Lobby_AchievementsBanner_Graffiti | Decal | Workspace.Lobbyv2.Walls | AchievementsBanner | x1
+140232478975478 | Walls › Part — Decal | Decal | Workspace.Lobbyv2.Walls | Part | x1
+76055344705906 | Walls › Untitled — Texture | Texture | Workspace.Lobbyv2.Walls | Untitled ; 1_Plane.024 | x8
+86999700847072 | Untitled_Circle.001 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Workspace.Lobbyv2.Walls | Untitled_Circle.001 ; Untitled_Circle.012 | x3
+131611343380603 | Untitled_Circle.001 — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Walls | Untitled_Circle.001 | x1
+99375213982916 | Untitled_Circle.001 — Texture | Texture | Workspace.Lobbyv2.Walls | Untitled_Circle.001 ; 1_Plane.026 ; 1_Circle.008 | x5
+71181260904300 | Untitled_Circle.001 — Decal | Decal | Workspace.Lobbyv2.Walls | Untitled_Circle.001 ; 1_Plane.026 ; 1_Circle.008 | x5
+--- Workspace.Lobbyv2.Xmas_ChristmasTree ---
+115938549689882 | ChristmasTree — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_ChristmasTree | ChristmasTree | x1
+--- Workspace.Lobbyv2.Xmas_GarlandSwag ---
+74706015444560 | GarlandSwag — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_GarlandSwag | GarlandSwag | x6
+--- Workspace.Lobbyv2.Xmas_HollySprig ---
+113080241949349 | HollySprig — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_HollySprig | HollySprig | x1
+--- Workspace.Lobbyv2.Xmas_Igloo ---
+119801419795995 | Igloo — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_Igloo | Igloo | x1
+--- Workspace.Lobbyv2.Xmas_PathStones ---
+126712348165921 | PathStones — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_PathStones | PathStones | x1
+--- Workspace.Lobbyv2.Xmas_PresentBlue ---
+90670109969107 | PresentBlue — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_PresentBlue | PresentBlue | x2
+--- Workspace.Lobbyv2.Xmas_PresentPurple ---
+102530956262846 | PresentPurple — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_PresentPurple | PresentPurple | x1
+--- Workspace.Lobbyv2.Xmas_SnowDrift ---
+104651031872048 | SnowDrift — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_SnowDrift | SnowDrift | x4
+--- Workspace.Lobbyv2.Xmas_SnowMoundA ---
+103163621730758 | SnowMoundA — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_SnowMoundA | SnowMoundA | x9
+--- Workspace.Lobbyv2.Xmas_SnowMoundB ---
+110777887707629 | SnowMoundB — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_SnowMoundB | SnowMoundB | x8
+--- Workspace.Lobbyv2.Xmas_SnowMoundC ---
+126853980328055 | SnowMoundC — Texture | MeshPart · TextureID | Workspace.Lobbyv2.Xmas_SnowMoundC | SnowMoundC | x1
+--- Workspace.Lobbyv2.achievement ---
+86530442909659 | achievement › Cube.011 — Color | SurfaceAppearance · Color | Workspace.Lobbyv2.achievement | Cube.011 ; Cube.010 ; Cube.006 | x20
+105748095275864 | achievement › Cube.011 — Roughness | SurfaceAppearance · Roughness | Workspace.Lobbyv2.achievement | Cube.011 ; Cube.010 ; Cube.006 | x20
+--- Workspace.MapFolder.Buildings ---
+128161886577587 | Door — Decal | Decal | Workspace.MapFolder.Buildings | Door | x45
+136775980631326 | FacadeStaris2 — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | FacadeStaris2 ; FacadeStairs4 ; FacadeStairs3 | x13
+121407293606382 | Floor — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Floor ; Roof ; Entrance | x50
+73933568944649 | Floors1 — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Floors1 | x9
+95015809007638 | Buildings › Part — Decal | Decal | Workspace.MapFolder.Buildings | Part | x16
+84506950211069 | Buildings › Part — Decal | Decal | Workspace.MapFolder.Buildings | Part | x54
+114717897710450 | Roof — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Roof ; Entrance | x38
+127001415376336 | Roof — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Roof ; Entrance | x4
+126132611294291 | Roof1 — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Roof1 ; Floors1 ; Entrance1 | x45
+114520262864624 | Roof1 — Color | SurfaceAppearance · Color | Workspace.MapFolder.Buildings | Roof1 ; Floors1 ; Entrance1 | x11
+--- Workspace.MapFolder.Court ---
+114000008198340 | Court › MeshPart — Texture | MeshPart · TextureID | Workspace.MapFolder.Court | MeshPart | x8
+--- Workspace.MapFolder.Crowd ---
+88992289699311 | CrowdFive — Color | SurfaceAppearance · Color | Workspace.MapFolder.Crowd | CrowdFive ; CrowdSeven ; CrowdFour | x11
+--- Workspace.MapFolder.Foliage ---
+131085714959792 | LeafPile — Color | SurfaceAppearance · Color | Workspace.MapFolder.Foliage | LeafPile | x26
+--- Workspace.MapFolder.Lights ---
+112880392714215 | TrussFlood — Color | SurfaceAppearance · Color | Workspace.MapFolder.Lights | TrussFlood | x10
+136717780188032 | TrussFlood — Roughness | SurfaceAppearance · Roughness | Workspace.MapFolder.Lights | TrussFlood | x10
+--- Workspace.MapFolder.Park ---
+120997605439813 | graffiti (85) | Texture | Workspace.MapFolder.Park | Wall | x2
+--- Workspace.MeshPart. ---
+84586755577762 | MeshPart — Texture | MeshPart · TextureID | Workspace.MeshPart. | MeshPart | x1
+--- Workspace.MeshPart.MountParent ---
+79246697434023 | MountParent › Handle — Texture | MeshPart · TextureID | Workspace.MeshPart.MountParent | Handle | x1
+--- Workspace.Spinwheel.ToSpin ---
+100097421499238 | WheelSpin_Fiery_Christmas | MeshPart · TextureID | Workspace.Spinwheel.ToSpin | 1 ; hh | x2
+132636615302292 | WheelSpin_Knob_Christmas | MeshPart · TextureID | Workspace.Spinwheel.ToSpin | ToSpin ; 1 | x2
+128422593717077 | WheelSpin_Face_Christmas | MeshPart · TextureID | Workspace.Spinwheel.ToSpin | untitled | x1
+--- Workspace.ToSpin.1 ---
+84546514203564 | ToSpin — Texture | MeshPart · TextureID | Workspace.ToSpin.1 | ToSpin ; 1 | x4
+--- Workspace.VIP.Crown ---
+107809399113187 | Crown — Color | SurfaceAppearance · Color | Workspace.VIP.Crown | Crown | x1
+--- Assets › Maps › 1 ---
+133313684293042 | Body — Texture | MeshPart · TextureID | Assets › Maps › 1 | Body | x8
+113080753884269 | Body — Texture | MeshPart · TextureID | Assets › Maps › 1 | Body | x11
+114978157733694 | Body — Texture | MeshPart · TextureID | Assets › Maps › 1 | Body | x1
+72942218101023 | Body — Decal | Decal | Assets › Maps › 1 | Body | x26
+101402951692648 | Body — Decal | Decal | Assets › Maps › 1 | Body | x5
+131232053613154 | Building_02 — Texture | MeshPart · TextureID | Assets › Maps › 1 | Building_02 | x11
+97298469395878 | Leaves — Color | SurfaceAppearance · Color | Assets › Maps › 1 | Leaves | x34
+103796684837449 | Leaves — Texture | MeshPart · TextureID | Assets › Maps › 1 | Leaves | x20
+107471588624330 | Leaves — Texture | MeshPart · TextureID | Assets › Maps › 1 | Leaves | x14
+124152471325024 | Map 1 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 1 | MeshPart | x17
+78411348717855 | Map 1 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 1 | MeshPart | x13
+120872074995375 | Map 1 › Part — Texture | Texture | Assets › Maps › 1 | Part | x3
+--- Assets › Maps › 2 ---
+112195210673347 | CameraStatic — Texture | MeshPart · TextureID | Assets › Maps › 2 | CameraStatic ; Camera | x8
+101642901091283 | CameraStatic — Texture | MeshPart · TextureID | Assets › Maps › 2 | CameraStatic | x4
+124379530328090 | ChairOneRow1 — Texture | MeshPart · TextureID | Assets › Maps › 2 | ChairOneRow1 | x5
+129364310132901 | Map 2 › default — Texture | MeshPart · TextureID | Assets › Maps › 2 | default | x1
+81510774448996 | Doors — Texture | MeshPart · TextureID | Assets › Maps › 2 | Doors | x1
+112617099338267 | Doors — Texture | MeshPart · TextureID | Assets › Maps › 2 | Doors | x1
+117097167718141 | Extension1 — Texture | Texture | Assets › Maps › 2 | Extension1 ; Extension2 | x2
+122896671945213 | FirstRow — Texture | Texture | Assets › Maps › 2 | FirstRow ; SecondRow ; ThirdRow | x12
+82382583808445 | FirstRowRailings — Texture | MeshPart · TextureID | Assets › Maps › 2 | FirstRowRailings | x1
+112951021931277 | Map 2 › MeshPart — Texture | Texture | Assets › Maps › 2 | MeshPart ; FirstRowGuard ; FirstRowRailings | x16
+126842835414099 | Neon — Color | SurfaceAppearance · Color | Assets › Maps › 2 | Neon | x1
+75078624666985 | One — Color | SurfaceAppearance · Color | Assets › Maps › 2 | One ; Four ; Five | x5
+132574985629377 | Map 2 › Plane.003 — Color | SurfaceAppearance · Color | Assets › Maps › 2 | Plane.003 ; ChairOneRow2 | x13
+86501169236888 | Map 2 › Plane.003 — Texture | MeshPart · TextureID | Assets › Maps › 2 | Plane.003 | x4
+117430512446560 | Roof — Texture | MeshPart · TextureID | Assets › Maps › 2 | Roof | x1
+107795837444781 | Roof — Texture | Texture | Assets › Maps › 2 | Roof | x1
+106403441204490 | RowRailings — Color | SurfaceAppearance · Color | Assets › Maps › 2 | RowRailings | x1
+102456404389747 | RowRailings — Texture | MeshPart · TextureID | Assets › Maps › 2 | RowRailings | x1
+122829083135739 | Table — Texture | MeshPart · TextureID | Assets › Maps › 2 (aussi : 10) | Table ; OneTable1 (1) | x4
+--- Assets › Maps › 4 ---
+98889025985563 | BeachTowel_01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 (aussi : 10) | BeachTowel_01 | x16
+90354888602334 | BeachTowel_01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | BeachTowel_01 | x15
+99333924817370 | BeachTowel_01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | BeachTowel_01 | x5
+104880848092452 | BeachTowel_01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 (aussi : 10) | BeachTowel_01 | x36
+106342568044959 | Bleachers01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 (aussi : 10, 8) | Bleachers01 | x23
+134745007840111 | Bleachers01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 (aussi : 10, 8) | Bleachers01 | x23
+99432218076007 | GrassMound01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 (aussi : 9) | GrassMound01 | x58
+83934336917304 | GrassMound01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 (aussi : 9) | GrassMound01 | x58
+116180873194332 | LampPostMainBody_01_ALB | SurfaceAppearance · Color | Assets › Maps › 4 | LampPostMainBody | x1
+86224488941169 | LampPostMainBody_01_NRM | SurfaceAppearance · Normal | Assets › Maps › 4 | LampPostMainBody | x1
+89021517240606 | LampPostMainBody_01_RGH | SurfaceAppearance · Roughness | Assets › Maps › 4 | LampPostMainBody | x1
+71993883460393 | LifeGuardTower01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | LifeGuardTower01 | x2
+135848209962754 | LifeGuardTower01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 | LifeGuardTower01 | x2
+98330054897555 | LifeGuardTower01 — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 4 | LifeGuardTower01 | x2
+122208193082714 | LifeGuardTower01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 4 | LifeGuardTower01 | x2
+121208752665482 | Map 4 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 4 | MeshPart | x3
+113637384018982 | Map 4 › MeshPart — Roughness | MaterialVariant · Roughness + SurfaceAppearance · Roughness | Assets › Maps › 4 (aussi : 10) | MeshPart ; Matériau MaterialVariant (Sand) ; Matériau ChristmasLobbyMatteFloor (Plastic) | x42
+75233864344339 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 10) | MeshPart | x15
+137502323367816 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 10) | MeshPart | x13
+93135808084128 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 | MeshPart | x10
+102359561279163 | Map 4 › MeshPart — Texture | Texture | Assets › Maps › 4 | MeshPart | x1
+91503723412764 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 | MeshPart | x8
+126787245942542 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 | MeshPart | x12
+81984540169944 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x7
+139790851689952 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x7
+104519260667639 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x7
+77637520514525 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x7
+80574777817102 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x7
+128439693591986 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 | MeshPart | x1
+74496348480315 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x3
+112009587791663 | Map 4 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 4 (aussi : 9) | MeshPart | x3
+134738337507808 | PalmTree5 — Texture | MeshPart · TextureID | Assets › Maps › 4 | PalmTree5 ; PalmTree4 | x74
+75065238465546 | ShowerBase01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | ShowerBase01 | x1
+136691776428318 | ShowerBase01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | ShowerBase01 | x3
+135013951557686 | ShowerBase01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 | ShowerBase01 | x4
+96065878715835 | ShowerBase01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 4 | ShowerBase01 | x4
+136033425333250 | ShowerTop01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | ShowerTop01 | x4
+90792995478024 | ShowerTop01 — Normal | SurfaceAppearance · Normal | Assets › Maps › 4 | ShowerTop01 | x4
+72400885057200 | ShowerTop01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 4 | ShowerTop01 | x4
+85667927178277 | SunUmbrellaFabric_01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 | SunUmbrellaFabric_01 | x11
+75973488238682 | SunUmbrellaFabric_01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 4 (aussi : 10) | SunUmbrellaFabric_01 | x57
+107872264350356 | SunUmbrellaSupports_01 — Color | SurfaceAppearance · Color | Assets › Maps › 4 (aussi : 10) | SunUmbrellaSupports_01 | x57
+103204881969359 | SunUmbrellaSupports_01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 4 (aussi : 10) | SunUmbrellaSupports_01 | x57
+--- Assets › Maps › 5 ---
+132572141203381 | Bark1 — Texture | MeshPart · TextureID | Assets › Maps › 5 | Bark1 | x103
+98629216627468 | Bark2 — Texture | MeshPart · TextureID | Assets › Maps › 5 | Bark2 | x78
+134798817607883 | BusStop — Color | SurfaceAppearance · Color | Assets › Maps › 5 | BusStop | x6
+91742482434045 | Leaves1 — Color | SurfaceAppearance · Color | Assets › Maps › 5 | Leaves1 ; Leaves2 | x205
+91138000001362 | Map 5 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 5 (aussi : 8) | MeshPart | x7
+107818559117220 | Map 5 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 5 | MeshPart | x6
+114417610386680 | Map 5 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 5 | MeshPart | x11
+90908326877013 | Map 5 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 5 | MeshPart | x1
+138267585798532 | Map 5 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 5 | MeshPart | x12
+137064902207303 | Map 5 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 5 | MeshPart | x12
+117366046323700 | Map 5 › Part — Decal/Texture | Decal + Texture | Assets › Maps › 5 (aussi : 9, 4) | Part ; 1_Circle.003 ; 1_Circle.001 | x169
+120192682727925 | Map 5 › Part — Decal | Decal | Assets › Maps › 5 | Part | x8
+--- Assets › Maps › 6 ---
+84182787773933 | Building04_Glass — Texture | Texture | Assets › Maps › 6 | Building04_Glass ; Building03_Glass ; Building05_Window | x30
+83635969470611 | Couch — Color | SurfaceAppearance · Color | Assets › Maps › 6 | Couch | x36
+94820450557650 | Couch — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 6 | Couch | x36
+137414003597725 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 9, 4) | Part | x16
+127357311913804 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 9, 4) | Part | x16
+124086801927595 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 9, 4) | Part | x5
+112966817926070 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 4, 9) | Part | x13
+137868752377991 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 4, 9) | Part | x13
+136449257816816 | Map 6 › Part — Decal | Decal | Assets › Maps › 6 (aussi : 4, 9) | Part | x13
+73133456877480 | Sidetable — Color | SurfaceAppearance · Color | Assets › Maps › 6 | Sidetable | x18
+104166750136236 | Sidetable — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 6 | Sidetable | x18
+--- Assets › Maps › 7 ---
+94888245978793 | DarkestGrey | SurfaceAppearance · Roughness | Assets › Maps › 7 | Curtains | x7
+120324956475427 | 01_Trimsheet 1_ColorMap (6) | SurfaceAppearance · Color | Assets › Maps › 7 (aussi : 8) | Frame ; Handle ; Plane.006 | x156
+128048560262668 | 01_Trimsheet 1_NormalMap (6) | SurfaceAppearance · Normal | Assets › Maps › 7 (aussi : 8) | Frame ; Handle ; Plane.006 | x157
+129144057027531 | 01_Trimsheet 1_MetalnessMap (6) | SurfaceAppearance · Metalness | Assets › Maps › 7 (aussi : 8) | Frame ; Handle ; Plane.006 | x157
+138074108677264 | 01_Trimsheet 1_RoughnessMap (6) | SurfaceAppearance · Roughness | Assets › Maps › 7 (aussi : 8) | Frame ; Handle ; Plane.006 | x150
+109581558743131 | 02_Trimsheet 2_ColorMap | SpecialMesh · TextureId | Assets › Maps › 7 (aussi : 8) | Glow | x11
+90858977692985 | 01_Trimsheet 1_ColorMap (7) | SurfaceAppearance · Color | Assets › Maps › 7 | Plane | x1
+--- Assets › Maps › 8 ---
+91977570335347 | Map 8 › 1 — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1 | x32
+127643986393230 | Map 8 › 1 — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1 | x2
+130232393572630 | Map 8 › 1_Cube.001 (2) — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1_Cube.001 (2) | x32
+109249044364150 | Map 8 › 1_Cube.002 (2) — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1_Cube.002 (2) | x55
+86863605641513 | Map 8 › 1_Plane.001 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.001 | x22
+81198369615086 | Map 8 › 1_Plane.002 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.002 | x23
+95393771822281 | Map 8 › 1_Plane.003 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.003 | x24
+89509200214226 | Map 8 › 1_Plane.004 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.004 | x27
+124799391515401 | Map 8 › 1_Plane.005 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.005 | x26
+131740946549084 | Map 8 › 1_Plane.006 — Color | SurfaceAppearance · Color | Assets › Maps › 8 (aussi : 9) | 1_Plane.006 ; 1_Plane.002 ; 1_Plane.014 | x130
+135770983973632 | Map 8 › 1_Plane.006 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.006 | x26
+76614388581370 | Map 8 › 1_Plane.007 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.007 | x21
+135059528916937 | Map 8 › 1_Plane.008 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.008 | x23
+81734086520276 | Map 8 › 1_Plane.009 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.009 | x20
+97374194987471 | Map 8 › 1_Plane.010 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.010 | x23
+81506058208473 | Map 8 › 1_Plane.011 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Maps › 8 (aussi : 9) | 1_Plane.011 ; 1_Plane.003 ; 1_Plane.016 | x141
+100131369707797 | Map 8 › 1_Plane.011 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.011 | x24
+86174144406383 | Map 8 › 1_Plane.012 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.012 | x19
+122335177012913 | Map 8 › 1_Plane.014 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 9) | 1_Plane.014 | x12
+129541926913953 | Map 8 › 1_Plane.015 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 10, 9) | 1_Plane.015 | x22
+123525545352535 | Map 8 › 1_Plane.016 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 9) | 1_Plane.016 | x12
+99912758555742 | 1_SM_airconditioner_01.002 (2) — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1_SM_airconditioner_01.002 (2) | x1
+107201176470728 | 1_SM_pipes_preset_01 — Texture | MeshPart · TextureID | Assets › Maps › 8 | 1_SM_pipes_preset_01 | x1
+128351873616338 | 1_SM_tree_02.001 — Texture | MeshPart · TextureID | Assets › Maps › 8 (aussi : 9) | 1_SM_tree_02.001 | x32
+79198371141669 | 02_Trimsheet 2_ColorMap (3) | SurfaceAppearance · Color | Assets › Maps › 8 (aussi : 7) | Hull ; Speaker ; Metal Rim | x66
+74897609146863 | Hull — Normal | SurfaceAppearance · Normal | Assets › Maps › 8 (aussi : 7) | Hull ; Speaker ; Metal Rim | x66
+111726034990533 | Hull — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 8 (aussi : 7) | Hull ; Speaker ; Metal Rim | x66
+80896584074113 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 (aussi : 9) | Part | x4
+84038404507111 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 (aussi : 9) | Part | x4
+100870339724919 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 (aussi : 9) | Part | x5
+135072553177833 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 | Part | x1
+79324560412623 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 | Part | x3
+93516622458729 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 | Part | x1
+80174841831286 | Map 8 › Part — Decal | Decal | Assets › Maps › 8 (aussi : 9) | Part | x3
+126655237623299 | Untitled_Cube.002 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Maps › 8 | Untitled_Cube.002 ; Untitled_Cube.001 ; Untitled_Cube.005 | x122
+129400728310291 | Untitled_Cube.002 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.002 | x19
+137730369386810 | Untitled_Cube.003 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.003 | x14
+86054122227304 | Untitled_Cube.004 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.004 | x18
+105586821629019 | Untitled_Cube.005 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.005 | x17
+129104648748211 | Untitled_Cube.006 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.006 | x14
+85013418839547 | Untitled_Cube.007 — Texture | MeshPart · TextureID | Assets › Maps › 8 | Untitled_Cube.007 | x10
+--- Assets › Maps › 9 ---
+104832971820592 | Map 9 › 1 — Color | SurfaceAppearance · Color | Assets › Maps › 9 (aussi : 8, 5) | 1 ; LightPost.001 | x23
+92397679972801 | Map 9 › 1 — Texture | MeshPart · TextureID | Assets › Maps › 9 | 1 | x1
+96372623926945 | 1_SM_tree_02 — Color | SurfaceAppearance · Color | Assets › Maps › 9 (aussi : 8) | 1_SM_tree_02 ; LeafPile | x39
+113688908336685 | Map 9 › Cube — Color | SurfaceAppearance · Color | Assets › Maps › 9 | Cube | x32
+102102719295167 | Map 9 › Cube — Normal | SurfaceAppearance · Normal | Assets › Maps › 9 | Cube | x32
+71177783010973 | Map 9 › Cube — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 9 | Cube | x32
+86261281120052 | Map 9 › Cube — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 9 | Cube | x32
+138561571133281 | Map 9 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 9 (aussi : 4) | MeshPart | x60
+133306459040473 | Map 9 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 9 (aussi : 4) | MeshPart | x70
+135367796573435 | Map 9 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 9 (aussi : 4) | MeshPart | x30
+83595179018759 | Map 9 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 9 (aussi : 4) | MeshPart | x30
+100089025264131 | Map 9 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 9 (aussi : 4) | MeshPart | x17
+87136491510810 | Map 9 › Part — Texture | Texture | Assets › Maps › 9 | Part ; Union | x72
+79290047068363 | Map 9 › Part — Decal | Decal | Assets › Maps › 9 | Part | x2
+92587767383263 | Map 9 › Part — Decal | Decal | Assets › Maps › 9 | Part | x2
+79493459221335 | Map 9 › Part — Decal | Decal | Assets › Maps › 9 | Part | x2
+81759674357361 | Map 9 › Part — Decal | Decal | Assets › Maps › 9 | Part | x1
+102414038853059 | WireMeshFence — Texture | Texture | Assets › Maps › 9 (aussi : 8, 10) | WireMeshFence ; FenceTex ; 1_Plane.001 | x40
+--- Assets › Maps › 10 ---
+85372003590076 | Map 10 › 1 (1) — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1 (1) | x1
+128034307389897 | Map 10 › 1 (2) — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1 (2) | x1
+86171368065475 | Map 10 › 1 (3) — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1 (3) | x104
+103962968443948 | Map 10 › 1_Cube.001 — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1_Cube.001 | x12
+124058065018250 | Map 10 › 1_Cube.001 (2) — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1_Cube.001 (2) | x1
+79608954903338 | Map 10 › 1_Cube.002 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Maps › 10 | 1_Cube.002 ; 1_Cube.001 | x36
+110272705463272 | Map 10 › 1_Cube.003 — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1_Cube.003 | x12
+79656073477387 | Map 10 › 1_Cube.017 (1) — Texture | MeshPart · TextureID | Assets › Maps › 10 | 1_Cube.017 (1) | x1
+125890326698118 | Map 10 › 1_Plane.004 — Color | SurfaceAppearance · Color | Assets › Maps › 10 | 1_Plane.004 ; 1_Plane.015 ; 1_Plane.005 | x67
+86120210061358 | Map 10 › 1_Plane.004 — Color | SurfaceAppearance · Color | Assets › Maps › 10 | 1_Plane.004 ; 1_Plane.003 ; 1_Plane.008 | x10
+101656008882596 | Assets — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 2) | Assets | x2
+73454224456392 | BeachChair_01 — Color | SurfaceAppearance · Color | Assets › Maps › 10 (aussi : 4) | BeachChair_01 | x91
+121230379369019 | BeachChair_01 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 10 (aussi : 4) | BeachChair_01 | x91
+76184434181027 | Camera — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 2) | Camera | x24
+88653051624164 | Map 10 › Cube — Color | SurfaceAppearance · Color | Assets › Maps › 10 | Cube | x4
+138887991988232 | Map 10 › Cube — Normal | SurfaceAppearance · Normal | Assets › Maps › 10 | Cube | x4
+84508551219805 | Map 10 › Cube — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 10 | Cube | x4
+127882189698150 | Map 10 › Cube — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 10 | Cube | x4
+125609010865315 | Map 10 › Cylinder — Color | SurfaceAppearance · Color | Assets › Maps › 10 (aussi : 9) | Cylinder | x8
+98190060725196 | Map 10 › Cylinder — Normal | SurfaceAppearance · Normal | Assets › Maps › 10 (aussi : 9) | Cylinder | x8
+122329732767391 | Map 10 › Cylinder — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 10 (aussi : 9) | Cylinder | x8
+75544936835700 | Map 10 › Cylinder — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 10 (aussi : 9) | Cylinder | x8
+81707653640406 | FenceTex — Texture | MeshPart · TextureID | Assets › Maps › 10 | FenceTex | x2
+105959198237891 | Laptops — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 2) | Laptops | x2
+84830041791149 | Map 10 › Mesh — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 2) | Mesh | x16
+111798475999200 | Map 10 › MeshPart — Color | SurfaceAppearance · Color | Assets › Maps › 10 (aussi : 9) | MeshPart | x10
+71096328708334 | Map 10 › MeshPart — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 4) | MeshPart | x5
+15508988674 | Map 10 › Part — Texture | Texture | Assets › Maps › 10 | Part | x6
+77597110463590 | Map 10 › Part — Decal | Decal | Assets › Maps › 10 | Part | x31
+137140703375848 | Map 10 › Part — Decal | Decal | Assets › Maps › 10 | Part | x2
+107530817892140 | Map 10 › Part — Decal | Decal | Assets › Maps › 10 | Part | x4
+93318336764284 | Map 10 › Part — Decal | Decal | Assets › Maps › 10 | Part | x1
+100334022129196 | Map 10 › Part — Decal | Decal | Assets › Maps › 10 | Part | x1
+83051680703767 | Stands — Texture | MeshPart · TextureID | Assets › Maps › 10 (aussi : 2) | Stands | x24
+129152771869347 | SunUmbrellaFabric_01 — Color | SurfaceAppearance · Color | Assets › Maps › 10 (aussi : 4) | SunUmbrellaFabric_01 | x46
+91769456781210 | TexturedFence — Texture | MeshPart · TextureID | Assets › Maps › 10 | TexturedFence | x2
+--- Assets › Maps › 11 ---
+138400349950847 | Beams — Texture | Texture | Assets › Maps › 11 (aussi : 12) | Beams ; SmoothCube ; Plank | x573
+113842374986326 | Beams — Decal | Decal | Assets › Maps › 11 (aussi : 12) | Beams ; WallLining ; Plane.005 | x310
+134609490119270 | Edge — Texture | Texture | Assets › Maps › 11 | Edge ; Top ; Part | x32
+121006424838937 | FenceCover — Decal | Decal | Assets › Maps › 11 | FenceCover | x16
+36365214 | Fence | Texture | Assets › Maps › 11 | GateSection | x312
+134733780235326 | GateSection — Decal | Decal | Assets › Maps › 11 (aussi : 12) | GateSection | x6
+130552035374739 | GateSection — Decal | Decal | Assets › Maps › 11 | GateSection | x65
+123513719798251 | GateSection — Decal | Decal | Assets › Maps › 11 | GateSection | x152
+74887142312719 | GateSection — Decal | Decal | Assets › Maps › 11 | GateSection | x64
+140383719084582 | GateSection — Decal | Decal | Assets › Maps › 11 | GateSection | x76
+131911012263108 | HalfTones — Decal | Decal | Assets › Maps › 11 | HalfTones | x12
+89224054585114 | Map 11 › Part — Texture | Texture | Assets › Maps › 11 | Part | x7
+1630657685 | High Voltage Warning Sign | Decal | Assets › Maps › 11 | Part | x5
+85396130706780 | Map 11 › Part — Decal | Decal | Assets › Maps › 11 | Part | x4
+82582273841082 | Map 11 › Plane.007 — Texture | MeshPart · TextureID | Assets › Maps › 11 (aussi : 12) | Plane.007 | x56
+84640187558084 | Map 11 › Plane.026 — Color | SurfaceAppearance · Color | Assets › Maps › 11 (aussi : 12) | Plane.026 ; Plane.007 ; bench | x320
+111175988212419 | Map 11 › Plane.026 — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 11 (aussi : 12) | Plane.026 ; Plane.007 | x88
+18211034665 | rough | SurfaceAppearance · Roughness | Assets › Maps › 11 (aussi : 12) | Plane.026 ; Plane.007 | x88
+97104829452923 | Map 11 › Plane.026 — Texture | MeshPart · TextureID | Assets › Maps › 11 (aussi : 12) | Plane.026 | x32
+126147170066318 | SchoolBottom — Texture | Texture | Assets › Maps › 11 | SchoolBottom | x1
+113288465792690 | SM_Rocks_03.001 — Color | SurfaceAppearance · Color | Assets › Maps › 11 | SM_Rocks_03.001 | x1
+85251794153072 | SM_Rocks_03.001 — Normal | SurfaceAppearance · Normal | Assets › Maps › 11 | SM_Rocks_03.001 | x1
+118643448931471 | SM_Rocks_03.001 — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 11 | SM_Rocks_03.001 | x1
+73717729133731 | SM_Rocks_03.001 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 11 | SM_Rocks_03.001 | x1
+81515368638426 | stylized bark | Texture | Assets › Maps › 11 (aussi : 12) | trunk 4 ; trunk 6 | x528
+--- Assets › Maps › 12 ---
+108316569864828 | Banners — Decal | Decal | Assets › Maps › 12 | Banners ; Part | x16
+88239691527220 | Beams — Texture | Texture | Assets › Maps › 12 | Beams ; WallLining ; Plane.005 | x37
+128350652776737 | Beams — Decal | Decal | Assets › Maps › 12 | Beams ; WallLining ; Plane.005 | x37
+132649219054754 | Map 12 › Cube — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Cube | x12
+94999908081437 | Map 12 › Cube — Normal | SurfaceAppearance · Normal | Assets › Maps › 12 | Cube | x12
+115006784706837 | Map 12 › Cube — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 12 | Cube | x12
+120254304317011 | Map 12 › Cube.001 — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Cube.001 | x18
+104473132104044 | Map 12 › Cube.001 — Normal | SurfaceAppearance · Normal | Assets › Maps › 12 | Cube.001 | x18
+129515764685383 | Map 12 › Cube.002 — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Cube.002 | x11
+120927569235030 | Map 12 › Cube.007 — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Cube.007 | x42
+104981800388470 | Map 12 › Cylinder — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Cylinder | x4
+81604038873045 | Map 12 › Cylinder — Normal | SurfaceAppearance · Normal | Assets › Maps › 12 | Cylinder | x4
+124393776861002 | Map 12 › Cylinder — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 12 | Cylinder | x4
+100282527774943 | Display — Decal | Decal | Assets › Maps › 12 | Display ; Part | x126
+133861238265623 | Door — Decal | Decal | Assets › Maps › 12 (aussi : 11) | Door | x9
+10024120805 | Textures (13) | Texture | Assets › Maps › 12 | Model | x6
+129531979728059 | Map 12 › Part — Decal | Decal | Assets › Maps › 12 | Part | x5
+87475096076482 | Map 12 › Plane — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Plane | x44
+87145572026189 | Map 12 › Plane — Color | SurfaceAppearance · Color | Assets › Maps › 12 | Plane | x42
+81760107281889 | Map 12 › Plane — Normal | SurfaceAppearance · Normal | Assets › Maps › 12 | Plane | x44
+92426877557041 | Map 12 › Plane — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 12 | Plane | x44
+102090480972333 | Map 12 › Plane — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 12 | Plane | x44
+115781345435951 | Map 12 › Plane.016 — Color | SurfaceAppearance · Color | Assets › Maps › 12 (aussi : 11) | Plane.016 | x210
+12460534288 | Leaf_normal (1) | SurfaceAppearance · Normal | Assets › Maps › 12 (aussi : 11) | Plane.016 | x210
+9886845408 | Wood_texture_roughness | SurfaceAppearance · Roughness | Assets › Maps › 12 (aussi : 11) | Plane.016 | x210
+134736793172876 | Map 12 › Plane.016 — Texture | MeshPart · TextureID | Assets › Maps › 12 (aussi : 11) | Plane.016 | x210
+101623012304552 | PullStation — Texture | MeshPart · TextureID | Assets › Maps › 12 | PullStation | x3
+14856475535 | Rocks_1_Cube.002 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.002 | x23
+14856475953 | Rocks_1_Cube.003 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.003 | x23
+14856476296 | Rocks_1_Cube.004 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.004 | x24
+14856476800 | Rocks_1_Cube.005 — Texture | MeshPart · TextureID | Assets › Maps › 12 (aussi : 11) | Rocks_1_Cube.005 ; Rocks | x44
+14856477230 | Rocks_1_Cube.006 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.006 | x23
+14856477626 | Rocks_1_Cube.007 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.007 | x24
+14856487278 | Rocks_1_Cube.008 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.008 | x21
+14856487844 | Rocks_1_Cube.009 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.009 | x21
+14856488176 | Rocks_1_Cube.010 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.010 | x21
+14856488603 | Rocks_1_Cube.011 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.011 | x31
+14856489210 | Rocks_1_Cube.012 — Texture | MeshPart · TextureID | Assets › Maps › 12 | Rocks_1_Cube.012 | x22
+116072501925080 | SM_vent.001 — Color | SurfaceAppearance · Color | Assets › Maps › 12 | SM_vent.001 | x5
+81266478310605 | SM_vent.001 — Normal | SurfaceAppearance · Normal | Assets › Maps › 12 | SM_vent.001 | x5
+101365847089112 | SM_vent.001 — Metalness | SurfaceAppearance · Metalness | Assets › Maps › 12 | SM_vent.001 | x5
+125325639177936 | SM_vent.001 — Roughness | SurfaceAppearance · Roughness | Assets › Maps › 12 | SM_vent.001 | x5
+--- MaterialService (matériaux) ---
+94357469559085 | Asphalt | MaterialVariant · Color | MaterialService (matériaux) | Matériau Asphalt Court (Asphalt) | x1
+127039531493311 | asphalt_normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Asphalt Court (Asphalt) | x1
+131594235133980 | asphalt_roughness.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Asphalt Court (Asphalt) | x1
+72021590971504 | Matériau base1DBE — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau base1DBE (Concrete) | x1
+98079353703622 | Fabric_Stylized_Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau base1DBE (Concrete) ; Matériau base2DBE (Concrete) ; Matériau base3DBE (Concrete) | x4
+86188828840159 | Matériau base2DBE — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau base2DBE (Concrete) ; Matériau base3DBE (Concrete) | x2
+93836008827050 | Matériau base4DBE — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau base4DBE (Plastic) | x1
+15307205005 | Matériau base4DBE — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau base4DBE (Plastic) ; Matériau base7DBE (Plastic) ; Matériau wood3DBE (Plastic) | x3
+114406148563977 | Matériau base5DBE — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau base5DBE (Plastic) | x1
+102612284820702 | base2.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau base6DBE (Plastic) | x1
+132155326 | Matériau base6DBE — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau base6DBE (Plastic) ; Matériau base5DBE (Plastic) | x2
+118158649310506 | plasterbase1.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau base7DBE (Plastic) | x1
+108899838388924 | Matériau base8DBE — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau base8DBE (Concrete) | x1
+103109342426780 | Brick_1_Albedo2.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Brick Custom (Plastic) | x1
+98381824638523 | Brick_1_Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Brick Custom (Plastic) | x1
+71375255597935 | Brick_1_MetallicSmoothness.png | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Brick Custom (Plastic) | x1
+116944728277799 | Brick_1_Albedo.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Brick Custom (Plastic) | x1
+72839749340308 | 02_Bricks_NormalMap | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Bricks Pathway (Plastic) | x1
+97787490051059 | 02_Bricks_MetalnessMap | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Bricks Pathway (Plastic) | x1
+78815603352727 | 02_Bricks_RoughnessMap | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Bricks Pathway (Plastic) | x1
+127179227690681 | Matériau CastConcreteCeiling — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau CastConcreteCeiling (Concrete) | x1
+89296847816675 | Matériau CastConcreteCeiling — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau CastConcreteCeiling (Concrete) | x1
+128652701984015 | Matériau CastConcreteCeiling — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau CastConcreteCeiling (Concrete) | x1
+124872198526467 | 03_Concrete_ColorMap | MaterialVariant · Color | MaterialService (matériaux) | Matériau Concrete Custom (Asphalt) | x1
+85928554720988 | 03_Concrete_NormalMap | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Concrete Custom (Asphalt) | x1
+112602821776104 | 03_Concrete_RoughnessMap | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Concrete Custom (Asphalt) | x1
+79051599625789 | 03_Concrete_Tilable_ColorMap (1) | MaterialVariant · Color | MaterialService (matériaux) | Matériau Concrete Earth (SmoothPlastic) | x1
+82144173408788 | Matériau ConcreteTiles — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau ConcreteTiles (Concrete) | x1
+95872290242045 | concrete_tiles_01_color_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau ConcreteTiles (Concrete) | x1
+77982526578833 | concrete_tiles_01_normal_dx_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau ConcreteTiles (Concrete) | x1
+130314140713663 | Matériau ConcreteTiles — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau ConcreteTiles (Concrete) | x1
+89593561012404 | concrete_tiles_01_roughness_1k.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau ConcreteTiles (Concrete) | x1
+129840792214517 | Concrete_White_Tilable3 | MaterialVariant · Color | MaterialService (matériaux) | Matériau Dirt (SmoothPlastic) | x1
+15934196078 | Matériau Dirt — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Dirt (SmoothPlastic) | x1
+95232107593600 | Grass_Tilable_BLANK | MaterialVariant · Color | MaterialService (matériaux) | Matériau Grass (Plastic) | x2
+87517370010019 | Matériau MarbleTiles — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau MarbleTiles (CeramicTiles) | x1
+96676507976905 | Matériau MarbleTiles — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau MarbleTiles (CeramicTiles) | x1
+103190827334689 | Matériau MarbleTiles — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau MarbleTiles (CeramicTiles) | x1
+89526625433720 | Matériau MaterialVariant — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau MaterialVariant (Sand) | x2
+120319153772557 | grass_01_color_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau NewGrass (Grass) | x1
+73484510801376 | grass_01_normal_dx_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau NewGrass (Grass) | x1
+74286231722936 | grass_01_roughness_1k.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau NewGrass (Grass) | x1
+134349915971991 | concrete_pillar_02_color_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Pillar (Concrete) | x1
+84551192027092 | concrete_pillar_02_normal_dx_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Pillar (Concrete) | x1
+111595064118754 | concrete_pillar_02_roughness_1k.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Pillar (Concrete) | x1
+103776763758385 | Matériau Plastic — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Plastic (Plastic) | x1
+89037813806803 | Shingles_Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau ROOF || Shingles (Plastic) | x1
+137595256700938 | Shingles_Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau ROOF || Shingles (Plastic) | x1
+93517815632400 | Shingles_Color_FLIP (1) | MaterialVariant · Color | MaterialService (matériaux) | Matériau ROOF || Shingles FLIP (Plastic) | x1
+99333031534212 | Shingles_Normal_FLIP (1) | MaterialVariant · Normal | MaterialService (matériaux) | Matériau ROOF || Shingles FLIP (Plastic) | x1
+71968227446927 | concrete_wall_02_color_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Slabs (Concrete) | x1
+123759708626765 | Test1.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Slabs (Concrete) | x1
+79605491063896 | Roughness2.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Slabs (Concrete) | x1
+124042756945570 | Trunk_Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Stylized Tree Bark (Plastic) | x1
+107488585792742 | Stylized_Trunk_Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Stylized Tree Bark (Plastic) | x1
+17821330753 | Color_03 | MaterialVariant · Color | MaterialService (matériaux) | Matériau Stylized_Grass (Grass) | x1
+17821330129 | Substance_graph_normal (3) | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Stylized_Grass (Grass) | x1
+17821330336 | Substance_graph_metallic (2) | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Stylized_Grass (Grass) | x1
+17821329048 | Substance_graph_roughness (3) | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Stylized_Grass (Grass) | x1
+123334782225035 | Colormap_Wood.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Wood Court (WoodPlanks) | x1
+120717815046787 | Normalmap_Wood.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Wood Court (WoodPlanks) | x1
+72537361409371 | laminate_floor_rough_2k | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Wood Court (WoodPlanks) | x1
+128164756774972 | woodplank2.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau wood1DBE (WoodPlanks) | x1
+17601269451 | Stylized_Wood_normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau wood1DBE (WoodPlanks) | x1
+17601271063 | Stylized_Wood_roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau wood1DBE (WoodPlanks) | x1
+96407892465369 | Wood01_Stylized_BaseColor | MaterialVariant · Color | MaterialService (matériaux) | Matériau wood2DBE (Plastic) | x1
+96779722965250 | Wood01_Stylized_Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau wood2DBE (Plastic) | x1
+91517372707452 | Wood01_Stylized_Metallic | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau wood2DBE (Plastic) | x1
+103972349407097 | Wood01_Stylized_Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau wood2DBE (Plastic) | x1
+88736951550596 | wood.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau wood3DBE (Plastic) | x1
+107986602683661 | Matériau WoodFlooring — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau WoodFlooring (Wood) | x1
+127403292393094 | Matériau WoodFlooring — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau WoodFlooring (Wood) | x1
+132508644682683 | Matériau WoodFlooring — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau WoodFlooring (Wood) | x1
+13011131390 | Matériau WoodOld — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau WoodOld (WoodPlanks) | x1
+13011131401 | Matériau WoodOld — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau WoodOld (WoodPlanks) | x1
+13011131371 | Matériau WoodOld — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau WoodOld (WoodPlanks) | x1
+13419772291 | Wallaper_Texture091 (Wood) | MaterialVariant · Color + MaterialVariant · Metalness + MaterialVariant · Normal + MaterialVariant · Roughness | MaterialService (matériaux) | Matériau WoodTexure_Wallaper01 (WoodPlanks) | x4
+--- ReplicatedStorage.Assets.Zones ---
+81235128169054 | LegAccR — Texture | MeshPart · TextureID | ReplicatedStorage.Assets.Zones | LegAccR ; LegAccL | x2
+PLACE 134933804107672 (Place_134933804107672.rbxlx) — 112 textures
+--- Assets › Scenes › AwakeningScene ---
+1949604104 | Candle — Texture | MeshPart · TextureID | Assets › Scenes › AwakeningScene | Candle | x6
+91371187239366 | AwakeningScene › Part — Decal | Decal | Assets › Scenes › AwakeningScene | Part | x1
+--- Assets › Scenes › Crimson ---
+96923608748739 | golden_purple_glow2 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Scenes › Crimson | golden_purple_glow2 ; ff | x5
+--- Assets › Scenes › Frosty ---
+71075387152623 | SkyboxSceneTest — Color | SurfaceAppearance · Color | Assets › Scenes › Frosty (aussi : Christmas) | SkyboxSceneTest | x2
+70835771972471 | SkyboxSceneTest — Texture | MeshPart · TextureID | Assets › Scenes › Frosty (aussi : Christmas) | SkyboxSceneTest | x2
+--- Assets › Scenes › Ghost ---
+123342174866380 | SkyboxSceneTest — Texture | MeshPart · TextureID | Assets › Scenes › Ghost (aussi : Crimson) | SkyboxSceneTest | x2
+--- Assets › Scenes › Halloween ---
+15023333572 | GRUMPY PUMPKIN_Base_color | MeshPart · TextureID | Assets › Scenes › Halloween | GRUMPY PUMPKIN_Sphere | x4
+15023333433 | HAPPY PUMPKIN_Base_color | MeshPart · TextureID | Assets › Scenes › Halloween | HAPPY PUMPKIN_Sphere.002 | x3
+94637936231812 | SkyboxSceneTest — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Scenes › Halloween | SkyboxSceneTest | x2
+--- Assets › Scenes › Limited ---
+13635192588 | Limited › Plane.020 — Color | SurfaceAppearance · Color | Assets › Scenes › Limited | Plane.020 | x2
+13635192727 | Rock2_LP — Color | SurfaceAppearance · Color | Assets › Scenes › Limited (aussi : Rainbow) | Rock2_LP | x22
+--- Assets › Scenes › LockerSceneShop ---
+80758371769982 | LockerSceneShop › Part — Texture | Texture | Assets › Scenes › LockerSceneShop (aussi : LockerScene) | Part | x8
+136119477640799 | Pillar_Cube — Color | SurfaceAppearance · Color | Assets › Scenes › LockerSceneShop (aussi : LockerScene, AwakeningScene) | Pillar_Cube ; Pillar_Cube.001 | x186
+114114255532229 | Pillar_Cube — Normal | SurfaceAppearance · Normal | Assets › Scenes › LockerSceneShop (aussi : LockerScene, AwakeningScene) | Pillar_Cube ; Pillar_Cube.001 | x186
+107895155959949 | Pillar_Cube — Roughness | SurfaceAppearance · Roughness | Assets › Scenes › LockerSceneShop (aussi : LockerScene, AwakeningScene) | Pillar_Cube ; Pillar_Cube.001 | x186
+--- Assets › Scenes › Racket ---
+136072981773033 | Net — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Net | x3
+115850492621349 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket ; Net | x2
+89731252795655 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket | x1
+138590874966948 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket | x1
+100971248513053 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket | x1
+98469211230424 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket | x1
+107311449037117 | Racket — Color | SurfaceAppearance · Color | Assets › Scenes › Racket | Racket | x1
+72895393470993 | PerfAudit 77493235091604 512x512 | MeshPart · TextureID | Assets › Scenes › Racket | Racket | x1
+--- Assets › Scenes › Rainbow ---
+92056942065792 | Buildbase — Color | SurfaceAppearance · Color | Assets › Scenes › Rainbow | Buildbase | x1
+--- Assets › Scenes › RotatingShopScene ---
+111940803799870 | PerfAudit 10866877086 512x512 | MeshPart · TextureID | Assets › Scenes › RotatingShopScene (aussi : LockerScene) | Box ; untitled | x5
+--- Assets › Scenes › Spirit ---
+196969716 | Gradient | Decal | Assets › Scenes › Spirit (aussi : LockerScene, LockerSceneShop) | Big gradient circle | x11
+127070556063765 | Locker — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | Assets › Scenes › Spirit (aussi : LockerScene, LockerSceneShop) | Locker | x238
+18329343246 | white gradientr | SurfaceAppearance · Color | Assets › Scenes › Spirit (aussi : Racket) | NewBlocks1 | x8
+--- Assets › Scenes › Standard ---
+130791935415550 | crate_Cube.002 — Color | SurfaceAppearance · Color | Assets › Scenes › Standard (aussi : Spirit_, LockerScene) | crate_Cube.002 ; crate_Cube.001 | x50
+14714606938 | crate_Base_color | MeshPart · TextureID | Assets › Scenes › Standard (aussi : Spirit_, LockerScene) | crate_Cube.002 ; crate_Cube.001 | x50
+--- ReplicatedFirst.Stadiums.ClientModelNoLobby ---
+134588310225007 | Snow Man_polySurface44.001 — Color | SurfaceAppearance · Color | ReplicatedFirst.Stadiums.ClientModelNoLobby | Snow Man_polySurface44.001 ; Snow Man_polySurface44 | x12
+--- ReplicatedFirst.Stadiums.ClientModelWithLobby ---
+140022601732672 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x2
+79049946807644 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x4
+115884840228047 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x4
+83903544455278 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x4
+104684032701799 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x4
+139935340395340 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x4
+83087944107771 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x2
+97184384047617 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x2
+102600230154827 | christmas_balls (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_balls (1) | x2
+71251589349034 | christmas_tree — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | christmas_tree | x16
+74689380189253 | FakeShadow — Decal | Decal | ReplicatedFirst.Stadiums.ClientModelWithLobby | FakeShadow | x36
+117502369303348 | gift__gift.002 — Color | SurfaceAppearance · Color | ReplicatedFirst.Stadiums.ClientModelWithLobby | gift__gift.002 ; gift__gift.003 | x16
+97448214628581 | gift__gift.003 — Color | SurfaceAppearance · Color | ReplicatedFirst.Stadiums.ClientModelWithLobby | gift__gift.003 ; gift__gift.002 ; gift__gift | x159
+118504925195237 | Shock_sweep10 — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | Shock_sweep10 ; Shock_sweep11 ; Shock_pSphere9 | x60
+15621574805 | sugarcane (1) — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | sugarcane (1) | x24
+123189956399414 | Tree_01 — Texture | MeshPart · TextureID | ReplicatedFirst.Stadiums.ClientModelWithLobby | Tree_01 | x12
+95134009777772 | Tree_02 — Color | SurfaceAppearance · Color | ReplicatedFirst.Stadiums.ClientModelWithLobby | Tree_02 ; Tree_02.004 ; Tree_02.005 | x108
+--- MaterialService (matériaux) ---
+109478766741944 | Matériau Anime - Brick 2 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Anime - Brick 2 (Concrete) | x1
+122769163456573 | Matériau Anime - Brick 2 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Anime - Brick 2 (Concrete) | x1
+123406454151206 | Matériau Anime - Brick 2 — Metalness | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Anime - Brick 2 (Concrete) | x1
+102601149584949 | Matériau Anime - Brick 2 — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Anime - Brick 2 (Concrete) | x1
+73524594527838 | Matériau Anime - Flagstone 1 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Anime - Flagstone 1 (Plastic) | x1
+85335524086353 | Matériau Anime - Flagstone 1 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Anime - Flagstone 1 (Plastic) | x1
+77249552472679 | Matériau Anime - Flagstone 1 — Metalness | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Anime - Flagstone 1 (Plastic) | x1
+81837832489695 | Matériau Anime - Flagstone 1 — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Anime - Flagstone 1 (Plastic) | x1
+77157273425092 | Matériau Anime - Pavement 1 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Anime - Pavement 1 (Pavement) | x1
+80499115367920 | Matériau Anime - Pavement 1 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Anime - Pavement 1 (Pavement) | x1
+86414425899362 | Matériau Anime - Pavement 1 — Metalness | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Anime - Pavement 1 (Pavement) | x1
+93723294714968 | Matériau Anime - Pavement 1 — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Anime - Pavement 1 (Pavement) | x1
+78141229865065 | Matériau Anime - Wood 1 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Anime - Wood 1 (Wood) | x1
+114565187133884 | Matériau Anime - Wood 1 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Anime - Wood 1 (Wood) | x1
+72564517203318 | Matériau Anime - Wood Planks 2 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau Anime - Wood Planks 2 (WoodPlanks) | x1
+124136944139942 | Matériau Anime - Wood Planks 2 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Anime - Wood Planks 2 (WoodPlanks) | x1
+82880442427574 | Matériau Anime - Wood Planks 2 — Roughness | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Anime - Wood Planks 2 (WoodPlanks) | x1
+15290145434 | Sand.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Big Sand (Sand) | x1
+15003460545 | SandNormal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Big Sand (Sand) | x1
+15009161407 | CellGamesTex.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Big tiles (Basalt) | x1
+15009201366 | Tiles6_Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Big tiles (Basalt) | x1
+15009204058 | Tiles6_AO.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Big tiles (Basalt) | x1
+128110962350104 | Ghibli_Brick_Wall_basecolor.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Cobblestone1 (Brick) ; Matériau Stylised Bricks (Brick) ; Matériau StylizedBrick2 (Brick) | x3
+86740174331769 | Ghibli_Brick_Wall_normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Cobblestone1 (Brick) ; Matériau Stylised Bricks (Brick) ; Matériau StylizedBrick2 (Brick) | x3
+100560757275805 | Ghibli_Brick_Wall_ambientocclusion.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Cobblestone1 (Brick) ; Matériau Stylised Bricks (Brick) ; Matériau StylizedBrick2 (Brick) | x3
+125587224370683 | ConcreteDiffuse.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Concrete (Asphalt) | x2
+96866649060168 | ConcreteNormal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Concrete (Asphalt) | x2
+139714307900817 | Matériau EvilTiles — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau EvilTiles (Concrete) | x2
+74635978095407 | Matériau EvilTiles — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau EvilTiles (Concrete) | x2
+127610493723739 | Matériau EvilWall2 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau EvilWall2 (SmoothPlastic) | x2
+85892704362612 | Matériau EvilWall2 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau EvilWall2 (SmoothPlastic) | x2
+108980291112790 | Matériau FabricFloor — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau FabricFloor (Fabric) | x2
+16021888104 | Metal_Base_color2.png | MaterialVariant · Color + MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Grunge (CorrodedMetal) | x2
+16021881443 | Metal_Normal_OpenGL.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Grunge (CorrodedMetal) | x1
+15003640637 | Brick.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau newBrick (Brick) | x1
+15003641637 | Bricks3_Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau newBrick (Brick) | x1
+15003660420 | Bricks3_AO.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau newBrick (Brick) | x1
+15004021552 | Brick.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau newCobblestone (Cobblestone) | x1
+15004022170 | Bricks5_Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau newCobblestone (Cobblestone) | x1
+15004022526 | Bricks5_AO.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau newCobblestone (Cobblestone) | x1
+98961502663710 | ground_tiles_01_roughness_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau NewCobblestoneBIG (Cobblestone) | x1
+93502742734962 | ground_tiles_01_normal_gl_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau NewCobblestoneBIG (Cobblestone) | x1
+75547843338467 | Color.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau NewPlanks (WoodPlanks) | x2
+99486807449647 | Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau NewPlanks (WoodPlanks) | x2
+104740739904103 | roof.png | MaterialVariant · Color + MaterialVariant · Roughness | MaterialService (matériaux) | Matériau NewRoof (RoofShingles) | x2
+105992417929034 | normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau NewRoof (RoofShingles) | x1
+15003800189 | Bricktest.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau pavementnew (Pavement) | x1
+15003833093 | Bricks11_Normal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau pavementnew (Pavement) | x1
+15003834839 | Bricks11_AO.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau pavementnew (Pavement) | x1
+119914114295229 | ground_tiles_26_ambientocclusion_1k.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau rocky ground (CrackedLava) | x1
+108319334001349 | ground_tiles_26_normal_gl_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau rocky ground (CrackedLava) | x1
+98325982766419 | ground_tiles_26_roughness_1k.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau rocky ground (CrackedLava) | x1
+15003342477 | RockTexture.png.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Rocky terrain (Slate) | x1
+15003342845 | RockN.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Rocky terrain (Slate) | x1
+73125536820281 | ground tiles 26.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau stone ground (CrackedLava) | x1
+89122056937593 | ground_tiles_26_normal_gl_1k.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau stone ground (CrackedLava) | x1
+138583068676171 | ground_tiles_26_roughness_1k.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau stone ground (CrackedLava) | x1
+15003380646 | Grass2.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Stylised Grass (Grass) | x1
+15003049124 | GrassNormal.png | MaterialVariant · Normal | MaterialService (matériaux) | Matériau Stylised Grass (Grass) | x1
+15003049612 | GrassH.png | MaterialVariant · Metalness | MaterialService (matériaux) | Matériau Stylised Grass (Grass) | x1
+75156493662923 | Matériau wall2 — Color | MaterialVariant · Color | MaterialService (matériaux) | Matériau wall2 (Concrete) | x2
+104272432808695 | Matériau wall2 — Normal | MaterialVariant · Normal | MaterialService (matériaux) | Matériau wall2 (Concrete) | x2
+17422916405 | WoodFloor3Diffuse.png | MaterialVariant · Color | MaterialService (matériaux) | Matériau Wood (WoodPlanks) | x2
+17422910372 | Shine.png | MaterialVariant · Roughness | MaterialService (matériaux) | Matériau Wood (WoodPlanks) | x2
+RovexAssets › Environment (identique dans les 2 places) — 380 textures
+16811901023 | Cloud_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Cloud_01 ; Cloud_03 ; Cloud_02 | x3
+16811900865 | Cloud_01 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Cloud_01 ; Cloud_03 ; Cloud_02 | x3
+16811900878 | Cloud_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Cloud_01 ; Cloud_03 ; Cloud_02 | x3
+18284181916 | JH-Palm-Tree_Col2 | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH Palm Tree.066 ; JH Palm Tree.065 ; JH Palm Tree.064 | x26
+18284141504 | JH-Palm-Tree_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH Palm Tree.066 ; JH Palm Tree.065 ; JH Palm Tree.064 | x26
+18284141741 | JH-Palm-Tree_Metal | SurfaceAppearance · Metalness | ReplicatedStorage.RovexAssets.Environment | JH Palm Tree.066 ; JH Palm Tree.065 ; JH Palm Tree.064 | x26
+18284140686 | JH-Palm-Tree_Rough | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH Palm Tree.066 ; JH Palm Tree.065 ; JH Palm Tree.064 | x26
+18323729549 | JH_Shr_1_001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_1_001 | x2
+18323729557 | JH_Shr_1_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Shr_1_001 ; JH_Shr_1_003 ; JH_Shr_1_002 | x6
+18323729395 | JH_Shr_1_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Shr_1_001 ; JH_Shr_1_003 ; JH_Shr_1_002 | x6
+18323644004 | JH_Shr_1_01_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_1_003 ; JH_Shr_1_002 | x4
+18323729446 | JH_Shr_2_001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_2_001 | x2
+18323729514 | JH_Shr_2_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Shr_2_001 | x2
+18323729249 | JH_Shr_2_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Shr_2_001 | x2
+18323643016 | JH_Shr_1_03_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_3_002 ; JH_Shr_3_001 ; JH_Shr_3_003 | x6
+18323729189 | JH_Shr_3_004 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_3_004 | x2
+18323729299 | JH_Shr_3_004 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Shr_3_004 ; JH_Shr_3_002 ; JH_Shr_3_001 | x8
+18323728994 | JH_Shr_3_004 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Shr_3_004 ; JH_Shr_3_002 ; JH_Shr_3_001 | x8
+18323729242 | JH_Shr_4_004 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Shr_4_004 | x2
+18323729348 | JH_Shr_4_004 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Shr_4_004 ; Plant_1_002 ; JH_Shr_4_002 | x12
+18323728995 | JH_Shr_4_004 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Shr_4_004 ; Plant_1_002 ; JH_Shr_4_002 | x12
+18283587254 | Tree1_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_01-LP | x1
+18283586764 | Tree1_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_01-LP | x1
+18283586917 | Tree1_Metal | SurfaceAppearance · Metalness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_01-LP | x1
+18283586482 | Tree1_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_01-LP | x1
+18283895941 | Tree2_Col (2) | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_02-LP | x1
+18283585527 | Tree2_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_02-LP | x1
+18283585731 | Tree2_Metal | SurfaceAppearance · Metalness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_02-LP | x1
+18283584631 | Tree2_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_02-LP | x1
+18283990137 | Tree3_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_03-LP | x1
+18283989848 | Tree3_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_03-LP | x1
+18283989946 | Tree3_Metal | SurfaceAppearance · Metalness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_03-LP | x1
+18283989618 | Tree3_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_03-LP | x1
+18284284371 | Tree4_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_04-LP | x1
+18284284057 | Tree4_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_04-LP | x1
+18284284182 | Tree4_Metal | SurfaceAppearance · Metalness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_04-LP | x1
+18284283672 | Tree4_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_04-LP | x1
+18284660403 | Tree5_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_05-LP | x1
+18284660066 | Tree5_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_05-LP | x1
+18284659817 | Tree5_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_05-LP | x1
+18284720962 | Tree6_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JH_Tree_06-LP | x1
+18284720712 | Tree6_Nor | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JH_Tree_06-LP | x1
+18284720410 | Tree6_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JH_Tree_06-LP | x1
+125139388508117 | JS-Foil_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Foil_01 ; JS-Foil_02 ; JS-Foil_03 | x3
+104214204444718 | JS-Foil_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Foil_01 ; JS-Foil_02 ; JS-Foil_03 | x3
+107257056263541 | JS-Plants.032 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.032 ; JS-Plants.025 ; JS-Plants.009 | x11
+97438120703262 | JS-Plants.032 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.032 ; JS-Plants.025 ; JS-Plants.009 | x11
+114158573281741 | JS-Plants.032 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.032 ; JS-Plants.025 ; JS-Plants.009 | x11
+76384083437522 | JS-Plants.038 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.038 ; JS-Plants.037 ; JS-Plants.036 | x27
+87626736259056 | JS-Plants.038 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.038 ; JS-Plants.037 ; JS-Plants.036 | x27
+116276048407078 | JS-Plants.038 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.038 ; JS-Plants.037 ; JS-Plants.036 | x27
+123642598332624 | JS-Plants.051 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.051 ; JS-Plants.050 ; JS-Plants.049 | x8
+134145163410938 | JS-Plants.051 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.051 ; JS-Plants.050 ; JS-Plants.049 | x8
+81400577340514 | JS-Plants.051 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.051 ; JS-Plants.050 ; JS-Plants.049 | x8
+78860881640798 | JS-Plants.052 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.052 ; JS-Plants.048 ; JS-Plants.047 | x6
+105166207750976 | JS-Plants.052 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.052 ; JS-Plants.048 ; JS-Plants.047 | x6
+127070104525393 | JS-Plants.052 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.052 ; JS-Plants.048 ; JS-Plants.047 | x6
+133791698100454 | JS-Plants.064 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.064 ; JS-Plants.063 ; JS-Plants.057 | x7
+75482035546890 | JS-Plants.064 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.064 ; JS-Plants.063 ; JS-Plants.057 | x7
+98620768496815 | JS-Plants.064 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.064 ; JS-Plants.063 ; JS-Plants.057 | x7
+139880279623885 | JS-Plants.066 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.066 ; JS-Plants.065 ; JS-Plants.062 | x7
+82326213096745 | JS-Plants.066 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.066 ; JS-Plants.065 ; JS-Plants.062 | x7
+137831723293892 | JS-Plants.066 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.066 ; JS-Plants.065 ; JS-Plants.062 | x7
+132870193798869 | JS-Plants.074 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.074 ; JS-Plants.073 ; JS-Plants.072 | x8
+139462344249946 | JS-Plants.074 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.074 ; JS-Plants.073 ; JS-Plants.072 | x8
+86375413717288 | JS-Plants.074 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.074 ; JS-Plants.073 ; JS-Plants.072 | x8
+130429941261485 | JS-Plants.082 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.082 ; JS-Plants.081 ; JS-Plants.080 | x8
+124122135729318 | JS-Plants.082 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.082 ; JS-Plants.081 ; JS-Plants.080 | x8
+94417960287473 | JS-Plants.082 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.082 ; JS-Plants.081 ; JS-Plants.080 | x8
+73413197498130 | JS-Plants.096 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.096 ; JS-Plants.095 ; JS-Plants.094 | x8
+131344448119270 | JS-Plants.096 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.096 ; JS-Plants.095 ; JS-Plants.094 | x8
+111541168904536 | JS-Plants.096 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.096 ; JS-Plants.095 ; JS-Plants.094 | x8
+140021844818576 | JS-Plants.097 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | JS-Plants.097 ; JS-Plants.088 ; JS-Plants.087 | x7
+105101541789842 | JS-Plants.097 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | JS-Plants.097 ; JS-Plants.088 ; JS-Plants.087 | x7
+95350402629157 | JS-Plants.097 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | JS-Plants.097 ; JS-Plants.088 ; JS-Plants.087 | x7
+3156051337 | Vignette | Decal + Texture | ReplicatedStorage.RovexAssets.Environment | Part | x3
+6126332496 | susana-peake-sea-texture | Texture | ReplicatedStorage.RovexAssets.Environment | Part | x2
+18284008108 | Lv3_Col (2) | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Plane.015 ; Plane.019 ; Plane.021 | x10
+17896649124 | Lv4_Ro | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Plane.015 ; Plane.019 ; Plane.021 | x15
+18525854206 | Lv3_Col (3) | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Plane.030 ; Plane.031 ; Plane.032 | x5
+18323642713 | JH_Shr_1_04_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Plant_1_002 ; JH_Shr_4_002 ; JH_Shr_4_001 | x10
+18323642307 | JH_Shr_1_05_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Plant_2_001 ; Plant_2_003 ; Plant_2_002 | x6
+18323729734 | Plant_2_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Plant_2_001 ; Plant_2_003 ; Plant_2_002 | x6
+18323729643 | Plant_2_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Plant_2_001 ; Plant_2_003 ; Plant_2_002 | x6
+18323641951 | JH_Shr_1_06_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Plant_3_001 | x2
+18323729655 | Plant_3_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Plant_3_001 | x2
+18323729538 | Plant_3_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Plant_3_001 | x2
+104947986606370 | Rock_N_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+137224797224820 | Rock_N_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+87067455459556 | Rock_N_01 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+139413657756862 | Rock_N_01 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+116129980817427 | Rock_N_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+126130388799556 | Rock_N_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_01 | x1
+85514973653010 | Rock_N_02 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+124701767098289 | Rock_N_02 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+127147103179355 | Rock_N_02 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+112211965186418 | Rock_N_02 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+86499945217759 | Rock_N_02 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+108603203859352 | Rock_N_02 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_02 | x1
+130901010984499 | Rock_N_03 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+114923156941813 | Rock_N_03 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+108724131121814 | Rock_N_03 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+74881650765424 | Rock_N_03 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+128990488470579 | Rock_N_03 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+109132973339166 | Rock_N_03 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_03 | x1
+138809499766268 | Rock_N_04 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+101357578814172 | Rock_N_04 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+132423530546996 | Rock_N_04 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+128492985736538 | Rock_N_04 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+114126672751338 | Rock_N_04 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+110100779360726 | Rock_N_04 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_04 | x1
+132041289928861 | Rock_N_05 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+110558658257867 | Rock_N_05 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+74337232036371 | Rock_N_05 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+87173053118292 | Rock_N_05 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+78383137621435 | Rock_N_05 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+133695542767827 | Rock_N_05 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_05 | x1
+126400740570381 | Rock_N_06 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+109481621592878 | Rock_N_06 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+110901855848677 | Rock_N_06 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+110039080955948 | Rock_N_06 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+79627867719223 | Rock_N_06 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+111654479185095 | Rock_N_06 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_06 | x1
+119387107880108 | Rock_N_07 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+87781946000184 | Rock_N_07 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+109163985872462 | Rock_N_07 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+73232459054366 | Rock_N_07 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+111648344202903 | Rock_N_07 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+88862855611835 | Rock_N_07 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_07 | x1
+135231299019783 | Rock_N_08 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+80503738021364 | Rock_N_08 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+106013382772637 | Rock_N_08 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+78410498151556 | Rock_N_08 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+110023317505332 | Rock_N_08 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+83789384363744 | Rock_N_08 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_08 | x1
+131394694720779 | Rock_N_09 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+110924465981947 | Rock_N_09 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+75178600295966 | Rock_N_09 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+91091581900865 | Rock_N_09 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+85575763270227 | Rock_N_09 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+124112751571225 | Rock_N_09 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_09 | x1
+91993867925190 | Rock_N_10 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+105547328121347 | Rock_N_10 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+133793452508272 | Rock_N_10 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+128859951089152 | Rock_N_10 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+94386845441913 | Rock_N_10 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+97512889931296 | Rock_N_10 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_10 | x1
+100401594679344 | Rock_N_11 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+121259503049421 | Rock_N_11 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+129298349876853 | Rock_N_11 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+87203809899302 | Rock_N_11 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+131576949568921 | Rock_N_11 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+111461682385418 | Rock_N_11 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_11 | x1
+111003718887506 | Rock_N_12 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+137104906647058 | Rock_N_12 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+130134206302118 | Rock_N_12 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+139314551795285 | Rock_N_12 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+80152246811742 | Rock_N_12 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+90765800909498 | Rock_N_12 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_12 | x1
+101058430333110 | Rock_N_13 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+83386102224361 | Rock_N_13 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+80209454894880 | Rock_N_13 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+83737474255889 | Rock_N_13 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+91844047911655 | Rock_N_13 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+126626948455786 | Rock_N_13 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_13 | x1
+133961274044125 | Rock_N_14 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+75765177154217 | Rock_N_14 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+110378673076947 | Rock_N_14 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+129491946760915 | Rock_N_14 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+80240195495305 | Rock_N_14 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+126070189555707 | Rock_N_14 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_14 | x1
+118677132611938 | Rock_N_15 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+94515430269190 | Rock_N_15 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+95056818621576 | Rock_N_15 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+139010331428688 | Rock_N_15 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+128669364135712 | Rock_N_15 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+81964949077125 | Rock_N_15 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_15 | x1
+90686939731674 | Rock_N_16 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+101987816794084 | Rock_N_16 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+79721424969381 | Rock_N_16 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+100502260183719 | Rock_N_16 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+113481591339647 | Rock_N_16 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+78236642173591 | Rock_N_16 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_16 | x1
+108069401731117 | Rock_N_17 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+111575991851274 | Rock_N_17 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+95478476862233 | Rock_N_17 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+101107180976262 | Rock_N_17 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+125683180072441 | Rock_N_17 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+77460881180405 | Rock_N_17 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_17 | x1
+115536662511573 | Rock_N_18 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+88150827831079 | Rock_N_18 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+121140158202264 | Rock_N_18 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+112342741055106 | Rock_N_18 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+91089995676860 | Rock_N_18 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+86682140546979 | Rock_N_18 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Rock_N_18 | x1
+130563142565922 | Rock_Pack_04_LP.002 — Texture/Color | MeshPart · TextureID + SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Rock_Pack_04_LP.002 | x4
+123194820057664 | Shr_01_3_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_1 ; Shr_01_2_1 ; Shr_01_1_2 | x9
+106899550542290 | Shr_01_3_1 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_1 ; Shr_01_3_2 ; Shr_01_3_3 | x24
+120355317260162 | Shr_01_3_1 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_1 ; Shr_01_3_2 ; Shr_01_3_3 | x24
+123991491489298 | Shr_01_3_2 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_2 ; FL_01 ; FL_02 | x6
+86173266619606 | Shr_01_3_3 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_3 ; Shr_01_2_3 ; Plane.005 | x3
+116303735986592 | Shr_01_3_4 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_4 ; Shr_01_2_4 ; Plane.006 | x3
+72041434540200 | Shr_01_3_5 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_01_3_5 ; Shr_01_2_5 ; Plane.007 | x3
+136648115508341 | Shr_02_1_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_02_1_1 ; Shr_02_3_1 ; Shr_02_2_1 | x5
+107589763855139 | Shr_02_1_1 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_02_1_1 ; Shr_02_3_1 ; Shr_02_2_1 | x17
+113401063419216 | Shr_02_1_1 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_02_1_1 ; Shr_02_3_1 ; Shr_02_2_1 | x17
+122423725570226 | Shr_02_2_2 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_02_2_2 ; Shr_02_1_2 ; Shr_02_3_2 | x3
+119556670235672 | Shr_02_2_3 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_02_2_3 ; Shr_02_1_3 ; Shr_02_3_3 | x3
+92087429884324 | Shr_02_2_4 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_02_2_4 ; Shr_02_1_4 ; Shr_02_3_4 | x3
+95818463750308 | Shr_02_2_5 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_02_2_5 ; Shr_02_1_5 ; Shr_02_3_5 | x3
+94114977667442 | Shr_03_1_1.021 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_03_1_1.021 ; Shr_03_5_5.001 ; Shr_03_1_1.019 | x5
+75145418401256 | Shr_03_1_1.021 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_03_1_1.021 ; Shr_03_5_1.001 ; Shr_03_5_2.001 | x29
+109866526364289 | Shr_03_1_1.021 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_03_1_1.021 ; Shr_03_5_1.001 ; Shr_03_5_2.001 | x29
+127544740388414 | Shr_03_5_1.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_03_5_1.001 ; Shr_03_1_1.002 ; Shr_03_1_1.003 | x9
+83722758173801 | Shr_03_5_2.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_03_5_2.001 ; Shr_03_1_1.006 ; Shr_03_1_1.007 | x5
+136906882940949 | Shr_03_5_3.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_03_5_3.001 ; Shr_03_1_1.010 ; Shr_03_1_1.011 | x5
+77900925955590 | Shr_03_5_4.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_03_5_4.001 ; Shr_03_1_1.017 ; Shr_03_1_1.014 | x5
+91978601330223 | Shr_04_3_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_1 ; Shr_04_4_1_1 ; Shr_04_4_1 | x5
+89673426167654 | Shr_04_3_1 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_1 ; Shr_04_4_1_1 ; Shr_04_3_5 | x21
+119329326164383 | Shr_04_3_1 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_1 ; Shr_04_4_1_1 ; Shr_04_3_5 | x21
+140375269882501 | Shr_04_3_2 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_2 ; Shr_04_4_2 ; Shr_04_2_2 | x4
+81746551159487 | Shr_04_3_3 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_3 ; Shr_04_4_3 ; Shr_04_2_3 | x4
+99446914257329 | Shr_04_3_4 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_4 ; Shr_04_4_4 ; Shr_04_2_4 | x4
+130337651601826 | Shr_04_3_5 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_04_3_5 ; Shr_04_4_5 ; Shr_04_2_5 | x4
+140025502558506 | Shr_05_1_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1 ; Shr_05_2_1 ; Shr_05_4_1 | x6
+116233885008705 | Shr_05_1_1 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1 ; Shr_05_2_1 ; Shr_05_4_1 | x29
+132950481360754 | Shr_05_1_1 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1 ; Shr_05_2_1 ; Shr_05_4_1 | x29
+100316641491040 | Shr_05_1_1.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1.001 ; Shr_05_2_1.001 ; Shr_05_4_1.001 | x6
+75942473185732 | Shr_05_1_1.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1.002 ; Shr_05_2_1.002 ; Shr_05_4_1.002 | x6
+95580197341778 | Shr_05_1_1.003 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1.003 ; Shr_05_2_1.003 ; Shr_05_4_1.003 | x6
+134831852232076 | Shr_05_1_1.004 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_05_1_1.004 ; Shr_05_2_1.004 ; Shr_05_4_1.004 | x5
+89639226181637 | Shr_06_1_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1 | x1
+77141915501045 | Shr_06_1_1 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1 ; Shr_06_1_1.001 ; Shr_06_1_1.002 | x5
+74702228520563 | Shr_06_1_1 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1 ; Shr_06_1_1.001 ; Shr_06_1_1.002 | x5
+127614890571928 | Shr_06_1_1.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1.001 | x1
+111460178730580 | Shr_06_1_1.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1.002 | x1
+111601513376726 | Shr_06_1_1.003 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1.003 | x1
+122109025103860 | Shr_06_1_1.004 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_06_1_1.004 | x1
+136122293223320 | Shr_07_1_3 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_07_1_3 ; Shr_07_1_1 ; Shr_07_1_2 | x10
+138006221526077 | Shr_07_1_3 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shr_07_1_3 ; Shr_07_1_1 ; Shr_07_1_2 | x26
+129012757570856 | Shr_07_1_3 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shr_07_1_3 ; Shr_07_1_1 ; Shr_07_1_2 | x26
+113318642288841 | Shr_07_2_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_07_2_1 ; Shr_07_2_3 ; Shr_07_2_2 | x4
+70614522759968 | Shr_07_3_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_07_3_1 ; Shr_07_3_3 ; Shr_07_3_2 | x4
+114574404475371 | Shr_07_4_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_07_4_1 ; Shr_07_4_3 ; Shr_07_4_2 | x4
+119549347776017 | Shr_07_5_1 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shr_07_5_1 ; Shr_07_5_3 ; Shr_07_5_2 | x4
+18323729748 | Shrub_03_2_001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shrub_03_2_001 | x2
+18323729725 | Shrub_03_2_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shrub_03_2_001 | x2
+18323729738 | Shrub_03_2_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shrub_03_2_001 | x2
+18323640902 | Shr_4_02_Col | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shrub_04_1_001 | x2
+18323729817 | Shrub_04_1_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shrub_04_1_001 | x2
+18323729793 | Shrub_04_1_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shrub_04_1_001 | x2
+18323729208 | Shrub_05_1_001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | Shrub_05_1_001 | x2
+18323729089 | Shrub_05_1_001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | Shrub_05_1_001 | x2
+18323729124 | Shrub_05_1_001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | Shrub_05_1_001 | x2
+76914035281822 | TD_Log_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Log_01 | x1
+89519906540909 | TD_Log_01 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Log_01 | x1
+96710017271891 | TD_Log_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Log_01 | x1
+103202220087905 | TD_Log_02 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Log_02 | x1
+76477817643632 | TD_Log_02 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Log_02 | x1
+92736881334531 | TD_Log_02 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Log_02 | x1
+126642439595150 | TD_Rck_Tr_01 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01 | x1
+77681094725188 | TD_Rck_Tr_01 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01 | x1
+138627917521916 | TD_Rck_Tr_01 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01 | x1
+114897043734118 | TD_Rck_Tr_01.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.001 | x1
+127453308170495 | TD_Rck_Tr_01.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.001 | x1
+110036311525475 | TD_Rck_Tr_01.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.001 | x1
+72244892506228 | TD_Rck_Tr_01.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.002 | x1
+74353217708728 | TD_Rck_Tr_01.002 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.002 | x1
+108953447689481 | TD_Rck_Tr_01.002 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.002 | x1
+130720658786173 | TD_Rck_Tr_01.003 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.003 | x1
+99516496678190 | TD_Rck_Tr_01.003 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.003 | x1
+86003057713633 | TD_Rck_Tr_01.003 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_01.003 | x1
+96459857906199 | TD_Rck_Tr_02 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_02 ; TD_Rck_Tr_03 | x2
+106365007987112 | TD_Rck_Tr_02 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_02 ; TD_Rck_Tr_03 | x2
+74562136846428 | TD_Rck_Tr_02 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rck_Tr_02 ; TD_Rck_Tr_03 | x2
+131321867978467 | TD_Rocks_010_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP | x1
+78989508663036 | TD_Rocks_010_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP | x1
+77324587171159 | TD_Rocks_010_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP | x1
+18284268637 | TD_Rocks_010_LP.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP.002 | x1
+18284268225 | TD_Rocks_010_LP.002 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP.002 | x1
+18284267843 | TD_Rocks_010_LP.002 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_010_LP.002 | x1
+139515237937062 | TD_Rocks_011_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_011_LP | x1
+136595951500710 | TD_Rocks_011_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_011_LP | x1
+136714620024638 | TD_Rocks_011_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_011_LP | x1
+90810099121101 | TD_Rocks_012_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_012_LP | x1
+131058046005114 | TD_Rocks_012_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_012_LP | x1
+86375298908344 | TD_Rocks_012_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_012_LP | x1
+114669708041654 | TD_Rocks_013_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_013_LP | x1
+81208441340485 | TD_Rocks_013_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_013_LP | x1
+83465054284727 | TD_Rocks_013_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_013_LP | x1
+104572923763208 | TD_Rocks_014_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP | x1
+120084342575376 | TD_Rocks_014_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP | x1
+77487584180774 | TD_Rocks_014_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP | x1
+18284268597 | TD_Rocks_014_LP.003 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP.003 ; TD_Rocks_014_LP.004 | x2
+18284268188 | TD_Rocks_014_LP.003 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP.003 ; TD_Rocks_014_LP.004 | x2
+18284267887 | TD_Rocks_014_LP.003 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_014_LP.003 ; TD_Rocks_014_LP.004 | x2
+76683620214519 | TD_Rocks_015_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP | x1
+115099769663982 | TD_Rocks_015_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP | x1
+119893386381412 | TD_Rocks_015_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP | x1
+18284268812 | TD_Rocks_015_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP.001 ; TD_Rocks_015_LP.003 ; TD_Rocks_015_LP.004 | x3
+18284268128 | TD_Rocks_015_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP.001 ; TD_Rocks_015_LP.003 ; TD_Rocks_015_LP.004 | x3
+18284267916 | TD_Rocks_015_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_015_LP.001 ; TD_Rocks_015_LP.003 ; TD_Rocks_015_LP.004 | x3
+91579179768499 | TD_Rocks_016_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_016_LP | x1
+77776673311882 | TD_Rocks_016_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_016_LP | x1
+102488181760691 | TD_Rocks_016_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_016_LP | x1
+124658079879946 | TD_Rocks_01_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP | x1
+127906756890440 | TD_Rocks_01_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP | x1
+73798811344337 | TD_Rocks_01_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP | x1
+85060140238141 | TD_Rocks_01_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP.001 | x1
+120687105938857 | TD_Rocks_01_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP.001 | x1
+130913094569904 | TD_Rocks_01_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_01_LP.001 | x1
+87198895906781 | TD_Rocks_02_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP | x1
+72653487094808 | TD_Rocks_02_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP | x1
+114847699831474 | TD_Rocks_02_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP | x1
+139376931178503 | TD_Rocks_02_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP.001 | x1
+115192487077697 | TD_Rocks_02_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP.001 | x1
+105208799217771 | TD_Rocks_02_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_02_LP.001 | x1
+74688836781128 | TD_Rocks_03_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP | x1
+125724202851217 | TD_Rocks_03_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP | x1
+100385645926948 | TD_Rocks_03_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP | x1
+126194010148388 | TD_Rocks_03_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP.001 | x1
+114181247479640 | TD_Rocks_03_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP.001 | x1
+136632987114020 | TD_Rocks_03_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_03_LP.001 | x1
+77905456142698 | TD_Rocks_04_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP | x1
+72895793753481 | TD_Rocks_04_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP | x1
+82233382283484 | TD_Rocks_04_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP | x1
+108801452798475 | TD_Rocks_04_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.001 | x1
+91699418932885 | TD_Rocks_04_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.001 | x1
+133398403684088 | TD_Rocks_04_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.001 | x1
+79521515261447 | TD_Rocks_04_LP.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.002 | x1
+82916360642255 | TD_Rocks_04_LP.002 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.002 | x1
+72446046563325 | TD_Rocks_04_LP.002 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_04_LP.002 | x1
+112175996693268 | TD_Rocks_05_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP | x1
+78509961131619 | TD_Rocks_05_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP | x1
+81023862330362 | TD_Rocks_05_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP | x1
+79867809019304 | TD_Rocks_05_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP.001 | x1
+99459226598896 | TD_Rocks_05_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP.001 | x1
+115363492627446 | TD_Rocks_05_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_05_LP.001 | x1
+138888460929710 | TD_Rocks_06_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP | x1
+102705368223563 | TD_Rocks_06_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP | x1
+129591465511850 | TD_Rocks_06_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP | x1
+106797958550011 | TD_Rocks_06_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP.001 | x1
+139224194411674 | TD_Rocks_06_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP.001 | x1
+75429147314727 | TD_Rocks_06_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_06_LP.001 | x1
+75349455918767 | TD_Rocks_07_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP | x1
+70621439550572 | TD_Rocks_07_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP | x1
+123899013876947 | TD_Rocks_07_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP | x1
+87698735142523 | TD_Rocks_07_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP.001 | x1
+140290222249740 | TD_Rocks_07_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP.001 | x1
+71142511855645 | TD_Rocks_07_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_07_LP.001 | x1
+134063090261818 | TD_Rocks_08_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_08_LP | x1
+93963835703041 | TD_Rocks_08_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_08_LP | x1
+107440676711947 | TD_Rocks_08_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_08_LP | x1
+111785618824967 | TD_Rocks_09_LP — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP | x1
+83747698112213 | TD_Rocks_09_LP — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP | x1
+140470920649161 | TD_Rocks_09_LP — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP | x1
+90088495607579 | TD_Rocks_09_LP.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP.001 | x1
+86603441458978 | TD_Rocks_09_LP.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP.001 | x1
+117211245725926 | TD_Rocks_09_LP.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Rocks_09_LP.001 | x1
+100629777027166 | TD_Tree_01lp.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.001 | x1
+112519606626661 | TD_Tree_01lp.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.001 | x1
+91253150457139 | TD_Tree_01lp.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.001 | x1
+87943559251971 | TD_Tree_01lp.002 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.002 | x1
+102277670639903 | TD_Tree_01lp.002 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.002 | x1
+104808781673934 | TD_Tree_01lp.002 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.002 | x1
+102236926658562 | TD_Tree_01lp.003 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.003 | x1
+84557466739536 | TD_Tree_01lp.003 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.003 | x1
+134219848639705 | TD_Tree_01lp.003 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_01lp.003 | x1
+72301182825800 | TD_Tree_02lp — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp | x1
+82301447651465 | TD_Tree_02lp — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp | x1
+131827308244146 | TD_Tree_02lp — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp | x1
+120193655398153 | TD_Tree_02lp.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp.001 | x1
+120335873115809 | TD_Tree_02lp.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp.001 | x1
+111077944149543 | TD_Tree_02lp.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_02lp.001 | x1
+101630935708863 | TD_Tree_03lp — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp | x1
+89106127908646 | TD_Tree_03lp — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp | x1
+125295277626732 | TD_Tree_03lp — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp | x1
+109858027600903 | TD_Tree_03lp.001 — Color | SurfaceAppearance · Color | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp.001 | x1
+78896794308252 | TD_Tree_03lp.001 — Normal | SurfaceAppearance · Normal | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp.001 | x1
+73579866863994 | TD_Tree_03lp.001 — Roughness | SurfaceAppearance · Roughness | ReplicatedStorage.RovexAssets.Environment | TD_Tree_03lp.001 | x1
