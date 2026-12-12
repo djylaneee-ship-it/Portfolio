@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4713,
- "runs": 1228,
+ "cursor": 4719,
+ "runs": 1229,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -33171,21 +33171,17 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/game-design-support": 360,
-  "forum:resources/community-resources": 325,
-  "forum:help-and-feedback/art-design-support": 290,
-  "sketchfab:roblox": "5040",
-  "forum:help-and-feedback/building-support": 80,
-  "devto:gamedev": 80,
-  "forum:help-and-feedback/creations-feedback": 60,
-  "forum:updates/announcements": 60,
-  "sketchfab:roblox low poly": "1440",
-  "forum:resources/community-tutorials": 35,
-  "sketchfab:roblox map": "840",
-  "sketchfab:roblox character": "840",
-  "store:decal:brick": "MjVfMV8xXzMw_5da163b19fbeaf570a45051ff7e5bdbe",
-  "sketchfab:roblox pet": "240"
+  "forum:help-and-feedback/game-design-support": 395,
+  "forum:help-and-feedback/art-design-support": 325,
+  "sketchfab:roblox": "5880",
+  "forum:help-and-feedback/building-support": 115,
+  "devto:gamedev": 115,
+  "forum:help-and-feedback/creations-feedback": 95,
+  "forum:resources/community-tutorials": 70,
+  "sketchfab:roblox ugc": "840",
+  "sketchfab:roblox map": "600",
+  "store:decal:brick": "MjVfMV8xXzMw_5da163b19fbeaf570a45051ff7e5bdbe"
  },
  "migrated": false,
- "updatedAt": "2026-12-12T04:23:03.811Z"
+ "updatedAt": "2026-12-12T05:16:35.837Z"
 }
