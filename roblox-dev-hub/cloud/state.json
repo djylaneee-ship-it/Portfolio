@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4719,
- "runs": 1229,
+ "cursor": 4723,
+ "runs": 1230,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -33,7 +33,7 @@
    "channelId": "UCjiPEaapiHbJMoAdi_L8fNA",
    "category": "tools",
    "subscribers": "7.52M subscribers",
-   "lastFetch": "2026-12-12T02:48:07.891Z",
+   "lastFetch": "2026-12-12T05:40:58.766Z",
    "auto": true
   },
   {
@@ -55,7 +55,7 @@
    "channelId": "UCLKsio8yTHeLBEnCDca5G_g",
    "category": "tools",
    "subscribers": "80 subscribers",
-   "lastFetch": "2026-12-12T02:48:08.834Z",
+   "lastFetch": "2026-12-12T05:40:59.666Z",
    "auto": true
   },
   {
@@ -77,7 +77,7 @@
    "channelId": "UCeNeViU3hH59KjOwVO_iTdg",
    "category": "modeling",
    "subscribers": "12.6K subscribers",
-   "lastFetch": "2026-12-12T02:48:09.684Z",
+   "lastFetch": "2026-12-12T05:41:00.486Z",
    "auto": true
   },
   {
@@ -176,7 +176,7 @@
    "channelId": "UCI2comVACVAN65uMn4exzeA",
    "category": "tools",
    "subscribers": "43.6K subscribers",
-   "lastFetch": "2026-12-12T02:48:13.784Z",
+   "lastFetch": "2026-12-12T05:41:04.130Z",
    "auto": true
   },
   {
@@ -242,7 +242,7 @@
    "channelId": "UC59IPcjyebf1kRnpvHbNZ4w",
    "category": "tools",
    "subscribers": "36K subscribers",
-   "lastFetch": "2026-12-12T02:48:16.395Z",
+   "lastFetch": "2026-12-12T05:41:06.568Z",
    "auto": true
   },
   {
@@ -264,7 +264,7 @@
    "channelId": "UCsrs1ZYcvXsw6GTeycqWeUg",
    "category": "building",
    "subscribers": "32.4K subscribers",
-   "lastFetch": "2026-12-12T02:48:17.266Z",
+   "lastFetch": "2026-12-12T05:41:07.502Z",
    "auto": true
   },
   {
@@ -363,7 +363,7 @@
    "channelId": "UC8DPnyocHZSQ8gsKaGFD-Bg",
    "category": "tools",
    "subscribers": "20 subscribers",
-   "lastFetch": "2026-12-12T02:48:21.231Z",
+   "lastFetch": "2026-12-12T05:41:11.141Z",
    "auto": true
   },
   {
@@ -396,7 +396,7 @@
    "channelId": "UCA6xO_qlzth0xuP4cidDJ7w",
    "category": "animation",
    "subscribers": "124 subscribers",
-   "lastFetch": "2026-12-12T02:48:22.592Z",
+   "lastFetch": "2026-12-12T05:41:12.399Z",
    "auto": true
   },
   {
@@ -451,7 +451,7 @@
    "channelId": "UCdnU2b2WoBzf_A9gdO5i6gg",
    "category": "tools",
    "subscribers": "2.68K subscribers",
-   "lastFetch": "2026-12-12T02:48:24.752Z",
+   "lastFetch": "2026-12-12T05:41:14.484Z",
    "auto": true
   },
   {
@@ -605,7 +605,7 @@
    "channelId": "UC7S7ohTj_2Bb8HROK1QKpAw",
    "category": "building",
    "subscribers": "158K subscribers",
-   "lastFetch": "2026-12-12T02:48:30.768Z",
+   "lastFetch": "2026-12-12T05:41:20.064Z",
    "auto": true
   },
   {
@@ -715,7 +715,7 @@
    "channelId": "UCV1y8nvnWemqj59XD8QiSAA",
    "category": "building",
    "subscribers": "422 subscribers",
-   "lastFetch": "2026-12-12T02:48:35.384Z",
+   "lastFetch": "2026-12-12T05:41:24.167Z",
    "auto": true
   },
   {
@@ -770,7 +770,7 @@
    "channelId": "UCWuqGhdXTCRY1RatNvH5dbA",
    "category": "tools",
    "subscribers": "2.94K subscribers",
-   "lastFetch": "2026-12-12T02:48:37.574Z",
+   "lastFetch": "2026-12-12T05:41:26.199Z",
    "auto": true
   },
   {
@@ -902,7 +902,7 @@
    "channelId": "UCh1_cAiNaGXx7rQiUDRspmw",
    "category": "scripting",
    "subscribers": "11.9K subscribers",
-   "lastFetch": "2026-12-12T02:48:42.848Z",
+   "lastFetch": "2026-12-12T05:41:31.110Z",
    "auto": true
   },
   {
@@ -1023,7 +1023,7 @@
    "channelId": "UC_asS-uLcjbtXBgnoroG0_Q",
    "category": "scripting",
    "subscribers": "6.77K subscribers",
-   "lastFetch": "2026-12-12T02:48:47.742Z",
+   "lastFetch": "2026-12-12T05:41:35.585Z",
    "auto": true
   },
   {
@@ -1111,7 +1111,7 @@
    "channelId": "UC4ONOykLK8UpL0QXoMZxXdA",
    "category": "scripting",
    "subscribers": "903 subscribers",
-   "lastFetch": "2026-12-12T02:48:51.367Z",
+   "lastFetch": "2026-12-12T05:41:38.816Z",
    "auto": true
   },
   {
@@ -1232,7 +1232,7 @@
    "channelId": "UCXTMe13g7OyOJATw-WVUj9Q",
    "category": "vfx",
    "subscribers": "3.12K subscribers",
-   "lastFetch": "2026-12-12T02:48:56.175Z",
+   "lastFetch": "2026-12-12T05:41:43.576Z",
    "auto": true
   },
   {
@@ -1342,7 +1342,7 @@
    "channelId": "UCNGQHCYdkcXhEQzyc8zqCrA",
    "category": "vfx",
    "subscribers": "23K subscribers",
-   "lastFetch": "2026-12-12T02:49:00.783Z",
+   "lastFetch": "2026-12-12T05:41:47.763Z",
    "auto": true
   },
   {
@@ -1375,7 +1375,7 @@
    "channelId": "UC-fbhjr30pS3rioqZlKF-JQ",
    "category": "vfx",
    "subscribers": "40 subscribers",
-   "lastFetch": "2026-12-12T02:49:02.102Z",
+   "lastFetch": "2026-12-12T05:41:49.003Z",
    "auto": true
   },
   {
@@ -1694,7 +1694,7 @@
    "channelId": "UCC_t5nn9cfXk_83lf4YhGjA",
    "category": "animation",
    "subscribers": "18.6K subscribers",
-   "lastFetch": "2026-12-12T02:49:15.178Z",
+   "lastFetch": "2026-12-12T05:42:00.911Z",
    "auto": true
   },
   {
@@ -1892,7 +1892,7 @@
    "channelId": "UCdQWBcLE_IdSLjNGERpRQ6g",
    "category": "animation",
    "subscribers": "1.62M subscribers",
-   "lastFetch": "2026-12-12T02:49:22.952Z",
+   "lastFetch": "2026-12-12T05:42:08.308Z",
    "auto": true
   },
   {
@@ -2024,7 +2024,7 @@
    "channelId": "UCcnlKh4YNSN8aY3EP6vZhow",
    "category": "animation",
    "subscribers": "566K subscribers",
-   "lastFetch": "2026-12-12T02:49:28.134Z",
+   "lastFetch": "2026-12-12T05:42:13.235Z",
    "auto": true
   },
   {
@@ -2167,7 +2167,7 @@
    "channelId": "UCUh5Nd4HBlgAc7w7sculU_g",
    "category": "gui",
    "subscribers": "2.68K subscribers",
-   "lastFetch": "2026-12-12T02:49:33.839Z",
+   "lastFetch": "2026-12-12T05:42:18.556Z",
    "auto": true
   },
   {
@@ -2189,7 +2189,7 @@
    "channelId": "UCDhomFZzVqlEmI8M3WzSfDA",
    "category": "gui",
    "subscribers": "38 subscribers",
-   "lastFetch": "2026-12-12T02:49:34.675Z",
+   "lastFetch": "2026-12-12T05:42:19.391Z",
    "auto": true
   },
   {
@@ -2211,7 +2211,7 @@
    "channelId": "UC1eF1A3zo7vBCI3UGQRyJ3g",
    "category": "gui",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:49:35.540Z",
+   "lastFetch": "2026-12-12T05:42:20.263Z",
    "auto": true
   },
   {
@@ -2222,7 +2222,7 @@
    "channelId": "UCPcrNfWqOkB4a53fJl1mEjA",
    "category": "gui",
    "subscribers": "438 subscribers",
-   "lastFetch": "2026-12-12T02:49:35.980Z",
+   "lastFetch": "2026-12-12T05:42:20.708Z",
    "auto": true
   },
   {
@@ -2266,7 +2266,7 @@
    "channelId": "UCltYmNaGslEX2_950obocqw",
    "category": "gui",
    "subscribers": "1.4K subscribers",
-   "lastFetch": "2026-12-12T02:49:37.764Z",
+   "lastFetch": "2026-12-12T05:42:22.359Z",
    "auto": true
   },
   {
@@ -2277,7 +2277,7 @@
    "channelId": "UCwTIN9YIktveIlnzCprNitw",
    "category": "gui",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:49:38.192Z",
+   "lastFetch": "2026-12-12T05:42:22.803Z",
    "auto": true
   },
   {
@@ -2332,7 +2332,7 @@
    "channelId": "UCgTv2eE3Doa00-vHQ314qsw",
    "category": "gui",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:49:40.471Z",
+   "lastFetch": "2026-12-12T05:42:24.900Z",
    "auto": true
   },
   {
@@ -2376,7 +2376,7 @@
    "channelId": "UCtNkSF4284_FDlXCqMerEjA",
    "category": "gui",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:49:42.267Z",
+   "lastFetch": "2026-12-12T05:42:26.557Z",
    "auto": true
   },
   {
@@ -2420,7 +2420,7 @@
    "channelId": "UCZsRaLZg_b7W2ni5IfFnDRA",
    "category": "gui",
    "subscribers": "15 subscribers",
-   "lastFetch": "2026-12-12T02:49:44.119Z",
+   "lastFetch": "2026-12-12T05:42:28.172Z",
    "auto": true
   },
   {
@@ -2431,7 +2431,7 @@
    "channelId": "UC7uw1qmudt92XroNVPibzEQ",
    "category": "gui",
    "subscribers": "27 subscribers",
-   "lastFetch": "2026-12-12T02:49:44.622Z",
+   "lastFetch": "2026-12-12T05:42:28.624Z",
    "auto": true
   },
   {
@@ -2442,7 +2442,7 @@
    "channelId": "UCXD2AZrw02en5Ta0Shwv-6w",
    "category": "gfx",
    "subscribers": "17.4K subscribers",
-   "lastFetch": "2026-12-12T02:49:45.051Z",
+   "lastFetch": "2026-12-12T05:42:29.059Z",
    "auto": true
   },
   {
@@ -2508,7 +2508,7 @@
    "channelId": "UCWN8sibRj4IvT0FQrirb-TQ",
    "category": "gfx",
    "subscribers": "268K subscribers",
-   "lastFetch": "2026-12-12T02:49:47.643Z",
+   "lastFetch": "2026-12-12T05:42:31.632Z",
    "auto": true
   },
   {
@@ -2552,7 +2552,7 @@
    "channelId": "UC-Ez3NMbiSCVua42LhiBMog",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:49:49.325Z",
+   "lastFetch": "2026-12-12T05:42:33.241Z",
    "auto": true
   },
   {
@@ -2563,7 +2563,7 @@
    "channelId": "UCo7usT6j3qo_pREQ8HTTgWA",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:49:49.737Z",
+   "lastFetch": "2026-12-12T05:42:33.672Z",
    "auto": true
   },
   {
@@ -2574,7 +2574,7 @@
    "channelId": "UCYmnubXTuaUz7gSZn5is74A",
    "category": "gfx",
    "subscribers": "1.02K subscribers",
-   "lastFetch": "2026-12-12T02:49:50.234Z",
+   "lastFetch": "2026-12-12T05:42:34.118Z",
    "auto": true
   },
   {
@@ -2629,7 +2629,7 @@
    "channelId": "UC37A0wtANUpky5YWUKZDR0A",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:49:52.455Z",
+   "lastFetch": "2026-12-12T05:42:36.211Z",
    "auto": true
   },
   {
@@ -2662,7 +2662,7 @@
    "channelId": "UCdaxU05Xdar6tiB7iAAZR8Q",
    "category": "gfx",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:49:53.747Z",
+   "lastFetch": "2026-12-12T05:42:37.455Z",
    "auto": true
   },
   {
@@ -2706,7 +2706,7 @@
    "channelId": "UCRxymGLB2pYoN4_l04ULnAQ",
    "category": "gfx",
    "subscribers": "476 subscribers",
-   "lastFetch": "2026-12-12T02:49:55.459Z",
+   "lastFetch": "2026-12-12T05:42:39.073Z",
    "auto": true
   },
   {
@@ -2860,7 +2860,7 @@
    "channelId": "UCshbmJ1N9RWA4UgEuw9YlZg",
    "category": "gfx",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T02:50:01.644Z",
+   "lastFetch": "2026-12-12T05:42:44.835Z",
    "auto": true
   },
   {
@@ -2948,7 +2948,7 @@
    "channelId": "UCf73uypCVpVK-j6vH0Pm8Jg",
    "category": "building",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:50:05.192Z",
+   "lastFetch": "2026-12-12T05:42:48.114Z",
    "auto": true
   },
   {
@@ -3025,7 +3025,7 @@
    "channelId": "UC-Mi2FOAqTQP0ciwY5Fl4Mg",
    "category": "animation",
    "subscribers": "358K subscribers",
-   "lastFetch": "2026-12-12T02:50:08.245Z",
+   "lastFetch": "2026-12-12T05:42:51.066Z",
    "auto": true
   },
   {
@@ -3047,7 +3047,7 @@
    "channelId": "UCvE4vSOvzwO4JC5ckw3Iwfg",
    "category": "building",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:50:09.139Z",
+   "lastFetch": "2026-12-12T05:42:51.932Z",
    "auto": true
   },
   {
@@ -3322,7 +3322,7 @@
    "channelId": "UCYIecKOnvhwvsoMKQTBEdWw",
    "category": "modeling",
    "subscribers": "299 subscribers",
-   "lastFetch": "2026-12-12T02:50:20.051Z",
+   "lastFetch": "2026-12-12T05:43:02.119Z",
    "auto": true
   },
   {
@@ -3333,7 +3333,7 @@
    "channelId": "UCmmM_BgRwteiluJIM28lrLA",
    "category": "vfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:50:20.486Z",
+   "lastFetch": "2026-12-12T05:43:02.558Z",
    "auto": true
   },
   {
@@ -3366,7 +3366,7 @@
    "channelId": "UClh4UR92Be1tMbE21Wmn56g",
    "category": "modeling",
    "subscribers": "207 subscribers",
-   "lastFetch": "2026-12-12T02:50:21.816Z",
+   "lastFetch": "2026-12-12T05:43:03.893Z",
    "auto": true
   },
   {
@@ -3388,7 +3388,7 @@
    "channelId": "UCZRLpRdjNAEzkB9IPrXPdiw",
    "category": "modeling",
    "subscribers": "221 subscribers",
-   "lastFetch": "2026-12-12T02:50:22.725Z",
+   "lastFetch": "2026-12-12T05:43:04.735Z",
    "auto": true
   },
   {
@@ -3685,7 +3685,7 @@
    "channelId": "UCu7X164y1hrRI34DnCmZ6bg",
    "category": "modeling",
    "subscribers": "20 subscribers",
-   "lastFetch": "2026-12-12T02:50:34.981Z",
+   "lastFetch": "2026-12-12T05:43:15.912Z",
    "auto": true
   },
   {
@@ -3817,7 +3817,7 @@
    "channelId": "UCWejruXwivslzO0uIzFPpMQ",
    "category": "tools",
    "subscribers": "53.1K subscribers",
-   "lastFetch": "2026-12-12T02:50:40.184Z",
+   "lastFetch": "2026-12-12T05:43:20.815Z",
    "auto": true
   },
   {
@@ -3938,7 +3938,7 @@
    "channelId": "UCICXmIAqFu2QXPwigx4ThAA",
    "category": "tools",
    "subscribers": "28.9K subscribers",
-   "lastFetch": "2026-12-12T02:50:44.917Z",
+   "lastFetch": "2026-12-12T05:43:25.256Z",
    "auto": true
   },
   {
@@ -4004,7 +4004,7 @@
    "channelId": "UCpdjXLqZaKoYeygkZ1IcoVg",
    "category": "scripting",
    "subscribers": "1.41K subscribers",
-   "lastFetch": "2026-12-12T02:50:47.569Z",
+   "lastFetch": "2026-12-12T05:43:27.714Z",
    "auto": true
   },
   {
@@ -4015,7 +4015,7 @@
    "channelId": "UChtKoy9hN36Oehbx6nESp9A",
    "category": "tools",
    "subscribers": "3.76K subscribers",
-   "lastFetch": "2026-12-12T02:50:48.058Z",
+   "lastFetch": "2026-12-12T05:43:28.166Z",
    "auto": true
   },
   {
@@ -4125,7 +4125,7 @@
    "channelId": "UCzZQpeYpDMG-6ShC7j8eYng",
    "category": "tools",
    "subscribers": "167 subscribers",
-   "lastFetch": "2026-12-12T02:50:52.452Z",
+   "lastFetch": "2026-12-12T05:43:32.268Z",
    "auto": true
   },
   {
@@ -4235,7 +4235,7 @@
    "channelId": "UCdTAiF3tx8-NlH-eUn19E6A",
    "category": "building",
    "subscribers": "107 subscribers",
-   "lastFetch": "2026-12-12T02:50:56.893Z",
+   "lastFetch": "2026-12-12T05:43:36.431Z",
    "auto": true
   },
   {
@@ -4411,7 +4411,7 @@
    "channelId": "UCupj2NKU_nnitaxXT5tAVZg",
    "category": "scripting",
    "subscribers": "34 subscribers",
-   "lastFetch": "2026-12-12T02:51:03.781Z",
+   "lastFetch": "2026-12-12T05:43:43.129Z",
    "auto": true
   },
   {
@@ -4642,7 +4642,7 @@
    "channelId": "UCCXp8nSHuYPxl78dad_zSSw",
    "category": "scripting",
    "subscribers": "18 subscribers",
-   "lastFetch": "2026-12-12T02:51:13.257Z",
+   "lastFetch": "2026-12-12T05:43:51.669Z",
    "auto": true
   },
   {
@@ -4664,7 +4664,7 @@
    "channelId": "UCzDEaNzNk0pmY_XIwQb-rHw",
    "category": "scripting",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T02:51:14.141Z",
+   "lastFetch": "2026-12-12T05:43:52.503Z",
    "auto": true
   },
   {
@@ -4719,7 +4719,7 @@
    "channelId": "UCJGkWak0hRAGmRvXkxs2a0g",
    "category": "scripting",
    "subscribers": "16 subscribers",
-   "lastFetch": "2026-12-12T02:51:16.469Z",
+   "lastFetch": "2026-12-12T05:43:54.496Z",
    "auto": true
   },
   {
@@ -4741,7 +4741,7 @@
    "channelId": "UCzPHfgjWDADQuR5BNUAk9Vw",
    "category": "tools",
    "subscribers": "131 subscribers",
-   "lastFetch": "2026-12-12T02:51:17.357Z",
+   "lastFetch": "2026-12-12T05:43:55.327Z",
    "auto": true
   },
   {
@@ -5060,7 +5060,7 @@
    "channelId": "UCXzl8ZKwjLfnoQmNvZA0cVg",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:51:30.522Z",
+   "lastFetch": "2026-12-12T05:44:07.083Z",
    "auto": true
   },
   {
@@ -5104,7 +5104,7 @@
    "channelId": "UCznofozIhAmq8DLKW8jwUUA",
    "category": "tools",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T02:51:32.325Z",
+   "lastFetch": "2026-12-12T05:44:08.769Z",
    "auto": true
   },
   {
@@ -5115,7 +5115,7 @@
    "channelId": "UCBTUp3UlCV_uLAMNFN5pqaA",
    "category": "tools",
    "subscribers": "61 subscribers",
-   "lastFetch": "2026-12-12T02:51:32.735Z",
+   "lastFetch": "2026-12-12T05:44:09.174Z",
    "auto": true
   },
   {
@@ -5148,7 +5148,7 @@
    "channelId": "UCgRHSiKSdMX7OvfAvVQek5g",
    "category": "tools",
    "subscribers": "23 subscribers",
-   "lastFetch": "2026-12-12T02:51:34.025Z",
+   "lastFetch": "2026-12-12T05:44:10.400Z",
    "auto": true
   },
   {
@@ -5181,7 +5181,7 @@
    "channelId": "UCN1qDYdDbr3Q7uv35tdmp7g",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:51:35.328Z",
+   "lastFetch": "2026-12-12T05:44:11.651Z",
    "auto": true
   },
   {
@@ -5192,7 +5192,7 @@
    "channelId": "UCZRHWztl0DHWN7TQVwFwO_g",
    "category": "tools",
    "subscribers": "26 subscribers",
-   "lastFetch": "2026-12-12T02:51:35.768Z",
+   "lastFetch": "2026-12-12T05:44:12.091Z",
    "auto": true
   },
   {
@@ -5258,7 +5258,7 @@
    "channelId": "UCV0_xWAw77hn-YF5pjDKAFA",
    "category": "tools",
    "subscribers": "10 subscribers",
-   "lastFetch": "2026-12-12T02:51:38.306Z",
+   "lastFetch": "2026-12-12T05:44:14.644Z",
    "auto": true
   },
   {
@@ -5291,7 +5291,7 @@
    "channelId": "UCO_8hF-oulap_6lXy0oXLjg",
    "category": "tools",
    "subscribers": "20.4M subscribers",
-   "lastFetch": "2026-12-12T02:51:39.612Z",
+   "lastFetch": "2026-12-12T05:44:15.846Z",
    "auto": true
   },
   {
@@ -5533,7 +5533,7 @@
    "channelId": "UCR4f9LOjkUsNkgrStAW-shw",
    "category": "tools",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:51:49.240Z",
+   "lastFetch": "2026-12-12T05:44:24.940Z",
    "auto": true
   },
   {
@@ -5544,7 +5544,7 @@
    "channelId": "UCofsSswvJ02GQdqNXYsIEYA",
    "category": "tools",
    "subscribers": "107 subscribers",
-   "lastFetch": "2026-12-12T02:51:49.679Z",
+   "lastFetch": "2026-12-12T05:44:25.379Z",
    "auto": true
   },
   {
@@ -5731,7 +5731,7 @@
    "channelId": "UC4WDVkmTG5HnfrDeI5Z3h5Q",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:51:57.154Z",
+   "lastFetch": "2026-12-12T05:44:32.399Z",
    "auto": true
   },
   {
@@ -5742,7 +5742,7 @@
    "channelId": "UCajBKgGdaFncgss_eDaNViQ",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:51:57.603Z",
+   "lastFetch": "2026-12-12T05:44:32.837Z",
    "auto": true
   },
   {
@@ -5885,7 +5885,7 @@
    "channelId": "UC6CCyRtwehG-bPtr-Hd8P6g",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:03.392Z",
+   "lastFetch": "2026-12-12T05:44:38.152Z",
    "auto": true
   },
   {
@@ -5896,7 +5896,7 @@
    "channelId": "UCsAmxmzBlsxyPefvwkFiBGQ",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:03.815Z",
+   "lastFetch": "2026-12-12T05:44:38.582Z",
    "auto": true
   },
   {
@@ -5973,7 +5973,7 @@
    "channelId": "UCg7MfBxD_ftfOloD2SM19Uw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:06.853Z",
+   "lastFetch": "2026-12-12T05:44:41.491Z",
    "auto": true
   },
   {
@@ -6017,7 +6017,7 @@
    "channelId": "UCWaL9X2c8jT5qwBAHGnmdpw",
    "category": "vfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:08.591Z",
+   "lastFetch": "2026-12-12T05:44:43.081Z",
    "auto": true
   },
   {
@@ -6380,7 +6380,7 @@
    "channelId": "UCe50kvdIEfKOhTykNr5STwg",
    "category": "tools",
    "subscribers": "36.6K subscribers",
-   "lastFetch": "2026-12-12T02:52:23.422Z",
+   "lastFetch": "2026-12-12T05:44:56.541Z",
    "auto": true
   },
   {
@@ -6424,7 +6424,7 @@
    "channelId": "UCBtcCl5J_Fsn_RsIKvkSGnA",
    "category": "scripting",
    "subscribers": "780 subscribers",
-   "lastFetch": "2026-12-12T02:52:25.174Z",
+   "lastFetch": "2026-12-12T05:44:58.164Z",
    "auto": true
   },
   {
@@ -6457,7 +6457,7 @@
    "channelId": "UCpJKKVwMJbjuUX36K16hMJQ",
    "category": "scripting",
    "subscribers": "30.2K subscribers",
-   "lastFetch": "2026-12-12T02:52:26.446Z",
+   "lastFetch": "2026-12-12T05:44:59.379Z",
    "auto": true
   },
   {
@@ -6622,7 +6622,7 @@
    "channelId": "UCqMBNNbscXY9M_Z3q2lHZog",
    "category": "animation",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:33.081Z",
+   "lastFetch": "2026-12-12T05:45:05.568Z",
    "auto": true
   },
   {
@@ -6655,7 +6655,7 @@
    "channelId": "UCVTe7U8zPNzZpJaACI0z9Hw",
    "category": "animation",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:52:34.499Z",
+   "lastFetch": "2026-12-12T05:45:06.867Z",
    "auto": true
   },
   {
@@ -6721,7 +6721,7 @@
    "channelId": "UC1VJqLyruY9YE7xB14MsZwA",
    "category": "gfx",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T02:52:37.200Z",
+   "lastFetch": "2026-12-12T05:45:09.338Z",
    "auto": true
   },
   {
@@ -6831,7 +6831,7 @@
    "channelId": "UC9VqChywixA8QbZ4vt7k4IA",
    "category": "vfx",
    "subscribers": "45.6K subscribers",
-   "lastFetch": "2026-12-12T02:52:41.705Z",
+   "lastFetch": "2026-12-12T05:45:13.392Z",
    "auto": true
   },
   {
@@ -7084,7 +7084,7 @@
    "channelId": "UC4H4dGEIFFlmbEJy6Dx9NkA",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:52:51.905Z",
+   "lastFetch": "2026-12-12T05:45:23.143Z",
    "auto": true
   },
   {
@@ -7425,7 +7425,7 @@
    "channelId": "UCj9QhyYCvhAwiBHA5B88pYg",
    "category": "animation",
    "subscribers": "4.37M subscribers",
-   "lastFetch": "2026-12-12T02:53:05.452Z",
+   "lastFetch": "2026-12-12T05:45:35.904Z",
    "auto": true
   },
   {
@@ -7590,7 +7590,7 @@
    "channelId": "UC2R4E8Vz3F54_OV2npBRUZA",
    "category": "scripting",
    "subscribers": "12 subscribers",
-   "lastFetch": "2026-12-12T02:53:12.067Z",
+   "lastFetch": "2026-12-12T05:45:42.238Z",
    "auto": true
   },
   {
@@ -7612,7 +7612,7 @@
    "channelId": "UCIOrSmxvwKXSNeHv9ZTOuRg",
    "category": "tools",
    "subscribers": "21 subscribers",
-   "lastFetch": "2026-12-12T02:53:12.929Z",
+   "lastFetch": "2026-12-12T05:45:43.061Z",
    "auto": true
   },
   {
@@ -7744,7 +7744,7 @@
    "channelId": "UCGnoRR_OQzSdoje8HQk-6PA",
    "category": "design",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:53:18.133Z",
+   "lastFetch": "2026-12-12T05:45:47.931Z",
    "auto": true
   },
   {
@@ -7810,7 +7810,7 @@
    "channelId": "UCwDfEvpE1uKUZH0TMx9b5Fg",
    "category": "scripting",
    "subscribers": "1.58K subscribers",
-   "lastFetch": "2026-12-12T02:53:20.876Z",
+   "lastFetch": "2026-12-12T05:45:50.316Z",
    "auto": true
   },
   {
@@ -7843,7 +7843,7 @@
    "channelId": "UC_YSM1h_QOxPvw9Z-66BXTQ",
    "category": "scripting",
    "subscribers": "66 subscribers",
-   "lastFetch": "2026-12-12T02:53:22.246Z",
+   "lastFetch": "2026-12-12T05:45:51.536Z",
    "auto": true
   },
   {
@@ -7865,7 +7865,7 @@
    "channelId": "UC4LGCRpBtT0wsLFgR3DMkzw",
    "category": "animation",
    "subscribers": "2.45K subscribers",
-   "lastFetch": "2026-12-12T02:53:23.121Z",
+   "lastFetch": "2026-12-12T05:45:52.378Z",
    "auto": true
   },
   {
@@ -7975,7 +7975,7 @@
    "channelId": "UC12i1ztIyatISx8hjHonf1A",
    "category": "building",
    "subscribers": "174 subscribers",
-   "lastFetch": "2026-12-12T02:53:27.471Z",
+   "lastFetch": "2026-12-12T05:45:56.409Z",
    "auto": true
   },
   {
@@ -7986,7 +7986,7 @@
    "channelId": "UCPf3Glx_UgF27XUM1HfZOew",
    "category": "modeling",
    "subscribers": "849 subscribers",
-   "lastFetch": "2026-12-12T02:53:27.903Z",
+   "lastFetch": "2026-12-12T05:45:56.833Z",
    "auto": true
   },
   {
@@ -8019,7 +8019,7 @@
    "channelId": "UC0WH048emp1tAVI5LpcJxmg",
    "category": "scripting",
    "subscribers": "249K subscribers",
-   "lastFetch": "2026-12-12T02:53:29.232Z",
+   "lastFetch": "2026-12-12T05:45:58.133Z",
    "auto": true
   },
   {
@@ -8129,7 +8129,7 @@
    "channelId": "UCtr4jqqDWpcxX4O85Ye4mPA",
    "category": "tools",
    "subscribers": "67 subscribers",
-   "lastFetch": "2026-12-12T02:53:33.700Z",
+   "lastFetch": "2026-12-12T05:46:02.115Z",
    "auto": true
   },
   {
@@ -8173,7 +8173,7 @@
    "channelId": "UCPRr_ihCe-P-1nrsEoOpTig",
    "category": "animation",
    "subscribers": "28 subscribers",
-   "lastFetch": "2026-12-12T02:53:35.534Z",
+   "lastFetch": "2026-12-12T05:46:03.797Z",
    "auto": true
   },
   {
@@ -8547,7 +8547,7 @@
    "channelId": "UCZ7ozCKnvvl109VQEeu8M2Q",
    "category": "modeling",
    "subscribers": "44 subscribers",
-   "lastFetch": "2026-12-12T02:53:50.265Z",
+   "lastFetch": "2026-12-12T05:46:17.934Z",
    "auto": true
   },
   {
@@ -8558,7 +8558,7 @@
    "channelId": "UCPfvswcJIiPh0kfVaIV3L8Q",
    "category": "modeling",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:53:50.697Z",
+   "lastFetch": "2026-12-12T05:46:18.372Z",
    "auto": true
   },
   {
@@ -8591,7 +8591,7 @@
    "channelId": "UCX1Nvr8q1r5xJ07NhJxiy-w",
    "category": "tools",
    "subscribers": "120K subscribers",
-   "lastFetch": "2026-12-12T02:53:51.957Z",
+   "lastFetch": "2026-12-12T05:46:19.648Z",
    "auto": true
   },
   {
@@ -8635,7 +8635,7 @@
    "channelId": "UC6iMO8J5WrvJ2IOg6_BuTzw",
    "category": "scripting",
    "subscribers": "294 subscribers",
-   "lastFetch": "2026-12-12T02:53:53.675Z",
+   "lastFetch": "2026-12-12T05:46:21.290Z",
    "auto": true
   },
   {
@@ -8668,7 +8668,7 @@
    "channelId": "UCPJXbTNgz3PDwF8Dq-NpysA",
    "category": "tools",
    "subscribers": "25 subscribers",
-   "lastFetch": "2026-12-12T02:53:54.950Z",
+   "lastFetch": "2026-12-12T05:46:22.603Z",
    "auto": true
   },
   {
@@ -8679,7 +8679,7 @@
    "channelId": "UCrhgy2F_yn9PZpDIf44f5uw",
    "category": "tools",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:53:55.390Z",
+   "lastFetch": "2026-12-12T05:46:23.021Z",
    "auto": true
   },
   {
@@ -8855,7 +8855,7 @@
    "channelId": "UCM-0eE7OMU3QZNavzFF8U2w",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:54:02.495Z",
+   "lastFetch": "2026-12-12T05:46:29.475Z",
    "auto": true
   },
   {
@@ -8932,7 +8932,7 @@
    "channelId": "UCiuLpFSdNyVTA6hNogLweXg",
    "category": "tools",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:54:05.800Z",
+   "lastFetch": "2026-12-12T05:46:32.735Z",
    "auto": true
   },
   {
@@ -9064,7 +9064,7 @@
    "channelId": "UC4icLII8qK3V0-Wm9FxUdsw",
    "category": "modeling",
    "subscribers": "30 subscribers",
-   "lastFetch": "2026-12-12T02:54:11.171Z",
+   "lastFetch": "2026-12-12T05:46:37.620Z",
    "auto": true
   },
   {
@@ -9075,7 +9075,7 @@
    "channelId": "UCO4dQsc0wKngWpzlPKZg6tQ",
    "category": "tools",
    "subscribers": "7 subscribers",
-   "lastFetch": "2026-12-12T02:54:11.604Z",
+   "lastFetch": "2026-12-12T05:46:38.052Z",
    "auto": true
   },
   {
@@ -9229,7 +9229,7 @@
    "channelId": "UCI4Q2Pu22OCFEg413_MbXJA",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:54:17.913Z",
+   "lastFetch": "2026-12-12T05:46:43.730Z",
    "auto": true
   },
   {
@@ -9284,7 +9284,7 @@
    "channelId": "UCVO_uHjeLhBSNwdyGEISP0Q",
    "category": "tools",
    "subscribers": "47 subscribers",
-   "lastFetch": "2026-12-12T02:54:20.140Z",
+   "lastFetch": "2026-12-12T05:46:45.876Z",
    "auto": true
   },
   {
@@ -9317,7 +9317,7 @@
    "channelId": "UC_TqTCD3ux338xPQbzZ40ng",
    "category": "tools",
    "subscribers": "6.65K subscribers",
-   "lastFetch": "2026-12-12T02:54:21.495Z",
+   "lastFetch": "2026-12-12T05:46:47.143Z",
    "auto": true
   },
   {
@@ -9372,7 +9372,7 @@
    "channelId": "UCQ3BCpXbhhScy3EXudZdQeQ",
    "category": "animation",
    "subscribers": "13 subscribers",
-   "lastFetch": "2026-12-12T02:54:23.648Z",
+   "lastFetch": "2026-12-12T05:46:49.182Z",
    "auto": true
   },
   {
@@ -9449,7 +9449,7 @@
    "channelId": "UC0pP42vrncjykE26K11JFDQ",
    "category": "modeling",
    "subscribers": "926 subscribers",
-   "lastFetch": "2026-12-12T02:54:26.955Z",
+   "lastFetch": "2026-12-12T05:46:52.172Z",
    "auto": true
   },
   {
@@ -9592,7 +9592,7 @@
    "channelId": "UCe-EbA8oyEgwq3bBi913vHA",
    "category": "scripting",
    "subscribers": "9 subscribers",
-   "lastFetch": "2026-12-12T02:54:32.845Z",
+   "lastFetch": "2026-12-12T05:46:57.540Z",
    "auto": true
   },
   {
@@ -9680,7 +9680,7 @@
    "channelId": "UCxpGCGSqUC0nbnwSTGgoqbg",
    "category": "scripting",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T02:54:36.259Z",
+   "lastFetch": "2026-12-12T05:47:00.790Z",
    "auto": true
   },
   {
@@ -9713,7 +9713,7 @@
    "channelId": "UCV22dpK6b10LKbWOYDjL6TQ",
    "category": "animation",
    "subscribers": "103 subscribers",
-   "lastFetch": "2026-12-12T02:54:37.577Z",
+   "lastFetch": "2026-12-12T05:47:02.068Z",
    "auto": true
   },
   {
@@ -9757,7 +9757,7 @@
    "channelId": "UCSGrvm4vGsCLrCgFifGRKLA",
    "category": "animation",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:54:39.400Z",
+   "lastFetch": "2026-12-12T05:47:03.670Z",
    "auto": true
   },
   {
@@ -9779,7 +9779,7 @@
    "channelId": "UCB6_L4edz18l8w5d5U8Zmvw",
    "category": "animation",
    "subscribers": "13 subscribers",
-   "lastFetch": "2026-12-12T02:54:40.213Z",
+   "lastFetch": "2026-12-12T05:47:04.545Z",
    "auto": true
   },
   {
@@ -9867,7 +9867,7 @@
    "channelId": "UC2axNbQV4NgGWsQY8IL5xLg",
    "category": "gfx",
    "subscribers": "1.16K subscribers",
-   "lastFetch": "2026-12-12T02:54:43.701Z",
+   "lastFetch": "2026-12-12T05:47:07.862Z",
    "auto": true
   },
   {
@@ -9955,7 +9955,7 @@
    "channelId": "UCdoLClgoGehAnFreT-IOaow",
    "category": "modeling",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:54:47.348Z",
+   "lastFetch": "2026-12-12T05:47:11.154Z",
    "auto": true
   },
   {
@@ -9999,7 +9999,7 @@
    "channelId": "UC467PVHNGU1e2xcbjvRzU9A",
    "category": "tools",
    "subscribers": "1.85M subscribers",
-   "lastFetch": "2026-12-12T02:54:49.080Z",
+   "lastFetch": "2026-12-12T05:47:12.821Z",
    "auto": true
   },
   {
@@ -10098,7 +10098,7 @@
    "channelId": "UCURLJpyWWQfYcyDRC6xfiDQ",
    "category": "vfx",
    "subscribers": "25.1K subscribers",
-   "lastFetch": "2026-12-12T02:54:53.037Z",
+   "lastFetch": "2026-12-12T05:47:16.532Z",
    "auto": true
   },
   {
@@ -10142,7 +10142,7 @@
    "channelId": "UCNrCjEYiFzJbMfioBsDLbrg",
    "category": "building",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T02:54:54.769Z",
+   "lastFetch": "2026-12-12T05:47:18.171Z",
    "auto": true
   },
   {
@@ -10252,7 +10252,7 @@
    "channelId": "UCI109T9FrOTHF9Qxb-rPutQ",
    "category": "tools",
    "subscribers": "70 subscribers",
-   "lastFetch": "2026-12-12T02:54:59.444Z",
+   "lastFetch": "2026-12-12T05:47:22.337Z",
    "auto": true
   },
   {
@@ -10274,7 +10274,7 @@
    "channelId": "UCXvx2cz8dwT3uKSGS0Nf87w",
    "category": "tools",
    "subscribers": "10 subscribers",
-   "lastFetch": "2026-12-12T02:55:00.312Z",
+   "lastFetch": "2026-12-12T05:47:23.169Z",
    "auto": true
   },
   {
@@ -10329,7 +10329,7 @@
    "channelId": "UCzvddM3EImtQ_5vRBmKSjLA",
    "category": "scripting",
    "subscribers": "190K subscribers",
-   "lastFetch": "2026-12-12T02:55:02.402Z",
+   "lastFetch": "2026-12-12T05:47:25.322Z",
    "auto": true
   },
   {
@@ -10395,7 +10395,7 @@
    "channelId": "UCSx1dzl99v_2VUEez64-e-w",
    "category": "vfx",
    "subscribers": "295 subscribers",
-   "lastFetch": "2026-12-12T02:55:05.184Z",
+   "lastFetch": "2026-12-12T05:47:27.741Z",
    "auto": true
   },
   {
@@ -10582,7 +10582,7 @@
    "channelId": "UCwLa-7XqUWmfVfhV_gDhtBQ",
    "category": "scripting",
    "subscribers": "12 subscribers",
-   "lastFetch": "2026-12-12T02:55:12.743Z",
+   "lastFetch": "2026-12-12T05:47:34.626Z",
    "auto": true
   },
   {
@@ -10791,7 +10791,7 @@
    "channelId": "UCkrwQsrBvaNo0_5DuEwoofA",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:55:21.115Z",
+   "lastFetch": "2026-12-12T05:47:42.343Z",
    "auto": true
   },
   {
@@ -10813,7 +10813,7 @@
    "channelId": "UCpAM-JAjcI5yjbC5nTRlNFA",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:55:21.973Z",
+   "lastFetch": "2026-12-12T05:47:43.233Z",
    "auto": true
   },
   {
@@ -10945,7 +10945,7 @@
    "channelId": "UCto7D1L-MiRoOziCXK9uT5Q",
    "category": "tools",
    "subscribers": "6.55M subscribers",
-   "lastFetch": "2026-12-12T02:55:27.161Z",
+   "lastFetch": "2026-12-12T05:47:48.213Z",
    "auto": true
   },
   {
@@ -10956,7 +10956,7 @@
    "channelId": "UCMt7QccSCUZgp-qrLLYVybA",
    "category": "tools",
    "subscribers": "2.67M subscribers",
-   "lastFetch": "2026-12-12T02:55:27.636Z",
+   "lastFetch": "2026-12-12T05:47:48.643Z",
    "auto": true
   },
   {
@@ -10989,7 +10989,7 @@
    "channelId": "UCojsj6T5tNPGPZSx7wn4coQ",
    "category": "tools",
    "subscribers": "1.43M subscribers",
-   "lastFetch": "2026-12-12T02:55:28.916Z",
+   "lastFetch": "2026-12-12T05:47:49.929Z",
    "auto": true
   },
   {
@@ -11000,7 +11000,7 @@
    "channelId": "UC6q-AGxmA3u8U5L6pozJPfQ",
    "category": "tools",
    "subscribers": "400K subscribers",
-   "lastFetch": "2026-12-12T02:55:29.340Z",
+   "lastFetch": "2026-12-12T05:47:50.364Z",
    "auto": true
   },
   {
@@ -11033,7 +11033,7 @@
    "channelId": "UCaFTPjXRbKpuuL_VjQKillQ",
    "category": "animation",
    "subscribers": "162K subscribers",
-   "lastFetch": "2026-12-12T02:55:30.602Z",
+   "lastFetch": "2026-12-12T05:47:51.635Z",
    "auto": true
   },
   {
@@ -11132,7 +11132,7 @@
    "channelId": "UChLrPlsuqgSSbiPp3ddLgKA",
    "category": "tools",
    "subscribers": "3.09M subscribers",
-   "lastFetch": "2026-12-12T02:55:34.597Z",
+   "lastFetch": "2026-12-12T05:47:55.258Z",
    "auto": true
   },
   {
@@ -11143,7 +11143,7 @@
    "channelId": "UCSMBwel-I0fTXPd_5uZ84lw",
    "category": "tools",
    "subscribers": "854K subscribers",
-   "lastFetch": "2026-12-12T02:55:35.083Z",
+   "lastFetch": "2026-12-12T05:47:55.693Z",
    "auto": true
   },
   {
@@ -11231,7 +11231,7 @@
    "channelId": "UCIwZv2JVmkzM9OEflxvLKNQ",
    "category": "animation",
    "subscribers": "5.33M subscribers",
-   "lastFetch": "2026-12-12T02:55:38.759Z",
+   "lastFetch": "2026-12-12T05:47:58.976Z",
    "auto": true
   },
   {
@@ -11286,7 +11286,7 @@
    "channelId": "UCiTIRYFrrri9E2Lo6IKpyEQ",
    "category": "animation",
    "subscribers": "1.87M subscribers",
-   "lastFetch": "2026-12-12T02:55:40.874Z",
+   "lastFetch": "2026-12-12T05:48:00.978Z",
    "auto": true
   },
   {
@@ -11693,7 +11693,7 @@
    "channelId": "UCuMYfiXk5gXVAw0rBsvzOKg",
    "category": "tools",
    "subscribers": "18.4K subscribers",
-   "lastFetch": "2026-12-12T02:55:57.170Z",
+   "lastFetch": "2026-12-12T05:48:15.998Z",
    "auto": true
   },
   {
@@ -12089,7 +12089,7 @@
    "channelId": "UCEPh5ncruA23Q77uajKYNZA",
    "category": "modeling",
    "subscribers": "516 subscribers",
-   "lastFetch": "2026-12-12T02:56:13.217Z",
+   "lastFetch": "2026-12-12T05:48:30.730Z",
    "auto": true
   },
   {
@@ -12232,7 +12232,7 @@
    "channelId": "UCjF8P8bc35-Q0F1D5x2MGUQ",
    "category": "tools",
    "subscribers": "90 subscribers",
-   "lastFetch": "2026-12-12T02:56:18.931Z",
+   "lastFetch": "2026-12-12T05:48:36.130Z",
    "auto": true
   },
   {
@@ -12254,7 +12254,7 @@
    "channelId": "UCajyc_IYPIu6EQPK3fxuXNw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:56:19.869Z",
+   "lastFetch": "2026-12-12T05:48:36.953Z",
    "auto": true
   },
   {
@@ -12265,7 +12265,7 @@
    "channelId": "UCeNgUHqB_Sx3A83__Nq7qOw",
    "category": "tools",
    "subscribers": "23.3K subscribers",
-   "lastFetch": "2026-12-12T02:56:20.283Z",
+   "lastFetch": "2026-12-12T05:48:37.412Z",
    "auto": true
   },
   {
@@ -12320,7 +12320,7 @@
    "channelId": "UC2IyWn1rmbKp_Ac98BcdSEw",
    "category": "vfx",
    "subscribers": "19.2K subscribers",
-   "lastFetch": "2026-12-12T02:56:22.582Z",
+   "lastFetch": "2026-12-12T05:48:39.453Z",
    "auto": true
   },
   {
@@ -12463,7 +12463,7 @@
    "channelId": "UCTe88IffO4d3KPCPUiIK4OQ",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:56:28.248Z",
+   "lastFetch": "2026-12-12T05:48:44.630Z",
    "auto": true
   },
   {
@@ -12606,7 +12606,7 @@
    "channelId": "UCQuJYkuKsvZSAMpvREvgTYQ",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:56:33.948Z",
+   "lastFetch": "2026-12-12T05:48:50.048Z",
    "auto": true
   },
   {
@@ -12661,7 +12661,7 @@
    "channelId": "UCB5_6oT5rPA8r3wbIoawv6A",
    "category": "tools",
    "subscribers": "509 subscribers",
-   "lastFetch": "2026-12-12T02:56:36.324Z",
+   "lastFetch": "2026-12-12T05:48:52.176Z",
    "auto": true
   },
   {
@@ -12804,7 +12804,7 @@
    "channelId": "UCRDPkbgd03ztepDb2TUDrUQ",
    "category": "animation",
    "subscribers": "109K subscribers",
-   "lastFetch": "2026-12-12T02:56:42.270Z",
+   "lastFetch": "2026-12-12T05:48:57.604Z",
    "auto": true
   },
   {
@@ -12936,7 +12936,7 @@
    "channelId": "UC4f73jYPGOluAHn5a1H9mew",
    "category": "tools",
    "subscribers": "47.3K subscribers",
-   "lastFetch": "2026-12-12T02:56:47.309Z",
+   "lastFetch": "2026-12-12T05:49:02.547Z",
    "auto": true
   },
   {
@@ -13024,7 +13024,7 @@
    "channelId": "UCkzcS2nsFWPet2Mh_OXvXDg",
    "category": "building",
    "subscribers": "1.99M subscribers",
-   "lastFetch": "2026-12-12T02:56:50.828Z",
+   "lastFetch": "2026-12-12T05:49:05.780Z",
    "auto": true
   },
   {
@@ -13046,7 +13046,7 @@
    "channelId": "UCzOfLNkiScJp3U_h_QlvHHg",
    "category": "building",
    "subscribers": "2.01M subscribers",
-   "lastFetch": "2026-12-12T02:56:51.687Z",
+   "lastFetch": "2026-12-12T05:49:06.546Z",
    "auto": true
   },
   {
@@ -13068,7 +13068,7 @@
    "channelId": "UC9cmTG5FtUp6TQQO7I5W4_A",
    "category": "building",
    "subscribers": "96.8K subscribers",
-   "lastFetch": "2026-12-12T02:56:52.587Z",
+   "lastFetch": "2026-12-12T05:49:07.300Z",
    "auto": true
   },
   {
@@ -13134,7 +13134,7 @@
    "channelId": "UCJuIw7cATJmKR4FhiVbjAMQ",
    "category": "animation",
    "subscribers": "212K subscribers",
-   "lastFetch": "2026-12-12T02:56:55.279Z",
+   "lastFetch": "2026-12-12T05:49:09.771Z",
    "auto": true
   },
   {
@@ -13409,7 +13409,7 @@
    "channelId": "UCv36LLIY4vwIboFXX6HVTTQ",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:57:06.357Z",
+   "lastFetch": "2026-12-12T05:49:19.811Z",
    "auto": true
   },
   {
@@ -13475,7 +13475,7 @@
    "channelId": "UC_xnWtyMkfy-oUL_Hh2YcbQ",
    "category": "building",
    "subscribers": "86.9K subscribers",
-   "lastFetch": "2026-12-12T02:57:09.094Z",
+   "lastFetch": "2026-12-12T05:49:22.360Z",
    "auto": true
   },
   {
@@ -13563,7 +13563,7 @@
    "channelId": "UCq6VFHwMzcMXbuKyG7SQYIg",
    "category": "building",
    "subscribers": "18.3M subscribers",
-   "lastFetch": "2026-12-12T02:57:12.733Z",
+   "lastFetch": "2026-12-12T05:49:25.989Z",
    "auto": true
   },
   {
@@ -13596,7 +13596,7 @@
    "channelId": "UChIUhF67mFTROi6ttWLWZ4g",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:57:14.135Z",
+   "lastFetch": "2026-12-12T05:49:27.258Z",
    "auto": true
   },
   {
@@ -13794,7 +13794,7 @@
    "channelId": "UCJ2GvhrAJ2GQVPZ0auza4vw",
    "category": "building",
    "subscribers": "1.16M subscribers",
-   "lastFetch": "2026-12-12T02:57:22.395Z",
+   "lastFetch": "2026-12-12T05:49:34.604Z",
    "auto": true
   },
   {
@@ -13871,7 +13871,7 @@
    "channelId": "UC-a2aXoL4AKoVQQ0IiOXNmQ",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:57:25.473Z",
+   "lastFetch": "2026-12-12T05:49:37.410Z",
    "auto": true
   },
   {
@@ -13893,7 +13893,7 @@
    "channelId": "UCT1sxn7_EX48Y_7LZa4Ebbw",
    "category": "vfx",
    "subscribers": "18.4K subscribers",
-   "lastFetch": "2026-12-12T02:57:26.418Z",
+   "lastFetch": "2026-12-12T05:49:38.235Z",
    "auto": true
   },
   {
@@ -13970,7 +13970,7 @@
    "channelId": "UC1v-gZQytd6iQfxx5TGQicw",
    "category": "animation",
    "subscribers": "177K subscribers",
-   "lastFetch": "2026-12-12T02:57:29.545Z",
+   "lastFetch": "2026-12-12T05:49:41.119Z",
    "auto": true
   },
   {
@@ -13992,7 +13992,7 @@
    "channelId": "UC2WLOCwJEORQBDCJbq7BGfw",
    "category": "gui",
    "subscribers": "259 subscribers",
-   "lastFetch": "2026-12-12T02:57:30.419Z",
+   "lastFetch": "2026-12-12T05:49:41.937Z",
    "auto": true
   },
   {
@@ -14058,7 +14058,7 @@
    "channelId": "UCaG9zcEd8MOtKNVcf7YrwVg",
    "category": "modeling",
    "subscribers": "6.31K subscribers",
-   "lastFetch": "2026-12-12T02:57:33.217Z",
+   "lastFetch": "2026-12-12T05:49:44.573Z",
    "auto": true
   },
   {
@@ -14113,7 +14113,7 @@
    "channelId": "UCu0C2YqRHjyG-5KwozeyLFA",
    "category": "tools",
    "subscribers": "1.12M subscribers",
-   "lastFetch": "2026-12-12T02:57:35.457Z",
+   "lastFetch": "2026-12-12T05:49:46.714Z",
    "auto": true
   },
   {
@@ -14124,7 +14124,7 @@
    "channelId": "UCPDlCqpKSrrQx19Nrr2Dm4g",
    "category": "scripting",
    "subscribers": "1.02K subscribers",
-   "lastFetch": "2026-12-12T02:57:35.857Z",
+   "lastFetch": "2026-12-12T05:49:47.124Z",
    "auto": true
   },
   {
@@ -14146,7 +14146,7 @@
    "channelId": "UCLVRyPvFKP8ooEDg9Z3XKiw",
    "category": "scripting",
    "subscribers": "250K subscribers",
-   "lastFetch": "2026-12-12T02:57:36.768Z",
+   "lastFetch": "2026-12-12T05:49:47.977Z",
    "auto": true
   },
   {
@@ -14157,7 +14157,7 @@
    "channelId": "UCc04cRPFyQKkpwM0riJlbPQ",
    "category": "scripting",
    "subscribers": "6.21K subscribers",
-   "lastFetch": "2026-12-12T02:57:37.185Z",
+   "lastFetch": "2026-12-12T05:49:48.415Z",
    "auto": true
   },
   {
@@ -14168,7 +14168,7 @@
    "channelId": "UCrm36h41Fnx504MwLowYqsg",
    "category": "vfx",
    "subscribers": "3.23K subscribers",
-   "lastFetch": "2026-12-12T02:57:37.628Z",
+   "lastFetch": "2026-12-12T05:49:48.843Z",
    "auto": true
   },
   {
@@ -14234,7 +14234,7 @@
    "channelId": "UCOs6YJofYyX-9ck5DowCm1Q",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:57:40.185Z",
+   "lastFetch": "2026-12-12T05:49:51.306Z",
    "auto": true
   },
   {
@@ -14311,7 +14311,7 @@
    "channelId": "UCyRbjqHc-MFyixcFwB5OEIQ",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:57:43.206Z",
+   "lastFetch": "2026-12-12T05:49:54.161Z",
    "auto": true
   },
   {
@@ -14487,7 +14487,7 @@
    "channelId": "UCZWoiY6-UORZaBecE3QHyXw",
    "category": "gfx",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:57:50.370Z",
+   "lastFetch": "2026-12-12T05:50:00.763Z",
    "auto": true
   },
   {
@@ -14509,7 +14509,7 @@
    "channelId": "UC5k6nqVOfOg_lQjDdZjm8aw",
    "category": "gfx",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T02:57:51.237Z",
+   "lastFetch": "2026-12-12T05:50:01.576Z",
    "auto": true
   },
   {
@@ -14553,7 +14553,7 @@
    "channelId": "UC-hBXsdrV_ypXXBepjbJCAQ",
    "category": "tools",
    "subscribers": "17 subscribers",
-   "lastFetch": "2026-12-12T02:57:53.013Z",
+   "lastFetch": "2026-12-12T05:50:03.197Z",
    "auto": true
   },
   {
@@ -14718,7 +14718,7 @@
    "channelId": "UCAKhm3iH4FI6iWlOtsjqidA",
    "category": "vfx",
    "subscribers": "709K subscribers",
-   "lastFetch": "2026-12-12T02:57:59.497Z",
+   "lastFetch": "2026-12-12T05:50:09.328Z",
    "auto": true
   },
   {
@@ -14850,7 +14850,7 @@
    "channelId": "UCphuNKHUYw1EZCOLwUlV7KQ",
    "category": "gui",
    "subscribers": "112 subscribers",
-   "lastFetch": "2026-12-12T02:58:04.821Z",
+   "lastFetch": "2026-12-12T05:50:14.456Z",
    "auto": true
   },
   {
@@ -14883,7 +14883,7 @@
    "channelId": "UC5R4CY-R65YWOvT4vIBnROg",
    "category": "gui",
    "subscribers": "42 subscribers",
-   "lastFetch": "2026-12-12T02:58:06.183Z",
+   "lastFetch": "2026-12-12T05:50:15.795Z",
    "auto": true
   },
   {
@@ -14993,7 +14993,7 @@
    "channelId": "UClAJfduiYb1YVIS7Dp09Svg",
    "category": "gui",
    "subscribers": "9 subscribers",
-   "lastFetch": "2026-12-12T02:58:10.738Z",
+   "lastFetch": "2026-12-12T05:50:19.943Z",
    "auto": true
   },
   {
@@ -15059,7 +15059,7 @@
    "channelId": "UCm7gPFVD-L4_DRsdvorwG7Q",
    "category": "gui",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:58:13.399Z",
+   "lastFetch": "2026-12-12T05:50:22.377Z",
    "auto": true
   },
   {
@@ -15103,7 +15103,7 @@
    "channelId": "UC64ijuMrsxJLRCQ9xaGdvXg",
    "category": "gui",
    "subscribers": "39 subscribers",
-   "lastFetch": "2026-12-12T02:58:15.278Z",
+   "lastFetch": "2026-12-12T05:50:24.032Z",
    "auto": true
   },
   {
@@ -15125,7 +15125,7 @@
    "channelId": "UCdKCYUcqHT-Qrsu2fveKcig",
    "category": "gui",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T02:58:16.164Z",
+   "lastFetch": "2026-12-12T05:50:24.839Z",
    "auto": true
   },
   {
@@ -15136,7 +15136,7 @@
    "channelId": "UCBw4SEKyHQqGEnlsEx_mX_A",
    "category": "gui",
    "subscribers": "80 subscribers",
-   "lastFetch": "2026-12-12T02:58:16.598Z",
+   "lastFetch": "2026-12-12T05:50:25.260Z",
    "auto": true
   },
   {
@@ -15224,7 +15224,7 @@
    "channelId": "UCa8V-hsgQbrJ8nfW3MvN0rg",
    "category": "gui",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T02:58:20.137Z",
+   "lastFetch": "2026-12-12T05:50:28.593Z",
    "auto": true
   },
   {
@@ -15235,7 +15235,7 @@
    "channelId": "UCUOysPKnMNUN25BDrxaojVw",
    "category": "gui",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:58:20.622Z",
+   "lastFetch": "2026-12-12T05:50:29.018Z",
    "auto": true
   },
   {
@@ -15279,7 +15279,7 @@
    "channelId": "UCCUZfgwyx3jJ8AFPUTxfEiQ",
    "category": "building",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T02:58:22.444Z",
+   "lastFetch": "2026-12-12T05:50:30.670Z",
    "auto": true
   },
   {
@@ -15334,7 +15334,7 @@
    "channelId": "UCAZ95gIPj8xU3dFwzRf-Ekw",
    "category": "animation",
    "subscribers": "4.14K subscribers",
-   "lastFetch": "2026-12-12T02:58:24.556Z",
+   "lastFetch": "2026-12-12T05:50:32.850Z",
    "auto": true
   },
   {
@@ -15411,7 +15411,7 @@
    "channelId": "UCRBgwoK5UdoJCoEVJPTVKgA",
    "category": "tools",
    "subscribers": "30 subscribers",
-   "lastFetch": "2026-12-12T02:58:27.648Z",
+   "lastFetch": "2026-12-12T05:50:35.827Z",
    "auto": true
   },
   {
@@ -15433,7 +15433,7 @@
    "channelId": "UC5YqCJP43UpxU6nMM6sNhqA",
    "category": "tools",
    "subscribers": "217 subscribers",
-   "lastFetch": "2026-12-12T02:58:28.544Z",
+   "lastFetch": "2026-12-12T05:50:36.685Z",
    "auto": true
   },
   {
@@ -15675,7 +15675,7 @@
    "channelId": "UCba6GaVu42CVWqtFv3Nj2NQ",
    "category": "animation",
    "subscribers": "102K subscribers",
-   "lastFetch": "2026-12-12T02:58:38.340Z",
+   "lastFetch": "2026-12-12T05:50:45.615Z",
    "auto": true
   },
   {
@@ -15906,7 +15906,7 @@
    "channelId": "UCX8gFnNJuxcudIQWPnr-41w",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:58:47.729Z",
+   "lastFetch": "2026-12-12T05:50:54.254Z",
    "auto": true
   },
   {
@@ -15994,7 +15994,7 @@
    "channelId": "UCOfDaG-9dxtsC6q85eBR8WQ",
    "category": "animation",
    "subscribers": "3.43M subscribers",
-   "lastFetch": "2026-12-12T02:58:51.126Z",
+   "lastFetch": "2026-12-12T05:50:57.404Z",
    "auto": true
   },
   {
@@ -16005,7 +16005,7 @@
    "channelId": "UCn4RkjqDN4UE0Uy3y1-K6_w",
    "category": "animation",
    "subscribers": "2.97M subscribers",
-   "lastFetch": "2026-12-12T02:58:51.541Z",
+   "lastFetch": "2026-12-12T05:50:57.843Z",
    "auto": true
   },
   {
@@ -16016,7 +16016,7 @@
    "channelId": "UCQijwpTMIbhGJ3mGaai4_qA",
    "category": "animation",
    "subscribers": "76K subscribers",
-   "lastFetch": "2026-12-12T02:58:51.953Z",
+   "lastFetch": "2026-12-12T05:50:58.297Z",
    "auto": true
   },
   {
@@ -16137,7 +16137,7 @@
    "channelId": "UCgYSntajDG359l_NqgA5Yww",
    "category": "gfx",
    "subscribers": "4.61K subscribers",
-   "lastFetch": "2026-12-12T02:58:56.985Z",
+   "lastFetch": "2026-12-12T05:51:02.923Z",
    "auto": true
   },
   {
@@ -16192,7 +16192,7 @@
    "channelId": "UCj41Re1IqngZXt5uwdTgYHQ",
    "category": "gfx",
    "subscribers": "2.71K subscribers",
-   "lastFetch": "2026-12-12T02:58:59.407Z",
+   "lastFetch": "2026-12-12T05:51:04.996Z",
    "auto": true
   },
   {
@@ -16225,7 +16225,7 @@
    "channelId": "UCZpcVvTmjz20dwlHi1MjPXw",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T02:59:00.740Z",
+   "lastFetch": "2026-12-12T05:51:06.273Z",
    "auto": true
   },
   {
@@ -16236,7 +16236,7 @@
    "channelId": "UC3P-ARNWMPireBgCYzCuDlw",
    "category": "tools",
    "subscribers": "961 subscribers",
-   "lastFetch": "2026-12-12T02:59:01.204Z",
+   "lastFetch": "2026-12-12T05:51:06.719Z",
    "auto": true
   },
   {
@@ -16247,7 +16247,7 @@
    "channelId": "UC-hKtM8GUPi5VIN4ov2ZNfQ",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T02:59:01.646Z",
+   "lastFetch": "2026-12-12T05:51:07.159Z",
    "auto": true
   },
   {
@@ -16368,7 +16368,7 @@
    "channelId": "UCCnqAxonXVLd3JRoD_WBNbQ",
    "category": "tools",
    "subscribers": "353 subscribers",
-   "lastFetch": "2026-12-12T02:59:06.608Z",
+   "lastFetch": "2026-12-12T05:51:11.638Z",
    "auto": true
   },
   {
@@ -16412,7 +16412,7 @@
    "channelId": "UC53qQzzdVmHflpRFadIxCHQ",
    "category": "vfx",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T02:59:08.418Z",
+   "lastFetch": "2026-12-12T05:51:13.263Z",
    "auto": true
   },
   {
@@ -16709,7 +16709,7 @@
    "channelId": "UCKQ6RWpxswHLQaZ79cZrIPg",
    "category": "scripting",
    "subscribers": "38.5K subscribers",
-   "lastFetch": "2026-12-12T02:59:20.638Z",
+   "lastFetch": "2026-12-12T05:51:24.432Z",
    "auto": true
   },
   {
@@ -16742,7 +16742,7 @@
    "channelId": "UCUoWjn6yYtdMgI7mDLRTLFQ",
    "category": "tools",
    "subscribers": "1.03M subscribers",
-   "lastFetch": "2026-12-12T02:59:21.999Z",
+   "lastFetch": "2026-12-12T05:51:25.643Z",
    "auto": true
   },
   {
@@ -16929,7 +16929,7 @@
    "channelId": "UCq6bQNAD_59sXFKTMfyjiag",
    "category": "scripting",
    "subscribers": "9.32K subscribers",
-   "lastFetch": "2026-12-12T02:59:29.477Z",
+   "lastFetch": "2026-12-12T05:51:32.738Z",
    "auto": true
   },
   {
@@ -16995,7 +16995,7 @@
    "channelId": "UC8YXzSAJ-E_IUOJXW0PrSHQ",
    "category": "tools",
    "subscribers": "3.68K subscribers",
-   "lastFetch": "2026-12-12T02:59:32.224Z",
+   "lastFetch": "2026-12-12T05:51:35.191Z",
    "auto": true
   },
   {
@@ -17094,7 +17094,7 @@
    "channelId": "UCvWeAd_9PZwrfK-ma3-uPLQ",
    "category": "gui",
    "subscribers": "913K subscribers",
-   "lastFetch": "2026-12-12T02:59:36.161Z",
+   "lastFetch": "2026-12-12T05:51:38.824Z",
    "auto": true
   },
   {
@@ -17160,7 +17160,7 @@
    "channelId": "UCSncGB_s0tuWN-4l-58mmvQ",
    "category": "building",
    "subscribers": "9.41M subscribers",
-   "lastFetch": "2026-12-12T02:59:38.819Z",
+   "lastFetch": "2026-12-12T05:51:41.336Z",
    "auto": true
   },
   {
@@ -17226,7 +17226,7 @@
    "channelId": "UCZnEPs55HO-dakem8GSo8Aw",
    "category": "animation",
    "subscribers": "2.68M subscribers",
-   "lastFetch": "2026-12-12T02:59:41.478Z",
+   "lastFetch": "2026-12-12T05:51:43.732Z",
    "auto": true
   },
   {
@@ -17468,7 +17468,7 @@
    "channelId": "UCTlpxcGPbgvJ3nBZX58Q1sg",
    "category": "tools",
    "subscribers": "3.56K subscribers",
-   "lastFetch": "2026-12-12T02:59:51.192Z",
+   "lastFetch": "2026-12-12T05:51:52.654Z",
    "auto": true
   },
   {
@@ -17523,7 +17523,7 @@
    "channelId": "UCKr3GHkF0HO3sybn8c0OU7w",
    "category": "tools",
    "subscribers": "146K subscribers",
-   "lastFetch": "2026-12-12T02:59:53.292Z",
+   "lastFetch": "2026-12-12T05:51:54.763Z",
    "auto": true
   },
   {
@@ -17578,7 +17578,7 @@
    "channelId": "UC64FynfUmcgHrbMR7mmYHyA",
    "category": "animation",
    "subscribers": "35.7K subscribers",
-   "lastFetch": "2026-12-12T02:59:55.513Z",
+   "lastFetch": "2026-12-12T05:51:56.842Z",
    "auto": true
   },
   {
@@ -17699,7 +17699,7 @@
    "channelId": "UCvpccKeqHF_X_FC7HXnB2nA",
    "category": "scripting",
    "subscribers": "2.44K subscribers",
-   "lastFetch": "2026-12-12T03:00:00.293Z",
+   "lastFetch": "2026-12-12T05:52:01.188Z",
    "auto": true
   },
   {
@@ -17743,7 +17743,7 @@
    "channelId": "UCbS2FhMRYSRjXbiqIsSrMzw",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:00:02.170Z",
+   "lastFetch": "2026-12-12T05:52:02.826Z",
    "auto": true
   },
   {
@@ -18040,7 +18040,7 @@
    "channelId": "UCNInLH8VAmS7o-NzJTTcdeA",
    "category": "animation",
    "subscribers": "12.6K subscribers",
-   "lastFetch": "2026-12-12T03:00:14.501Z",
+   "lastFetch": "2026-12-12T05:52:13.838Z",
    "auto": true
   },
   {
@@ -18128,7 +18128,7 @@
    "channelId": "UC_whfNOfk8a7mlcaKAgtkUQ",
    "category": "scripting",
    "subscribers": "255 subscribers",
-   "lastFetch": "2026-12-12T03:00:17.924Z",
+   "lastFetch": "2026-12-12T05:52:17.285Z",
    "auto": true
   },
   {
@@ -18172,7 +18172,7 @@
    "channelId": "UCX_e9x-O-poH0O-J17MFKAw",
    "category": "animation",
    "subscribers": "286K subscribers",
-   "lastFetch": "2026-12-12T03:00:19.667Z",
+   "lastFetch": "2026-12-12T05:52:18.925Z",
    "auto": true
   },
   {
@@ -18205,7 +18205,7 @@
    "channelId": "UCULJDubBRlYE0qS2AYw76lQ",
    "category": "tools",
    "subscribers": "2.31M subscribers",
-   "lastFetch": "2026-12-12T03:00:21.367Z",
+   "lastFetch": "2026-12-12T05:52:20.135Z",
    "auto": true
   },
   {
@@ -18293,7 +18293,7 @@
    "channelId": "UC8RBbcihz1M-KXcBLirNqfA",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:00:24.873Z",
+   "lastFetch": "2026-12-12T05:52:23.435Z",
    "auto": true
   },
   {
@@ -18315,7 +18315,7 @@
    "channelId": "UChVuvfaoFKsuhFBWnJghsZQ",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:00:25.770Z",
+   "lastFetch": "2026-12-12T05:52:24.234Z",
    "auto": true
   },
   {
@@ -18348,7 +18348,7 @@
    "channelId": "UCaH_VVsnOhx7UvK-h6xVGpw",
    "category": "animation",
    "subscribers": "595K subscribers",
-   "lastFetch": "2026-12-12T03:00:27.084Z",
+   "lastFetch": "2026-12-12T05:52:25.551Z",
    "auto": true
   },
   {
@@ -18392,7 +18392,7 @@
    "channelId": "UC9hHiwe_gqxdHG3X1UGJEEA",
    "category": "animation",
    "subscribers": "893K subscribers",
-   "lastFetch": "2026-12-12T03:00:28.931Z",
+   "lastFetch": "2026-12-12T05:52:27.234Z",
    "auto": true
   },
   {
@@ -18403,7 +18403,7 @@
    "channelId": "UC0VCq4iLee7eUe-32Saa-mg",
    "category": "animation",
    "subscribers": "1.21M subscribers",
-   "lastFetch": "2026-12-12T03:00:29.286Z",
+   "lastFetch": "2026-12-12T05:52:27.665Z",
    "auto": true
   },
   {
@@ -18623,7 +18623,7 @@
    "channelId": "UCdV7odr7MopgftpJP4Nl7rg",
    "category": "tools",
    "subscribers": "7 subscribers",
-   "lastFetch": "2026-12-12T03:00:38.285Z",
+   "lastFetch": "2026-12-12T05:52:35.695Z",
    "auto": true
   },
   {
@@ -18766,7 +18766,7 @@
    "channelId": "UCEyclnlyNumGH1oyPP5RXBw",
    "category": "gfx",
    "subscribers": "320 subscribers",
-   "lastFetch": "2026-12-12T03:00:44.098Z",
+   "lastFetch": "2026-12-12T05:52:41.069Z",
    "auto": true
   },
   {
@@ -18810,7 +18810,7 @@
    "channelId": "UC-re-dWLaRaH-GjyjBmzu7w",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:00:45.883Z",
+   "lastFetch": "2026-12-12T05:52:42.679Z",
    "auto": true
   },
   {
@@ -18865,7 +18865,7 @@
    "channelId": "UCZ4GANoeSDEFcOloNfBAeWA",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:00:48.042Z",
+   "lastFetch": "2026-12-12T05:52:44.645Z",
    "auto": true
   },
   {
@@ -18986,7 +18986,7 @@
    "channelId": "UCAKtHg5fGWbI-JuRaRjEXag",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:00:52.997Z",
+   "lastFetch": "2026-12-12T05:52:49.174Z",
    "auto": true
   },
   {
@@ -19305,7 +19305,7 @@
    "channelId": "UCsDhrKdCqf8GmbI0p8mjYig",
    "category": "tools",
    "subscribers": "1.48K subscribers",
-   "lastFetch": "2026-12-12T03:01:06.239Z",
+   "lastFetch": "2026-12-12T05:53:01.115Z",
    "auto": true
   },
   {
@@ -19360,7 +19360,7 @@
    "channelId": "UCOu0h2SsDRCroQ3w0SmJ6jQ",
    "category": "modeling",
    "subscribers": "12 subscribers",
-   "lastFetch": "2026-12-12T03:01:08.444Z",
+   "lastFetch": "2026-12-12T05:53:03.252Z",
    "auto": true
   },
   {
@@ -19426,7 +19426,7 @@
    "channelId": "UC9CR0238J4N4lChMEjnHxQQ",
    "category": "tools",
    "subscribers": "1.12K subscribers",
-   "lastFetch": "2026-12-12T03:01:11.137Z",
+   "lastFetch": "2026-12-12T05:53:05.780Z",
    "auto": true
   },
   {
@@ -19448,7 +19448,7 @@
    "channelId": "UCH0D4p5X0AnCRun68fG4vcA",
    "category": "tools",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:01:12.082Z",
+   "lastFetch": "2026-12-12T05:53:06.645Z",
    "auto": true
   },
   {
@@ -19569,7 +19569,7 @@
    "channelId": "UCwaYk_7u5dVePbDvG_4Pbmg",
    "category": "tools",
    "subscribers": "16.9K subscribers",
-   "lastFetch": "2026-12-12T03:01:17.259Z",
+   "lastFetch": "2026-12-12T05:53:11.100Z",
    "auto": true
   },
   {
@@ -19580,7 +19580,7 @@
    "channelId": "UCGTVSgxa96uDmw4f2e0qdaA",
    "category": "scripting",
    "subscribers": "137 subscribers",
-   "lastFetch": "2026-12-12T03:01:17.698Z",
+   "lastFetch": "2026-12-12T05:53:11.541Z",
    "auto": true
   },
   {
@@ -19723,7 +19723,7 @@
    "channelId": "UCkbDAZv4PRdiWN3spnuvjZw",
    "category": "tools",
    "subscribers": "35 subscribers",
-   "lastFetch": "2026-12-12T03:01:23.548Z",
+   "lastFetch": "2026-12-12T05:53:16.809Z",
    "auto": true
   },
   {
@@ -19745,7 +19745,7 @@
    "channelId": "UC7OOFBB8Q5pjlJ0OFZZNx7w",
    "category": "tools",
    "subscribers": "734K subscribers",
-   "lastFetch": "2026-12-12T03:01:24.418Z",
+   "lastFetch": "2026-12-12T05:53:17.625Z",
    "auto": true
   },
   {
@@ -19866,7 +19866,7 @@
    "channelId": "UCYGP4kBpyi-w2_LQwBKjN5g",
    "category": "building",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:01:29.200Z",
+   "lastFetch": "2026-12-12T05:53:22.223Z",
    "auto": true
   },
   {
@@ -19877,7 +19877,7 @@
    "channelId": "UCf9Mkrr_K94hBC4FQm68ZkA",
    "category": "tools",
    "subscribers": "1.78M subscribers",
-   "lastFetch": "2026-12-12T03:01:29.621Z",
+   "lastFetch": "2026-12-12T05:53:22.655Z",
    "auto": true
   },
   {
@@ -19976,7 +19976,7 @@
    "channelId": "UCAr0iK3WcXlpMKcMblTQxEA",
    "category": "vfx",
    "subscribers": "284 subscribers",
-   "lastFetch": "2026-12-12T03:01:33.476Z",
+   "lastFetch": "2026-12-12T05:53:26.282Z",
    "auto": true
   },
   {
@@ -20174,7 +20174,7 @@
    "channelId": "UCaDvgZ65GFVY0meTJeUwdVw",
    "category": "tools",
    "subscribers": "201 subscribers",
-   "lastFetch": "2026-12-12T03:01:41.277Z",
+   "lastFetch": "2026-12-12T05:53:33.723Z",
    "auto": true
   },
   {
@@ -20284,7 +20284,7 @@
    "channelId": "UCvQhpLYnf1bN_R7mc_eaOGg",
    "category": "tools",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T03:01:45.700Z",
+   "lastFetch": "2026-12-12T05:53:37.780Z",
    "auto": true
   },
   {
@@ -20328,7 +20328,7 @@
    "channelId": "UC9E1cC7W3AzbXdva05mS8Og",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:01:47.408Z",
+   "lastFetch": "2026-12-12T05:53:39.448Z",
    "auto": true
   },
   {
@@ -20361,7 +20361,7 @@
    "channelId": "UC2b8Kuv1OTwpwQDHzwAoSdg",
    "category": "modeling",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T03:01:48.682Z",
+   "lastFetch": "2026-12-12T05:53:40.781Z",
    "auto": true
   },
   {
@@ -20394,7 +20394,7 @@
    "channelId": "UC_v0qho-Wg6KQ6UWDs53JoA",
    "category": "tools",
    "subscribers": "2.23K subscribers",
-   "lastFetch": "2026-12-12T03:01:49.985Z",
+   "lastFetch": "2026-12-12T05:53:42.089Z",
    "auto": true
   },
   {
@@ -20548,7 +20548,7 @@
    "channelId": "UCAUdyNmS7wgvdfvleMqi7cw",
    "category": "gui",
    "subscribers": "77K subscribers",
-   "lastFetch": "2026-12-12T03:01:55.971Z",
+   "lastFetch": "2026-12-12T05:53:47.762Z",
    "auto": true
   },
   {
@@ -20746,7 +20746,7 @@
    "channelId": "UC62SZL9CXZvX8x1DE3kl4TQ",
    "category": "tools",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T03:02:03.948Z",
+   "lastFetch": "2026-12-12T05:53:55.191Z",
    "auto": true
   },
   {
@@ -21065,7 +21065,7 @@
    "channelId": "UCR36JvZUKyrI5ekQuBKOVcg",
    "category": "tools",
    "subscribers": "6.27M subscribers",
-   "lastFetch": "2026-12-12T03:02:16.770Z",
+   "lastFetch": "2026-12-12T05:54:06.819Z",
    "auto": true
   },
   {
@@ -21087,7 +21087,7 @@
    "channelId": "UC_f7VQLH8V1TQsOm4UNqkLQ",
    "category": "tools",
    "subscribers": "138K subscribers",
-   "lastFetch": "2026-12-12T03:02:17.627Z",
+   "lastFetch": "2026-12-12T05:54:07.633Z",
    "auto": true
   },
   {
@@ -21197,7 +21197,7 @@
    "channelId": "UCC7Qfao18zdQ4pm56hos8HQ",
    "category": "animation",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T03:02:21.921Z",
+   "lastFetch": "2026-12-12T05:54:11.816Z",
    "auto": true
   },
   {
@@ -21417,7 +21417,7 @@
    "channelId": "UC6CvEpslspRLJWuw_g0AK9Q",
    "category": "tools",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:02:30.750Z",
+   "lastFetch": "2026-12-12T05:54:19.850Z",
    "auto": true
   },
   {
@@ -21527,7 +21527,7 @@
    "channelId": "UCRzYECMLUpOibAV8_g4yRfg",
    "category": "gfx",
    "subscribers": "5 subscribers",
-   "lastFetch": "2026-12-12T03:02:35.161Z",
+   "lastFetch": "2026-12-12T05:54:23.869Z",
    "auto": true
   },
   {
@@ -21648,7 +21648,7 @@
    "channelId": "UCzfbGs1HL773box2RYJxw0w",
    "category": "animation",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:02:39.911Z",
+   "lastFetch": "2026-12-12T05:54:28.257Z",
    "auto": true
   },
   {
@@ -21769,7 +21769,7 @@
    "channelId": "UCsLeuYFtO8EwYd38-rexjZw",
    "category": "gfx",
    "subscribers": "8 subscribers",
-   "lastFetch": "2026-12-12T03:02:44.724Z",
+   "lastFetch": "2026-12-12T05:54:32.845Z",
    "auto": true
   },
   {
@@ -21934,7 +21934,7 @@
    "channelId": "UChsFzlDgXxa4MDlFp-28FxQ",
    "category": "audio",
    "subscribers": "13.5M subscribers",
-   "lastFetch": "2026-12-12T03:02:51.225Z",
+   "lastFetch": "2026-12-12T05:54:39.020Z",
    "auto": true
   },
   {
@@ -21945,7 +21945,7 @@
    "channelId": "UCkQO3QsgTpNTsOw6ujimT5Q",
    "category": "tools",
    "subscribers": "13.5M subscribers",
-   "lastFetch": "2026-12-12T03:02:51.650Z",
+   "lastFetch": "2026-12-12T05:54:39.384Z",
    "auto": true
   },
   {
@@ -21956,7 +21956,7 @@
    "channelId": "UCQaHAfz9GqhaKeBvRwnjUQA",
    "category": "tools",
    "subscribers": "981K subscribers",
-   "lastFetch": "2026-12-12T03:02:52.073Z",
+   "lastFetch": "2026-12-12T05:54:39.838Z",
    "auto": true
   },
   {
@@ -21989,7 +21989,7 @@
    "channelId": "UC4EHv6oUhXq--VDLX_RA9xQ",
    "category": "tools",
    "subscribers": "3.42K subscribers",
-   "lastFetch": "2026-12-12T03:02:53.502Z",
+   "lastFetch": "2026-12-12T05:54:41.105Z",
    "auto": true
   },
   {
@@ -22132,7 +22132,7 @@
    "channelId": "UCK6N8NPWk3tTyNlIRvPZ3fw",
    "category": "vfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:02:59.229Z",
+   "lastFetch": "2026-12-12T05:54:46.403Z",
    "auto": true
   },
   {
@@ -22176,7 +22176,7 @@
    "channelId": "UC7cvvmJs4AXRIiBcQ-vtI6g",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:03:00.938Z",
+   "lastFetch": "2026-12-12T05:54:48.049Z",
    "auto": true
   },
   {
@@ -22506,7 +22506,7 @@
    "channelId": "UCNRyYAF6XlTqdB0dg27ml9w",
    "category": "scripting",
    "subscribers": "179K subscribers",
-   "lastFetch": "2026-12-12T03:03:14.153Z",
+   "lastFetch": "2026-12-12T05:55:00.248Z",
    "auto": true
   },
   {
@@ -22836,7 +22836,7 @@
    "channelId": "UCk5S3CwhjQIdKIxDK0I92KA",
    "category": "animation",
    "subscribers": "263K subscribers",
-   "lastFetch": "2026-12-12T03:03:27.364Z",
+   "lastFetch": "2026-12-12T05:55:12.654Z",
    "auto": true
   },
   {
@@ -22869,7 +22869,7 @@
    "channelId": "UChrkMNSLWMS8RYYWKZ7VHow",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:03:28.668Z",
+   "lastFetch": "2026-12-12T05:55:13.856Z",
    "auto": true
   },
   {
@@ -22990,7 +22990,7 @@
    "channelId": "UCKmmERguliWTynG9OIoDhDw",
    "category": "animation",
    "subscribers": "20M subscribers",
-   "lastFetch": "2026-12-12T03:03:33.385Z",
+   "lastFetch": "2026-12-12T05:55:18.373Z",
    "auto": true
   },
   {
@@ -23111,7 +23111,7 @@
    "channelId": "UCeB-dm5LEYwTYNIX3_Df9zg",
    "category": "building",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:03:38.240Z",
+   "lastFetch": "2026-12-12T05:55:22.914Z",
    "auto": true
   },
   {
@@ -23133,7 +23133,7 @@
    "channelId": "UCWCnpP0fX59p6CdWZLBZ5mw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:03:39.113Z",
+   "lastFetch": "2026-12-12T05:55:23.760Z",
    "auto": true
   },
   {
@@ -23474,7 +23474,7 @@
    "channelId": "UCX3zesgx99_0Pd3S-_elBXg",
    "category": "scripting",
    "subscribers": "6.67K subscribers",
-   "lastFetch": "2026-12-12T03:03:52.905Z",
+   "lastFetch": "2026-12-12T05:55:36.568Z",
    "auto": true
   },
   {
@@ -23551,7 +23551,7 @@
    "channelId": "UCK5Qqx6xWsprymXFX-plS0g",
    "category": "tools",
    "subscribers": "126 subscribers",
-   "lastFetch": "2026-12-12T03:03:56.121Z",
+   "lastFetch": "2026-12-12T05:55:39.562Z",
    "auto": true
   },
   {
@@ -23639,7 +23639,7 @@
    "channelId": "UCdMImPiX7UyiypQuV0TLVKQ",
    "category": "modeling",
    "subscribers": "390 subscribers",
-   "lastFetch": "2026-12-12T03:03:59.840Z",
+   "lastFetch": "2026-12-12T05:55:42.948Z",
    "auto": true
   },
   {
@@ -23760,7 +23760,7 @@
    "channelId": "UC7KswdJ3yn5yzqUU4wWQHNg",
    "category": "tools",
    "subscribers": "3.45M subscribers",
-   "lastFetch": "2026-12-12T03:04:04.803Z",
+   "lastFetch": "2026-12-12T05:55:47.511Z",
    "auto": true
   },
   {
@@ -23826,7 +23826,7 @@
    "channelId": "UCLUJ3NLEfDuz82eaJGMI4pQ",
    "category": "vfx",
    "subscribers": "39 subscribers",
-   "lastFetch": "2026-12-12T03:04:07.381Z",
+   "lastFetch": "2026-12-12T05:55:50.081Z",
    "auto": true
   },
   {
@@ -23914,7 +23914,7 @@
    "channelId": "UCV8iUpnj7KAKEtyodwLITLw",
    "category": "scripting",
    "subscribers": "53 subscribers",
-   "lastFetch": "2026-12-12T03:04:11.080Z",
+   "lastFetch": "2026-12-12T05:55:53.475Z",
    "auto": true
   },
   {
@@ -23947,7 +23947,7 @@
    "channelId": "UCCWDGFeht8ajABpzNEcCp4Q",
    "category": "vfx",
    "subscribers": "1.66K subscribers",
-   "lastFetch": "2026-12-12T03:04:12.392Z",
+   "lastFetch": "2026-12-12T05:55:54.756Z",
    "auto": true
   },
   {
@@ -24222,7 +24222,7 @@
    "channelId": "UC7B7TVFzaaI0FU86OrYwQag",
    "category": "building",
    "subscribers": "68.4K subscribers",
-   "lastFetch": "2026-12-12T03:04:23.483Z",
+   "lastFetch": "2026-12-12T05:56:04.891Z",
    "auto": true
   },
   {
@@ -24530,7 +24530,7 @@
    "channelId": "UCc92JfcQCHGyBKyL_zvINfQ",
    "category": "tools",
    "subscribers": "7.17K subscribers",
-   "lastFetch": "2026-12-12T03:04:36.085Z",
+   "lastFetch": "2026-12-12T05:56:16.346Z",
    "auto": true
   },
   {
@@ -24541,7 +24541,7 @@
    "channelId": "UCzBf5OEtrXxam4PxAz2-jDw",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:04:36.527Z",
+   "lastFetch": "2026-12-12T05:56:16.759Z",
    "auto": true
   },
   {
@@ -24596,7 +24596,7 @@
    "channelId": "UCWLxG7fc9Sd5Dk0cSa8qEZA",
    "category": "gfx",
    "subscribers": "95 subscribers",
-   "lastFetch": "2026-12-12T03:04:38.833Z",
+   "lastFetch": "2026-12-12T05:56:18.872Z",
    "auto": true
   },
   {
@@ -24662,7 +24662,7 @@
    "channelId": "UCVr-E1eT9jt_g7Lepu0k_XQ",
    "category": "tools",
    "subscribers": "11 subscribers",
-   "lastFetch": "2026-12-12T03:04:41.453Z",
+   "lastFetch": "2026-12-12T05:56:21.435Z",
    "auto": true
   },
   {
@@ -24684,7 +24684,7 @@
    "channelId": "UC5jrKiWVVzTLC1vcQFo-jyA",
    "category": "modeling",
    "subscribers": "10 subscribers",
-   "lastFetch": "2026-12-12T03:04:42.306Z",
+   "lastFetch": "2026-12-12T05:56:22.287Z",
    "auto": true
   },
   {
@@ -24728,7 +24728,7 @@
    "channelId": "UChLPILEOj8nLmrYlqeFpBig",
    "category": "tools",
    "subscribers": "93.6K subscribers",
-   "lastFetch": "2026-12-12T03:04:44.073Z",
+   "lastFetch": "2026-12-12T05:56:23.975Z",
    "auto": true
   },
   {
@@ -24750,7 +24750,7 @@
    "channelId": "UC3om5l8AgE0LP-_AxUncunA",
    "category": "animation",
    "subscribers": "12 subscribers",
-   "lastFetch": "2026-12-12T03:04:45.022Z",
+   "lastFetch": "2026-12-12T05:56:24.812Z",
    "auto": true
   },
   {
@@ -24970,7 +24970,7 @@
    "channelId": "UCjitFpr8mgJg8z61D9O0ENA",
    "category": "gfx",
    "subscribers": "43.6K subscribers",
-   "lastFetch": "2026-12-12T03:04:54.081Z",
+   "lastFetch": "2026-12-12T05:56:32.815Z",
    "auto": true
   },
   {
@@ -25674,7 +25674,7 @@
    "channelId": "UC4d85RsOlLQj5Exm8hcP0WQ",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:05:21.921Z",
+   "lastFetch": "2026-12-12T05:56:58.867Z",
    "auto": true
   },
   {
@@ -25872,7 +25872,7 @@
    "channelId": "UCM908Q7vRV1yt4Nu856JBnA",
    "category": "modeling",
    "subscribers": "99 subscribers",
-   "lastFetch": "2026-12-12T03:05:29.860Z",
+   "lastFetch": "2026-12-12T05:57:06.132Z",
    "auto": true
   },
   {
@@ -25938,7 +25938,7 @@
    "channelId": "UCFCMsPMU0jZE_ghsJA3iCeg",
    "category": "building",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:05:32.486Z",
+   "lastFetch": "2026-12-12T05:57:08.553Z",
    "auto": true
   },
   {
@@ -26004,7 +26004,7 @@
    "channelId": "UCVupJUjikd1Ln_pc7ZnfNPg",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:05:35.158Z",
+   "lastFetch": "2026-12-12T05:57:11.024Z",
    "auto": true
   },
   {
@@ -26103,7 +26103,7 @@
    "channelId": "UCrsn1JvzbsLWn8MQ2ZfXwkg",
    "category": "tools",
    "subscribers": "32 subscribers",
-   "lastFetch": "2026-12-12T03:05:39.330Z",
+   "lastFetch": "2026-12-12T05:57:14.690Z",
    "auto": true
   },
   {
@@ -26279,7 +26279,7 @@
    "channelId": "UCJ_inzT_2fF3FRm8if3dxPQ",
    "category": "vfx",
    "subscribers": "630 subscribers",
-   "lastFetch": "2026-12-12T03:05:46.580Z",
+   "lastFetch": "2026-12-12T05:57:21.064Z",
    "auto": true
   },
   {
@@ -26367,7 +26367,7 @@
    "channelId": "UCFvdQqca1sk1dn-q1XQojig",
    "category": "scripting",
    "subscribers": "34 subscribers",
-   "lastFetch": "2026-12-12T03:05:50.289Z",
+   "lastFetch": "2026-12-12T05:57:24.463Z",
    "auto": true
   },
   {
@@ -26444,7 +26444,7 @@
    "channelId": "UCeBuvga6am7Bl-g-1JiRlcQ",
    "category": "animation",
    "subscribers": "144K subscribers",
-   "lastFetch": "2026-12-12T03:05:53.546Z",
+   "lastFetch": "2026-12-12T05:57:27.419Z",
    "auto": true
   },
   {
@@ -26543,7 +26543,7 @@
    "channelId": "UCsy9X9SLcpniEablKtc0ARw",
    "category": "tools",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:05:57.555Z",
+   "lastFetch": "2026-12-12T05:57:31.097Z",
    "auto": true
   },
   {
@@ -26609,7 +26609,7 @@
    "channelId": "UCJnfcN6oy4gaZGhPYYV-MkA",
    "category": "building",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:06:00.291Z",
+   "lastFetch": "2026-12-12T05:57:33.565Z",
    "auto": true
   },
   {
@@ -26631,7 +26631,7 @@
    "channelId": "UCV51lR_W5G7TFcPuCXg5kPg",
    "category": "building",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:06:01.104Z",
+   "lastFetch": "2026-12-12T05:57:34.380Z",
    "auto": true
   },
   {
@@ -26664,7 +26664,7 @@
    "channelId": "UCjyVWhW5tkc6GC4PXpM-_Xw",
    "category": "building",
    "subscribers": "19 subscribers",
-   "lastFetch": "2026-12-12T03:06:02.450Z",
+   "lastFetch": "2026-12-12T05:57:35.586Z",
    "auto": true
   },
   {
@@ -26675,7 +26675,7 @@
    "channelId": "UCKeMLBQtlGCXwLVrFHmawLA",
    "category": "building",
    "subscribers": "87 subscribers",
-   "lastFetch": "2026-12-12T03:06:02.882Z",
+   "lastFetch": "2026-12-12T05:57:36.016Z",
    "auto": true
   },
   {
@@ -26719,7 +26719,7 @@
    "channelId": "UCiqT79nUu7FGO_84m7FyJZA",
    "category": "building",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:06:04.650Z",
+   "lastFetch": "2026-12-12T05:57:37.642Z",
    "auto": true
   },
   {
@@ -26774,7 +26774,7 @@
    "channelId": "UCVDLP_0_svKWs-4Cs5mn_mQ",
    "category": "animation",
    "subscribers": "55.8K subscribers",
-   "lastFetch": "2026-12-12T03:06:06.851Z",
+   "lastFetch": "2026-12-12T05:57:39.720Z",
    "auto": true
   },
   {
@@ -26785,7 +26785,7 @@
    "channelId": "UC5_QJxDeFiHo5u9PXERSI_Q",
    "category": "animation",
    "subscribers": "1.34M subscribers",
-   "lastFetch": "2026-12-12T03:06:07.295Z",
+   "lastFetch": "2026-12-12T05:57:40.153Z",
    "auto": true
   },
   {
@@ -27038,7 +27038,7 @@
    "channelId": "UC5UOSWCkhv4Tj_vcyh71KxA",
    "category": "building",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:06:17.488Z",
+   "lastFetch": "2026-12-12T05:57:49.542Z",
    "auto": true
   },
   {
@@ -27137,7 +27137,7 @@
    "channelId": "UCSwgzHHSkBHS_l9uthrD0CA",
    "category": "tools",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T03:06:21.619Z",
+   "lastFetch": "2026-12-12T05:57:53.208Z",
    "auto": true
   },
   {
@@ -27170,7 +27170,7 @@
    "channelId": "UCcX45EY2atrz4uUxsSNn9pQ",
    "category": "cutscenes",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:06:22.931Z",
+   "lastFetch": "2026-12-12T05:57:54.447Z",
    "auto": true
   },
   {
@@ -27214,7 +27214,7 @@
    "channelId": "UCHBKCJCM7sr8OIwgd4t_7yw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:06:24.678Z",
+   "lastFetch": "2026-12-12T05:57:56.090Z",
    "auto": true
   },
   {
@@ -27346,7 +27346,7 @@
    "channelId": "UCmVNA7u96PkQXzdjreUcBrw",
    "category": "vfx",
    "subscribers": "1.26K subscribers",
-   "lastFetch": "2026-12-12T03:06:29.966Z",
+   "lastFetch": "2026-12-12T05:58:00.870Z",
    "auto": true
   },
   {
@@ -27566,7 +27566,7 @@
    "channelId": "UCIJ5mp9MwggVqz_YHMqjBwA",
    "category": "scripting",
    "subscribers": "803 subscribers",
-   "lastFetch": "2026-12-12T03:06:38.817Z",
+   "lastFetch": "2026-12-12T05:58:09.271Z",
    "auto": true
   },
   {
@@ -27698,7 +27698,7 @@
    "channelId": "UC_hqT-Wrf6tzvDt9wNLDxqA",
    "category": "vfx",
    "subscribers": "13 subscribers",
-   "lastFetch": "2026-12-12T03:06:44.277Z",
+   "lastFetch": "2026-12-12T05:58:14.221Z",
    "auto": true
   },
   {
@@ -27863,7 +27863,7 @@
    "channelId": "UCsxJ9UFDyz37xl3vycz6bdQ",
    "category": "vfx",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T03:06:50.891Z",
+   "lastFetch": "2026-12-12T05:58:20.612Z",
    "auto": true
   },
   {
@@ -27962,7 +27962,7 @@
    "channelId": "UCQk1vtJ46qRqXrf8sZGJzkw",
    "category": "tools",
    "subscribers": "33 subscribers",
-   "lastFetch": "2026-12-12T03:06:54.996Z",
+   "lastFetch": "2026-12-12T05:58:24.320Z",
    "auto": true
   },
   {
@@ -28061,7 +28061,7 @@
    "channelId": "UCSTSw_J426A4ok1pXvaGYqg",
    "category": "tools",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-12T03:06:58.997Z",
+   "lastFetch": "2026-12-12T05:58:28.119Z",
    "auto": true
   },
   {
@@ -28094,7 +28094,7 @@
    "channelId": "UCXmckgitb8IUw8bQvzIQiZg",
    "category": "scripting",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:07:00.294Z",
+   "lastFetch": "2026-12-12T05:58:29.320Z",
    "auto": true
   },
   {
@@ -28116,7 +28116,7 @@
    "channelId": "UCskQTJPd1MLTkL40h8zK7kA",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:07:01.160Z",
+   "lastFetch": "2026-12-12T05:58:30.128Z",
    "auto": true
   },
   {
@@ -28182,7 +28182,7 @@
    "channelId": "UCqo7OdwJu739RMiDPyb44Uw",
    "category": "animation",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:07:03.809Z",
+   "lastFetch": "2026-12-12T05:58:32.613Z",
    "auto": true
   },
   {
@@ -28237,7 +28237,7 @@
    "channelId": "UCl7dSJloxuCa9IBFml7sakw",
    "category": "tools",
    "subscribers": "272K subscribers",
-   "lastFetch": "2026-12-12T03:07:06.133Z",
+   "lastFetch": "2026-12-12T05:58:34.597Z",
    "auto": true
   },
   {
@@ -28402,7 +28402,7 @@
    "channelId": "UCk6eZFTWh1b-nXxCm1nEUjA",
    "category": "tools",
    "subscribers": "11 subscribers",
-   "lastFetch": "2026-12-12T03:07:12.703Z",
+   "lastFetch": "2026-12-12T05:58:40.678Z",
    "auto": true
   },
   {
@@ -28501,7 +28501,7 @@
    "channelId": "UC0ful3ZgKUirt51pDhggwRQ",
    "category": "vfx",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:07:16.851Z",
+   "lastFetch": "2026-12-12T05:58:44.367Z",
    "auto": true
   },
   {
@@ -28567,7 +28567,7 @@
    "channelId": "UC8JrD_vle7F7X17IxWc9edg",
    "category": "vfx",
    "subscribers": "82 subscribers",
-   "lastFetch": "2026-12-12T03:07:19.450Z",
+   "lastFetch": "2026-12-12T05:58:46.889Z",
    "auto": true
   },
   {
@@ -28589,7 +28589,7 @@
    "channelId": "UCDFWeDXpZOsUyi996gEChPA",
    "category": "vfx",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T03:07:20.325Z",
+   "lastFetch": "2026-12-12T05:58:47.695Z",
    "auto": true
   },
   {
@@ -28622,7 +28622,7 @@
    "channelId": "UC_6tn-oLSPHawb9-BdMwpaA",
    "category": "building",
    "subscribers": "19 subscribers",
-   "lastFetch": "2026-12-12T03:07:21.637Z",
+   "lastFetch": "2026-12-12T05:58:48.962Z",
    "auto": true
   },
   {
@@ -28688,7 +28688,7 @@
    "channelId": "UCcCUKSoNF7X0hJgqqS75zlA",
    "category": "scripting",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:07:24.263Z",
+   "lastFetch": "2026-12-12T05:58:51.542Z",
    "auto": true
   },
   {
@@ -28820,7 +28820,7 @@
    "channelId": "UChj4EuY6Ovx6ptaxlOan-vA",
    "category": "scripting",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:07:29.534Z",
+   "lastFetch": "2026-12-12T05:58:56.443Z",
    "auto": true
   },
   {
@@ -28985,7 +28985,7 @@
    "channelId": "UCLMMIwmWkN-v_gxfwV281Aw",
    "category": "scripting",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:07:36.318Z",
+   "lastFetch": "2026-12-12T05:59:02.511Z",
    "auto": true
   },
   {
@@ -29106,7 +29106,7 @@
    "channelId": "UCY9mMMtOBewb7JnGy-eMYKQ",
    "category": "scripting",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:07:41.191Z",
+   "lastFetch": "2026-12-12T05:59:07.031Z",
    "auto": true
   },
   {
@@ -29216,7 +29216,7 @@
    "channelId": "UC4uNvcnih6BUv9uJV1VNqNA",
    "category": "animation",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:07:45.558Z",
+   "lastFetch": "2026-12-12T05:59:11.115Z",
    "auto": true
   },
   {
@@ -29260,7 +29260,7 @@
    "channelId": "UCbDvJKEsPP-lnkmAZTbxLvg",
    "category": "scripting",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:07:47.314Z",
+   "lastFetch": "2026-12-12T05:59:12.732Z",
    "auto": true
   },
   {
@@ -29315,7 +29315,7 @@
    "channelId": "UCPaQyXpBDOZMek_-eGaifUA",
    "category": "scripting",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:07:49.528Z",
+   "lastFetch": "2026-12-12T05:59:14.782Z",
    "auto": true
   },
   {
@@ -29359,7 +29359,7 @@
    "channelId": "UCdBF2C6Lll_9sWgwDhvURoQ",
    "category": "scripting",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:07:51.287Z",
+   "lastFetch": "2026-12-12T05:59:16.382Z",
    "auto": true
   },
   {
@@ -29425,7 +29425,7 @@
    "channelId": "UCap_R8COMMix8_kGvslYGIw",
    "category": "scripting",
    "subscribers": "14 subscribers",
-   "lastFetch": "2026-12-12T03:07:53.866Z",
+   "lastFetch": "2026-12-12T05:59:18.766Z",
    "auto": true
   },
   {
@@ -29436,7 +29436,7 @@
    "channelId": "UCWOxClh577XVfHSBVdbYYMQ",
    "category": "audio",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:07:54.276Z",
+   "lastFetch": "2026-12-12T05:59:19.173Z",
    "auto": true
   },
   {
@@ -29568,7 +29568,7 @@
    "channelId": "UCjx5vYX6821DA7yg-Ar63tg",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:07:59.437Z",
+   "lastFetch": "2026-12-12T05:59:24.000Z",
    "auto": true
   },
   {
@@ -29579,7 +29579,7 @@
    "channelId": "UC_2l1AC7HiF7Rfj4Ij3s8_A",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:08:00.713Z",
+   "lastFetch": "2026-12-12T05:59:24.443Z",
    "auto": true
   },
   {
@@ -29612,7 +29612,7 @@
    "channelId": "UCgN9QdIOqgcih-rFsgfvU1A",
    "category": "scripting",
    "subscribers": "13 subscribers",
-   "lastFetch": "2026-12-12T03:08:01.964Z",
+   "lastFetch": "2026-12-12T05:59:25.681Z",
    "auto": true
   },
   {
@@ -29931,7 +29931,7 @@
    "channelId": "UCy4ZjdYtsYpXbeI6MKTnTEw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:08:14.782Z",
+   "lastFetch": "2026-12-12T05:59:37.687Z",
    "auto": true
   },
   {
@@ -30140,7 +30140,7 @@
    "channelId": "UConX817G_m5gviS6o4CmMHw",
    "category": "scripting",
    "subscribers": "18 subscribers",
-   "lastFetch": "2026-12-12T03:08:23.419Z",
+   "lastFetch": "2026-12-12T05:59:45.394Z",
    "auto": true
   },
   {
@@ -30162,7 +30162,7 @@
    "channelId": "UC4JH9LTHlYRV4zFub8PoGcg",
    "category": "scripting",
    "subscribers": "6 subscribers",
-   "lastFetch": "2026-12-12T03:08:24.266Z",
+   "lastFetch": "2026-12-12T05:59:46.213Z",
    "auto": true
   },
   {
@@ -30184,7 +30184,7 @@
    "channelId": "UCMHjFY0D5zax2bZ4pGeY15Q",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:08:25.130Z",
+   "lastFetch": "2026-12-12T05:59:47.090Z",
    "auto": true
   },
   {
@@ -30250,7 +30250,7 @@
    "channelId": "UCfZKiHmnLvGzKHsjrSFi0iw",
    "category": "scripting",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:08:27.825Z",
+   "lastFetch": "2026-12-12T05:59:49.516Z",
    "auto": true
   },
   {
@@ -30690,7 +30690,7 @@
    "channelId": "UCZsDuhkRgATy8xU04Qsl0uw",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:08:45.464Z",
+   "lastFetch": "2026-12-12T06:00:05.661Z",
    "auto": true
   },
   {
@@ -30701,7 +30701,7 @@
    "channelId": "UCSIOp9ytCQdVRIuXCCpxdIQ",
    "category": "tools",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:08:45.902Z",
+   "lastFetch": "2026-12-12T06:00:06.089Z",
    "auto": true
   },
   {
@@ -31130,7 +31130,7 @@
    "channelId": "UCUvooSDk08NKkxTopZsnUQQ",
    "category": "tools",
    "subscribers": "11 subscribers",
-   "lastFetch": "2026-12-12T03:09:03.184Z",
+   "lastFetch": "2026-12-12T06:00:22.087Z",
    "auto": true
   },
   {
@@ -31163,7 +31163,7 @@
    "channelId": "UCg4RaCNlyTyWXelecOpvjCA",
    "category": "tools",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-12T03:09:04.489Z",
+   "lastFetch": "2026-12-12T06:00:23.284Z",
    "auto": true
   },
   {
@@ -31240,7 +31240,7 @@
    "channelId": "UCM3wm8L0-Y9lxuyYC2k0RLQ",
    "category": "gfx",
    "subscribers": "320 subscribers",
-   "lastFetch": "2026-12-12T03:09:07.595Z",
+   "lastFetch": "2026-12-12T06:00:26.101Z",
    "auto": true
   },
   {
@@ -31350,7 +31350,7 @@
    "channelId": "UCtdQygvLnghVu1goMjBwaBw",
    "category": "tools",
    "subscribers": "15.4K subscribers",
-   "lastFetch": "2026-12-12T03:09:11.952Z",
+   "lastFetch": "2026-12-12T06:00:30.218Z",
    "auto": true
   },
   {
@@ -31548,7 +31548,7 @@
    "channelId": "UCCgAEOAVNnCC4Lri26hFhbQ",
    "category": "animation",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:09:19.759Z",
+   "lastFetch": "2026-12-12T06:00:37.454Z",
    "auto": true
   },
   {
@@ -31603,7 +31603,7 @@
    "channelId": "UCgYQgASF4E_2aEnNE15HOvA",
    "category": "gfx",
    "subscribers": "195 subscribers",
-   "lastFetch": "2026-12-12T03:09:21.948Z",
+   "lastFetch": "2026-12-12T06:00:39.463Z",
    "auto": true
   },
   {
@@ -31768,7 +31768,7 @@
    "channelId": "UCM9xfFjlWYSidt_-pr67TBw",
    "category": "tools",
    "subscribers": "590 subscribers",
-   "lastFetch": "2026-12-12T03:09:28.656Z",
+   "lastFetch": "2026-12-12T06:00:45.501Z",
    "auto": true
   },
   {
@@ -31801,7 +31801,7 @@
    "channelId": "UCsk_gBikcaJfyrhdoARsz3Q",
    "category": "animation",
    "subscribers": "19 subscribers",
-   "lastFetch": "2026-12-12T03:09:29.955Z",
+   "lastFetch": "2026-12-12T06:00:46.688Z",
    "auto": true
   },
   {
@@ -31812,7 +31812,7 @@
    "channelId": "UCvhmbG52FdyweqZD9FCzZHg",
    "category": "modeling",
    "subscribers": "2 subscribers",
-   "lastFetch": "2026-12-12T03:09:30.378Z",
+   "lastFetch": "2026-12-12T06:00:47.110Z",
    "auto": true
   },
   {
@@ -31823,7 +31823,7 @@
    "channelId": "UCrOq2xTSrGq5raM_aMjc29Q",
    "category": "scripting",
    "subscribers": "262K subscribers",
-   "lastFetch": "2026-12-12T03:09:30.812Z",
+   "lastFetch": "2026-12-12T06:00:47.532Z",
    "auto": true
   },
   {
@@ -31845,7 +31845,7 @@
    "channelId": "UCj0G_pEOejF8Xn1I092hr9Q",
    "category": "animation",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:09:31.803Z",
+   "lastFetch": "2026-12-12T06:00:48.354Z",
    "auto": true
   },
   {
@@ -31889,7 +31889,7 @@
    "channelId": "UCBwT1rWe3xzo9FpPdXJerSQ",
    "category": "gfx",
    "subscribers": "9.06K subscribers",
-   "lastFetch": "2026-12-12T03:09:33.502Z",
+   "lastFetch": "2026-12-12T06:00:49.978Z",
    "auto": true
   },
   {
@@ -31922,7 +31922,7 @@
    "channelId": "UCWEvEc5OUbSurzJ1qhLSXAw",
    "category": "gfx",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:09:34.828Z",
+   "lastFetch": "2026-12-12T06:00:51.186Z",
    "auto": true
   },
   {
@@ -32010,7 +32010,7 @@
    "channelId": "UC8wSGeQaaCMxhew26NunelQ",
    "category": "tools",
    "subscribers": "736K subscribers",
-   "lastFetch": "2026-12-12T03:09:38.350Z",
+   "lastFetch": "2026-12-12T06:00:54.523Z",
    "auto": true
   },
   {
@@ -32021,7 +32021,7 @@
    "channelId": "UCwFT_OhgC0xXXceIGgMpQ1A",
    "category": "animation",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:09:38.766Z",
+   "lastFetch": "2026-12-12T06:00:54.955Z",
    "auto": true
   },
   {
@@ -32131,7 +32131,7 @@
    "channelId": "UCa7FiC2zLaTHEciHf6WoSiQ",
    "category": "vfx",
    "subscribers": "37 subscribers",
-   "lastFetch": "2026-12-12T03:09:43.036Z",
+   "lastFetch": "2026-12-12T06:00:59.020Z",
    "auto": true
   },
   {
@@ -32197,7 +32197,7 @@
    "channelId": "UCQEdRTFrPtQphD-dTpnRvxw",
    "category": "animation",
    "subscribers": "173K subscribers",
-   "lastFetch": "2026-12-12T03:09:45.690Z",
+   "lastFetch": "2026-12-12T06:01:01.459Z",
    "auto": true
   },
   {
@@ -32461,7 +32461,7 @@
    "channelId": "UC3ffr7wUxAM4uCF2nD76RNw",
    "category": "tools",
    "subscribers": "13 subscribers",
-   "lastFetch": "2026-12-12T03:09:56.270Z",
+   "lastFetch": "2026-12-12T06:01:11.165Z",
    "auto": true
   },
   {
@@ -32494,7 +32494,7 @@
    "channelId": "UCEfxXQ15c-tvAyd5nmYw3EA",
    "category": "tools",
    "subscribers": "",
-   "lastFetch": "2026-12-12T03:09:57.544Z",
+   "lastFetch": "2026-12-12T06:01:12.350Z",
    "auto": true
   },
   {
@@ -32813,7 +32813,7 @@
    "channelId": "UCss38CNrt-6MOZh15gd1ALw",
    "category": "tools",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-12T03:10:10.034Z",
+   "lastFetch": "2026-12-12T06:01:23.759Z",
    "auto": true
   },
   {
@@ -32846,7 +32846,7 @@
    "channelId": "UCskwzMo0-XYenFUJvIPw3GQ",
    "category": "vfx",
    "subscribers": "426 subscribers",
-   "lastFetch": "2026-12-12T03:10:11.368Z",
+   "lastFetch": "2026-12-12T06:01:25.078Z",
    "auto": true
   },
   {
@@ -33033,7 +33033,7 @@
    "channelId": "UC7M0Ygj8KNoM9u9TrvtlFGw",
    "category": "tools",
    "subscribers": "1.44M subscribers",
-   "lastFetch": "2026-12-12T03:10:18.886Z",
+   "lastFetch": "2026-12-12T06:01:32.029Z",
    "auto": true
   },
   {
@@ -33044,7 +33044,7 @@
    "channelId": "UCoL07yB3j2ByGuT8Btpxf3A",
    "category": "tools",
    "subscribers": "7.37M subscribers",
-   "lastFetch": "2026-12-12T03:10:19.320Z",
+   "lastFetch": "2026-12-12T06:01:32.481Z",
    "auto": true
   },
   {
@@ -33088,7 +33088,7 @@
    "channelId": "UCb9TysttLZxgQgA2dfC-7OA",
    "category": "tools",
    "subscribers": "161 subscribers",
-   "lastFetch": "2026-12-12T03:10:21.031Z",
+   "lastFetch": "2026-12-12T06:01:34.109Z",
    "auto": true
   },
   {
@@ -33121,7 +33121,7 @@
    "channelId": "UCKCTmact-90hXpV2ns8GSsA",
    "category": "tools",
    "subscribers": "175K subscribers",
-   "lastFetch": "2026-12-12T03:10:22.339Z",
+   "lastFetch": "2026-12-12T06:01:35.256Z",
    "auto": true
   },
   {
@@ -33171,17 +33171,53 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/game-design-support": 395,
-  "forum:help-and-feedback/art-design-support": 325,
-  "sketchfab:roblox": "5880",
-  "forum:help-and-feedback/building-support": 115,
-  "devto:gamedev": 115,
-  "forum:help-and-feedback/creations-feedback": 95,
-  "forum:resources/community-tutorials": 70,
-  "sketchfab:roblox ugc": "840",
-  "sketchfab:roblox map": "600",
-  "store:decal:brick": "MjVfMV8xXzMw_5da163b19fbeaf570a45051ff7e5bdbe"
+  "forum:help-and-feedback/game-design-support": 430,
+  "forum:help-and-feedback/art-design-support": 360,
+  "sketchfab:roblox": "6720",
+  "forum:help-and-feedback/building-support": 150,
+  "forum:help-and-feedback/creations-feedback": 130,
+  "forum:resources/community-tutorials": 105,
+  "forum:resources/community-resources": 35,
+  "forum:updates/announcements": 35,
+  "sketchfab:roblox low poly": "840",
+  "sketchfab:roblox character": "840",
+  "store:decal:ui": "MjdfMV8xXzMw_11e4fce4db5ad9d557b32996f6f81df7",
+  "store:decal:icon": "MTBfMV8xXzMw_ac73895a948bcbb76450c2c0f26debec",
+  "store:decal:button": "MTBfMV8xXzMw_5c8ae2ca89b60cdc414321d3ced98244",
+  "store:decal:frame": "MTBfMV8xXzMw_2421d2db40f9fd00d441ea836d1aa8d1",
+  "store:decal:background": "MTBfMV8xXzMw_a574aad5f14652e7daf4c360a3130954",
+  "store:decal:texture": "MTBfMV8xXzMw_4bb7b74fd992c4011dce38ed1be687d7",
+  "store:decal:particle": "MTBfMV8xXzMw_012e3344259a06438d9fdadcbf7d975a",
+  "store:decal:vfx": "MTBfMV8xXzMw_9e4a0ac7e752347f1caab942c3b12b62",
+  "store:decal:slash": "MTBfMV8xXzMw_0bd7b39e9d48a6c3043d6d4583e0819d",
+  "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
+  "store:decal:fire": "MTBfMV8xXzMw_63dcaf1f99fcbd86f56123ae31899a46",
+  "store:decal:glow": "MTBfMV8xXzMw_43c8ce564a9390e04cd5bf2f7f6c9470",
+  "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
+  "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
+  "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
+  "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
+  "store:decal:emoji": "MTBfMV8xXzMw_aaaa0cbca9fc890f91773d296147e433",
+  "store:decal:sky": "MTBfMV8xXzMw_6750a3db89074d543a98725d324da671",
+  "store:decal:grass": "MTBfMV8xXzMw_4a97ada93c0febae009f874d9bdc506c",
+  "store:decal:stone": "MTBfMV8xXzMw_aef9a78e0e6759e2cb9fa7360317906a",
+  "store:decal:wood": "MTBfMV8xXzMw_6b87ff3c3dbd502adee5e6d62b59b62f",
+  "store:decal:anime": "MTBfMV8xXzMw_502d4d1346c77bb815e67e4e0197a035",
+  "store:decal:cartoon": "MTBfMV8xXzMw_449ee4c1f9c80295fd70808e104505a5",
+  "store:mesh:sword": "MTBfMV8xXzMw_69c7f86decf2072dcad7f7f8ee1384ab",
+  "store:mesh:gun": "MTBfMV8xXzMw_ea1de00b6323ef2b10b517bffda19397",
+  "store:mesh:tree": "MTBfMV8xXzMw_be56d90c1b2f98defbdc42815f0047c2",
+  "store:mesh:rock": "MTBfMV8xXzMw_fce304b2032c7d0deca17b7d6a8831e6",
+  "store:mesh:house": "MTBfMV8xXzMw_2c22625097ecc99832a9a8655f2f79e4",
+  "store:mesh:car": "MTBfMV8xXzMw_81fad5e80f2da6d93860ea91168c7bda",
+  "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
+  "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
+  "store:mesh:crystal": "MTBfMV8xXzMw_d4730e8d3f4a04239b88a6700e9014ce",
+  "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
+  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
+  "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-12T05:16:35.837Z"
+ "updatedAt": "2026-12-12T06:09:54.864Z"
 }
