@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 4933,
- "runs": 1284,
+ "cursor": 4938,
+ "runs": 1285,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -33644,16 +33644,22 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/game-design-support": 496,
-  "sketchfab:roblox": "9000",
-  "forum:help-and-feedback/creations-feedback": 305,
-  "forum:help-and-feedback/art-design-support": 200,
-  "forum:help-and-feedback/building-support": 95,
-  "forum:resources/community-resources": 95,
-  "forum:resources/community-tutorials": 60,
-  "sketchfab:roblox ugc": "840",
-  "sketchfab:roblox map": "840",
-  "sketchfab:roblox character": "840",
+  "forum:help-and-feedback/game-design-support": 531,
+  "sketchfab:roblox": "9840",
+  "forum:help-and-feedback/creations-feedback": 340,
+  "forum:help-and-feedback/art-design-support": 235,
+  "forum:help-and-feedback/building-support": 130,
+  "forum:resources/community-resources": 130,
+  "forum:resources/community-tutorials": 95,
+  "devto:gamedev": 60,
+  "forum:updates/announcements": 35,
+  "sketchfab:roblox low poly": "840",
+  "sketchfab:roblox ugc": "240",
+  "sketchfab:roblox map": "240",
+  "sketchfab:roblox weapon": "240",
+  "sketchfab:roblox pet": "240",
+  "store:decal:ui": "MTBfMV8xXzMw_41872fe8f64c2c45bac875d16b88ed95",
+  "store:decal:icon": "MTBfMV8xXzMw_ac73895a948bcbb76450c2c0f26debec",
   "store:decal:glow": "MTBfMV8xXzMw_43c8ce564a9390e04cd5bf2f7f6c9470",
   "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
   "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
@@ -33671,12 +33677,8 @@
   "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
   "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
   "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
-  "sketchfab:roblox weapon": "600",
-  "devto:gamedev": 25,
-  "store:decal:ui": "MjVfMV8xXzMw_6d8248cd962fcd00977cd0db5fee54aa",
-  "store:decal:icon": "MjVfMV8xXzMw_bde172587fad596c9c9480317dd8a5b0"
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-14T06:27:38.921Z"
+ "updatedAt": "2026-12-14T07:21:14.057Z"
 }
