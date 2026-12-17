@@ -35,7 +35,7 @@ const ANIMATIONS = ['none', 'zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'pan
 const TEXT_ANIMS = ['none', 'typewriter', 'pop', 'fade-up', 'slide-up', 'slide-left', 'bounce', 'wave', 'zoom', 'flicker', 'word-by-word'];
 const BLENDS = ['normal', 'screen', 'multiply', 'overlay', 'lighter', 'darken', 'lighten', 'color-dodge', 'difference', 'soft-light', 'hard-light'];
 const FITS = ['cover', 'contain', 'fill', 'none'];
-const KINDS = ['video', 'image', 'audio', 'text', 'color', 'effect'];
+const KINDS = ['video', 'image', 'audio', 'text', 'color', 'effect', 'shape', 'particles', 'null', 'camera', 'light', 'adjust', 'comp'];
 // Filtres CSS prêts à l'emploi (Claude peut aussi écrire son propre filtre CSS).
 const FILTERS = {
   cinema: 'contrast(1.15) saturate(1.1) brightness(0.95)', bw: 'grayscale(1) contrast(1.2)', vintage: 'sepia(0.45) contrast(1.05) saturate(0.85) brightness(1.05)',
@@ -111,6 +111,183 @@ function remove(id) {
 }
 
 // ---------- Clips : valeurs propres et bornées ----------
+// ---------- Motion design (façon After Effects) : images clés, expressions, masques, effets, 3D ----------
+const EASES = ['linear', 'hold', 'ease', 'easeIn', 'easeOut', 'fast', 'back', 'backIn', 'bounce', 'elastic', 'spring'];
+const LOOPS = ['cycle', 'pingpong', 'offset', 'continue'];
+// Effets de calque : sur GPU (motion-gl.js) ou en canvas 2D (video-engine.js).
+const FX_TYPES = [
+  'colorCorrect', 'levels', 'chromaKey', 'lumaKey', 'invert', 'posterize', 'pixelate', 'tint', 'duotone', 'wave', 'turbulent', 'bulge', 'twirl',
+  'rgbSplit', 'glitch', 'mirror', 'kaleidoscope', 'noise', 'fractalNoise', 'threshold',
+  'glow', 'blur', 'directionalBlur', 'radialBlur', 'dropShadow', 'stroke', 'fill', 'gradientRamp', 'vignette', 'lightning', 'lensFlare', 'echo',
+];
+const MATTES = ['alpha', 'alpha-inverted', 'luma', 'luma-inverted'];
+const MASK_MODES = ['add', 'subtract', 'intersect'];
+const SHAPES = ['rect', 'ellipse', 'polygon', 'star', 'line', 'path'];
+const PARTICLE_SHAPES = ['circle', 'square', 'star', 'ring', 'spark', 'soft', 'smoke', 'glow', 'image'];
+const LIGHTS = ['point', 'parallel', 'ambient', 'spot'];
+const SELECTOR_SHAPES = ['square', 'rampUp', 'rampDown', 'triangle', 'round', 'smooth'];
+const PROP_PATH = /^(?:(?:fx|masks|animators)\.\d{1,2}\.)?[a-zA-Z][a-zA-Z0-9]{0,30}$/;
+const FIELD = /^[a-zA-Z][a-zA-Z0-9]{0,30}$/;
+const finite = (v, lim = 1e6) => { const x = Number(v); return Number.isFinite(x) ? Math.min(lim, Math.max(-lim, x)) : null; };
+// Points d'un tracé : [[x, y], …] (200 au plus).
+const points = (v) => (Array.isArray(v) ? v.slice(0, 200).map((q) => (Array.isArray(q) ? [finite(q[0]) ?? 0, finite(q[1]) ?? 0] : null)).filter(Boolean) : []);
+// Réglages libres d'un effet / masque / animateur : nombres, booléens, couleurs, mots courts.
+function freeObj(o, max = 40) {
+  const out = {};
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+  for (const [k, v] of Object.entries(o).slice(0, max)) {
+    if (!FIELD.test(k)) continue;
+    if (typeof v === 'boolean') out[k] = v;
+    else if (typeof v === 'number' && Number.isFinite(v)) out[k] = finite(v);
+    else if (typeof v === 'string' && (SAFE_COLOR.test(v.trim()) || /^[\w-]{1,30}$/.test(v))) out[k] = v.trim().slice(0, 60);
+    else if (k === 'points') out[k] = points(v);
+  }
+  return out;
+}
+// Valeur d'une image clé : nombre, couleur, liste de nombres ou de points.
+function keyValue(v) {
+  if (typeof v === 'number') return finite(v);
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (typeof v === 'string') return SAFE_COLOR.test(v.trim()) ? v.trim() : null;
+  if (Array.isArray(v)) return v.length && Array.isArray(v[0]) ? points(v) : v.slice(0, 400).map((x) => finite(x) ?? 0);
+  return null;
+}
+function keyList(v) {
+  const arr = Array.isArray(v) ? v : v && Array.isArray(v.k) ? v.k : [];
+  const out = [];
+  for (const k of arr.slice(0, 500)) {
+    if (!k || typeof k !== 'object') continue;
+    const val = keyValue(k.v);
+    if (val === null) continue;
+    const key = { t: round(numIn(k.t, -36000, 36000, 0), 4), v: val };
+    if (Array.isArray(k.e) && k.e.length === 4 && k.e.every((x) => Number.isFinite(Number(x)))) key.e = k.e.map((x) => round(numIn(x, -5, 5, 0), 4));
+    else if (EASES.includes(k.e)) key.e = k.e;
+    out.push(key);
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+// Copie les champs « motion » valides de o vers out.
+function motionFields(p, o, out, kind) {
+  // Images clés : { chemin: [{ t, v, e }] } (t en secondes depuis le début du clip).
+  const keys = {};
+  if (o.keys && typeof o.keys === 'object') for (const [path, v] of Object.entries(o.keys).slice(0, 80)) {
+    if (!PROP_PATH.test(path)) continue;
+    const list = keyList(v);
+    if (list.length) keys[path] = list;
+  }
+  const loops = {};
+  const rawLoops = { ...(o.loops || {}) };
+  if (o.keys && typeof o.keys === 'object') for (const [path, v] of Object.entries(o.keys)) if (v && v.loop) rawLoops[path] = v.loop;
+  for (const [path, v] of Object.entries(rawLoops).slice(0, 80)) if (keys[path] && LOOPS.includes(v)) loops[path] = v;
+  const expr = {};
+  if (o.expr && typeof o.expr === 'object') for (const [path, v] of Object.entries(o.expr).slice(0, 60)) if (PROP_PATH.test(path) && typeof v === 'string' && v.trim()) expr[path] = v.slice(0, 4000);
+  if (Object.keys(keys).length) out.keys = keys;
+  if (Object.keys(loops).length) out.loops = loops;
+  if (Object.keys(expr).length) out.expr = expr;
+  if (kind === 'audio') return;
+  // Transformation 3D, point d'ancrage, parentage.
+  out.threeD = Boolean(o.threeD);
+  out.z = numIn(o.z, -100000, 100000, 0);
+  out.rotX = numIn(o.rotX, -3600, 3600, 0);
+  out.rotY = numIn(o.rotY, -3600, 3600, 0);
+  out.scaleX = numIn(o.scaleX, -20, 20, 1);
+  out.scaleY = numIn(o.scaleY, -20, 20, 1);
+  out.anchorX = numIn(o.anchorX, -20000, 20000, 0);
+  out.anchorY = numIn(o.anchorY, -20000, 20000, 0);
+  out.parent = typeof o.parent === 'string' && /^[a-f0-9]{6,16}$/.test(o.parent) && o.parent !== out.id ? o.parent : '';
+  out.motionBlur = Boolean(o.motionBlur);
+  out.shutter = numIn(o.shutter, 0, 720, 180);
+  // Cache de piste : un autre calque sert de cache (alpha ou luminance).
+  out.matte = o.matte && typeof o.matte === 'object' && /^[a-f0-9]{6,16}$/.test(o.matte.layer || '') && o.matte.layer !== out.id ? { layer: o.matte.layer, mode: MATTES.includes(o.matte.mode) ? o.matte.mode : 'alpha' } : null;
+  out.masks = (Array.isArray(o.masks) ? o.masks.slice(0, 8) : []).map((m) => {
+    const r = freeObj(m, 20);
+    r.shape = SHAPES.includes(m.shape) ? m.shape : 'rect';
+    r.mode = MASK_MODES.includes(m.mode) ? m.mode : 'add';
+    if (m.points) r.points = points(m.points);
+    return r;
+  });
+  out.fx = (Array.isArray(o.fx) ? o.fx.slice(0, 16) : []).filter((f) => f && FX_TYPES.includes(f.type)).map((f) => ({ ...freeObj(f, 40), type: f.type }));
+  if (kind === 'text') {
+    out.tracking = numIn(o.tracking, -200, 2000, 0);
+    out.animators = (Array.isArray(o.animators) ? o.animators.slice(0, 8) : []).map((a) => {
+      const r = freeObj(a, 30);
+      r.shape = SELECTOR_SHAPES.includes(a.shape) ? a.shape : 'square';
+      r.basedOn = ['characters', 'words', 'lines'].includes(a.basedOn) ? a.basedOn : 'characters';
+      if (r.fill !== undefined && !SAFE_COLOR.test(String(r.fill))) delete r.fill;
+      return r;
+    });
+  }
+  if (kind === 'shape') {
+    out.shape = SHAPES.includes(o.shape) ? o.shape : 'rect';
+    out.w = numIn(o.w, 0, 20000, 400);
+    out.h = numIn(o.h, 0, 20000, 400);
+    out.radius = numIn(o.radius, 0, 10000, 0);
+    out.sides = Math.round(numIn(o.sides, 3, 64, 5));
+    out.inner = numIn(o.inner, 0, 1, 0.5);
+    out.points = points(o.points);
+    out.d = typeof o.d === 'string' && /^[MmLlHhVvCcSsQqTtAaZz0-9\s.,eE+-]*$/.test(o.d) ? o.d.slice(0, 20000) : '';
+    out.smooth = Boolean(o.smooth);
+    out.closed = o.closed !== false;
+    out.fill = color(o.fill, o.fill === '' ? '' : '#ffffff');
+    out.fill2 = color(o.fill2, '');
+    out.gradAngle = numIn(o.gradAngle, -360, 360, 90);
+    out.gradType = o.gradType === 'radial' ? 'radial' : 'linear';
+    out.stroke = color(o.stroke, '');
+    out.stroke2 = color(o.stroke2, '');
+    out.strokeWidth = numIn(o.strokeWidth, 0, 500, o.stroke ? 8 : 0);
+    out.lineCap = ['butt', 'round', 'square'].includes(o.lineCap) ? o.lineCap : 'round';
+    out.dash = Array.isArray(o.dash) ? o.dash.slice(0, 8).map((x) => numIn(x, 0, 5000, 0)) : [];
+    out.dashOffset = numIn(o.dashOffset, -1e5, 1e5, 0);
+    out.trimStart = numIn(o.trimStart, 0, 100, 0);
+    out.trimEnd = numIn(o.trimEnd, 0, 100, 100);
+    out.trimOffset = numIn(o.trimOffset, -36000, 36000, 0);
+    out.repeat = Math.round(numIn(o.repeat, 1, 100, 1));
+    out.repeatX = numIn(o.repeatX, -5000, 5000, 0);
+    out.repeatY = numIn(o.repeatY, -5000, 5000, 0);
+    out.repeatRotation = numIn(o.repeatRotation, -3600, 3600, 0);
+    out.repeatScale = numIn(o.repeatScale, 0, 10, 1);
+    out.repeatOpacity = numIn(o.repeatOpacity, 0, 1, 1);
+  }
+  if (kind === 'particles') {
+    const r = freeObj(o, 200);
+    for (const k of ['rate', 'life', 'lifeVar', 'seed', 'gravity', 'emitX', 'emitY', 'emitW', 'emitH', 'direction', 'spread', 'speed', 'speedVar', 'size', 'sizeEnd', 'sizeVar', 'opacityStart', 'opacityEnd', 'turbulence', 'turbFreq', 'drag', 'burst', 'spin', 'glow'])
+      if (r[k] !== undefined && typeof r[k] === 'number') out[k] = r[k];
+    out.rate = numIn(o.rate, 0, 2000, 60);
+    out.life = numIn(o.life, 0.05, 30, 2);
+    out.particle = PARTICLE_SHAPES.includes(o.particle) ? o.particle : 'circle';
+    out.color = color(o.color, '#ffffff');
+    out.colorEnd = color(o.colorEnd, '');
+    out.randomRotation = Boolean(o.randomRotation);
+    out.fit = 'none';
+  }
+  if (kind === 'camera') {
+    for (const k of ['x', 'y', 'poiX', 'poiY']) out[k] = numIn(o[k], -20, 20, 0.5);
+    out.z = numIn(o.z, -100000, 100000, -Math.round(p.width * 1.3889));
+    out.poiZ = numIn(o.poiZ, -100000, 100000, 0);
+    out.zoom = numIn(o.zoom, 10, 100000, Math.round(p.width * 1.3889));
+    out.roll = numIn(o.roll, -3600, 3600, 0);
+    out.dof = Boolean(o.dof);
+    out.focus = numIn(o.focus, 1, 100000, out.zoom);
+    out.aperture = numIn(o.aperture, 0, 500, 25);
+  }
+  if (kind === 'light') {
+    out.lightType = LIGHTS.includes(o.lightType) ? o.lightType : 'point';
+    out.color = color(o.color, '#ffffff');
+    out.intensity = numIn(o.intensity, 0, 10, 1);
+    out.x = numIn(o.x, -20, 20, 0.5);
+    out.y = numIn(o.y, -20, 20, 0.3);
+    out.z = numIn(o.z, -100000, 100000, -600);
+    for (const k of ['poiX', 'poiY']) out[k] = numIn(o[k], -20, 20, 0.5);
+    out.poiZ = numIn(o.poiZ, -100000, 100000, 0);
+    out.cone = numIn(o.cone, 1, 180, 60);
+  }
+}
+// Décale les images clés (couper un clip : la 2e moitié commence plus tard dans l'animation).
+function shiftKeys(c, dt) {
+  if (!c.keys) return;
+  for (const path of Object.keys(c.keys)) c.keys[path] = c.keys[path].map((k) => ({ ...k, t: round(k.t - dt, 4) }));
+}
+
 function transition(t, d) {
   if (!t) return d;
   if (typeof t === 'string') t = { type: t };
@@ -124,10 +301,22 @@ function normClip(p, c, base = {}) {
   const out = { id: base.id || newId(5), kind, track: '', name: clip(o.name, 80) };
   const visual = kind !== 'audio';
   const tr = p.tracks.find((t) => t.id === o.track);
-  out.track = tr && (tr.kind === 'audio') === !visual ? tr.id : (p.tracks.find((t) => (t.kind === 'audio') === !visual && (visual ? t.id === (kind === 'text' ? 'T1' : 'V1') : true)) || p.tracks.find((t) => (t.kind === 'audio') === !visual) || {}).id;
+  out.track = tr && (tr.kind === 'audio') === !visual ? tr.id : (p.tracks.find((t) => (t.kind === 'audio') === !visual && (visual ? t.id === (['text', 'camera', 'light', 'null'].includes(kind) ? 'T1' : 'V1') : true)) || p.tracks.find((t) => (t.kind === 'audio') === !visual) || {}).id;
   if (!out.track) throw err('vdNoTrack', 'No track for this clip');
   out.start = round(numIn(o.start, 0, 36000, 0));
   let m = null;
+  // Particules : image facultative (sprite de chaque particule).
+  if (kind === 'particles' && o.media) {
+    m = p.media.find((x) => x.id === o.media && x.kind === 'image');
+    if (!m) throw err('vdNoMedia', `Image media "${o.media}" not found in this project`);
+    out.media = m.id;
+    m = null;
+  }
+  // Composition imbriquée : un autre projet de l'éditeur dessiné comme un calque.
+  if (kind === 'comp') {
+    if (!validId(o.comp) || o.comp === p.id || !fs.existsSync(projFile(o.comp))) throw err('vdNoComp', `Project "${o.comp}" not found (use another project id from video_projects)`);
+    out.comp = o.comp;
+  }
   if (['video', 'image', 'audio'].includes(kind)) {
     m = p.media.find((x) => x.id === o.media);
     if (!m) throw err('vdNoMedia', `Media "${o.media}" not found in this project. Media: ${p.media.map((x) => `${x.id} (${x.kind} ${x.name})`).join(', ') || 'none'}.`);
@@ -183,12 +372,14 @@ function normClip(p, c, base = {}) {
     out.color = color(o.color, '#111111');
     out.color2 = color(o.color2, '');
     out.angle = numIn(o.angle, -360, 360, 90);
+    out.gradType = o.gradType === 'radial' ? 'radial' : 'linear';
     out.fit = 'fill';
   }
   if (kind === 'effect') {
     out.code = clip(o.code, 20000);
     out.params = o.params && typeof o.params === 'object' && !Array.isArray(o.params) ? JSON.parse(JSON.stringify(o.params).slice(0, 4000)) : {};
   }
+  motionFields(p, o, out, kind);
   return out;
 }
 
@@ -221,6 +412,7 @@ function applyOp(p, o) {
     case 'update': {
       const cur = need();
       const n = normClip(p, o.set || {}, cur);
+      for (const k of ['keys', 'expr', 'loops']) delete cur[k];
       Object.assign(cur, n);
       return { op: 'update', id: cur.id };
     }
@@ -244,6 +436,7 @@ function applyOp(p, o) {
       cur.duration = round(left);
       cur.transitionOut = null;
       if (cur.fadeOut !== undefined) { b.fadeIn = 0; cur.fadeOut = 0; }
+      shiftKeys(b, left);
       p.clips.push(b);
       return { op: 'split', id: cur.id, newId: b.id };
     }
@@ -304,7 +497,7 @@ function applyOp(p, o) {
       return { op: 'remove_track', id: o.id };
     }
     case 'reorder_tracks': {
-      const ids = Array.isArray(o.ids) ? o.ids : [];
+      const ids = Array.isArray(o.ids) ? o.ids : Array.isArray(o.order) ? o.order : [];
       p.tracks.sort((a, b) => (ids.indexOf(a.id) + 1 || 999) - (ids.indexOf(b.id) + 1 || 999));
       return { op: 'reorder_tracks' };
     }
@@ -324,9 +517,34 @@ function applyOp(p, o) {
       if (o.width) m.width = Math.round(numIn(o.width, 1, 20000, 0));
       if (o.height) m.height = Math.round(numIn(o.height, 1, 20000, 0));
       if (o.name) m.name = clip(o.name, 80);
+      // Enveloppe du son (niveau 0-100, 20 valeurs par seconde) : forme d'onde et expression audio().
+      if (Array.isArray(o.env)) m.env = o.env.slice(0, 20 * 3600).map((x) => Math.round(numIn(x, 0, 100, 0)));
       // Clips posés avec une durée devinée : raccourcis à la vraie longueur du fichier.
       if (m.duration) for (const c of p.clips) if (c.media === m.id && !c.loop) c.duration = round(Math.max(0.1, Math.min(c.duration, (m.duration - (c.in || 0)) / (c.speed || 1))));
       return { op: 'media', media: m.id };
+    }
+    // Images clés et expressions d'une propriété (path : « opacity », « fx.0.amount », « masks.0.points »…).
+    case 'key': {
+      const cur = need();
+      const path = String(o.path || '');
+      if (!PROP_PATH.test(path)) throw err('vdBadKey', `Bad property path "${path}"`);
+      const keys = JSON.parse(JSON.stringify(cur.keys || {}));
+      const expr = { ...(cur.expr || {}) };
+      const loops = { ...(cur.loops || {}) };
+      if (o.keys !== undefined) { if (o.keys) keys[path] = o.keys; else delete keys[path]; }
+      if (o.t !== undefined) {
+        const t = round(Number(o.t) || 0, 4);
+        const list = (keys[path] || []).filter((k) => Math.abs(k.t - t) > 0.0005);
+        if (!o.remove) list.push({ t, v: o.v, e: o.e });
+        keys[path] = list;
+        if (!list.length) delete keys[path];
+      }
+      if (o.expr !== undefined) { if (o.expr) expr[path] = o.expr; else delete expr[path]; }
+      if (o.loop !== undefined) { if (o.loop) loops[path] = o.loop; else delete loops[path]; }
+      const n = normClip(p, { keys, expr, loops }, cur);
+      for (const k of ['keys', 'expr', 'loops']) delete cur[k];
+      Object.assign(cur, n);
+      return { op: 'key', id: cur.id, path, keys: (cur.keys && cur.keys[path] || []).length };
     }
     case 'clear': {
       p.clips = [];
@@ -557,7 +775,7 @@ async function safeDownload(link, headers = {}) {
 }
 
 // ---------- Exports ----------
-function saveExport(id, buf, ext) {
+function saveExport(id, buf, ext, meta = {}) {
   const p = load(id);
   const e = ext === 'webm' ? 'webm' : 'mp4';
   if (!buf || buf.length < 100) throw err('vdExportEmpty', 'The export is empty');
@@ -565,7 +783,7 @@ function saveExport(id, buf, ext) {
   fs.mkdirSync(dir, { recursive: true });
   const file = `${fileName(p.name)}-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.${e}`;
   fs.writeFileSync(path.join(dir, file), buf);
-  const x = { file, path: path.join(dir, file), url: `/media/video/${p.id}/exports/${file}`, size: buf.length, format: e, duration: p.duration, width: p.width, height: p.height, at: now() };
+  const x = { file, path: path.join(dir, file), url: `/media/video/${p.id}/exports/${file}`, size: buf.length, format: e, duration: round(numIn(meta.duration, 0.05, 36000, p.duration), 2), width: Math.round(numIn(meta.width, 16, 8000, p.width)), height: Math.round(numIn(meta.height, 16, 8000, p.height)), fps: Math.round(numIn(meta.fps, 1, 120, p.fps)), at: now() };
   p.exports = [x, ...(p.exports || [])].slice(0, 30);
   save(p);
   return x;
@@ -763,5 +981,55 @@ async function importFound(id, resultId) {
 module.exports = {
   list, create, load, find, remove, edit, importMedia, importFound, saveExport, exportPath, search, keysView, setKeys, cover,
   addJob, nextJob, jobProgress, jobDone, jobView, waitJob, getJob, durationOf, mediaDir,
-  FORMATS, TRANSITIONS, ANIMATIONS, TEXT_ANIMS, BLENDS, FILTERS, KINDS, SOURCES,
+  FORMATS, TRANSITIONS, ANIMATIONS, TEXT_ANIMS, BLENDS, FILTERS, KINDS, SOURCES, FX_TYPES, EASES,
 };
+
+// ---------- Référence motion design pour Claude (outil video_reference) ----------
+const EXPORT_PRESETS = {
+  'youtube-1080': { w: 1920, h: 1080, fps: 30, mbps: 16 }, 'youtube-1080-60': { w: 1920, h: 1080, fps: 60, mbps: 24 }, 'youtube-4k': { w: 3840, h: 2160, fps: 30, mbps: 45 },
+  tiktok: { w: 1080, h: 1920, fps: 30, mbps: 14 }, reels: { w: 1080, h: 1920, fps: 30, mbps: 12 }, shorts: { w: 1080, h: 1920, fps: 60, mbps: 16 },
+  'instagram-square': { w: 1080, h: 1080, fps: 30, mbps: 10 }, 'instagram-portrait': { w: 1080, h: 1350, fps: 30, mbps: 10 }, x: { w: 1280, h: 720, fps: 30, mbps: 8 }, discord: { w: 1280, h: 720, fps: 30, mbps: 4 },
+};
+function motionReference(topic = '') {
+  const parts = {
+    keyframes: `KEYFRAMES (like After Effects). Any numeric/color/array setting can be animated: clip.keys = { "<path>": [{t, v, e}] } with t in seconds from the clip start, v the value, e the ease of the segment that STARTS at this key: ${EASES.join(', ')} or a cubic-bezier [x1,y1,x2,y2] (CSS-like speed curve, y may overshoot: [0.3,1.6,0.5,1] = overshoot). Paths: "x", "opacity", "rotation", "scale", "z", "rotY", "volume", "size", "tracking", "trimEnd", "fx.0.radius" (effect 0), "masks.1.points" (mask 1 shape = rotoscoping), "animators.0.offset" (text animator 0), "time" (time remap of a video: v = seconds inside the file). Values: number, color "#rrggbb" (interpolated), arrays (points [[x,y],...] interpolated point by point).
+Loop after the last key: clip.loops = {"rotation": "cycle"|"pingpong"|"offset"|"continue"} (AE loopOut). Or keys {"x": {k:[...], loop:"pingpong"}}.
+Op to set one key: {op:"key", id, path, t, v, e?} · remove: {op:"key", id, path, t, remove:true} · replace all: {op:"key", id, path, keys:[...]|null} · expression: {op:"key", id, path, expr:"wiggle(2,20)"|null} · loop: {op:"key", id, path, loop:"cycle"|null}. Or {op:"update", id, set:{keys:{...}, expr:{...}, loops:{...}}} (replaces the whole object).
+Split keeps keys aligned (2nd half keys are shifted).`,
+    expressions: `EXPRESSIONS (AE-style, safe sandbox, no eval). clip.expr = {"<path>": "formula"}. Result replaces the value (after keyframes).
+Variables: value (keyed/base value), time (comp seconds), t (seconds since clip start), p (0-1 progress of the clip), duration, inPoint, outPoint, frame, fps, width, height, index, PI, E.
+Functions: sin cos tan asin acos atan atan2 sqrt pow exp log abs floor ceil round min max sign hypot (also as Math.sin…), clamp(v,a,b), mod, fract, lerp/mix(a,b,k), linear(t,tMin,tMax,v1,v2) / ease / easeIn / easeOut (AE signatures, also with 3 args), smoothstep, step, degreesToRadians, radiansToDegrees, length(a,b), random(max) / random(min,max) (stable per frame), seedRandom(n), noise(x), wiggle(freq, amp, octaves?, mult?, t?), valueAtTime(time), loopOut("cycle"|"pingpong"|"offset"|"continue"), audio(ref?, smooth?) = loudness 0-1 of all sounds (or a clip id, track id like "A1", media id or name) at this time, posterizeTime(fps). Arrays [a,b], indexing, ternary ?:, && || !, comparisons, multi-line "a = 2; value * a". thisComp.width/height work.
+Examples: "wiggle(2, 0.01)" on x (shake, x is 0-1) · "value + time * 90" on rotation · "value * (1 + audio(0, 0.05) * 0.4)" on scale (pulse on the beat) · "loopOut('pingpong')" · "0.5 + 0.3 * sin(time * 2)" · "posterizeTime(8); wiggle(8, 4)" on rotation (stop-motion).`,
+    layers: `LAYER KINDS (clip.kind): video, image, audio, text, color, effect (JS code), shape, particles, null (invisible, for parenting / tracking), camera, light, adjust (adjustment layer: its fx and filter apply to everything below it), comp (precomp: another video project id drawn as a layer, comp:"<id>").
+Stacking: tracks listed first are drawn on top. Camera: the topmost active camera is used. A layer used as a track matte is hidden.
+TRANSFORM (all visual kinds): x, y (0-1 of the frame), scale, scaleX, scaleY (negative = flip), rotation (deg), opacity, anchorX/anchorY (px, anchor point offset from the layer center), parent (clip id: the layer follows the parent's position/rotation/scale; x,y become relative: 0.5,0.5 = on the parent), motionBlur (true; shutter 0-720, default 180), blend.
+3D: threeD:true + z (px, + = farther), rotX, rotY (deg). Seen through the camera with perspective, lit by lights, sorted by depth, depth of field.
+CAMERA: {kind:"camera", x, y, z (default -1.39*width = AE 50mm), poiX, poiY, poiZ (point of interest), zoom (focal in px, default 1.39*width), roll, dof:true, focus (distance px), aperture (blur amount)}. Animate x/z/poiX for dolly, orbit, push-in, parallax (3D layers at different z).
+LIGHT: {kind:"light", lightType: point|parallel|ambient|spot, color, intensity 0-5, x, y, z, poiX, poiY, poiZ, cone (spot, deg)}. Without any light, 3D layers are fully lit.
+TRACK MATTE: matte:{layer:"<clip id>", mode: alpha|alpha-inverted|luma|luma-inverted} (the matte layer is hidden, its shape cuts this layer: text filled with video, reveals, wipes).
+MASKS: masks:[{shape: rect|ellipse|polygon|star|path, mode: add|subtract|intersect, x, y, w, h (0-1 of the frame, layer at rest: the mask follows the layer), rotation, radius, points [[x,y],...] (path, 0-1), smooth (curved path), feather (px), expansion (px), opacity, invert, on}]. Animate "masks.0.points" for rotoscoping (same number of points in each key), "masks.0.w" for reveals.`,
+    shapes: `SHAPE LAYERS: {kind:"shape", shape: rect|ellipse|polygon|star|line|path, w, h, radius (rect corners), sides, inner (star inner radius 0-1), points [[x,y] px from the layer center] + smooth + closed (path), d (SVG path data, e.g. pasted from Illustrator/Figma), fill (color or "" = none), fill2 + gradType linear|radial + gradAngle (gradient), stroke, stroke2, strokeWidth, lineCap, dash [on,off], dashOffset, trimStart/trimEnd (0-100 %, animate trimEnd 0→100 = draw-on / write-on), trimOffset (deg), repeater: repeat (copies), repeatX, repeatY, repeatRotation, repeatScale, repeatOpacity}.`,
+    particles: `PARTICLES (like CC Particle World / Trapcode, deterministic so scrubbing works): {kind:"particles", rate (per s), burst (all at once, e.g. 300 for an explosion), life (s), lifeVar 0-1, emitX, emitY (0-1), emitW, emitH (0-2: emitter area), direction (deg, -90 = up), spread (deg), speed (px/s), speedVar, gravity (px/s², + = down), drag, turbulence (px), turbFreq, size, sizeEnd, sizeVar, opacityStart, opacityEnd, color, colorEnd, particle: circle|square|star|ring|spark|soft|smoke|glow|image (image = media sprite), spin (deg/s), randomRotation, glow:true (additive), seed}. Recipes: sparks (spark, gravity 700, speed 650), embers (glow, turbulence 60), smoke (smoke, size 140→380, opacity .45→0), snow (soft, direction 90, emitY -0.05, emitW 1.2), confetti (square, burst 260, gravity 900, spin 400), magic dust (star, spread 360, glow).`,
+    effects: `EFFECTS: clip.fx = [{type, ...params, on?}] applied in order (GPU when possible). Animate a param with keys "fx.<i>.<param>".
+${Object.entries({
+  colorCorrect: 'brightness, contrast, saturation, vibrance (-1..1), hue (deg), gamma, exposure (stops), temperature, tint (-1..1) — Lumetri-like grade',
+  levels: 'inBlack, inWhite, gammaL, outBlack, outWhite (0-1)', tint: 'color, amount', duotone: 'dark, light (colors)', invert: 'amount', fill: 'color, opacity',
+  chromaKey: 'keyColor (#00ff00 green screen), tolerance, softness, spill (spill suppression) — like Keylight', lumaKey: 'threshold, softness, invert (0/1)', threshold: 'threshold, softness (keeps bright parts)',
+  blur: 'radius px (Gaussian)', directionalBlur: 'angle, length', radialBlur: 'amount, cx, cy (zoom blur)',
+  wave: 'amplitude, wavelength, speed, angle (Wave Warp)', turbulent: 'amount, size, speed, complexity (Turbulent Displace: heat haze, liquid, smoke distortion)', bulge: 'cx, cy, radius, amount', twirl: 'cx, cy, radius, angle', mirror: 'mode 0-3', kaleidoscope: 'segments, angle, cx, cy',
+  glow: 'radius, intensity, threshold, softness, color (optional tint)', lensFlare: 'x, y, brightness, color',
+  dropShadow: 'color, opacity, angle, distance, softness', stroke: 'color, width (outline around the layer shape)', vignette: 'amount, size', rgbSplit: 'amount, angle (chromatic aberration)', glitch: 'amount, speed, blocks', noise: 'amount, colored', posterize: 'levels', pixelate: 'size',
+  fractalNoise: 'scale, complexity, evolution (animate it), contrast, brightness, color1, color2, turbulent (0/1) — clouds, smoke, fog, energy textures (use on a color/adjust layer + blend screen)',
+  gradientRamp: 'color1, color2, x1, y1, x2, y2, keepAlpha', lightning: 'x1, y1, x2, y2, speed, chaos, branches, width, glow, color, core (Advanced Lightning)', echo: 'count, delay (s), decay (trails)',
+}).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
+Plus the CSS "filter" string on any layer, blend modes, and "effect" layers (JS canvas code) for anything custom.`,
+    text: `TEXT ANIMATION: tracking (px letter spacing, animatable), textAnim presets, and AE-style text animators: animators:[{start, end, offset (0-100 %), shape: square|rampUp|rampDown|triangle|round|smooth, smooth (0-100, square edges), basedOn: characters|words|lines, amount (0-100), x, y (px), scale, rotation, opacity, blur (px), tracking, fill (color)}]. The properties apply fully inside the range. Recipes: typewriter = {shape:"square", start:0, end:100, opacity:0} + keys "animators.0.start" 0→100; cascade = {shape:"rampUp", start:0, end:35, opacity:0, y:60, blur:10} + keys "animators.0.offset" -35→100; wave = expr on "animators.0.offset". Combine with fx (glow, dropShadow, stroke) and track mattes.`,
+    tracking: `MOTION TRACKING / STABILIZATION: video_track {project, clip (video clip id), x, y (0-1 of the frame where the feature is at "time"), time, to?, mode: "null" (creates a null layer that follows: parent layers to it), "follow" (target: clip id gets x/y keys = the point + its current offset), "stabilize" (inverse keys on the video, scale ×1.1)}. Pick a high-contrast point (corner, logo, eye). Check with video_frames. For 3D camera tracking or AI rotoscoping (not built in): animate "masks.N.points", or make mattes outside (e.g. rembg in Python) and import them as a luma/alpha matte layer.`,
+    audio: `AUDIO: volume is animatable (keys "volume", 0-2), fadeIn/fadeOut. The app computes each sound's loudness envelope (waveform on the timeline); expressions read it with audio(ref, smooth): "value * (1 + audio() * 0.4)" on scale = beat pulse; on opacity, on fx.0.intensity (glow on the beat). Time remap a video with keys "time" (slow motion, freeze, reverse: v goes down).`,
+    export: `EXPORT: video_export {format mp4|webm, preset: ${Object.keys(EXPORT_PRESETS).join(', ')} (sets resolution from the project width, fps, bitrate), or scale (0.25-4 × project size), fps (24, 25, 30, 50, 60), bitrate (Mb/s), from/to (seconds: work area)}. The preset aspect must match the project format (9:16 for tiktok/reels/shorts: set it with {op:"project", set:{format:"9:16"}} first). Real-time render in the app window; MP4 = H.264 + AAC.`,
+  };
+  const key = Object.keys(parts).find((k) => k === topic);
+  return { topic: key || 'all', reference: key ? parts[key] : Object.values(parts).join('\n\n'), topics: Object.keys(parts) };
+}
+module.exports.motionReference = motionReference;
+module.exports.EXPORT_PRESETS = EXPORT_PRESETS;

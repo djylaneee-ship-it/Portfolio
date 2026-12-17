@@ -664,7 +664,7 @@ routes.push(
   ['POST', /^\/api\/video\/jobs\/([\w-]+)\/done$/, async (req, m) => {
     agentLocal(req);
     const b = JSON.parse((await readBody(req, 60 * 1024 * 1024)).toString('utf8') || '{}');
-    return video.jobDone(m[1], b.error ? null : { frames: Array.isArray(b.frames) ? b.frames.slice(0, 24) : [], errors: b.errors || {} }, b.error);
+    return video.jobDone(m[1], b.error ? null : { frames: Array.isArray(b.frames) ? b.frames.slice(0, 24) : [], errors: b.errors || {}, ...(b.track && { track: JSON.stringify(b.track).length < 20000 ? b.track : { count: b.track.count } }) }, b.error);
   }],
   ['GET', /^\/api\/video\/([\w-]+)$/, (req, m, url) => {
     agentLocal(req);
@@ -678,7 +678,7 @@ routes.push(
   ['POST', /^\/api\/video\/([\w-]+)\/library$/, async (req, m) => { agentLocal(req); return video.importFound(m[1], (await json(req)).result); }],
   ['POST', /^\/api\/video\/([\w-]+)\/exports$/, async (req, m, url) => {
     agentLocal(req);
-    const x = video.saveExport(m[1], await readBody(req, 2 * 1024 * 1024 * 1024), url.searchParams.get('ext'));
+    const x = video.saveExport(m[1], await readBody(req, 2 * 1024 * 1024 * 1024), url.searchParams.get('ext'), { width: url.searchParams.get('w'), height: url.searchParams.get('h'), duration: url.searchParams.get('d'), fps: url.searchParams.get('fps') });
     const job = url.searchParams.get('job');
     if (job) try { video.jobDone(job, x); } catch {}
     return { ...x, project: m[1] };

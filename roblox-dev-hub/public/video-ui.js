@@ -112,12 +112,11 @@ async function renderVideoEditor(id) {
         <span style="flex:1"></span>
         <span class="muted small" id="vd-saved"></span>
         <button class="btn" id="vd-exports">⬇ ${t('vd.exports')}</button>
-        <select class="select" id="vd-fmt"><option value="mp4">MP4</option><option value="webm">WebM</option></select>
         <button class="btn primary" id="vd-export">🎬 ${t('vd.export')}</button>
       </div>
       <div class="vd-main">
         <aside class="vd-side panel">
-          <div class="vd-tabs">${['media', 'library', 'text', 'effects', 'sites'].map((x) => `<button class="vd-tab" data-tab="${x}">${t('vd.tab.' + x)}</button>`).join('')}</div>
+          <div class="vd-tabs">${['media', 'library', 'text', 'motion', 'effects', 'sites'].map((x) => `<button class="vd-tab" data-tab="${x}">${t('vd.tab.' + x)}</button>`).join('')}</div>
           <div class="vd-side-body" id="vd-side"></div>
         </aside>
         <section class="vd-stage">
@@ -146,7 +145,14 @@ async function renderVideoEditor(id) {
     </div>`;
   const canvas = $('#vd-canvas');
   VD.engine = new VideoEngine(canvas, p);
-  VD.engine.on((ev) => { if (ev.type === 'time' || ev.type === 'pause') vdClock(); if (ev.type === 'play' || ev.type === 'pause') $('#vd-play').textContent = VD.engine.playing ? '❚❚' : '▶'; });
+  VD.engine.on((ev) => {
+    if (ev.type === 'time' || ev.type === 'pause') vdClock();
+    // À l'arrêt : valeurs animées de l'inspecteur et masque en cours de dessin à jour.
+    if ((ev.type === 'time' && !VD.engine.playing) || ev.type === 'pause') {
+      const c = VD.p.clips.find((x) => x.id === VD.sel);
+      if (c && (c.keys || c.expr) && !VD.typing) { clearTimeout(VD.insT); VD.insT = setTimeout(vdInspector, 120); }
+      moOverlay();
+    } if (ev.type === 'play' || ev.type === 'pause') $('#vd-play').textContent = VD.engine.playing ? '❚❚' : '▶'; });
   vdProbe();
   await VD.engine.whenReady(4000);
   VD.engine.seek(0);
@@ -159,7 +165,7 @@ async function renderVideoEditor(id) {
   $('#vd-back5').onclick = () => VD.engine.seek(VD.engine.time - 5);
   $('#vd-fwd5').onclick = () => VD.engine.seek(VD.engine.time + 5);
   $('#vd-name').onchange = () => vdOps([{ op: 'project', set: { name: $('#vd-name').value } }]);
-  $('#vd-export').onclick = () => vdExport($('#vd-fmt').value);
+  $('#vd-export').onclick = moExportModal;
   $('#vd-exports').onclick = vdExportsModal;
   $('#vd-split').onclick = vdSplit;
   $('#vd-dup').onclick = () => VD.sel && vdOps([{ op: 'duplicate', id: VD.sel }]);
@@ -168,7 +174,8 @@ async function renderVideoEditor(id) {
   $('#vd-adda').onclick = () => vdOps([{ op: 'add_track', kind: 'audio' }]);
   $('#vd-zoom').oninput = (e) => { VD.zoom = Number(e.target.value); vdTimeline(); };
   // Clic sur l'aperçu : choisit le clip visible le plus haut à cet endroit (approximatif : le plus haut actif).
-  canvas.onclick = () => {
+  canvas.onclick = (e) => {
+    if (VD.pick) { const [x, y] = moCanvasPoint(e); VD.pick(x, y); return; }
     const act = VD.engine.clipsAt(VD.engine.time).filter((c) => c.kind !== 'audio');
     const order = VD.p.tracks.map((x) => x.id);
     act.sort((a, b) => order.indexOf(a.track) - order.indexOf(b.track));
@@ -206,6 +213,8 @@ function vdApply(p) {
   vdInspector();
   if (VD.tab === 'media') vdSide();
   vdProbe();
+  moAudioScan();
+  moOverlay();
   $('#vd-saved').textContent = '✓ ' + t('vd.saved');
 }
 
@@ -261,8 +270,8 @@ function vdTimeline() {
   const step = z >= 120 ? 1 : z >= 40 ? 2 : z >= 20 ? 5 : 10;
   const ticks = [];
   for (let s = 0; s <= total; s += step) ticks.push(`<span style="left:${s * z}px">${vdTime(s).replace(/\.\d$/, '')}</span>`);
-  const icon = { video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦' };
-  const name = (c) => c.kind === 'text' ? c.text : c.kind === 'effect' ? (c.name || t('vd.effect')) : c.kind === 'color' ? t('vd.color') : (c.name || (p.media.find((m) => m.id === c.media) || {}).name || '');
+  const icon = { video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦', ...MO_KIND_ICON };
+  const name = (c) => c.kind === 'text' ? c.text : c.kind === 'effect' ? (c.name || t('vd.effect')) : c.kind === 'color' ? t('vd.color') : (c.name || (p.media.find((m) => m.id === c.media) || {}).name || t('vd.k.' + c.kind));
   $('#vd-tl').innerHTML = `
     <div class="vd-heads"><div class="vd-ruler-pad"></div>${p.tracks.map((tr) => `<div class="vd-head ${tr.kind}">
       <b>${esc(tr.name || tr.id)}</b><span>
@@ -305,6 +314,7 @@ function vdTimeline() {
     };
   });
   $$('.vd-clip').forEach((el) => { el.onpointerdown = (e) => vdDragStart(e, el); });
+  moTimelineDecor();
 }
 
 // Déplacer un clip (et changer de piste) ou rogner ses bords, avec aimant sur les bords des autres clips.
@@ -399,6 +409,7 @@ function vdSide() {
     $$('[data-madd]').forEach((b) => b.onclick = () => vdAddMedia(b.dataset.madd, { start: VD.engine.time }));
     $$('[data-mdel]').forEach((b) => b.onclick = () => { if (confirm(t('vd.removeMediaAsk'))) vdOps([{ op: 'remove_media', media: b.dataset.mdel }]); });
   } else if (VD.tab === 'library') vdLibrary();
+  else if (VD.tab === 'motion') moTab(box);
   else if (VD.tab === 'text') {
     box.innerHTML = `<p class="muted small">${t('vd.textHint')}</p><div class="vd-presets">${Object.keys(VD_TEXTS).map((k) => `<button class="vd-preset txt-${k}" data-text="${k}">${t('vd.text.' + k)}</button>`).join('')}</div>`;
     $$('[data-text]').forEach((b) => b.onclick = () => {
@@ -538,13 +549,13 @@ function vdInspector() {
   const AN = vdNames('vd.animNames', VD_ANIMS);
   const TA = vdNames('vd.textAnimNames', VD_TEXT_ANIMS);
   const BL = vdNames('vd.blendNames', VD_BLENDS);
-  const num = (k, label, min, max, step, v) => `<label>${label}<span class="vd-num"><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v ?? 0}"><input class="input" type="number" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v ?? 0}"></span></label>`;
+  const num = (k, label, min, max, step, v) => (v = moShown(c, k, v, step), `<label>${label}${moDiamond(c, k)}<span class="vd-num"><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v ?? 0}"><input class="input" type="number" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v ?? 0}"></span></label>`);
   const col = (k, label, v, allowNone) => `<label>${label}<span class="row"><input type="color" data-k="${k}" value="${esc(/^#[0-9a-f]{6}$/i.test(v || '') ? v : '#000000')}">${allowNone ? `<button class="chip ${v ? '' : 'on'}" data-none="${k}">${t('vd.none')}</button>` : ''}</span></label>`;
   const sel = (k, label, ids, names, v) => `<label>${label}<select class="select" data-k="${k}">${vdOpts(ids, names, v)}</select></label>`;
   const chk = (k, label, v) => `<label class="vd-chk"><input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}> ${label}</label>`;
-  const visual = c.kind !== 'audio';
+  const visual = !['audio', 'camera', 'light'].includes(c.kind);
   const media = c.kind === 'video' || c.kind === 'audio';
-  let html = `<h3>${esc({ video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦' }[c.kind])} ${t('vd.k.' + c.kind)}</h3>
+  let html = `<h3>${esc({ video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦', ...MO_KIND_ICON }[c.kind])} ${t('vd.k.' + c.kind)}</h3>
     <div class="vd-grid2">${num('start', t('vd.start'), 0, 3600, 0.1, c.start)}${num('duration', t('vd.duration'), 0.1, 3600, 0.1, c.duration)}</div>`;
   if (c.kind === 'text') {
     html += `<label>${t('vd.textLabel')}<textarea class="input" data-k="text" rows="3">${esc(c.text)}</textarea></label>
@@ -588,6 +599,7 @@ function vdInspector() {
       <div class="vd-grid2">${sel('tinType', t('vd.tIn'), VD_TRANSITIONS, TR, (c.transitionIn || {}).type || 'none')}${num('tinDur', t('vd.duration'), 0.1, 3, 0.05, (c.transitionIn || {}).duration || 0.5)}</div>
       <div class="vd-grid2">${sel('toutType', t('vd.tOut'), VD_TRANSITIONS, TR, (c.transitionOut || {}).type || 'none')}${num('toutDur', t('vd.duration'), 0.1, 3, 0.05, (c.transitionOut || {}).duration || 0.5)}</div>`;
   }
+  html += moSections(c, { num, sel, col, chk });
   box.innerHTML = html;
   // Modification : appliquée tout de suite dans l'aperçu, envoyée au serveur un peu après.
   let timer = null;
@@ -597,6 +609,7 @@ function vdInspector() {
     if (k === 'tinType' || k === 'tinDur') { const tr = { type: k === 'tinType' ? v : (c.transitionIn || {}).type || 'fade', duration: k === 'tinDur' ? v : (c.transitionIn || {}).duration || 0.5 }; c.transitionIn = tr.type === 'none' ? null : tr; set.transitionIn = tr; }
     else if (k === 'toutType' || k === 'toutDur') { const tr = { type: k === 'toutType' ? v : (c.transitionOut || {}).type || 'fade', duration: k === 'toutDur' ? v : (c.transitionOut || {}).duration || 0.5 }; c.transitionOut = tr.type === 'none' ? null : tr; set.transitionOut = tr; }
     else if (k === 'params') { try { c.params = JSON.parse(v || '{}'); set.params = c.params; } catch { return; } }
+    else if (moChange(c, k, v, set)) { /* images clés, effets, masques, caches */ }
     else { c[k] = v; set[k] = v; }
     VD.typing = true;
     if (!VD.engine.playing) VD.engine.draw(VD.engine.time);
@@ -613,12 +626,13 @@ function vdInspector() {
     i.onchange = () => change(k, read());
   });
   $$('[data-none]', box).forEach((b) => b.onclick = () => change(b.dataset.none, ''));
+  moBind(box, c, change, (s) => { clearTimeout(timer); set = {}; VD.typing = false; vdOps([{ op: 'update', id: c.id, set: s }]); });
   const fp = $('#vd-fpreset', box);
   if (fp) fp.onchange = () => { if (fp.value !== 'custom') { const v = VD_FILTERS[fp.value] || ''; $('[data-k="filter"]', box).value = v; change('filter', v); } };
 }
 
 // ---------- Export ----------
-async function vdExport(format) {
+async function vdExport(format, opts = {}) {
   if (!VD.engine.duration) return toast(t('vd.emptyTimeline'), true);
   let stop = false;
   openModal(`<h2>🎬 ${t('vd.exporting')}</h2><p class="muted">${t('vd.exportText')}</p>
@@ -626,7 +640,7 @@ async function vdExport(format) {
     <button class="btn" id="vde-cancel">${t('vd.cancel')}</button>`);
   $('#vde-cancel').onclick = () => { stop = true; };
   try {
-    const x = await vdRender(VD.p.id, format, { onProgress: (f) => { const b = $('#vde-bar'); if (b) { b.style.width = `${f * 100}%`; $('#vde-pct').textContent = `${Math.round(f * 100)} %`; } }, shouldStop: () => stop });
+    const x = await vdRender(VD.p.id, format, { ...opts, onProgress: (f) => { const b = $('#vde-bar'); if (b) { b.style.width = `${f * 100}%`; $('#vde-pct').textContent = `${Math.round(f * 100)} %`; } }, shouldStop: () => stop });
     closeModal();
     vdExportsModal(x);
   } catch (e) {
@@ -635,13 +649,15 @@ async function vdExport(format) {
   }
 }
 // Rend un projet en vidéo dans une fenêtre cachée de l'éditeur et l'enregistre dans les exports du projet.
-async function vdRender(pid, format, { onProgress, shouldStop, job } = {}) {
+// Options : scale (taille du rendu / taille du projet), fps, bitrate (Mb/s), from / to (secondes).
+async function vdRender(pid, format, { onProgress, shouldStop, job, scale, fps, bitrate, from, to } = {}) {
   const p = await api('/video/' + pid);
   const canvas = document.createElement('canvas');
-  const eng = new VideoEngine(canvas, p, { exporting: true });
+  const eng = new VideoEngine(canvas, p, { exporting: true, scale: Math.min(4, Math.max(0.1, Number(scale) || 1)) });
   try {
-    const { blob, ext } = await eng.record({ format, onProgress, shouldStop });
-    return await api(`/video/${pid}/exports?ext=${ext}${job ? '&job=' + job : ''}`, { method: 'POST', body: blob });
+    const { blob, ext } = await eng.record({ format, fps, bitrate, from, to, onProgress, shouldStop });
+    const d = Math.min(eng.duration, to || eng.duration) - Math.max(0, from || 0);
+    return await api(`/video/${pid}/exports?ext=${ext}&w=${canvas.width}&h=${canvas.height}&d=${d.toFixed(2)}&fps=${fps || p.fps}${job ? '&job=' + job : ''}`, { method: 'POST', body: blob });
   } finally { eng.destroy(); }
 }
 async function vdExportsModal(fresh) {
@@ -676,17 +692,26 @@ setInterval(async () => {
         await eng.whenReady();
         const frames = [];
         for (const t of job.opts.times || [0]) frames.push(await eng.still(Math.min(Math.max(0, t), Math.max(0, eng.duration - 0.01)), job.opts.size || 768));
-        await done({ frames, errors: eng.effects ? Object.fromEntries(eng.effects.errors) : {} });
+        await done({ frames, errors: { ...(eng.effects ? Object.fromEntries(eng.effects.errors) : {}), ...Object.fromEntries(eng.exprErrors) } });
       } finally { eng.destroy(); }
     } else if (job.kind === 'export') {
       toast(t('vd.claudeExporting'));
       let cancel = false;
       await vdRender(job.project, job.opts.format, {
+        ...job.opts,
         job: job.id,
         shouldStop: () => cancel,
         onProgress: (f) => fetch(`/api/video/jobs/${job.id}/progress`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ progress: f }) }).then((r) => r.json()).then((r) => { if (r.cancel) cancel = true; }).catch(() => {}),
       });
       toast(t('vd.claudeExported'));
+    } else if (job.kind === 'track') {
+      // Suivi de mouvement demandé par Claude : calculé ici, appliqué au projet.
+      const p = await api('/video/' + job.project);
+      const r = await moTrack(p, job.opts.clip, job.opts);
+      await api(`/video/${job.project}/edit`, { method: 'POST', body: { ops: r.ops } });
+      const step = Math.max(1, Math.ceil(r.points.length / 40));
+      await done({ track: { count: r.points.length, points: r.points.filter((_, i) => i % step === 0), applied: r.ops.map((o) => o.op + (o.id ? ' ' + o.id : ' null layer')) } });
+      if (VD && VD.p.id === job.project) vdApply(await api('/video/' + job.project));
     }
   } catch (e) { await done({ error: e.message || String(e) }); }
   VD_JOB_BUSY = false;

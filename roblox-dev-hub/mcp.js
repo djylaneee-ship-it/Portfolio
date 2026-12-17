@@ -147,7 +147,7 @@ const DEFAULT_INSTRUCTIONS = `Before writing any Luau, search Rovex Hub.
 2. Follow their structure: ModuleScripts, RemoteEvents validated on the server, never trust the client.
 3. Cite the video or doc you used.
 4. If no example fits, say so and offer to add one.
-Videos (montages, trailers, TikToks, showcases): use the Rovex video editor tools video_* (video_projects, video_edit, video_frames, video_export).`;
+Videos (montages, trailers, TikToks, showcases): use the Rovex video editor tools video_* (video_projects, video_edit, video_frames, video_export). Motion graphics (After Effects-like keyframes, expressions, shapes, particles, 3D camera, masks, mattes, effects, tracking): read video_reference first.`;
 
 const TOOLS = [
   {
@@ -382,6 +382,7 @@ Visual settings (video, image, text, color, effect): x, y (center, 0-1 of the fr
 Video/audio: in (start inside the file), speed 0.25-4, volume 0-2, fadeIn, fadeOut, muted, loop.
 Text: text, font (a font installed on the PC: Inter, Arial, Impact, Georgia, Verdana, Segoe UI…), size (px at project size), weight, color, stroke, strokeWidth, shadow, shadowColor, bg (box color), align, maxWidth 0-1, lineHeight, italic, upper, textAnim (none, typewriter, pop, fade-up, slide-up, slide-left, bounce, wave, zoom, flicker, word-by-word).
 Effect: code = JavaScript body drawing one frame on a 2D canvas (sandboxed): variables ctx, t (seconds since clip start), p (progress 0-1), w, h, params (your object), local, duration. Example: "ctx.fillStyle='rgba(255,255,255,'+(1-p)+')'; ctx.fillRect(0,0,w,h);". Good for particles, snow, light leaks, progress bars, generative backgrounds. Use blend "screen" or "lighter" to glow over the video.
+MOTION DESIGN (After Effects-like; full reference: video_reference): kinds shape, particles, null, camera, light, adjust (adjustment layer), comp (precomp). Every visual layer: keys {path:[{t,v,e}]} (keyframes with eases / bezier curves), loops, expr {path:"wiggle(2,0.01)"} (expressions), fx [{type:"glow"|"chromaKey"|"colorCorrect"|"turbulent"|"fractalNoise"|"lightning"|...}], masks [{shape, x,y,w,h | points, feather, mode, invert}], matte {layer, mode alpha|luma(-inverted)}, parent, threeD + z/rotX/rotY, scaleX/scaleY, anchorX/anchorY, motionBlur. Text: tracking, animators (range selectors). Op {op:"key", id, path, t, v, e} sets one keyframe ({remove:true}, {keys:[...]}, {expr:"..."}, {loop:"cycle"}).
 Pass rev (from video_get) to fail if the user changed the project meanwhile.`,
     inputSchema: { type: 'object', properties: { project: { type: 'string' }, ops: { type: 'array', items: { type: 'object' } }, rev: { type: 'number' } }, required: ['project', 'ops'] },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
@@ -395,7 +396,27 @@ Pass rev (from video_get) to fail if the user changed the project meanwhile.`,
   {
     name: 'video_export',
     description: 'Rovex video editor: render the final video (MP4 H.264/AAC, or WebM) in the Rovex Hub app window, in real time (a 60 s video takes ~60 s). Waits up to "wait" seconds; if not finished, returns a job id to follow with video_job. The file lands in the project exports (path returned) and the user can download it from the editor.',
-    inputSchema: { type: 'object', properties: { project: { type: 'string' }, format: { type: 'string', enum: ['mp4', 'webm'] }, wait: { type: 'number', description: 'Seconds to wait (0-600, default 300)' } }, required: ['project'] },
+    inputSchema: { type: 'object', properties: {
+      project: { type: 'string' }, format: { type: 'string', enum: ['mp4', 'webm'] }, wait: { type: 'number', description: 'Seconds to wait (0-600, default 300)' },
+      preset: { type: 'string', enum: Object.keys(video.EXPORT_PRESETS), description: 'Platform preset (resolution, fps, bitrate). Its aspect must match the project format.' },
+      scale: { type: 'number', description: 'Output size = project size × scale (0.25-4), e.g. 2 for 4K from a 1080p project' }, fps: { type: 'number', enum: [24, 25, 30, 50, 60] },
+      bitrate: { type: 'number', description: 'Video bitrate in Mb/s (1-120)' }, from: { type: 'number', description: 'Work area start (s)' }, to: { type: 'number', description: 'Work area end (s)' },
+    }, required: ['project'] },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: 'video_reference',
+    description: 'Rovex video editor: the motion design reference (After Effects-like features and how to write them in video_edit): keyframes and eases, expressions, layer kinds (shape, particles, camera, lights, null, adjustment, precomp), 3D, parenting, track mattes, masks and rotoscoping, the effect list with parameters, text animators, tracking, audio-driven animation, export presets. Read it before building motion graphics. topic: one part only.',
+    inputSchema: { type: 'object', properties: { topic: { type: 'string', enum: ['keyframes', 'expressions', 'layers', 'shapes', 'particles', 'effects', 'text', 'tracking', 'audio', 'export'] } } },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'video_track',
+    description: 'Rovex video editor: motion tracking of one point in a video clip (rendered in the app window). Give where the feature is (x, y = 0-1 of the frame) at "time". mode "null" creates a null layer that follows the point (then set parent on the layers that must stick to it), "follow" animates the target layer x/y, "stabilize" adds inverse x/y keys and scales the video ×1.1. Returns the tracked path. Check the result with video_frames.',
+    inputSchema: { type: 'object', properties: {
+      project: { type: 'string' }, clip: { type: 'string', description: 'Video clip id' }, x: { type: 'number' }, y: { type: 'number' }, time: { type: 'number', description: 'Seconds (project time) where x, y is right; default the clip start' },
+      to: { type: 'number', description: 'End of tracking (project seconds); default the clip end' }, mode: { type: 'string', enum: ['null', 'follow', 'stabilize'] }, target: { type: 'string', description: 'Clip id for mode follow' },
+    }, required: ['project', 'clip', 'x', 'y'] },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   },
   {
@@ -943,7 +964,9 @@ async function call(name, a = {}) {
       const r = video.edit(p.id, a.ops, a.rev);
       return { rev: r.project.rev, duration: r.project.duration, done: r.done, clips: r.project.clips.map((c) => ({ id: c.id, kind: c.kind, track: c.track, start: c.start, duration: c.duration, ...(c.text && { text: c.text.slice(0, 40) }), ...(c.media && { media: c.media }) })) };
     }
-    case 'video_frames': case 'video_export': case 'video_job': {
+    case 'video_reference':
+      return video.motionReference(a.topic);
+    case 'video_frames': case 'video_export': case 'video_job': case 'video_track': {
       // Les rendus se font dans la fenêtre de l'app : en stdio, on n'arrive ici que si l'app est fermée.
       if (MODE === 'stdio') throw new Error('Open the Rovex Hub app first: videos are rendered in its window.');
       if (name === 'video_job') {
@@ -964,11 +987,30 @@ async function call(name, a = {}) {
         const errs = done.result.errors || {};
         return { times, ...(Object.keys(errs).length && { effect_errors: errs }), images_note: `${images.length} frame(s) below, at ${times.join(', ')} s.`, images };
       }
-      const j = video.addJob('export', p.id, { format: a.format === 'webm' ? 'webm' : 'mp4' });
+      if (name === 'video_track') {
+        const c = p.clips.find((x) => x.id === a.clip && x.kind === 'video');
+        if (!c) throw new Error(`Video clip "${a.clip}" not found. Video clips: ${p.clips.filter((x) => x.kind === 'video').map((x) => x.id).join(', ') || 'none'}`);
+        const j = video.addJob('track', p.id, { clip: c.id, x: Number(a.x), y: Number(a.y), time: a.time === undefined ? c.start : Number(a.time), ...(a.to !== undefined && { to: Number(a.to) }), mode: ['null', 'follow', 'stabilize'].includes(a.mode) ? a.mode : 'null', target: a.target });
+        const done = await video.waitJob(j.id, 300e3);
+        if (done.status === 'error') throw new Error(done.error);
+        if (done.status !== 'done') { j.status = 'cancelled'; throw new Error('The Rovex Hub window did not finish the tracking: open the app and try again'); }
+        return { ...done.result.track, note: 'Keys applied. Check with video_frames.' };
+      }
+      // Préréglage de plateforme : taille, images/s et débit (taille relative à celle du projet).
+      const pr = video.EXPORT_PRESETS[a.preset];
+      const opts = { format: a.format === 'webm' ? 'webm' : 'mp4' };
+      if (pr) Object.assign(opts, { scale: pr.w / p.width, fps: pr.fps, bitrate: pr.mbps });
+      if (a.scale) opts.scale = Math.max(0.25, Math.min(4, Number(a.scale) || 1));
+      if ([24, 25, 30, 50, 60].includes(Number(a.fps))) opts.fps = Number(a.fps);
+      if (a.bitrate) opts.bitrate = Math.max(1, Math.min(120, Number(a.bitrate) || 16));
+      if (a.from !== undefined) opts.from = Math.max(0, Number(a.from) || 0);
+      if (a.to !== undefined) opts.to = Math.max(0, Number(a.to) || 0);
+      const aspectWarn = pr && Math.abs(pr.w / pr.h - p.width / p.height) > 0.01 ? `Preset ${a.preset} is ${pr.w}×${pr.h} but the project is ${p.width}×${p.height}: rendered at ${Math.round(p.width * opts.scale)}×${Math.round(p.height * opts.scale)}. Change the project format first for a true ${pr.w}×${pr.h}.` : null;
+      const j = video.addJob('export', p.id, opts);
       const wait = Math.max(0, Math.min(600, a.wait === undefined ? 300 : Number(a.wait) || 0));
       const done = await video.waitJob(j.id, wait * 1000);
       if (done.status === 'queued') return { job: j.id, status: 'queued', note: 'Not started yet: the Rovex Hub app window must be open. Follow it with video_job.' };
-      return { ...video.jobView(done), ...(done.status !== 'done' && { note: `Rendering in real time (${p.duration} s of video). Follow it with video_job.` }) };
+      return { ...video.jobView(done), ...(aspectWarn && { warning: aspectWarn }), ...(done.status !== 'done' && { note: `Rendering in real time (${p.duration} s of video). Follow it with video_job.` }) };
     }
     case 'chat_reply':
       await agentApi('/agent/reply', { method: 'POST', body: { text: String(a.text || '') } });
