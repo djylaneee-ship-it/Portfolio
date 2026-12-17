@@ -1992,7 +1992,7 @@ async function renderChat() {
 
 // ---------- Deux espaces : Création (skills, textures, prompts…) et Ressources (bibliothèque, open source…) ----------
 const SPACES = {
-  create: ['team', 'examples', 'learn', 'textures', 'buildtex', 'skills', 'prompts', 'studio', 'level', 'connect', 'robloxstudio', 'blender', 'place', 'dev'],
+  create: ['team', 'video', 'examples', 'learn', 'textures', 'buildtex', 'skills', 'prompts', 'studio', 'level', 'connect', 'robloxstudio', 'blender', 'place', 'dev'],
   resources: ['library', 'folders', 'opensource', 'channels', 'youtube', 'favorites', 'explore'],
   cowork: ['cowork', 'project'],
 };
@@ -3169,13 +3169,14 @@ async function route() {
   // En quittant le chat, les Claudes continuent : on arrête seulement de suivre le flux.
   if (path !== 'chat') { agClose(); document.body.classList.remove('chat-mode'); }
   if (path !== 'team') tmStop();
+  if (path !== 'video' && typeof vdStop === 'function') vdStop();
   if (!SESSION || !SESSION.loggedIn) return;
   if (!isAdmin() && ADMIN_PAGES.includes(path)) { location.hash = '#/'; return; }
   const pages = {
     library: () => renderLibrary(params), favorites: () => renderLibrary(params, true), examples: renderExamples,
     youtube: () => renderYoutube(params), channels: () => renderChannels(params), explore: renderExplore,
     chat: renderChat, connect: renderConnect, admin: renderAdmin, settings: renderSettings, update: renderUpdate, robloxstudio: renderRobloxStudio, blender: renderBlender, custom: renderCustom, dev: renderDev, textures: () => renderTextures(params), buildtex: () => renderTextures(params, true), place: () => renderPlace(params), level: renderLevel, opensource: renderOpenSource, skills: renderSkills, prompts: renderPrompts, studio: renderStudio, folders: () => renderFolders(params),
-    cowork: renderCowork, project: () => renderProject(params), learn: () => renderLearn(params), team: renderTeam,
+    cowork: renderCowork, project: () => renderProject(params), learn: () => renderLearn(params), team: renderTeam, video: () => renderVideo(params),
   };
   if (path === 'chat' && $('#chat')) return;
   try {
@@ -3207,7 +3208,7 @@ window.addEventListener('resize', movePill);
 // Glisser-déposer des fichiers n'importe où sur la page.
 let dragDepth = 0;
 // Dans le Chat Claude, ils deviennent des références jointes au message (pour tous les membres).
-const dropZone = () => ($('#chat-drop') || (isAdmin() ? $('#dropzone') : null));
+const dropZone = () => ($('.vd-editor') ? null : $('#chat-drop') || (isAdmin() ? $('#dropzone') : null));
 window.addEventListener('dragenter', (e) => { const z = dropZone(); if (z && e.dataTransfer.types.includes('Files') && $('#modal').hidden) { dragDepth++; z.hidden = false; } });
 window.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; const z = dropZone(); if (z) z.hidden = true; } });
 window.addEventListener('dragover', (e) => e.preventDefault());
@@ -3216,7 +3217,7 @@ window.addEventListener('drop', (e) => {
   dragDepth = 0;
   const z = dropZone();
   if (z) z.hidden = true;
-  if (!$('#modal').hidden || !e.dataTransfer.files.length) return;
+  if (!$('#modal').hidden || !e.dataTransfer.files.length || $('.vd-editor')) return;
   if ($('#chat')) agAddFiles(e.dataTransfer.files);
   else if (isAdmin()) upload(e.dataTransfer.files);
 });

@@ -81,7 +81,7 @@ function createMain(hidden) {
     width: 1380, height: 880, minWidth: 980, minHeight: 640, show: false, backgroundColor: BG, icon: ICON,
     title: 'Rovex Hub', autoHideMenuBar: true,
     titleBarStyle: 'hidden', titleBarOverlay: { color: BG, symbolColor: '#C4B5FD', height: 34 },
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
   main.removeMenu();
   main.loadURL(url + '/?app=1');

@@ -27,6 +27,7 @@ const folders = require('./folders');
 const cowork = require('./cowork');
 const meshy = require('./meshy');
 const lessons = require('./lessons');
+const video = require('./video');
 const APP_VERSION = require('./package.json').version;
 
 const PORT = Number(process.env.PORT) || 4747;
@@ -652,9 +653,47 @@ routes.push(
     return { shown, path: blender.ADDON_ZIP };
   }],
   ['POST', /^\/api\/agents\/clear$/, (req) => { agentLocal(req); return agents.clear(); }],
+  // Éditeur vidéo (projets, médias et exports sur ce PC ; rendus faits par la fenêtre de l'app).
+  ['GET', /^\/api\/video$/, (req) => { agentLocal(req); return { projects: video.list() }; }],
+  ['POST', /^\/api\/video$/, async (req) => { agentLocal(req); return video.create(await json(req)); }],
+  ['GET', /^\/api\/video\/keys$/, (req) => { agentLocal(req); return video.keysView(); }],
+  ['PUT', /^\/api\/video\/keys$/, async (req) => { agentLocal(req); return video.setKeys(await json(req)); }],
+  ['POST', /^\/api\/video\/search$/, async (req) => { agentLocal(req); return video.search(await json(req)); }],
+  ['GET', /^\/api\/video\/jobs\/next$/, (req) => { agentLocal(req); return video.nextJob(); }],
+  ['POST', /^\/api\/video\/jobs\/([\w-]+)\/progress$/, async (req, m) => { agentLocal(req); return video.jobProgress(m[1], (await json(req)).progress); }],
+  ['POST', /^\/api\/video\/jobs\/([\w-]+)\/done$/, async (req, m) => {
+    agentLocal(req);
+    const b = JSON.parse((await readBody(req, 60 * 1024 * 1024)).toString('utf8') || '{}');
+    return video.jobDone(m[1], b.error ? null : { frames: Array.isArray(b.frames) ? b.frames.slice(0, 24) : [], errors: b.errors || {} }, b.error);
+  }],
+  ['GET', /^\/api\/video\/([\w-]+)$/, (req, m, url) => {
+    agentLocal(req);
+    const p = video.load(m[1]);
+    return url.searchParams.get('rev') && Number(url.searchParams.get('rev')) === p.rev ? { same: true, rev: p.rev } : p;
+  }],
+  ['DELETE', /^\/api\/video\/([\w-]+)$/, (req, m) => { agentLocal(req); return video.remove(m[1]); }],
+  ['POST', /^\/api\/video\/([\w-]+)\/edit$/, async (req, m) => { agentLocal(req); const b = await json(req); return video.edit(m[1], b.ops, b.rev); }],
+  ['POST', /^\/api\/video\/([\w-]+)\/upload$/, async (req, m, url) => { agentLocal(req); return video.importMedia(m[1], { buf: await readBody(req, 1024 * 1024 * 1024), name: url.searchParams.get('name') || 'media' }); }],
+  ['POST', /^\/api\/video\/([\w-]+)\/import$/, async (req, m) => { agentLocal(req); return video.importMedia(m[1], { url: (await json(req)).url }); }],
+  ['POST', /^\/api\/video\/([\w-]+)\/library$/, async (req, m) => { agentLocal(req); return video.importFound(m[1], (await json(req)).result); }],
+  ['POST', /^\/api\/video\/([\w-]+)\/exports$/, async (req, m, url) => {
+    agentLocal(req);
+    const x = video.saveExport(m[1], await readBody(req, 2 * 1024 * 1024 * 1024), url.searchParams.get('ext'));
+    const job = url.searchParams.get('job');
+    if (job) try { video.jobDone(job, x); } catch {}
+    return { ...x, project: m[1] };
+  }],
+  ['POST', /^\/api\/video\/([\w-]+)\/exports\/([^/]+)\/show$/, async (req, m) => {
+    agentLocal(req);
+    const f = video.exportPath(m[1], decodeURIComponent(m[2]));
+    if (!f) throw Object.assign(new Error('Not found'), { key: 'notFound', code: 404 });
+    let shown = false;
+    try { shown = Boolean(await desktop.call('showItem', { file: f })); } catch {}
+    return { shown, path: f };
+  }],
 );
 
-const MEMBER_ACTIONS = [/^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/gen(\/.*)?$/];
+const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/gen(\/.*)?$/];
 const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/version$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));

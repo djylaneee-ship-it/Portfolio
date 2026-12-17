@@ -18,6 +18,7 @@ const directives = require('./directives');
 const meshy = require('./meshy');
 const lessons = require('./lessons');
 const textures = require('./vfx-textures');
+const video = require('./video');
 const vm = require('vm');
 
 // Les modèles de prompts de la page « Prompts » (public/prompts.js), aussi proposés dans le menu + de Claude.
@@ -145,7 +146,8 @@ const DEFAULT_INSTRUCTIONS = `Before writing any Luau, search Rovex Hub.
 1. Start with the validated examples for the category (list_examples / get_example).
 2. Follow their structure: ModuleScripts, RemoteEvents validated on the server, never trust the client.
 3. Cite the video or doc you used.
-4. If no example fits, say so and offer to add one.`;
+4. If no example fits, say so and offer to add one.
+Videos (montages, trailers, TikToks, showcases): use the Rovex video editor tools video_* (video_projects, video_edit, video_frames, video_export).`;
 
 const TOOLS = [
   {
@@ -330,6 +332,77 @@ const TOOLS = [
       note: { type: 'string' }, result: { type: 'string', description: 'What you did (with status done)' }, to: { type: 'string' },
     }, required: ['me', 'id'] },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: 'video_projects',
+    description: 'Rovex video editor (like InVideo, inside the Rovex Hub app): list the video projects, create one (name + format 16:9, 9:16 for TikTok/Shorts, 1:1, 4:5, 4:3, or width/height; fps) or delete one. Then build the edit with video_import / video_search_media + video_library_import and video_edit, check it with video_frames, render it with video_export. The user sees every change live on the "Video editor" page.',
+    inputSchema: { type: 'object', properties: {
+      action: { type: 'string', enum: ['list', 'create', 'delete'], description: 'Default list' },
+      name: { type: 'string' }, format: { type: 'string', enum: ['16:9', '9:16', '1:1', '4:5', '4:3'] }, width: { type: 'number' }, height: { type: 'number' },
+      fps: { type: 'number', enum: [24, 25, 30, 50, 60] }, background: { type: 'string', description: 'Canvas color, e.g. #000000' },
+      project: { type: 'string', description: 'Project id or name (delete)' },
+    } },
+    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  },
+  {
+    name: 'video_get',
+    description: 'Rovex video editor: the full project (tracks, media with ids, durations and sizes, clips with every setting, exports). Read it before editing. Tracks are listed top layer first (T1 text, V2 overlay, V1 main video, A1 music, A2 sound effects).',
+    inputSchema: { type: 'object', properties: { project: { type: 'string', description: 'Project id or name' } }, required: ['project'] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'video_import',
+    description: 'Rovex video editor: add a media file to a project (video mp4/webm/mov, audio mp3/wav/ogg/m4a, image png/jpg/gif/webp/svg) from a file on this PC (path) or a direct link (url). Anything you make yourself works: write and run your own Python (moviepy, PIL, numpy, matplotlib, pydub…) or other code to generate images, image sequences rendered to mp4, charts, voice-overs or sounds, save the file, then import it by path. Returns the media id to use in video_edit. Does not place it on the timeline.',
+    inputSchema: { type: 'object', properties: { project: { type: 'string' }, path: { type: 'string', description: 'Absolute path of a file on this PC' }, url: { type: 'string', description: 'Direct http(s) link to the file' }, name: { type: 'string' } }, required: ['project'] },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  },
+  {
+    name: 'video_search_media',
+    description: 'Rovex video editor: search free stock libraries. kind music or sfx (Openverse without key, Freesound and Jamendo with the user\'s free key), video (Pixabay, Pexels: free keys the user adds in the editor\'s Libraries panel), image (Openverse, Pixabay, Pexels). Returns results with an id (e.g. "pixabay-video:123"), title, author, license, duration, and shows the thumbnails. Then import with video_library_import. Pixabay has no public music API: for Pixabay Music, Mixkit, Uppbeat… the user downloads by hand and drops the file in the editor. Keep the author and license in the credits when the license asks for it.',
+    inputSchema: { type: 'object', properties: {
+      kind: { type: 'string', enum: ['music', 'sfx', 'video', 'image'] }, query: { type: 'string', description: 'English keywords (e.g. "epic orchestral", "whoosh", "city night drone")' },
+      source: { type: 'string', enum: ['openverse', 'pixabay', 'pexels', 'freesound', 'jamendo'], description: 'Optional: one library only' }, page: { type: 'number' },
+    }, required: ['kind', 'query'] },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'video_library_import',
+    description: 'Rovex video editor: download search results from video_search_media into a project (up to 8 result ids). Returns the new media ids. Does not place them on the timeline: use video_edit.',
+    inputSchema: { type: 'object', properties: { project: { type: 'string' }, results: { type: 'array', items: { type: 'string' }, description: 'Result ids from video_search_media' } }, required: ['project', 'results'] },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  },
+  {
+    name: 'video_edit',
+    description: `Rovex video editor: change the timeline with a list of operations, applied in order (times in seconds). Ops:
+- {op:"add", clip:{kind, track?, start? (number or "end" = after the last clip of the track, default), duration?, ...settings}} kinds: video/image/audio (media: media id), text (text), color (color, color2 gradient, angle), effect (code). Returns the new clip id.
+- {op:"update", id, set:{...settings}} · {op:"remove", id} · {op:"move", id, start, track?} · {op:"split", id, at} · {op:"duplicate", id, start?}
+- {op:"transition", from: clipA, to: clipB, type, duration}: real transition, B overlaps the end of A (B moves onto A's track, later clips shift).
+- {op:"project", set:{name, format|width/height, fps, background}} · {op:"add_track", kind:"video"|"audio", name?} · {op:"track", id, name?, muted?, hidden?} · {op:"remove_track", id} · {op:"reorder_tracks", order:[ids]} · {op:"remove_media", media} · {op:"clear"}
+Visual settings (video, image, text, color, effect): x, y (center, 0-1 of the frame), scale, rotation (deg), opacity 0-1, fit (cover, contain, fill, none), filter (CSS filter string like "contrast(1.2) saturate(1.3) blur(2px)" or a preset: ${Object.keys(video.FILTERS).join(', ')}), blend (normal, screen, multiply, overlay, lighter, darken, lighten, color-dodge, difference, soft-light, hard-light), animation (none, zoom-in, zoom-out, pan-left, pan-right, pan-up, pan-down, kenburns, shake, pulse, spin, float, sway) + animStrength 0-3, transitionIn / transitionOut {type, duration} with type in fade, fade-black, fade-white, slide-left, slide-right, slide-up, slide-down, zoom-in, zoom-out, blur, wipe-left, wipe-right, wipe-up, circle, spin, glitch, flash.
+Video/audio: in (start inside the file), speed 0.25-4, volume 0-2, fadeIn, fadeOut, muted, loop.
+Text: text, font (a font installed on the PC: Inter, Arial, Impact, Georgia, Verdana, Segoe UI…), size (px at project size), weight, color, stroke, strokeWidth, shadow, shadowColor, bg (box color), align, maxWidth 0-1, lineHeight, italic, upper, textAnim (none, typewriter, pop, fade-up, slide-up, slide-left, bounce, wave, zoom, flicker, word-by-word).
+Effect: code = JavaScript body drawing one frame on a 2D canvas (sandboxed): variables ctx, t (seconds since clip start), p (progress 0-1), w, h, params (your object), local, duration. Example: "ctx.fillStyle='rgba(255,255,255,'+(1-p)+')'; ctx.fillRect(0,0,w,h);". Good for particles, snow, light leaks, progress bars, generative backgrounds. Use blend "screen" or "lighter" to glow over the video.
+Pass rev (from video_get) to fail if the user changed the project meanwhile.`,
+    inputSchema: { type: 'object', properties: { project: { type: 'string' }, ops: { type: 'array', items: { type: 'object' } }, rev: { type: 'number' } }, required: ['project', 'ops'] },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: 'video_frames',
+    description: 'Rovex video editor: render still frames of the edit at given times (up to 12) and show them to you, to check layout, text, filters and effects. Rendered by the Rovex Hub app window (must be open).',
+    inputSchema: { type: 'object', properties: { project: { type: 'string' }, times: { type: 'array', items: { type: 'number' }, description: 'Seconds; default: 4 frames spread over the video' }, size: { type: 'number', description: 'Longest side in px (256-1280, default 768)' } }, required: ['project'] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'video_export',
+    description: 'Rovex video editor: render the final video (MP4 H.264/AAC, or WebM) in the Rovex Hub app window, in real time (a 60 s video takes ~60 s). Waits up to "wait" seconds; if not finished, returns a job id to follow with video_job. The file lands in the project exports (path returned) and the user can download it from the editor.',
+    inputSchema: { type: 'object', properties: { project: { type: 'string' }, format: { type: 'string', enum: ['mp4', 'webm'] }, wait: { type: 'number', description: 'Seconds to wait (0-600, default 300)' } }, required: ['project'] },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: 'video_job',
+    description: 'Rovex video editor: state of a render job from video_export (progress, export path when done). cancel=true stops it. wait = seconds to wait for the end (0-600).',
+    inputSchema: { type: 'object', properties: { job: { type: 'string' }, wait: { type: 'number' }, cancel: { type: 'boolean' } }, required: ['job'] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'meshy_text_to_3d',
@@ -826,6 +899,76 @@ async function call(name, a = {}) {
       const fn = { team_join: team.join, team_listen: team.listen, team_send: team.send, team_agents: team.roster,
         team_task_create: team.createTask, team_tasks: team.listTasks, team_task_update: team.updateTask }[name];
       return fn(a);
+    }
+    case 'video_projects': {
+      const act = a.action || 'list';
+      if (act === 'create') { const p = video.create(a); return { created: { id: p.id, name: p.name, width: p.width, height: p.height, fps: p.fps, tracks: p.tracks }, next: 'video_import / video_search_media, then video_edit' }; }
+      if (act === 'delete') return video.remove(video.find(a.project).id);
+      return { projects: video.list().map(({ cover, ...p }) => p) };
+    }
+    case 'video_get': {
+      const p = video.find(a.project);
+      return { ...p, media: p.media.map(({ url, ...m }) => ({ ...m, path: path.join(video.mediaDir(p.id), m.file || '') })) };
+    }
+    case 'video_import': {
+      const p = video.find(a.project);
+      if (!a.path && !a.url) throw new Error('Give a path (file on this PC) or a url');
+      const r = await video.importMedia(p.id, { filePath: a.path, url: a.url, name: a.name });
+      return { media: r.media, rev: r.rev, next: 'place it with video_edit {op:"add", clip:{kind, media}}' };
+    }
+    case 'video_search_media': {
+      const r = await video.search({ kind: a.kind, query: a.query, source: a.source, page: a.page });
+      const res = r.results.slice(0, 24);
+      // Miniatures montrées à Claude (petites images seulement, en parallèle, sans bloquer longtemps).
+      const images = [];
+      const thumbs = await Promise.all(res.slice(0, 8).map(async (x) => {
+        if (!x.thumb || !/^https:/.test(x.thumb)) return null;
+        try { const rr = await fetch(x.thumb, { signal: AbortSignal.timeout(8000) }); if (!rr.ok) return null; const b = Buffer.from(await rr.arrayBuffer()); return b.length < 400 * 1024 && /^(\xff\xd8|\x89P|RI)/.test(b.subarray(0, 2).toString('latin1')) ? b : null; } catch { return null; }
+      }));
+      const shown = [];
+      thumbs.forEach((b, i) => { if (b) { images.push(b); shown.push(res[i].id); } });
+      return { kind: r.kind, query: r.query, results: res.map(({ thumb, preview, download, ...x }) => x), ...(r.errors && { errors: r.errors }), ...(shown.length && { images_note: `Thumbnails below, in this order: ${shown.join(', ')}` }), images };
+    }
+    case 'video_library_import': {
+      const p = video.find(a.project);
+      const ids = (Array.isArray(a.results) ? a.results : [a.results]).filter(Boolean).slice(0, 8);
+      const out = [];
+      for (const id of ids) {
+        try { out.push({ result: id, media: (await video.importFound(p.id, id)).media }); } catch (e) { out.push({ result: id, error: e.message }); }
+      }
+      return { imported: out, next: 'place them with video_edit {op:"add", clip:{kind, media}}' };
+    }
+    case 'video_edit': {
+      const p = video.find(a.project);
+      const r = video.edit(p.id, a.ops, a.rev);
+      return { rev: r.project.rev, duration: r.project.duration, done: r.done, clips: r.project.clips.map((c) => ({ id: c.id, kind: c.kind, track: c.track, start: c.start, duration: c.duration, ...(c.text && { text: c.text.slice(0, 40) }), ...(c.media && { media: c.media }) })) };
+    }
+    case 'video_frames': case 'video_export': case 'video_job': {
+      // Les rendus se font dans la fenêtre de l'app : en stdio, on n'arrive ici que si l'app est fermée.
+      if (MODE === 'stdio') throw new Error('Open the Rovex Hub app first: videos are rendered in its window.');
+      if (name === 'video_job') {
+        const j = video.getJob(a.job);
+        if (a.cancel && j.status !== 'done' && j.status !== 'error') { j.status = 'cancelled'; return video.jobView(j); }
+        return video.jobView(await video.waitJob(j.id, Math.max(0, Math.min(600, Number(a.wait) || 0)) * 1000));
+      }
+      const p = video.find(a.project);
+      if (!p.clips.length) throw new Error('The timeline is empty: add clips with video_edit first');
+      if (name === 'video_frames') {
+        let times = (Array.isArray(a.times) ? a.times : []).map(Number).filter((x) => Number.isFinite(x)).slice(0, 12);
+        if (!times.length) times = [0.1, 0.35, 0.6, 0.9].map((f) => Math.round(p.duration * f * 10) / 10);
+        const j = video.addJob('frames', p.id, { times, size: Math.max(256, Math.min(1280, Number(a.size) || 768)) });
+        const done = await video.waitJob(j.id, 90e3);
+        if (done.status === 'error') throw new Error(done.error);
+        if (done.status !== 'done') { j.status = 'cancelled'; throw new Error('The Rovex Hub window did not render the frames: open the app (any page) and try again'); }
+        const images = (done.result.frames || []).map((d) => Buffer.from(String(d).replace(/^data:image\/\w+;base64,/, ''), 'base64'));
+        const errs = done.result.errors || {};
+        return { times, ...(Object.keys(errs).length && { effect_errors: errs }), images_note: `${images.length} frame(s) below, at ${times.join(', ')} s.`, images };
+      }
+      const j = video.addJob('export', p.id, { format: a.format === 'webm' ? 'webm' : 'mp4' });
+      const wait = Math.max(0, Math.min(600, a.wait === undefined ? 300 : Number(a.wait) || 0));
+      const done = await video.waitJob(j.id, wait * 1000);
+      if (done.status === 'queued') return { job: j.id, status: 'queued', note: 'Not started yet: the Rovex Hub app window must be open. Follow it with video_job.' };
+      return { ...video.jobView(done), ...(done.status !== 'done' && { note: `Rendering in real time (${p.duration} s of video). Follow it with video_job.` }) };
     }
     case 'chat_reply':
       await agentApi('/agent/reply', { method: 'POST', body: { text: String(a.text || '') } });
