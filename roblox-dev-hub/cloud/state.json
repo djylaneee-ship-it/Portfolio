@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 5255,
- "runs": 1369,
+ "cursor": 5260,
+ "runs": 1370,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -35899,16 +35899,20 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1570,
-  "forum:help-and-feedback/building-support": 495,
-  "forum:help-and-feedback/art-design-support": 435,
-  "forum:help-and-feedback/game-design-support": 435,
-  "sketchfab:roblox": "4440",
-  "forum:resources/community-resources": 200,
-  "forum:updates/announcements": 70,
-  "sketchfab:roblox low poly": "1080",
-  "sketchfab:roblox ugc": "480",
+  "forum:help-and-feedback/creations-feedback": 1605,
+  "forum:help-and-feedback/building-support": 530,
+  "forum:help-and-feedback/art-design-support": 470,
+  "forum:help-and-feedback/game-design-support": 470,
+  "sketchfab:roblox": "5280",
+  "forum:resources/community-resources": 235,
+  "sketchfab:roblox low poly": "1920",
+  "forum:resources/community-tutorials": 35,
+  "sketchfab:roblox map": "840",
+  "sketchfab:roblox character": "840",
+  "devto:gamedev": 35,
+  "forum:updates/announcements": 10,
   "sketchfab:roblox weapon": "240",
+  "sketchfab:roblox pet": "240",
   "store:decal:ui": "MTBfMV8xXzMw_41872fe8f64c2c45bac875d16b88ed95",
   "store:decal:icon": "MTBfMV8xXzMw_ac73895a948bcbb76450c2c0f26debec",
   "store:decal:button": "MTBfMV8xXzMw_5c8ae2ca89b60cdc414321d3ced98244",
@@ -35930,5 +35934,5 @@
   "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-17T14:11:09.891Z"
+ "updatedAt": "2026-12-17T15:06:04.879Z"
 }
