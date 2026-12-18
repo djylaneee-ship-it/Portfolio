@@ -1257,6 +1257,8 @@ const I18N = {
     "mo.p.count": "Copies",
     "mo.p.delay": "Delay (s)",
     "mo.p.decay": "Decay",
+    "vd.exportProject": "Export a video",
+    "vd.pickProject": "Choose the project to export (no need to open it):",
   },
 
   fr: {
@@ -2512,6 +2514,8 @@ const I18N = {
     "mo.p.count": "Copies",
     "mo.p.delay": "Retard (s)",
     "mo.p.decay": "Atténuation",
+    "vd.exportProject": "Exporter une vidéo",
+    "vd.pickProject": "Choisissez le projet à exporter (pas besoin de l'ouvrir) :",
   },
 
   es: {
@@ -3767,6 +3771,8 @@ const I18N = {
     "mo.p.count": "Copias",
     "mo.p.delay": "Retardo (s)",
     "mo.p.decay": "Atenuación",
+    "vd.exportProject": "Exportar un vídeo",
+    "vd.pickProject": "Elige el proyecto a exportar (no hace falta abrirlo):",
   },
 
   pt: {
@@ -5022,6 +5028,8 @@ const I18N = {
     "mo.p.count": "Cópias",
     "mo.p.delay": "Atraso (s)",
     "mo.p.decay": "Decaimento",
+    "vd.exportProject": "Exportar um vídeo",
+    "vd.pickProject": "Escolha o projeto a exportar (não precisa abri-lo):",
   },
 };
 

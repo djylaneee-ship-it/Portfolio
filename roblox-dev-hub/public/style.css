@@ -1312,3 +1312,10 @@ body.chat-mode .view { gap: 0; }
 .vd-clip.k-adjust { background: #2d4a3f; }
 .vd-clip.k-comp { background: #3d3d6b; }
 @media (max-width: 700px) { .mo-graph-low { grid-template-columns: 1fr; } }
+
+/* Export depuis la liste des projets */
+.vd-proj-acts { display: flex; gap: 6px; margin-top: 4px; }
+.vd-proj-acts .btn { padding: 5px 10px; font-size: 12px; }
+.vd-pick { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow: auto; }
+.vd-pick-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 10px; background: rgba(255,255,255,.02); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.vd-pick-row:hover { border-color: var(--accent2); background: var(--accent-bg); }

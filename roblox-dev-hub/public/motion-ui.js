@@ -829,18 +829,20 @@ const MO_EXPORT = {
   'instagram-square': { w: 1080, h: 1080, fps: 30, mbps: 10 }, 'instagram-portrait': { w: 1080, h: 1350, fps: 30, mbps: 10 }, x: { w: 1280, h: 720, fps: 30, mbps: 8 },
   discord: { w: 1280, h: 720, fps: 30, mbps: 4 }, custom: null,
 };
-function moExportModal() {
-  if (!VD.engine.duration) return toast(t('vd.emptyTimeline'), true);
+// p : projet à exporter (celui de l'éditeur par défaut), at : instant de l'image PNG.
+function moExportModal(p = VD && p, at = VD ? at : 0) {
+  const dur = p ? p.clips.reduce((m, c) => Math.max(m, c.start + c.duration), 0) : 0;
+  if (!dur) return toast(t('vd.emptyTimeline'), true);
   const EN = vdNames('mo.exportNames', Object.keys(MO_EXPORT));
-  const aspect = VD.p.width / VD.p.height;
-  openModal(`<h2>🎬 ${t('vd.export')}</h2>
+  const aspect = p.width / p.height;
+  openModal(`<h2>🎬 ${t('vd.export')} · ${esc(p.name)}</h2>
     <label>${t('mo.exportPreset')}<select class="select" id="moe-preset">${Object.keys(MO_EXPORT).map((k) => `<option value="${k}">${esc(EN[k])}${MO_EXPORT[k] ? ` · ${MO_EXPORT[k].w}×${MO_EXPORT[k].h}` : ''}</option>`).join('')}</select></label>
     <p class="vd-err" id="moe-warn" hidden></p>
-    <div class="vd-grid2"><label>${t('mo.resolution')}<select class="select" id="moe-scale">${[0.5, 0.6667, 1, 1.5, 2].map((s) => `<option value="${s}" ${s === 1 ? 'selected' : ''}>${Math.round(VD.p.width * s / 2) * 2}×${Math.round(VD.p.height * s / 2) * 2}</option>`).join('')}</select></label>
-    <label>FPS<select class="select" id="moe-fps">${[24, 25, 30, 50, 60].map((f) => `<option ${f === VD.p.fps ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div>
+    <div class="vd-grid2"><label>${t('mo.resolution')}<select class="select" id="moe-scale">${[0.5, 0.6667, 1, 1.5, 2].map((s) => `<option value="${s}" ${s === 1 ? 'selected' : ''}>${Math.round(p.width * s / 2) * 2}×${Math.round(p.height * s / 2) * 2}</option>`).join('')}</select></label>
+    <label>FPS<select class="select" id="moe-fps">${[24, 25, 30, 50, 60].map((f) => `<option ${f === p.fps ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div>
     <div class="vd-grid2"><label>${t('mo.bitrate')}<input class="input" type="number" id="moe-mbps" min="1" max="120" value="16"></label>
     <label>${t('mo.container')}<select class="select" id="moe-fmt"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM (VP9)</option></select></label></div>
-    <div class="vd-grid2"><label>${t('mo.from')}<input class="input" type="number" id="moe-from" min="0" step="0.1" value="0"></label><label>${t('mo.to')}<input class="input" type="number" id="moe-to" min="0" step="0.1" value="${moRound(VD.engine.duration, 0.1)}"></label></div>
+    <div class="vd-grid2"><label>${t('mo.from')}<input class="input" type="number" id="moe-from" min="0" step="0.1" value="0"></label><label>${t('mo.to')}<input class="input" type="number" id="moe-to" min="0" step="0.1" value="${moRound(dur, 0.1)}"></label></div>
     <p class="muted small">${t('mo.exportHint')}</p>
     <div class="row"><button class="btn" id="moe-png">🖼 ${t('mo.stillPng')}</button><span style="flex:1"></span><button class="btn" id="moe-cancel">${t('vd.cancel')}</button><button class="btn primary" id="moe-go">🎬 ${t('vd.export')}</button></div>`);
   const apply = () => {
@@ -849,28 +851,28 @@ function moExportModal() {
     if (!pr) { warn.hidden = true; return; }
     $('#moe-fps').value = pr.fps;
     $('#moe-mbps').value = pr.mbps;
-    const s = pr.w / VD.p.width;
+    const s = pr.w / p.width;
     let opt = [...$('#moe-scale').options].find((o) => Math.abs(Number(o.value) - s) < 0.01);
-    if (!opt) { opt = new Option(`${pr.w}×${Math.round(VD.p.height * s)}`, s); $('#moe-scale').add(opt); }
+    if (!opt) { opt = new Option(`${pr.w}×${Math.round(p.height * s)}`, s); $('#moe-scale').add(opt); }
     $('#moe-scale').value = opt.value;
     const bad = Math.abs(pr.w / pr.h - aspect) > 0.01;
     warn.hidden = !bad;
     warn.textContent = bad ? t('mo.aspectWarn', { a: `${pr.w}×${pr.h}` }) : '';
   };
   // Préréglage le plus proche du format du projet.
-  const best = Object.keys(MO_EXPORT).find((k) => MO_EXPORT[k] && Math.abs(MO_EXPORT[k].w / MO_EXPORT[k].h - aspect) < 0.01 && MO_EXPORT[k].w === VD.p.width) || 'custom';
+  const best = Object.keys(MO_EXPORT).find((k) => MO_EXPORT[k] && Math.abs(MO_EXPORT[k].w / MO_EXPORT[k].h - aspect) < 0.01 && MO_EXPORT[k].w === p.width) || 'custom';
   $('#moe-preset').value = best;
   apply();
   $('#moe-preset').onchange = apply;
   $('#moe-cancel').onclick = closeModal;
   $('#moe-png').onclick = async () => {
     const s = Number($('#moe-scale').value) || 1;
-    const eng = new VideoEngine(document.createElement('canvas'), VD.p, { scale: s });
+    const eng = new VideoEngine(document.createElement('canvas'), p, { scale: s });
     try {
       await eng.whenReady();
-      const url = await eng.still(VD.engine.time, 99999, 'image/png');
+      const url = await eng.still(at, 99999, 'image/png');
       const a = document.createElement('a');
-      a.href = url; a.download = `${VD.p.name.replace(/[^\w-]+/g, '_')}-${moRound(VD.engine.time, 0.01)}s.png`;
+      a.href = url; a.download = `${p.name.replace(/[^\w-]+/g, '_')}-${moRound(at, 0.01)}s.png`;
       a.click();
     } finally { eng.destroy(); }
   };
@@ -878,6 +880,6 @@ function moExportModal() {
     const opts = { scale: Number($('#moe-scale').value) || 1, fps: Number($('#moe-fps').value), bitrate: Number($('#moe-mbps').value), from: Number($('#moe-from').value) || 0, to: Number($('#moe-to').value) || undefined };
     const fmt = $('#moe-fmt').value;
     closeModal();
-    vdExport(fmt, opts);
+    vdExport(fmt, opts, p.id);
   };
 }

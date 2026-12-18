@@ -46,16 +46,29 @@ async function renderVideo(params) {
   if (id) return renderVideoEditor(id);
   const { projects } = await api('/video');
   view.innerHTML = `
-    ${pageHead('VIDEO', t('vd.title'), t('vd.sub'), `<button class="btn" id="vd-keys">🔑 ${t('vd.libraries')}</button><button class="btn primary" id="vd-new">＋ ${t('vd.new')}</button>`)}
+    ${pageHead('VIDEO', t('vd.title'), t('vd.sub'), `<button class="btn" id="vd-keys">🔑 ${t('vd.libraries')}</button><button class="btn" id="vd-export-any">🎬 ${t('vd.export')}</button><button class="btn primary" id="vd-new">＋ ${t('vd.new')}</button>`)}
     <div class="panel vd-claude" data-spot><b>🤖 ${t('vd.claudeTitle')}</b><p class="muted">${t('vd.claudeText')}</p></div>
     ${projects.length ? `<div class="vd-projects">${projects.map((p) => `<a class="vd-proj panel" href="#/video?p=${esc(p.id)}" data-spot>
         <span class="vd-cover" style="aspect-ratio:${p.width}/${p.height}">${p.cover ? (p.cover.kind === 'video' ? `<video src="${esc(p.cover.url)}#t=0.5" muted preload="metadata"></video>` : `<img src="${esc(p.cover.url)}" alt="">`) : '🎬'}</span>
         <b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)} · ${t('vd.nClips', { n: p.clips })}${p.exports ? ` · ⬇ ${p.exports}` : ''}</small>
         <small class="muted">${ago(p.updatedAt)}</small>
+        <span class="vd-proj-acts"><button class="btn" data-exp="${esc(p.id)}" ${p.clips ? '' : 'disabled'}>🎬 ${t('vd.export')}</button></span>
         <button class="icon-btn vd-del" data-del="${esc(p.id)}" title="${t('vd.delete')}">×</button></a>`).join('')}</div>`
       : `<div class="empty"><b>${t('vd.empty')}</b><p>${t('vd.emptyText')}</p></div>`}`;
   $('#vd-new').onclick = vdNewProject;
   $('#vd-keys').onclick = vdKeysModal;
+  // Export sans ouvrir le projet : on choisit le projet, puis les réglages d'export ; le rendu se fait dans cette fenêtre.
+  const exportProject = async (id) => {
+    try { moExportModal(await api('/video/' + id), 0); } catch (er) { toast(er.message, true); }
+  };
+  $$('[data-exp]').forEach((b) => b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); exportProject(b.dataset.exp); });
+  $('#vd-export-any').onclick = () => {
+    const ok = projects.filter((p) => p.clips);
+    if (!ok.length) return toast(t('vd.emptyTimeline'), true);
+    openModal(`<h2>🎬 ${t('vd.exportProject')}</h2><p class="muted">${t('vd.pickProject')}</p>
+      <div class="vd-pick">${ok.map((p) => `<button class="vd-pick-row" data-pick="${esc(p.id)}"><b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)}</small></button>`).join('')}</div>`);
+    $$('[data-pick]').forEach((b) => b.onclick = () => exportProject(b.dataset.pick));
+  };
   $$('[data-del]').forEach((b) => b.onclick = async (e) => {
     e.preventDefault();
     if (!confirm(t('vd.deleteAsk'))) return;
@@ -166,7 +179,7 @@ async function renderVideoEditor(id) {
   $('#vd-fwd5').onclick = () => VD.engine.seek(VD.engine.time + 5);
   $('#vd-name').onchange = () => vdOps([{ op: 'project', set: { name: $('#vd-name').value } }]);
   $('#vd-export').onclick = moExportModal;
-  $('#vd-exports').onclick = vdExportsModal;
+  $('#vd-exports').onclick = () => vdExportsModal();
   $('#vd-split').onclick = vdSplit;
   $('#vd-dup').onclick = () => VD.sel && vdOps([{ op: 'duplicate', id: VD.sel }]);
   $('#vd-del').onclick = () => VD.sel && vdOps([{ op: 'remove', id: VD.sel }]).then(() => { VD.sel = null; vdInspector(); });
@@ -632,17 +645,17 @@ function vdInspector() {
 }
 
 // ---------- Export ----------
-async function vdExport(format, opts = {}) {
-  if (!VD.engine.duration) return toast(t('vd.emptyTimeline'), true);
+// pid : projet à exporter (celui ouvert dans l'éditeur par défaut, ou choisi dans la liste des projets).
+async function vdExport(format, opts = {}, pid = VD && VD.p.id) {
   let stop = false;
   openModal(`<h2>🎬 ${t('vd.exporting')}</h2><p class="muted">${t('vd.exportText')}</p>
     <div class="vd-progress"><i id="vde-bar"></i></div><p class="mono" id="vde-pct">0 %</p>
     <button class="btn" id="vde-cancel">${t('vd.cancel')}</button>`);
   $('#vde-cancel').onclick = () => { stop = true; };
   try {
-    const x = await vdRender(VD.p.id, format, { ...opts, onProgress: (f) => { const b = $('#vde-bar'); if (b) { b.style.width = `${f * 100}%`; $('#vde-pct').textContent = `${Math.round(f * 100)} %`; } }, shouldStop: () => stop });
+    const x = await vdRender(pid, format, { ...opts, onProgress: (f) => { const b = $('#vde-bar'); if (b) { b.style.width = `${f * 100}%`; $('#vde-pct').textContent = `${Math.round(f * 100)} %`; } }, shouldStop: () => stop });
     closeModal();
-    vdExportsModal(x);
+    vdExportsModal(x, pid);
   } catch (e) {
     closeModal();
     if (!e.cancelled) toast(e.message, true);
@@ -660,8 +673,8 @@ async function vdRender(pid, format, { onProgress, shouldStop, job, scale, fps, 
     return await api(`/video/${pid}/exports?ext=${ext}&w=${canvas.width}&h=${canvas.height}&d=${d.toFixed(2)}&fps=${fps || p.fps}${job ? '&job=' + job : ''}`, { method: 'POST', body: blob });
   } finally { eng.destroy(); }
 }
-async function vdExportsModal(fresh) {
-  const p = await api('/video/' + (VD ? VD.p.id : fresh.project));
+async function vdExportsModal(fresh, pid) {
+  const p = await api('/video/' + (pid || VD.p.id));
   const list = p.exports || [];
   openModal(`<h2>⬇ ${t('vd.exports')}</h2>${fresh ? `<p class="vd-ok">✓ ${t('vd.exported')}</p>` : ''}
     ${list.length ? list.map((x) => `<div class="vd-exp"><video src="${esc(x.url)}" controls preload="metadata"></video>
