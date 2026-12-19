@@ -2,6 +2,11 @@
 // kind : new (nouveauté), fix (correction), perf (plus rapide). Textes dans les 4 langues (en, fr, es, pt).
 // À chaque nouvelle version : ajoute une entrée ici, en même temps que "version" de package.json.
 window.CHANGELOG = [
+  { v: '2.41.1', d: '2026-12-19', kind: 'fix',
+    en: ['The Forge teaser video shows again when you open Rovex (close it with ✕)'],
+    fr: ['La vidéo teaser de The Forge s’affiche de nouveau à l’ouverture de Rovex (se ferme avec ✕)'],
+    es: ['El vídeo teaser de The Forge vuelve a aparecer al abrir Rovex (se cierra con ✕)'],
+    pt: ['O vídeo teaser de The Forge volta a aparecer ao abrir o Rovex (fecha com ✕)'] },
   { v: '2.41.0', d: '2026-12-19', kind: 'new',
     en: ['The Forge redesigned', 'Full screen: The Forge now takes the whole window, with a ← button to go back to Rovex', 'Same look as the rest of Rovex: fonts, buttons, panels, menus and windows', 'The top bar fits on small screens (down to 1366 px)'],
     fr: ['The Forge redessiné', 'Plein écran : The Forge prend toute la fenêtre, avec un bouton ← pour revenir à Rovex', 'Le même look que le reste de Rovex : polices, boutons, panneaux, menus et fenêtres', 'La barre du haut tient sur les petits écrans (jusqu’à 1366 px)'],

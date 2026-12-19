@@ -25,12 +25,12 @@ async function renderForge() {
   setTimeout(() => { const f = document.getElementById('forge-frame'); if (f) f.focus(); }, 60);
 }
 
-// Teaser de The Forge : à chaque ouverture de Rovex pendant la version TEASER.version, la vidéo s'affiche en pop-up (fermable).
+// Teaser de The Forge : à chaque ouverture de Rovex tant que la version installée commence par TEASER.version (ex. '2.41.' = toutes les 2.41.x), la vidéo s'affiche en pop-up (fermable).
 // Pour une prochaine version : changer la vidéo et la version, ou mettre version: '' pour ne plus rien montrer.
-const TEASER = { version: '2.40.0', src: 'teaser/the-forge.mp4', route: 'forge' };
+const TEASER = { version: '2.41.', src: 'teaser/the-forge.mp4', route: 'forge' };
 async function forgeTeaser() {
   const v = await api('/version').catch(() => null);
-  if (!TEASER.version || !v || v.version !== TEASER.version || document.getElementById('teaser')) return;
+  if (!TEASER.version || !v || !String(v.version).startsWith(TEASER.version) || document.getElementById('teaser')) return;
   const box = document.createElement('div');
   box.id = 'teaser';
   box.className = 'teaser';
