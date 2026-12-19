@@ -28,6 +28,11 @@ const OPS = {
   },
   checkUpdates: () => { if (global.rovexCheckUpdates) global.rovexCheckUpdates(); return Boolean(global.rovexCheckUpdates); },
   installUpdate: () => { if (global.rovexInstallUpdate) global.rovexInstallUpdate(); return true; },
+  // Processeur et mémoire des processus de la fenêtre (principal, pages, GPU…).
+  metrics: () => el().app.getAppMetrics().map((m) => ({
+    type: m.type === 'Tab' ? 'Window' : m.type === 'Browser' ? 'Main' : m.type,
+    pid: m.pid, cpu: (m.cpu && m.cpu.percentCPUUsage) || 0, mem: ((m.memory && m.memory.workingSetSize) || 0) * 1024,
+  })),
 };
 
 // ---------- Côté serveur ----------

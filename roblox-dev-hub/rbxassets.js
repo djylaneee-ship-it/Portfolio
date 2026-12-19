@@ -46,6 +46,8 @@ function ensureContent() {
   const dirs = contentDirs();
   if (!dirs.length) throw Object.assign(new Error('Roblox Studio content folder not found on this PC'), { key: 'rsNoContent' });
   let copied = 0;
+  let ok = 0;
+  const errors = [];
   for (const c of dirs) {
     const dest = path.join(c, 'rovex');
     try {
@@ -57,9 +59,12 @@ function ensureContent() {
         try { same = fs.statSync(to).size === fs.statSync(src).size; } catch {}
         if (!same) { fs.copyFileSync(src, to); copied++; }
       }
-    } catch {}
+      ok++;
+    } catch (e) { errors.push(`${dest}: ${e.code || e.message}`); }
   }
-  return { dirs: dirs.length, copied };
+  // Aucune copie possible (dossier protégé, ex. Program Files) : Studio ne trouvera pas les packs.
+  if (!ok) throw Object.assign(new Error('Cannot copy the packs into Roblox Studio: ' + errors.join(' | ')), { key: 'rsAssetsCopy', vars: { msg: errors.join(' | ').slice(0, 300) } });
+  return { dirs: dirs.length, copied, errors };
 }
 
 const IMPORT_BODY = `
@@ -94,6 +99,31 @@ else
       end
     end
   end
+  -- Depuis Studio 0.746, le Luau lancé par le MCP de Studio ne peut plus ranger de scripts dans le jeu.
+  -- On essaie quand même (anciens Studio) ; si c'est refusé, on retire les scripts des modèles et on recommence.
+  local dropped = 0
+  local function stripScripts(inst)
+    local n = 0
+    local list = inst:GetDescendants()
+    table.insert(list, inst)
+    for _, d in ipairs(list) do
+      if d:IsA("LuaSourceContainer") then
+        if pcall(function() d:Destroy() end) then n += 1 end
+      end
+    end
+    dropped += n
+    return n
+  end
+  local function setParent(inst, parent)
+    local ok, e = pcall(function() inst.Parent = parent end)
+    if ok then return true end
+    if stripScripts(inst) > 0 or inst:IsA("LuaSourceContainer") then
+      if inst:IsA("LuaSourceContainer") then return false, e end
+      ok, e = pcall(function() inst.Parent = parent end)
+    end
+    return ok, e
+  end
+  local lastErr = nil
   for _, p in ipairs(input.packs) do
     local ok, objs = pcall(function() return game:GetObjects(p.url) end)
     if not ok or type(objs) ~= "table" or #objs == 0 then
@@ -107,13 +137,14 @@ else
       end
       local drop = {}
       for _, n in ipairs(p.drop) do drop[n] = true end
-      local count, vfx, trail = 0, 0, 0
+      local count, vfx, trail, fails = 0, 0, 0, 0
+      local before = dropped
       for _, o in ipairs(objs) do
         -- le dossier racine du pack est retiré : son contenu va directement dans le bon dossier
         local items = o:IsA("Folder") and o:GetChildren() or { o }
         for _, c in ipairs(items) do
           if drop[c.Name] then
-            c:Destroy()
+            pcall(function() c:Destroy() end)
           else
             if p.prefix ~= "" and c.Name == "VFXTemplate" then vfx += 1 c.Name = string.format("%s_%03d", p.prefix, vfx) end
             if c.Name == "Trails" then
@@ -121,29 +152,44 @@ else
                 if t.Name == "TrailTemplate" then trail += 1 t.Name = string.format("Trail_%02d", trail) end
               end
             end
-            c.Parent = target
-            count += 1
+            -- Ce sont des modèles : leurs scripts sont coupés (Claude les réactive quand il s'en sert).
+            for _, d in ipairs(c:GetDescendants()) do
+              if d:IsA("BaseScript") then
+                pcall(function() if d.Enabled then d:SetAttribute("RovexWasEnabled", true) d.Enabled = false end end)
+              end
+            end
+            local placed, e = setParent(c, target)
+            if placed then count += 1 else fails += 1 lastErr = tostring(e) end
           end
         end
-        if o:IsA("Folder") then o:Destroy() end
+        if o:IsA("Folder") then pcall(function() o:Destroy() end) end
       end
       nameFolders(target)
-      -- Ce sont des modèles : leurs scripts sont coupés (Claude les réactive quand il s'en sert).
-      for _, d in ipairs(target:GetDescendants()) do
-        if d:IsA("BaseScript") and d.Enabled then d:SetAttribute("RovexWasEnabled", true) d.Enabled = false end
-      end
-      okCount += 1
-      table.insert(report, { pack = p.name, items = count })
+      if count > 0 then okCount += 1 end
+      table.insert(report, { pack = p.name, items = count, failed = fails, scriptsRemoved = dropped - before, error = count == 0 and (lastErr or "empty") or nil })
     end
   end
-  if okCount == 0 then
-    root:Destroy()
+  local placedRoot, rootErr = false, nil
+  if okCount > 0 then
+    root:SetAttribute("RovexAssetsVersion", input.version)
+    root:SetAttribute("RovexInfo", "Rovex Hub asset packs: templates to clone. Scripts are disabled (attribute RovexWasEnabled)."
+      .. (dropped > 0 and " Studio refused scripts from plugins, so " .. dropped .. " scripts were removed from these templates." or ""))
+    if old then
+      -- l'ancien dossier est renommé avant d'être supprimé, pour ne jamais avoir deux « RovexAssets »
+      pcall(function() old.Name = "RovexAssets_old" end)
+    end
+    placedRoot, rootErr = setParent(root, RS)
+    if placedRoot then
+      if old and not pcall(function() old:Destroy() end) then pcall(function() old.Parent = nil end) end
+    elseif old then
+      pcall(function() old.Name = "RovexAssets" end)
+    end
+  end
+  if not placedRoot then
+    pcall(function() root:Destroy() end)
+    if rootErr then table.insert(report, { pack = "RovexAssets", error = tostring(rootErr) }) end
     result = { error = "load", report = report }
   else
-    if old then old:Destroy() end
-    root:SetAttribute("RovexAssetsVersion", input.version)
-    root:SetAttribute("RovexInfo", "Rovex Hub asset packs: templates to clone. Scripts are disabled (attribute RovexWasEnabled).")
-    root.Parent = RS
     pcall(function() CHS:SetWaypoint("Rovex assets") end)
     -- Résumé pour Claude : chaque élément avec ce qu'il contient.
     local summary = {}
@@ -174,7 +220,7 @@ else
       end
       if #summary >= 450 then break end
     end
-    result = { imported = true, report = report, summary = summary }
+    result = { imported = true, report = report, summary = summary, scriptsRemoved = dropped }
   end
 end
 `;
@@ -198,7 +244,8 @@ async function importInto(studioId, { force = false } = {}) {
 }
 
 // ---------- Import automatique : chaque place ouverte, une fois par session de Rovex ----------
-const done = new Map(); // studioId → { at, ok, error, skipped }
+// Un échec est retenté (Studio pas encore prêt, place en chargement…) : 1 min, puis 2, 4… au plus 5 fois.
+const done = new Map(); // studioId → { at, ok, error, skipped, name, tries, next }
 let busy = false;
 let settingsFile = path.join(db.DATA_DIR, 'rovex-assets-settings.json');
 function auto() {
@@ -209,19 +256,27 @@ function setAuto(on) {
   fs.writeFileSync(settingsFile, JSON.stringify({ auto: Boolean(on) }));
   return status();
 }
+function record(id, name, r, e) {
+  const prev = done.get(id);
+  const tries = e ? ((prev && !prev.ok && prev.tries) || 0) + 1 : 0;
+  done.set(id, e
+    ? { at: new Date().toISOString(), ok: false, error: e.message, key: e.key, vars: e.vars, name, tries, next: Date.now() + 60e3 * 2 ** (tries - 1) }
+    : { at: new Date().toISOString(), ok: true, skipped: Boolean(r.skipped), name, scriptsRemoved: r.scriptsRemoved || 0 });
+}
+async function run(id, name, opts) {
+  try { const r = await importInto(id, opts); record(id, name, r); return r; } catch (e) { record(id, name, null, e); throw e; }
+}
 async function tick() {
   if (busy || !auto() || studio.bridge.state !== 'ready') return;
   busy = true;
   try {
     const list = await place.studios();
+    const open = new Set(list.map((s) => s.id));
+    for (const id of done.keys()) if (!open.has(id)) done.delete(id); // place fermée : oubliée
     for (const s of list) {
-      if (done.has(s.id)) continue;
-      try {
-        const r = await importInto(s.id);
-        done.set(s.id, { at: new Date().toISOString(), ok: true, skipped: Boolean(r.skipped), name: s.name });
-      } catch (e) {
-        done.set(s.id, { at: new Date().toISOString(), ok: false, error: e.message, name: s.name });
-      }
+      const d = done.get(s.id);
+      if (d && (d.ok || d.tries >= 5 || Date.now() < d.next)) continue;
+      await run(s.id, s.name).catch(() => {});
     }
   } catch {} finally { busy = false; }
 }
@@ -254,4 +309,4 @@ function list(query = '', limit = 120) {
   };
 }
 
-module.exports = { importInto, start, status, setAuto, list, PACKS, VERSION, contentDirs };
+module.exports = { run, importInto, start, status, setAuto, list, PACKS, VERSION, contentDirs };

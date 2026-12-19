@@ -72,11 +72,42 @@ async function studios(force) {
 // --- Luau dans Studio (mode Edit) ---
 // Les données entrent et sortent en hexadécimal pour ne jamais casser sur des guillemets ou des accents.
 const LUAU_HEAD = `
-local HttpService = game:GetService("HttpService")
 local SES = game:GetService("ScriptEditorService")
-local function unhex(h) return (h:gsub("..", function(x) return string.char(tonumber(x, 16)) end)) end
 local function hex(s) return (s:gsub(".", function(c) return string.format("%02x", string.byte(c)) end)) end
-local input = HttpService:JSONDecode(unhex("__INPUT__"))
+-- JSON écrit à la main : depuis Studio 0.746, execute_luau n'a plus le droit d'appeler HttpService.
+local BS, QT = string.char(92), string.char(34) -- \\ et " sans échappements (ce texte passe par JS)
+local function jstr(s)
+  return QT .. s:gsub("[%c%" .. QT .. "%" .. BS .. "]", function(c)
+    if c == QT or c == BS then return BS .. c elseif c == string.char(10) then return BS .. "n" end
+    return string.format(BS .. "u%04x", string.byte(c))
+  end) .. QT
+end
+local function json(v, seen)
+  local t = type(v)
+  if v == nil then return "null"
+  elseif t == "boolean" then return tostring(v)
+  elseif t == "number" then
+    if v ~= v or v == math.huge or v == -math.huge then return "null" end
+    if v == math.floor(v) and math.abs(v) < 1e15 then return string.format("%d", v) end
+    return string.format("%.14g", v)
+  elseif t == "string" then return jstr(v)
+  elseif t == "table" then
+    seen = seen or {}
+    if seen[v] then return "null" end
+    seen[v] = true
+    local out = {}
+    if #v > 0 or next(v) == nil then
+      for i = 1, #v do out[i] = json(v[i], seen) end
+      seen[v] = nil
+      return "[" .. table.concat(out, ",") .. "]"
+    end
+    for k, x in pairs(v) do table.insert(out, jstr(tostring(k)) .. ":" .. json(x, seen)) end
+    seen[v] = nil
+    return "{" .. table.concat(out, ",") .. "}"
+  end
+  return jstr(tostring(v))
+end
+local input = __INPUT__
 local function seg(inst)
   local out = {}
   local cur = inst
@@ -118,14 +149,28 @@ local result = nil
 `;
 // Le résultat revient par la valeur de retour d'execute_luau (rien n'est affiché dans la sortie de Studio).
 const LUAU_TAIL = `
-return "<<ROVEX:" .. hex(HttpService:JSONEncode(result)) .. ":ROVEX>>"
+return "<<ROVEX:" .. hex(json(result)) .. ":ROVEX>>"
 `;
+
+// Valeur JS écrite directement en Luau (plus de JSONDecode côté Studio) ; octets hors ASCII en \ddd.
+function luaStr(v) {
+  let out = '"';
+  for (const b of Buffer.from(String(v), 'utf8')) out += b >= 32 && b < 127 && b !== 34 && b !== 92 ? String.fromCharCode(b) : '\\' + b;
+  return out + '"';
+}
+function luaLit(v) {
+  if (v === null || v === undefined) return 'nil';
+  if (typeof v === 'boolean') return String(v);
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : 'nil';
+  if (typeof v === 'string') return luaStr(v);
+  if (Array.isArray(v)) return '{' + v.map((x) => (x === null || x === undefined ? 'false' : luaLit(x))).join(',') + '}';
+  return '{' + Object.entries(v).filter(([, x]) => x !== null && x !== undefined).map(([k, x]) => `[${luaStr(k)}]=${luaLit(x)}`).join(',') + '}';
+}
 
 async function luau(studioId, body, input = {}) {
   const tool = toolOf(/^(execute_luau|run_code)$/);
   if (!tool) throw err('rsNoLuau', 'This Roblox Studio server cannot run Luau');
-  const hexIn = Buffer.from(JSON.stringify(input), 'utf8').toString('hex');
-  const code = LUAU_HEAD.replace('__INPUT__', hexIn) + body + LUAU_TAIL;
+  const code = LUAU_HEAD.replace('__INPUT__', () => luaLit(input)) + body + LUAU_TAIL;
   const p = props(tool);
   const req = (tool.inputSchema && tool.inputSchema.required) || [];
   const args = {};
@@ -329,4 +374,4 @@ async function setValue(studioId, { path, line, text, kind, value }) {
   return { ok: true, text: lines[i].replace(/\r$/, '') };
 }
 
-module.exports = { studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf };
+module.exports = { luaLit, LUAU_HEAD, LUAU_TAIL, studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf };

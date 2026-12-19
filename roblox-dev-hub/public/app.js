@@ -58,13 +58,38 @@ function ago(d) {
 }
 
 // ---------- API ----------
+// Erreurs de la page envoyées au journal des erreurs (page Journal des mises à jour), au plus 20 par session.
+let errSent = 0;
+const errSeen = new Set();
+function reportError(e) {
+  const message = String((e && (e.message || e.reason && e.reason.message || e.reason)) || e || '').slice(0, 400);
+  if (!message || errSeen.has(message) || errSent >= 20 || /ResizeObserver loop|Script error\.?$/.test(message)) return;
+  errSeen.add(message);
+  errSent++;
+  const stack = String((e && (e.error && e.error.stack || e.reason && e.reason.stack)) || '').slice(0, 1500);
+  fetch('/api/errors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message, stack, page: location.hash.slice(2, 40) }) }).catch(() => {});
+}
+window.addEventListener('error', reportError);
+window.addEventListener('unhandledrejection', reportError);
+
+// Les lectures (GET) abandonnent au bout de 30 s : un serveur figé ne laisse plus une page blanche sans fin.
 async function api(path, opts = {}) {
-  const res = await fetch('/api' + path, {
-    ...opts,
-    headers: opts.body && !(opts.body instanceof Blob) ? { 'Content-Type': 'application/json' } : undefined,
-    body: opts.body && !(opts.body instanceof Blob) ? JSON.stringify(opts.body) : opts.body,
-  });
-  const data = await res.json();
+  const wait = opts.timeout ?? (!opts.method || opts.method === 'GET' ? 30e3 : 0);
+  const ctl = wait ? new AbortController() : null;
+  const timer = ctl && setTimeout(() => ctl.abort(), wait);
+  let res;
+  try {
+    res = await fetch('/api' + path, {
+      ...opts,
+      signal: ctl ? ctl.signal : opts.signal,
+      headers: opts.body && !(opts.body instanceof Blob) ? { 'Content-Type': 'application/json' } : undefined,
+      body: opts.body && !(opts.body instanceof Blob) ? JSON.stringify(opts.body) : opts.body,
+    });
+  } catch (e) {
+    throw Object.assign(new Error(e.name === 'AbortError' ? t('err.timeout') : t('err.server')), { key: e.name === 'AbortError' ? 'timeout' : 'offline' });
+  } finally { clearTimeout(timer); }
+  let data;
+  try { data = await res.json(); } catch { data = { error: `${t('err.generic')} (HTTP ${res.status})` }; }
   if (res.status === 401 && path !== '/login') showLogin(data.key === 'otherDevice' ? t('err.otherDevice', data.vars) : '');
   if (!res.ok) throw Object.assign(new Error(data.key && has('err.' + data.key) ? t('err.' + data.key, data.vars) : data.error || t('err.generic')), { key: data.key });
   return data;
@@ -124,7 +149,20 @@ function stagger(root) {
 }
 
 // Pastille du menu qui glisse vers l'onglet actif.
+// Titres de section du menu : cachés quand aucun lien de leur section n'est visible (autre espace, pages admin).
+function navSections() {
+  for (const h of $$('#nav .nav-sec')) {
+    let el = h.nextElementSibling;
+    let any = false;
+    while (el && !el.classList.contains('nav-sec')) {
+      if (el.tagName === 'A' && getComputedStyle(el).display !== 'none') { any = true; break; }
+      el = el.nextElementSibling;
+    }
+    h.hidden = !any;
+  }
+}
 function movePill() {
+  navSections();
   const pill = $('#nav-pill');
   const a = $('#nav a.active');
   if (!a || a.offsetParent === null) { pill.style.opacity = 0; return; }
@@ -135,16 +173,31 @@ function movePill() {
 
 // Change de page avec une animation de sortie puis d'entrée.
 let renderSeq = 0;
+let renderDone = 0;
+let lastRender = null;
 async function transition(render) {
   const seq = ++renderSeq;
+  lastRender = render;
   if (!reduced && view.childElementCount) {
     view.classList.add('leaving');
     await sleep(170);
   }
   if (seq !== renderSeq) return;
   view.classList.remove('entering');
-  await render();
-  if (seq !== renderSeq) return;
+  // Page lente (serveur occupé) : un indicateur de chargement plutôt qu'une page vide.
+  const before = view.firstChild;
+  const slow = setTimeout(() => {
+    if (seq !== renderSeq || view.firstChild !== before) return;
+    view.classList.remove('leaving');
+    view.innerHTML = `<div class="page-loading"><span class="spinner"></span>${t('loading')}</div>`;
+  }, 700);
+  try { await render(); } finally { clearTimeout(slow); }
+  if (seq !== renderSeq) {
+    // Une ancienne page finie après la nouvelle l'a écrasée : on réaffiche la bonne.
+    if (renderDone === renderSeq && lastRender) transition(lastRender);
+    return;
+  }
+  renderDone = seq;
   stagger(view);
   for (const g of $$('.grid, .cat-grid, .stats, .ch-grid, .ex-list, .codes', view)) { g.classList.add('stagger'); stagger(g); }
   view.classList.remove('leaving');
@@ -1288,8 +1341,8 @@ async function renderRobloxStudio() {
         <label class="row" style="gap:10px"><span class="sub" style="font-size:13px">${t('ra.auto')}</span><label class="switch"><input type="checkbox" id="ra-auto" ${ra.auto ? 'checked' : ''}><span></span></label></label></div>
       <p>${t('ra.text')}</p>
       <div class="ra-packs">${ra.packs.map((p) => `<code>${esc(p.path)}</code>`).join('')}</div>
-      ${ra.places.length ? `<div class="ra-places">${ra.places.map((p) => `<div class="ra-place ${p.ok ? 'ok' : 'err'}">${p.ok ? '✓' : '⚠️'} <b>${esc(p.name || p.id)}</b> <small>${p.ok ? t(p.skipped ? 'ra.already' : 'ra.done') : esc(p.error || '')}</small></div>`).join('')}</div>` : `<p class="sub" style="font-size:13px">${t(ra.contentDirs ? 'ra.waiting' : 'ra.noStudio')}</p>`}
-      <div class="row" style="margin-top:12px"><button class="btn primary" id="ra-now">${t('ra.now')}</button><span class="sub" style="font-size:12.5px">${t('ra.help')}</span></div></div>` : ''}`;
+      ${ra.places.length ? `<div class="ra-places">${ra.places.map((p) => `<div class="ra-place ${p.ok ? 'ok' : 'err'}">${p.ok ? '✓' : '⚠️'} <b>${esc(p.name || p.id)}</b> <small>${p.ok ? t(p.skipped ? 'ra.already' : 'ra.done') + (p.scriptsRemoved ? ' · ' + t('ra.scriptsRemoved', { n: p.scriptsRemoved }) : '') : esc(p.key ? t('err.' + p.key, p.vars || {}) : p.error || '') + (p.tries && p.tries < 5 ? ' · ' + t('ra.retrying') : '')}</small></div>`).join('')}</div>` : `<p class="sub" style="font-size:13px">${t(ra.contentDirs ? 'ra.waiting' : 'ra.noStudio')}</p>`}
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="ra-now">${t('ra.now')}</button><button class="btn" id="ra-folder">📂 ${t('ra.folder')}</button><span class="sub" style="font-size:12.5px">${t('ra.help')}</span></div></div>` : ''}`;
   const run = async (b, fn) => {
     b.disabled = true;
     const old = b.innerHTML;
@@ -1306,9 +1359,13 @@ async function renderRobloxStudio() {
     try {
       const r = await api('/robloxstudio/assets', { method: 'POST', body: { force: true } });
       const bad = r.places.filter((x) => !x.ok);
-      if (bad.length) toast(bad[0].error, true); else toast(t('ra.ok', { n: r.places.length }));
+      const removed = r.places.reduce((a, x) => a + (x.scriptsRemoved || 0), 0);
+      if (bad.length) toast(bad[0].error, true); else toast(t('ra.ok', { n: r.places.length }) + (removed ? ' · ' + t('ra.scriptsRemoved', { n: removed }) : ''));
     } catch (er) { toast(er.message, true); }
     renderRobloxStudio();
+  };
+  if ($('#ra-folder')) $('#ra-folder').onclick = async () => {
+    try { const r = await api('/robloxstudio/assets/folder', { method: 'POST' }); if (!r.shown) toast(r.path); } catch (er) { toast(er.message, true); }
   };
   $('#rs-on').onchange = (e) => run($('#rs-retry'), () => api('/robloxstudio', { method: 'PUT', body: { enabled: e.target.checked } }));
   $('#rs-default').onclick = () => { $('#rs-cfg').value = d.defaultConfig; };
@@ -1328,6 +1385,7 @@ async function renderRobloxStudio() {
 let placesWatch = null;
 let PLACES = [];
 async function refreshPlaces(force) {
+  if (document.hidden && !force) return;
   const d = await api('/place/studios' + (force ? '?force=1' : '')).catch(() => null);
   PLACES = (d && d.studios) || [];
   const box = $('#side-places');
@@ -3170,20 +3228,28 @@ async function route() {
   if (path !== 'chat') { agClose(); document.body.classList.remove('chat-mode'); }
   if (path !== 'team') tmStop();
   if (path !== 'video' && typeof vdStop === 'function') vdStop();
+  if (path !== 'changelog' && typeof PERF_TIMER !== 'undefined') clearInterval(PERF_TIMER);
   if (!SESSION || !SESSION.loggedIn) return;
   if (!isAdmin() && ADMIN_PAGES.includes(path)) { location.hash = '#/'; return; }
   const pages = {
     library: () => renderLibrary(params), favorites: () => renderLibrary(params, true), examples: renderExamples,
     youtube: () => renderYoutube(params), channels: () => renderChannels(params), explore: renderExplore,
-    chat: renderChat, connect: renderConnect, admin: renderAdmin, settings: renderSettings, update: renderUpdate, robloxstudio: renderRobloxStudio, blender: renderBlender, custom: renderCustom, dev: renderDev, textures: () => renderTextures(params), buildtex: () => renderTextures(params, true), place: () => renderPlace(params), level: renderLevel, opensource: renderOpenSource, skills: renderSkills, prompts: renderPrompts, studio: renderStudio, folders: () => renderFolders(params),
+    chat: renderChat, connect: renderConnect, admin: renderAdmin, settings: renderSettings, update: renderUpdate, changelog: renderChangelog, robloxstudio: renderRobloxStudio, blender: renderBlender, custom: renderCustom, dev: renderDev, textures: () => renderTextures(params), buildtex: () => renderTextures(params, true), place: () => renderPlace(params), level: renderLevel, opensource: renderOpenSource, skills: renderSkills, prompts: renderPrompts, studio: renderStudio, folders: () => renderFolders(params),
     cowork: renderCowork, project: () => renderProject(params), learn: () => renderLearn(params), team: renderTeam, video: () => renderVideo(params),
   };
   if (path === 'chat' && $('#chat')) return;
+  const seqAtStart = renderSeq + 1;
   try {
     await transition(pages[path] || renderHome);
   } catch (e) {
+    if (seqAtStart !== renderSeq) return; // l'erreur d'une page déjà quittée ne remplace pas la nouvelle
+    renderDone = renderSeq;
+    console.error('[Rovex] page', path, e);
+    if (!['timeout', 'offline'].includes(e.key) && !e.key) reportError({ message: `page ${path}: ${e.message}`, error: e });
     view.classList.remove('leaving');
-    view.innerHTML = `<div class="empty"><b>${t('err.oops')}</b>${esc(e.message)}<br>${t('err.server')}</div>`;
+    view.innerHTML = `<div class="empty page-error"><b>${t('err.oops')}</b><span>${esc(e.message)}</span>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="page-retry">${t('err.retry')}</button></div></div>`;
+    $('#page-retry').onclick = () => route();
   }
 }
 
@@ -3239,6 +3305,7 @@ window.addEventListener('hashchange', route);
   route();
   if (isAdmin()) { watchJob(); syncLang(); }
   setInterval(async () => {
+    if (document.hidden) return; // fenêtre cachée : rien à rafraîchir
     await refreshMcp();
     const list = $('#act-list') || $('#cn-log');
     if (list) list.innerHTML = activityList(MCP.log || []);

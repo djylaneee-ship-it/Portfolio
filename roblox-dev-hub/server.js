@@ -14,6 +14,9 @@ const studio = require('./studio');
 const place = require('./place');
 const rbxupload = require('./rbxupload');
 const rbxassets = require('./rbxassets');
+const perf = require('./perf');
+const errlog = require('./errlog');
+errlog.guard();
 const textures = require('./vfx-textures');
 const level = require('./level');
 const quality = require('./quality');
@@ -99,14 +102,21 @@ function serveFile(req, res, file) {
     if (err || !st.isFile()) return send(res, 404, { error: 'Not found', key: 'notFound' });
     const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
     const range = req.headers.range && req.headers.range.match(/bytes=(\d*)-(\d*)/);
-    if (range) {
-      const start = range[1] ? Number(range[1]) : 0;
-      const end = range[2] ? Number(range[2]) : st.size - 1;
+    // Fichier supprimé ou illisible pendant l'envoi : on coupe la réponse (avant, ça arrêtait le serveur).
+    const stream = (opts) => fs.createReadStream(file, opts).on('error', () => res.destroy()).pipe(res);
+    if (range && (range[1] || range[2])) {
+      // « bytes=-500 » = les 500 derniers octets ; une fin trop loin est ramenée à la taille du fichier.
+      let start = range[1] ? Number(range[1]) : Math.max(0, st.size - Number(range[2]));
+      let end = range[1] && range[2] ? Math.min(Number(range[2]), st.size - 1) : st.size - 1;
+      if (!(start <= end) || start >= st.size) {
+        res.writeHead(416, { 'Content-Range': `bytes */${st.size}` });
+        return res.end();
+      }
       res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 });
-      fs.createReadStream(file, { start, end }).pipe(res);
+      stream({ start, end });
     } else {
       res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes' });
-      fs.createReadStream(file).pipe(res);
+      stream();
     }
   });
 }
@@ -331,6 +341,27 @@ const routes = [
     return { ok: true };
   }],
   // Version de l'app et mises à jour (app de bureau).
+  // Conso de Rovex sur ce PC (page Journal des mises à jour).
+  ['GET', /^\/api\/perf$/, (req, m, url) => perf.stats({ force: url.searchParams.get('force') === '1' })],
+  ['POST', /^\/api\/perf\/show$/, async (req) => {
+    agentLocal(req);
+    const b = await json(req);
+    const base = path.dirname(db.DATA_DIR);
+    const file = path.resolve(base, String(b.path || ''));
+    // seulement les dossiers de données de Rovex
+    if (file !== base && !file.startsWith(base + path.sep)) throw Object.assign(new Error('Not allowed'), { code: 403 });
+    let shown = false;
+    try { shown = Boolean(await desktop.call('showItem', { file })); } catch {}
+    return { shown, path: file };
+  }],
+  // Journal des erreurs (serveur + pages) : lu dans la page Journal des mises à jour.
+  ['GET', /^\/api\/errors$/, () => ({ errors: errlog.all() })],
+  ['POST', /^\/api\/errors$/, async (req) => {
+    const b = await json(req);
+    errlog.add('page', { message: String(b.message || ''), stack: String(b.stack || '') }, { page: String(b.page || '').slice(0, 60) });
+    return { ok: true };
+  }],
+  ['DELETE', /^\/api\/errors$/, (req) => { agentLocal(req); return errlog.clear(); }],
   ['GET', /^\/api\/version$/, () => ({ version: APP_VERSION, desktop: Boolean(process.versions.electron), online: auth.online, update: global.rovexUpdate || null })],
   ['POST', /^\/api\/update\/check$/, async () => ({ ok: Boolean(await desktop.call('checkUpdates').catch(() => false)) })],
   ['POST', /^\/api\/update\/install$/, async () => { await desktop.call('installUpdate').catch(() => {}); return { ok: true }; }],
@@ -585,14 +616,22 @@ const routes = [
   // La place ouverte dans Studio : scripts (lire / modifier) et réglages du jeu (valeurs du code).
   // Packs d'assets Rovex importés dans ReplicatedStorage.RovexAssets de chaque place ouverte.
   ['GET', /^\/api\/robloxstudio\/assets$/, () => rbxassets.status()],
+  // Montre les fichiers .rbxm des packs (import à la main : Insert from File… dans Studio).
+  ['POST', /^\/api\/robloxstudio\/assets\/folder$/, async (req) => {
+    agentLocal(req);
+    const file = path.join(__dirname, 'roblox-assets', rbxassets.PACKS[0].file);
+    let shown = false;
+    try { shown = Boolean(await desktop.call('showItem', { file })); } catch {}
+    return { shown, path: path.dirname(file) };
+  }],
   ['PUT', /^\/api\/robloxstudio\/assets$/, async (req) => rbxassets.setAuto((await json(req)).auto)],
   ['POST', /^\/api\/robloxstudio\/assets$/, async (req) => {
     const b = await json(req);
-    const list = b.studioId ? [{ id: String(b.studioId) }] : await place.studios(true);
+    const list = b.studioId ? (await place.studios(true)).filter((s) => s.id === String(b.studioId)).concat([{ id: String(b.studioId) }]).slice(0, 1) : await place.studios(true);
     if (!list.length) throw Object.assign(new Error('No place open in Roblox Studio'), { key: 'rsNoPlace' });
     const out = [];
     for (const s of list) {
-      try { const r = await rbxassets.importInto(s.id, { force: b.force !== false }); out.push({ id: s.id, ok: true, report: r.report, items: (r.summary || []).length }); }
+      try { const r = await rbxassets.run(s.id, s.name, { force: b.force !== false }); out.push({ id: s.id, ok: true, report: r.report, items: (r.summary || []).length, scriptsRemoved: r.scriptsRemoved || 0 }); }
       catch (e) { out.push({ id: s.id, ok: false, error: e.message }); }
     }
     return { places: out };
@@ -693,8 +732,8 @@ routes.push(
   }],
 );
 
-const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/gen(\/.*)?$/];
-const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/version$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
+const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
+const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
 const clientIp = (req) => req.socket.remoteAddress || '';
@@ -713,7 +752,7 @@ async function authRoutes(req, res, url) {
       sharedPull().catch(() => {});
       librarySync().catch(() => {});
       return send(res, 200, { role: s.role, label: s.label, expiresAt: s.expiresAt });
-    } catch (e) { return send(res, e.code || 400, { error: e.message, key: e.key }); }
+    } catch (e) { return send(res, failStatus(e, req), { error: e.message, key: e.key }); }
   }
   if (url.pathname === '/api/logout' && req.method === 'POST') {
     auth.logout(cookies(req).rdh_session);
@@ -769,8 +808,16 @@ async function cloudSync() {
   }
 }
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
+// Une requête qui plante renvoie une erreur 500 et va au journal, sans jamais arrêter le serveur.
+const server = http.createServer((req, res) => {
+  handle(req, res).catch((e) => {
+    errlog.add('server', e, { kind: 'request', page: String(req.url || '').slice(0, 60) });
+    try { if (!res.headersSent) send(res, 500, { error: e.message || 'Server error' }); else res.destroy(); } catch {}
+  });
+});
+async function handle(req, res) {
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); } catch { return send(res, 400, { error: 'Bad request' }); }
   // Protection : on refuse les requêtes d'écriture venant d'un autre site.
   if (req.method !== 'GET' && req.headers.origin) {
     let host = '';
@@ -797,7 +844,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/agent/inbox') return agents.inbox(url.searchParams, res);
     const fn = { '/agent/reply': agents.reply, '/agent/status': agents.status }[url.pathname];
     if (!fn || req.method !== 'POST') return send(res, 404, { error: 'Unknown route', key: 'notFound' });
-    try { return send(res, 200, fn(await json(req))); } catch (e) { return send(res, e.code || 400, { error: e.message, key: e.key }); }
+    try { return send(res, 200, fn(await json(req))); } catch (e) { return send(res, failStatus(e, req), { error: e.message, key: e.key }); }
   }
   if (url.pathname.startsWith('/api/')) {
     refresh();
@@ -835,7 +882,7 @@ const server = http.createServer(async (req, res) => {
     const cwFile = req.method === 'GET' && url.pathname.match(/^\/api\/cowork\/([\w-]+)\/files\/([\w-]+)$/);
     if (cwFile) {
       try { return serveFile(req, res, await cowork.file(session, cwFile[1], cwFile[2])); }
-      catch (e) { return send(res, e.code || 400, { error: e.message, key: e.key }); }
+      catch (e) { return send(res, failStatus(e, req), { error: e.message, key: e.key }); }
     }
     const zipM = url.pathname.match(/^\/api\/skills\/(\w+)\/zip$/);
     if (zipM && session.role === 'admin' && skills.SKILL_CATS.includes(zipM[1])) {
@@ -846,7 +893,7 @@ const server = http.createServer(async (req, res) => {
       const m = url.pathname.match(re);
       if (m && method === req.method) {
         try { return send(res, 200, await fn(req, m, url, session)); }
-        catch (e) { return send(res, e.code || 400, { error: e.message, key: e.key, vars: e.vars }); }
+        catch (e) { return send(res, failStatus(e, req), { error: e.message, key: e.key, vars: e.vars }); }
       }
     }
     return send(res, 404, { error: 'Unknown route', key: 'notFound' });
@@ -863,7 +910,14 @@ const server = http.createServer(async (req, res) => {
   }
   const f = safeJoin(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname.slice(1));
   return f ? serveFile(req, res, f) : send(res, 403, { error: 'Forbidden', key: 'forbidden' });
-});
+}
+
+// Code HTTP d'une erreur de route ; les vraies erreurs de code (TypeError…) vont aussi au journal.
+const BUG = /^(TypeError|ReferenceError|RangeError|SyntaxError)$/;
+function failStatus(e, req) {
+  if (e && BUG.test(e.name) && !(e.name === 'SyntaxError' && /JSON/.test(e.message))) errlog.add('server', e, { kind: 'route', page: String(req.url || '').slice(0, 60) });
+  return Number.isInteger(e && e.code) && e.code >= 400 && e.code < 600 ? e.code : 400;
+}
 
 server.on('error', (e) => {
   if (e.code === 'EADDRINUSE' && !process.versions.electron) {

@@ -1270,6 +1270,8 @@ module.exports = { handle, call, useStore, clients, activity, TOOLS, DEFAULT_INS
 
 // Mode stdio : `node mcp.js` (le client MCP lance ce fichier lui-même).
 if (require.main === module) {
+  // Une erreur imprévue n'arrête plus le serveur MCP de Claude (les outils Rovex restent là) : elle va au journal.
+  require('./errlog').guard();
   MODE = 'stdio';
   setInterval(seen, 60e3);
   // Pont Roblox Studio : lancé avec Claude ; Claude est prévenu quand ses outils apparaissent ou changent.
