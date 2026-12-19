@@ -2053,6 +2053,7 @@ const SPACES = {
   create: ['team', 'video', 'examples', 'learn', 'textures', 'buildtex', 'skills', 'prompts', 'studio', 'level', 'connect', 'robloxstudio', 'blender', 'place', 'dev'],
   resources: ['library', 'folders', 'opensource', 'channels', 'youtube', 'favorites', 'explore'],
   cowork: ['cowork', 'project'],
+  forge: ['forge'],
 };
 const spaceOf = (route) => Object.keys(SPACES).find((k) => SPACES[k].includes(route)) || null;
 let SPACE = (() => { try { return localStorage.getItem('rovex-space') || 'create'; } catch { return 'create'; } })();
@@ -2081,6 +2082,7 @@ $$('#space-switch button').forEach((b) => b.onclick = () => {
   const cur = (location.hash.slice(2).split('?')[0]) || 'home';
   const sp = spaceOf(cur);
   if (s === 'cowork') { if (sp !== 'cowork') location.hash = '#/cowork'; return; }
+  if (s === 'forge') { if (sp !== 'forge') location.hash = '#/forge'; return; }
   if (sp && sp !== s) location.hash = s === 'create' ? '#/skills' : '#/library';
 });
 window.addEventListener('resize', moveSpacePill);
@@ -3229,13 +3231,14 @@ async function route() {
   if (path !== 'team') tmStop();
   if (path !== 'video' && typeof vdStop === 'function') vdStop();
   if (path !== 'changelog' && typeof PERF_TIMER !== 'undefined') clearInterval(PERF_TIMER);
+  if (path !== 'forge' && typeof forgeShow === 'function') forgeShow(false);
   if (!SESSION || !SESSION.loggedIn) return;
   if (!isAdmin() && ADMIN_PAGES.includes(path)) { location.hash = '#/'; return; }
   const pages = {
     library: () => renderLibrary(params), favorites: () => renderLibrary(params, true), examples: renderExamples,
     youtube: () => renderYoutube(params), channels: () => renderChannels(params), explore: renderExplore,
     chat: renderChat, connect: renderConnect, admin: renderAdmin, settings: renderSettings, update: renderUpdate, changelog: renderChangelog, robloxstudio: renderRobloxStudio, blender: renderBlender, custom: renderCustom, dev: renderDev, textures: () => renderTextures(params), buildtex: () => renderTextures(params, true), place: () => renderPlace(params), level: renderLevel, opensource: renderOpenSource, skills: renderSkills, prompts: renderPrompts, studio: renderStudio, folders: () => renderFolders(params),
-    cowork: renderCowork, project: () => renderProject(params), learn: () => renderLearn(params), team: renderTeam, video: () => renderVideo(params),
+    cowork: renderCowork, project: () => renderProject(params), learn: () => renderLearn(params), team: renderTeam, video: () => renderVideo(params), forge: renderForge,
   };
   if (path === 'chat' && $('#chat')) return;
   const seqAtStart = renderSeq + 1;

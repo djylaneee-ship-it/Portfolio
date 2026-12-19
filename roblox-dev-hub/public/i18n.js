@@ -1332,6 +1332,9 @@ const I18N = {
     "shell.palPh": "Go to a page or search…",
     "shell.move": "move",
     "shell.open": "open",
+    "space.forge": "The Forge",
+    "navsec.forge": "The Forge",
+    "nav.forge": "Image & VFX editor",
   },
 
   fr: {
@@ -2662,6 +2665,9 @@ const I18N = {
     "shell.palPh": "Aller à une page ou chercher…",
     "shell.move": "se déplacer",
     "shell.open": "ouvrir",
+    "space.forge": "The Forge",
+    "navsec.forge": "The Forge",
+    "nav.forge": "Éditeur d'images et VFX",
   },
 
   es: {
@@ -3992,6 +3998,9 @@ const I18N = {
     "shell.palPh": "Ir a una página o buscar…",
     "shell.move": "moverse",
     "shell.open": "abrir",
+    "space.forge": "The Forge",
+    "navsec.forge": "The Forge",
+    "nav.forge": "Editor de imágenes y VFX",
   },
 
   pt: {
@@ -5322,6 +5331,9 @@ const I18N = {
     "shell.palPh": "Ir para uma página ou buscar…",
     "shell.move": "mover",
     "shell.open": "abrir",
+    "space.forge": "The Forge",
+    "navsec.forge": "The Forge",
+    "nav.forge": "Editor de imagens e VFX",
   },
 };
 

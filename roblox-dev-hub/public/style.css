@@ -1424,3 +1424,12 @@ body.rail #side-job { display: none !important; }
 @media (max-width: 860px) { .rail-btn { display: none; } }
 /* Outils plein écran (éditeur vidéo, chat, tableaux) : toute la largeur, même sur grand écran */
 .view:has(.vd-editor), .view:has(#chat), .view:has(.cw-board), .view:has(.cw-ideas) { max-width: none; }
+
+/* ---------- The Forge : l'éditeur prend toute la place sous la barre du haut ---------- */
+#forge-host { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #09070F; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: rise .42s var(--out) both; }
+#forge-host[hidden] { display: none; }
+#forge-host iframe { display: block; width: 100%; height: 100%; border: 0; }
+body.forge-on .app, body.rail.forge-on .app { grid-template-columns: 1fr; }
+body.forge-on .sidebar { display: none; }
+body.forge-on .main { height: 100vh; padding-bottom: 16px; gap: 14px; }
+body.forge-on #view { display: none; }

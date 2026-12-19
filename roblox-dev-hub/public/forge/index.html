@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17181b">
+  <meta name="description" content="The Forge — éditeur d’images local, sans publicité, avec calques, filtres, export PSD et extensions.">
+  <title>The Forge — éditeur d’images</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="menubar">
+      <button type="button" class="brand" id="brand-home" title="Accueil — choisir un mode (Édition photo, VFX Studio ou VFX Roblox)" aria-label="The Forge — accueil">
+        <svg class="logo-svg" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#7C3AED"/>
+          <path d="M8.2 23.4 16 7.6l7.8 15.8h-4.3l-1.1-2.6h-4.8l-1.1 2.6H8.2Z" fill="#F1EDF9"/>
+          <circle cx="16" cy="18.6" r="1.7" fill="#7C3AED"/>
+        </svg>
+        <span class="brand-name">The Forge</span>
+      </button>
+      <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Mode de travail">
+        <button type="button" class="mode-btn active" data-mode="image" role="tab" aria-selected="true" title="Édition photo : retouche, calques, styles, filtres VFX, PSD">Image</button>
+        <button type="button" class="mode-btn" data-mode="vfx" role="tab" aria-selected="false" title="VFX Studio : effets animés, images clés, chronologie, export GIF et sprites">VFX Studio</button>
+        <button type="button" class="mode-btn" data-mode="vfx-roblox" role="tab" aria-selected="false" title="VFX Roblox : flipbooks 2×2, 4×4 et 8×8, textures de particules, export PNG + code Luau">VFX Roblox</button>
+      </div>
+      <nav class="menus" id="menu-bar" role="menubar" aria-label="Menus principaux"></nav>
+      <div class="menubar-right">
+        <button type="button" class="icon-btn" id="btn-undo" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled>
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 7 5 5-5 5"/><path d="M20 12H10a6 6 0 0 0-6 6v1"/></svg>
+        </button>
+        <span class="top-divider" aria-hidden="true"></span>
+        <button type="button" class="ext-btn ai-btn" id="btn-ai" title="IA : connecter Claude ou ChatGPT">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>
+          <span>IA</span>
+          <span class="ai-dot" id="ai-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="ext-btn" id="btn-extensions" title="Gérer les extensions">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 4.5A1.8 1.8 0 0 1 12.8 4.5V6h3.4a1.3 1.3 0 0 1 1.3 1.3v3.1h1.3a1.8 1.8 0 0 1 0 3.6h-1.3v3.8a1.3 1.3 0 0 1-1.3 1.3h-3.8v-1.3a1.8 1.8 0 0 0-3.6 0V20H5.9a1.3 1.3 0 0 1-1.3-1.3v-3.4H6a1.8 1.8 0 0 0 0-3.6H4.6V7.3A1.3 1.3 0 0 1 5.9 6h3.3V4.5Z"/></svg>
+          <span>Extensions</span>
+          <span class="ext-count" id="ext-count">0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-top" id="btn-export">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 18.5v1.2h15v-1.2"/></svg>
+          Exporter
+        </button>
+      </div>
+    </header>
+
+    <div class="optionsbar" id="options-bar" role="toolbar" aria-label="Options de l’outil"></div>
+
+    <div class="workspace">
+      <aside class="toolbar" id="tool-rail" aria-label="Outils"></aside>
+
+      <main class="stage-wrap">
+        <div class="doc-tabs" id="doc-tabs" role="tablist" aria-label="Documents ouverts"></div>
+        <div class="stage" id="stage">
+          <div class="canvas-frame" id="canvas-frame" hidden>
+            <canvas id="main-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+          </div>
+          <div class="stage-empty" id="stage-empty" hidden>
+            <svg width="62" height="62" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="30" rx="8" fill="#7C3AED"/>
+              <path d="M8.2 23.4 16 7.6l7.8 15.8h-4.3l-1.1-2.6h-4.8l-1.1 2.6H8.2Z" fill="#F1EDF9"/>
+              <circle cx="16" cy="18.6" r="1.7" fill="#7C3AED"/>
+            </svg>
+            <h2>Aucun document ouvert</h2>
+            <p>Créez une toile vierge ou ouvrez une image, un PSD ou un projet <code>.atelier</code>.<br>Vous pouvez aussi déposer un fichier ici.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="empty-new">Nouveau document</button>
+              <button type="button" class="btn btn-ghost-light" id="empty-open">Ouvrir une image</button>
+              <button type="button" class="btn btn-ghost-light" id="empty-vfx">Ouvrir VFX Studio</button>
+              <button type="button" class="btn btn-ghost-light" id="empty-roblox">Ouvrir VFX Roblox</button>
+            </div>
+          </div>
+        </div>
+        <footer class="statusbar">
+          <div class="status-info" id="status-info"></div>
+          <div class="status-zoom">
+            <button type="button" class="status-btn" id="zoom-out" title="Zoom arrière" aria-label="Zoom arrière">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button type="button" class="zoom-label" id="zoom-label" title="Cliquer pour revenir à 100 %">100 %</button>
+            <button type="button" class="status-btn" id="zoom-in" title="Zoom avant" aria-label="Zoom avant">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button type="button" class="zoom-fit" id="zoom-fit" title="Ajuster à l’écran (Ctrl+0)">Ajuster</button>
+          </div>
+        </footer>
+      </main>
+
+      <aside class="sidebar" aria-label="Panneaux">
+        <section class="panel panel-top">
+          <div class="panel-tabs" id="top-tabs" role="tablist" aria-label="Historique, couleurs et panneaux d’extension"></div>
+          <div class="panel-body" id="top-panel-body"></div>
+        </section>
+        <section class="panel panel-layers">
+          <div class="panel-head">
+            <span class="panel-title">Calques</span>
+            <span class="panel-badge" id="layer-count">0</span>
+          </div>
+          <div class="layer-props" id="layer-props"></div>
+          <div class="layer-list" id="layer-list" role="listbox" aria-label="Calques"></div>
+          <div class="layer-actions" id="layer-actions"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="vfx-workspace" id="vfx-workspace" hidden>
+      <div class="optionsbar vfx-optionsbar" id="vfx-options-bar" role="toolbar" aria-label="Options de l’outil VFX"></div>
+      <div class="vfx-body">
+        <aside class="toolbar vfx-toolbar" id="vfx-tool-rail" aria-label="Outils VFX"></aside>
+        <main class="vfx-main">
+          <div class="doc-tabs vfx-tabs" id="vfx-tabs" role="tablist" aria-label="Projets VFX ouverts"></div>
+          <div class="vfx-stage" id="vfx-stage">
+            <div class="vfx-frame" id="vfx-frame" hidden>
+              <canvas id="vfx-canvas"></canvas>
+              <canvas id="vfx-overlay"></canvas>
+            </div>
+            <div class="vfx-empty" id="vfx-empty" hidden></div>
+          </div>
+          <section class="vfx-timeline" id="vfx-timeline" aria-label="Chronologie" hidden>
+            <div class="vfx-transport" id="vfx-transport"></div>
+            <div class="vfx-timeline-body">
+              <div class="vfx-tracks-head" id="vfx-tracks-head"></div>
+              <div class="vfx-tracks-scroll" id="vfx-tracks-scroll">
+                <div class="vfx-ruler" id="vfx-ruler"></div>
+                <div class="vfx-tracks" id="vfx-tracks"></div>
+                <div class="vfx-playhead" id="vfx-playhead" hidden></div>
+              </div>
+            </div>
+          </section>
+        </main>
+        <aside class="sidebar vfx-sidebar" aria-label="Panneaux VFX">
+          <section class="panel panel-vfx-top">
+            <div class="panel-tabs" id="vfx-top-tabs" role="tablist" aria-label="Effets VFX et inspecteur"></div>
+            <div class="panel-body" id="vfx-top-body"></div>
+          </section>
+          <section class="panel panel-vfx-layers">
+            <div class="panel-head">
+              <span class="panel-title">Calques</span>
+              <span class="panel-badge" id="vfx-layer-count">0</span>
+            </div>
+            <div class="vfx-layer-list" id="vfx-layer-list" role="listbox" aria-label="Calques VFX"></div>
+            <div class="layer-actions" id="vfx-layer-actions"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-dropdown" id="menu-dropdown" role="menu" hidden></div>
+  <div id="modal-root"></div>
+  <div id="toast-stack" role="status" aria-live="polite"></div>
+
+  <input type="file" id="file-open" accept="image/*,.psd,.atelier,.json" multiple hidden>
+  <input type="file" id="file-import" accept="image/*" hidden>
+  <input type="file" id="file-project" accept=".atelier,.json" hidden>
+  <input type="file" id="ext-quick-file" accept=".js,text/javascript" hidden>
+  <input type="file" id="vfx-file-open" accept=".vfx,.json" hidden>
+  <input type="file" id="vfx-file-image" accept="image/*" multiple hidden>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

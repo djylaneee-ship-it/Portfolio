@@ -908,6 +908,13 @@ async function handle(req, res) {
     const f = safeJoin(db.MEDIA_DIR, url.pathname.slice(7));
     return f ? serveFile(req, res, f) : send(res, 403, { error: 'Forbidden', key: 'forbidden' });
   }
+  // The Forge (éditeur d'images et VFX) : liste des extensions livrées avec l'app.
+  if (url.pathname === '/forge/api/extensions') {
+    const dir = path.join(PUBLIC, 'forge', 'extensions');
+    let list = [];
+    try { list = fs.readdirSync(dir).filter((n) => n.endsWith('.js')).sort().map((file) => ({ file, source: fs.readFileSync(path.join(dir, file), 'utf8') })); } catch {}
+    return send(res, 200, list);
+  }
   const f = safeJoin(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname.slice(1));
   return f ? serveFile(req, res, f) : send(res, 403, { error: 'Forbidden', key: 'forbidden' });
 }
