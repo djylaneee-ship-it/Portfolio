@@ -1324,6 +1324,14 @@ const I18N = {
     "navsec.resources": "Resources",
     "navsec.cowork": "Co-work",
     "navsec.app": "App",
+    "shell.expand": "Expand the menu",
+    "shell.collapse": "Collapse the menu (icons only)",
+    "shell.searchLib": "Search the library for “{q}”",
+    "shell.actions": "Actions",
+    "shell.nothing": "Nothing found",
+    "shell.palPh": "Go to a page or search…",
+    "shell.move": "move",
+    "shell.open": "open",
   },
 
   fr: {
@@ -2646,6 +2654,14 @@ const I18N = {
     "navsec.resources": "Ressources",
     "navsec.cowork": "Co-work",
     "navsec.app": "Application",
+    "shell.expand": "Déplier le menu",
+    "shell.collapse": "Réduire le menu (icônes seules)",
+    "shell.searchLib": "Chercher « {q} » dans la bibliothèque",
+    "shell.actions": "Actions",
+    "shell.nothing": "Rien trouvé",
+    "shell.palPh": "Aller à une page ou chercher…",
+    "shell.move": "se déplacer",
+    "shell.open": "ouvrir",
   },
 
   es: {
@@ -3968,6 +3984,14 @@ const I18N = {
     "navsec.resources": "Recursos",
     "navsec.cowork": "Co-work",
     "navsec.app": "Aplicación",
+    "shell.expand": "Expandir el menú",
+    "shell.collapse": "Reducir el menú (solo iconos)",
+    "shell.searchLib": "Buscar «{q}» en la biblioteca",
+    "shell.actions": "Acciones",
+    "shell.nothing": "No se encontró nada",
+    "shell.palPh": "Ir a una página o buscar…",
+    "shell.move": "moverse",
+    "shell.open": "abrir",
   },
 
   pt: {
@@ -5290,6 +5314,14 @@ const I18N = {
     "navsec.resources": "Recursos",
     "navsec.cowork": "Co-work",
     "navsec.app": "Aplicativo",
+    "shell.expand": "Expandir o menu",
+    "shell.collapse": "Recolher o menu (só ícones)",
+    "shell.searchLib": "Buscar “{q}” na biblioteca",
+    "shell.actions": "Ações",
+    "shell.nothing": "Nada encontrado",
+    "shell.palPh": "Ir para uma página ou buscar…",
+    "shell.move": "mover",
+    "shell.open": "abrir",
   },
 };
 

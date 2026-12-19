@@ -180,7 +180,7 @@ async function transition(render) {
   lastRender = render;
   if (!reduced && view.childElementCount) {
     view.classList.add('leaving');
-    await sleep(170);
+    await sleep(110);
   }
   if (seq !== renderSeq) return;
   view.classList.remove('entering');
@@ -3264,7 +3264,6 @@ $('#search').addEventListener('input', (e) => {
   }, 300);
 });
 document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#search').focus(); $('#search').select(); }
   if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
 });
 $('#add-btn').onclick = () => openAdd();
