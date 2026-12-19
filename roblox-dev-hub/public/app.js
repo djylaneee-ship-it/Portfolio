@@ -3212,8 +3212,7 @@ async function refreshStats() {
     <a href="#/library?cat=${c.id}" class="${active === c.id ? 'active' : ''}"><span class="dot" style="background:${c.color}"></span>${esc(c.label)}<span class="n">${num((STATS.learnByCategory || STATS.byCategory)[c.id])}</span></a>`).join('');
 }
 
-// The Forge reste réservée aux admins pour le moment.
-const ADMIN_PAGES = ['explore', 'settings', 'admin', 'favorites', 'dev', 'forge'];
+const ADMIN_PAGES = ['explore', 'settings', 'admin', 'favorites', 'dev'];
 async function route() {
   const [p, qs] = location.hash.slice(1).split('?');
   let path = (p || '/').replace(/^\//, '') || 'home';
@@ -3306,6 +3305,7 @@ window.addEventListener('hashchange', route);
   META = await api('/meta');
   await Promise.all([refreshStats(), refreshMcp()]);
   route();
+  forgeTeaser();
   if (isAdmin()) { watchJob(); syncLang(); }
   setInterval(async () => {
     if (document.hidden) return; // fenêtre cachée : rien à rafraîchir

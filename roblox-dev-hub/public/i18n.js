@@ -1335,6 +1335,10 @@ const I18N = {
     "space.forge": "The Forge",
     "navsec.forge": "The Forge",
     "nav.forge": "Image & VFX editor",
+    "teaser.title": "New: The Forge",
+    "teaser.sub": "Image editor, VFX Studio and Roblox flipbooks, built into Rovex.",
+    "teaser.open": "Open The Forge",
+    "teaser.close": "Close",
   },
 
   fr: {
@@ -2668,6 +2672,10 @@ const I18N = {
     "space.forge": "The Forge",
     "navsec.forge": "The Forge",
     "nav.forge": "Éditeur d'images et VFX",
+    "teaser.title": "Nouveau : The Forge",
+    "teaser.sub": "Éditeur d’images, VFX Studio et flipbooks Roblox, dans Rovex.",
+    "teaser.open": "Ouvrir The Forge",
+    "teaser.close": "Fermer",
   },
 
   es: {
@@ -4001,6 +4009,10 @@ const I18N = {
     "space.forge": "The Forge",
     "navsec.forge": "The Forge",
     "nav.forge": "Editor de imágenes y VFX",
+    "teaser.title": "Nuevo: The Forge",
+    "teaser.sub": "Editor de imágenes, VFX Studio y flipbooks de Roblox, dentro de Rovex.",
+    "teaser.open": "Abrir The Forge",
+    "teaser.close": "Cerrar",
   },
 
   pt: {
@@ -5334,6 +5346,10 @@ const I18N = {
     "space.forge": "The Forge",
     "navsec.forge": "The Forge",
     "nav.forge": "Editor de imagens e VFX",
+    "teaser.title": "Novo: The Forge",
+    "teaser.sub": "Editor de imagens, VFX Studio e flipbooks do Roblox, dentro do Rovex.",
+    "teaser.open": "Abrir The Forge",
+    "teaser.close": "Fechar",
   },
 };
 
