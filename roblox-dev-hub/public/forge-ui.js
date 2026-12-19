@@ -5,6 +5,13 @@ function forgeShow(on) {
   const host = document.getElementById('forge-host');
   if (host) host.hidden = !on;
 }
+// Page d'où l'on vient, pour le bouton « retour à Rovex » de The Forge (plein écran).
+let forgeBack = '#/';
+window.addEventListener('hashchange', (e) => {
+  const old = new URL(e.oldURL).hash;
+  if (old && !old.startsWith('#/forge')) forgeBack = old;
+});
+window.forgeLeave = () => { location.hash = forgeBack && !forgeBack.startsWith('#/forge') ? forgeBack : '#/'; };
 async function renderForge() {
   let host = document.getElementById('forge-host');
   if (!host) {
