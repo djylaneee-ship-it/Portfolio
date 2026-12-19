@@ -3212,7 +3212,8 @@ async function refreshStats() {
     <a href="#/library?cat=${c.id}" class="${active === c.id ? 'active' : ''}"><span class="dot" style="background:${c.color}"></span>${esc(c.label)}<span class="n">${num((STATS.learnByCategory || STATS.byCategory)[c.id])}</span></a>`).join('');
 }
 
-const ADMIN_PAGES = ['explore', 'settings', 'admin', 'favorites', 'dev'];
+// The Forge reste réservée aux admins pour le moment.
+const ADMIN_PAGES = ['explore', 'settings', 'admin', 'favorites', 'dev', 'forge'];
 async function route() {
   const [p, qs] = location.hash.slice(1).split('?');
   let path = (p || '/').replace(/^\//, '') || 'home';

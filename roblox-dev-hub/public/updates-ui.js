@@ -61,7 +61,8 @@ function perfDisk(p) {
 
 function changelogHtml(cur) {
   const lang = I18N[LANG] ? LANG : 'en';
-  const list = window.CHANGELOG || [];
+  // Une entrée `admin: true` (fonction encore cachée aux membres) n'est montrée qu'aux admins.
+  const list = (window.CHANGELOG || []).filter((e) => !e.admin || isAdmin());
   return list.map((e, i) => {
     const items = e[lang] || e.en || [];
     const [title, ...rest] = items;
