@@ -493,6 +493,33 @@ const routes = [
       auto: state.settings.autoConnectClaude !== false,
     };
   }],
+  // Diagnostic guidé : chaque maillon entre Claude et Rovex, et quoi faire quand il manque (fix = action POST /api/claude/<fix>).
+  ['GET', /^\/api\/claude\/diagnose$/, async () => {
+    const cl = mcp.clients();
+    const pick = (re) => cl.filter((c) => re.test(c.name)).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen))[0] || null;
+    const d = claude.desktopStatus();
+    const c = await claude.codeStatus();
+    const dc = pick(/claude-ai|claude desktop|^claude$/i);
+    const cc = pick(/claude-code|claude code/i);
+    let bridge = null;
+    try { bridge = JSON.parse(fs.readFileSync(path.join(db.DATA_DIR, 'agent.json'), 'utf8')); } catch {}
+    const log = mcp.activity().log || [];
+    const last = log[0] ? log[0].t : null;
+    const linkState = (x) => (x.linked && !x.outdated ? true : x.linked ? 'warn' : false);
+    const checks = [
+      { id: 'server', ok: true, detail: `http://localhost:${PORT}/mcp` },
+      { id: 'desktopInstalled', ok: d.installed, detail: (d.configs.find((x) => x.exists) || d.configs.find((x) => x.dir) || {}).file || '' },
+      { id: 'desktopLinked', ok: linkState(d), optional: !d.installed, fix: d.installed && (!d.linked || d.outdated) ? 'desktop' : null },
+      { id: 'desktopActive', ok: Boolean(dc && dc.alive), optional: !d.linked, when: dc ? dc.lastSeen : null },
+      { id: 'codeInstalled', ok: c.installed, optional: true, detail: c.version || '' },
+      { id: 'codeLinked', ok: linkState(c), optional: !c.installed, fix: c.installed && (!c.linked || c.outdated) ? 'code' : null },
+      { id: 'codeActive', ok: Boolean(cc && cc.alive), optional: !c.linked, when: cc ? cc.lastSeen : null },
+      { id: 'bridge', ok: Boolean(bridge && bridge.port), detail: bridge && bridge.port ? `port ${bridge.port}` : '' },
+      { id: 'lastCall', ok: Boolean(last) && Date.now() - Date.parse(last) < 7 * 24 * 3600e3, when: last, optional: !(dc || cc) },
+    ];
+    const others = cl.filter((x) => x !== dc && x !== cc).map((x) => ({ name: x.name, lastSeen: x.lastSeen, alive: x.alive }));
+    return { checks, others, fixable: checks.some((x) => x.fix) };
+  }],
   ['POST', /^\/api\/claude\/desktop$/, () => { state.settings.autoConnectClaude = true; persist(); return claude.linkDesktop(); }],
   ['DELETE', /^\/api\/claude\/desktop$/, () => { state.settings.autoConnectClaude = false; persist(); return claude.unlinkDesktop(); }],
   // Envoie un texte à Claude : nouvelle conversation pré-remplie (Claude Desktop, Claude Code ou claude.ai).
@@ -733,7 +760,7 @@ routes.push(
 );
 
 const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
-const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
+const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
 const clientIp = (req) => req.socket.remoteAddress || '';

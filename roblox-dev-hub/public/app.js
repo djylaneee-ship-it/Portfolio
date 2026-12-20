@@ -358,6 +358,7 @@ async function renderHome() {
       </div>
       <div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>claude ↔ rovex-hub</span></div><div class="term-body" id="term"></div></div>
     </section>
+    ${mcp.connected ? '' : `<a class="panel cn-banner" href="#/connect" data-spot><span>🔌</span><div><b>${t('home.connectBanner')}</b><p>${t('home.connectBannerText')}</p></div><span class="btn primary small">${t('home.connectNow')} ${ARROW}</span></a>`}
     <div class="stats">
       <div class="stat"><b data-count="${STATS.total}">0</b><span>${t('stat.resources')}</span></div>
       <div class="stat"><b data-count="${s.video || 0}">0</b><span>${t('stat.videos')}</span></div>
@@ -1189,6 +1190,7 @@ async function renderConnect() {
       <div class="server-card ${m.connected ? '' : 'off'}"><span class="pulse"></span><div><b>${m.connected ? t('cn.statusOn') : t('cn.statusOff')}</b><small>${esc(m.url.replace('http://', ''))}${m.lastCall ? ' · ' + ago(m.lastCall) : ''}</small></div>
       <button class="btn small" data-copy="${esc(m.url)}">${t('copy')}</button></div>`)}
     <a class="panel cn-chat" href="#/chat" data-spot><span>💬</span><div><b>${t('cn.chatTitle')}</b><p>${t('cn.chatText')}</p></div>${ARROW}</a>
+    <div class="panel diag" id="cn-diag" data-spot><div class="skel" style="min-height:140px"></div></div>
     <div class="claude-apps" id="claude-apps"><div class="skel" style="min-height:150px"></div><div class="skel" style="min-height:150px"></div></div>
     <div class="steps">
       <div class="panel" data-spot><span class="num">1</span><h3>${t('cn.s1')}</h3><p>${t('cn.s1t')}</p></div>
@@ -1199,6 +1201,13 @@ async function renderConnect() {
         <div class="field"><label>${t('cn.testLabel')}</label><input id="cn-q" value="${esc(t('cn.testQ'))}"></div>
         <button class="btn primary" id="cn-test">${t('cn.testGo')}</button><div class="test-out" id="cn-out"></div></div>
     </div>
+    <div class="panel" data-spot><h3>${t('cn.othersTitle')}</h3><p>${t('cn.othersText')}</p>
+      <div class="clients-grid">${[
+        ['Cursor', '~/.cursor/mcp.json', JSON.stringify({ mcpServers: { 'rovex-hub': { url: m.url } } }, null, 2)],
+        ['Windsurf', '~/.codeium/windsurf/mcp_config.json', JSON.stringify({ mcpServers: { 'rovex-hub': { serverUrl: m.url } } }, null, 2)],
+        ['VS Code (Copilot)', '.vscode/mcp.json', JSON.stringify({ servers: { 'rovex-hub': { type: 'http', url: m.url } } }, null, 2)],
+        ['Codex CLI', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
+      ].map(([name, file, snippet]) => `<div class="client"><b>${name}</b><small class="mono">${esc(file)}</small><div class="codebox"><code>${esc(snippet)}</code></div><button class="btn small" data-copy="${esc(snippet)}">${t('copy')}</button></div>`).join('')}</div></div>
     <div class="two-col admin-only">
       <div class="panel" data-spot><h3>${t('cn.tools')}</h3><p>${t('cn.toolsT')}</p>
         ${(m.tools || []).map((x) => `<div class="tool"><div><b>${esc(x.name)}</b><small>${esc(t('tool.' + x.name))}</small></div>
@@ -1212,6 +1221,7 @@ async function renderConnect() {
     <div class="panel" data-spot><div class="section-head"><h3 style="margin:0">${t('act.title')}</h3><span class="live"><span class="pulse"></span>${t('act.live')}</span></div><div id="cn-log">${activityList(m.log)}</div></div>`;
   bindCopy(view);
   loadClaudeApps();
+  loadDiag();
   $$('[data-tool]').forEach((i) => i.onchange = async () => {
     await api('/mcp', { method: 'PUT', body: { tools: { [i.dataset.tool]: i.checked } } });
     toast(t('toast.saved'));
@@ -2388,6 +2398,36 @@ function checkLevelUp(lv) {
 }
 
 // Claude Desktop / Claude Code détectés sur ce PC.
+// Diagnostic de la connexion : une ligne par maillon (vert / orange / rouge) avec quoi faire, et un bouton qui répare ce qui peut l'être.
+async function loadDiag() {
+  const box = $('#cn-diag');
+  if (!box) return;
+  let r;
+  try { r = await api('/claude/diagnose'); } catch (e) { box.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  const level = (x) => (x.ok === true ? 'ok' : x.ok === 'warn' || x.optional ? 'warn' : 'ko');
+  const icon = { ok: '✅', warn: '⚠️', ko: '❌' };
+  const bad = r.checks.filter((x) => level(x) === 'ko');
+  box.innerHTML = `
+    <div class="section-head"><div><h3 style="margin:0">${t('cn.diagTitle')}</h3><p class="sub" style="margin:4px 0 0">${t('cn.diagText')}</p></div>
+      <span class="state ${bad.length ? 'warn' : 'on'}"><span class="pulse"></span>${bad.length ? t('cn.diagIssues', { n: bad.length }) : t('cn.diagAllOk')}</span></div>
+    <div class="diag-list">${r.checks.map((x) => { const l = level(x); return `<div class="diag-row ${l}"><span>${icon[l]}</span><div>
+      <b>${t('dg.' + x.id)}${x.optional && l !== 'ok' ? ` <small>· ${t('dg.optional')}</small>` : ''}</b>
+      ${x.when ? `<small class="mono">${t('cl.lastSeen', { when: ago(x.when) })}</small>` : x.detail ? `<small class="mono">${esc(x.detail)}</small>` : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? `<small class="mono">${t('dg.never')}</small>` : ''}
+      ${l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}</div></div>`; }).join('')}</div>
+    ${r.others.length ? `<p class="sub" style="margin:12px 0 0">${t('cn.othersSeen', { list: esc(r.others.map((o) => o.name).join(', ')) })}</p>` : ''}
+    <div class="row" style="margin-top:14px">${r.fixable ? `<button class="btn primary" id="dg-fix">🔧 ${t('cn.diagFix')}</button>` : ''}<button class="btn" id="dg-run">${t('cn.diagRun')}</button></div>`;
+  $('#dg-run').onclick = () => { box.innerHTML = '<div class="skel" style="min-height:140px"></div>'; loadDiag(); };
+  const fix = $('#dg-fix');
+  if (fix) fix.onclick = async () => {
+    fix.disabled = true;
+    try {
+      for (const x of r.checks.filter((c) => c.fix)) await api('/claude/' + x.fix, { method: 'POST' });
+      toast(t('toast.saved'));
+    } catch (e) { toast(e.message, true); }
+    loadDiag(); loadClaudeApps();
+  };
+}
+
 async function loadClaudeApps() {
   const box = $('#claude-apps');
   if (!box) return;

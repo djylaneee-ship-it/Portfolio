@@ -1441,3 +1441,31 @@ body.forge-on #view { display: none; }
 .teaser-bar span { display: flex; flex-direction: column; gap: 3px; color: var(--muted2); font-size: 13px; }
 .teaser-bar b { color: var(--text); font-size: 15px; }
 .teaser.out { opacity: 0; transition: opacity .2s; }
+
+/* Connexion Claude : diagnostic guidé, autres clients MCP, bannière d'accueil */
+.diag .state { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--warn); white-space: nowrap; }
+.diag .state .pulse { background: var(--warn); animation: none; }
+.diag .state.on { color: var(--ok2); }
+.diag .state.on .pulse { background: var(--ok); animation: pulse 2s infinite; }
+.diag-list { display: grid; gap: 8px; margin-top: 14px; }
+.diag-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); }
+.diag-row.ok { background: #0F1A16; border-color: #1F3B30; }
+.diag-row.warn { background: rgba(251, 191, 36, .05); border-color: rgba(251, 191, 36, .3); }
+.diag-row.ko { background: rgba(248, 113, 113, .06); border-color: rgba(248, 113, 113, .35); }
+.diag-row > span { font-size: 16px; line-height: 1.4; flex: none; }
+.diag-row > div { min-width: 0; }
+.diag-row b { display: block; font-size: 14px; }
+.diag-row b small { color: var(--muted); font-weight: 500; }
+.diag-row small.mono { display: block; font: 11.5px/1.5 var(--mono); color: var(--muted); margin-top: 2px; word-break: break-all; }
+.diag-row p { margin: 6px 0 0; font-size: 13px; color: var(--text); }
+.clients-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+.clients-grid .client { display: grid; gap: 8px; padding: 14px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--line); min-width: 0; }
+.clients-grid .client b { font-size: 14px; }
+.clients-grid .client small.mono { font: 11.5px/1.5 var(--mono); color: var(--muted); }
+.clients-grid .client .btn { justify-self: start; }
+.cn-banner { display: flex; align-items: center; gap: 16px; margin-top: 18px; border-color: rgba(167, 139, 250, .35); background: linear-gradient(135deg, rgba(124, 58, 237, .18), var(--panel)); }
+.cn-banner > span:first-child { font-size: 26px; }
+.cn-banner div { flex: 1; min-width: 0; }
+.cn-banner b { font-size: 15px; }
+.cn-banner p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+@media (max-width: 900px) { .clients-grid { grid-template-columns: 1fr; } .cn-banner { flex-wrap: wrap; } .diag .section-head { flex-wrap: wrap; gap: 10px; } }
