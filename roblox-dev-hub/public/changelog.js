@@ -2,6 +2,11 @@
 // kind : new (nouveauté), fix (correction), perf (plus rapide). Textes dans les 4 langues (en, fr, es, pt).
 // À chaque nouvelle version : ajoute une entrée ici, en même temps que "version" de package.json.
 window.CHANGELOG = [
+  { v: '2.41.2', d: '2026-12-20', kind: 'new',
+    en: ['New Rovex logo', 'New app icon on the taskbar, the installer and every page'],
+    fr: ['Nouveau logo Rovex', 'Nouvelle icône de l’app dans la barre des tâches, l’installateur et toutes les pages'],
+    es: ['Nuevo logo de Rovex', 'Nuevo icono de la app en la barra de tareas, el instalador y todas las páginas'],
+    pt: ['Novo logo do Rovex', 'Novo ícone do app na barra de tarefas, no instalador e em todas as páginas'] },
   { v: '2.41.1', d: '2026-12-19', kind: 'fix',
     en: ['The Forge teaser video shows again when you open Rovex (close it with ✕)'],
     fr: ['La vidéo teaser de The Forge s’affiche de nouveau à l’ouverture de Rovex (se ferme avec ✕)'],
