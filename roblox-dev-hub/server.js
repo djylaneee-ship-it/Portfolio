@@ -457,8 +457,17 @@ const routes = [
     const log = mcp.activity().log || [];
     const last = log[0] ? Date.parse(log[0].t) : 0;
     const clients = mcp.clients();
+    // État honnête : « active » = un client parle à Rovex maintenant ; « recent » = vu ou appel dans les 24 h ;
+    // « linked » = Rovex est dans la config d'un Claude mais n'a jamais été lancé ; « none » = rien.
+    const alive = clients.filter((c) => c.alive).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen));
+    const lastSeen = clients.map((c) => c.lastSeen).sort().pop() || null;
+    const recent = [lastSeen, log[0] && log[0].t].filter(Boolean).some((ts) => Date.now() - Date.parse(ts) < 24 * 3600e3);
+    let linked = false;
+    try { linked = claude.desktopStatus().linked || (fs.existsSync(claude.CODE_FILE) && /rovex-hub/.test(fs.readFileSync(claude.CODE_FILE, 'utf8'))); } catch {}
+    const label = (n) => (/claude-ai|claude desktop|^claude$/i.test(n) ? 'Claude Desktop' : /claude-code|claude code/i.test(n) ? 'Claude Code' : n);
     const base = {
-      connected: clients.some((c) => c.alive) || Date.now() - last < 15 * 60e3, clients, lastCall: log[0] ? log[0].t : null, log: log.slice(0, 30),
+      connected: alive.length > 0, state: alive.length ? 'active' : recent ? 'recent' : linked ? 'linked' : 'none',
+      client: alive[0] ? label(alive[0].name) : null, lastSeen, clients, lastCall: log[0] ? log[0].t : null, log: log.slice(0, 30),
       url: `http://localhost:${PORT}/mcp`, mcpPath: path.join(__dirname, 'mcp.js'), desktopEntry: claude.entry(),
     };
     if (session.role !== 'admin') return base;

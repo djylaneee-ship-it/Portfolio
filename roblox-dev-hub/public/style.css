@@ -1469,3 +1469,10 @@ body.forge-on #view { display: none; }
 .cn-banner b { font-size: 15px; }
 .cn-banner p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
 @media (max-width: 900px) { .clients-grid { grid-template-columns: 1fr; } .cn-banner { flex-wrap: wrap; } .diag .section-head { flex-wrap: wrap; gap: 10px; } }
+
+/* Pastille Claude : 4 états (actif = vert, vu récemment / branché = orange, à connecter = gris) */
+.status-pill.warn { background: rgba(251, 191, 36, .07); border-color: rgba(251, 191, 36, .32); color: var(--warn); }
+.status-pill.warn .pulse { background: var(--warn); animation: none; box-shadow: none; }
+.status-pill.off .pulse { background: var(--muted); animation: none; box-shadow: none; }
+.cn-banner.active { border-color: rgba(52, 211, 153, .35); background: linear-gradient(135deg, rgba(52, 211, 153, .12), var(--panel)); }
+.cn-banner.recent { border-color: rgba(251, 191, 36, .3); background: linear-gradient(135deg, rgba(251, 191, 36, .08), var(--panel)); }

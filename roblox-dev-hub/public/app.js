@@ -358,7 +358,9 @@ async function renderHome() {
       </div>
       <div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>claude ↔ rovex-hub</span></div><div class="term-body" id="term"></div></div>
     </section>
-    ${mcp.connected ? '' : `<a class="panel cn-banner" href="#/connect" data-spot><span>🔌</span><div><b>${t('home.connectBanner')}</b><p>${t('home.connectBannerText')}</p></div><span class="btn primary small">${t('home.connectNow')} ${ARROW}</span></a>`}
+    ${mcp.state === 'active' || mcp.state === 'recent'
+      ? `<a class="panel cn-banner ${mcp.state}" href="#/connect" data-spot><span>${mcp.state === 'active' ? '🟢' : '🕒'}</span><div><b>${claudeStateLabel(mcp)}</b><p>${t(mcp.state === 'active' ? 'home.claudeActiveText' : 'home.claudeRecentText')}</p></div><span class="btn small">${t('nav.connect')} ${ARROW}</span></a>`
+      : `<a class="panel cn-banner" href="#/connect" data-spot><span>🔌</span><div><b>${t(mcp.state === 'linked' ? 'pill.linked' : 'home.connectBanner')}</b><p>${t(mcp.state === 'linked' ? 'home.linkedText' : 'home.connectBannerText')}</p></div><span class="btn primary small">${t('home.connectNow')} ${ARROW}</span></a>`}
     <div class="stats">
       <div class="stat"><b data-count="${STATS.total}">0</b><span>${t('stat.resources')}</span></div>
       <div class="stat"><b data-count="${s.video || 0}">0</b><span>${t('stat.videos')}</span></div>
@@ -1176,8 +1178,18 @@ async function watchJob() {
 async function refreshMcp() {
   try { MCP = await api('/mcp'); } catch { return; }
   const pill = $('#mcp-pill');
-  pill.classList.toggle('off', !MCP.connected);
-  $('#mcp-pill-text').textContent = MCP.connected ? t('cn.pillOn') : t('cn.pillOff');
+  const st = MCP.state || (MCP.connected ? 'active' : 'none');
+  pill.classList.toggle('off', st === 'none' || st === 'linked');
+  pill.classList.toggle('warn', st === 'recent' || st === 'linked');
+  pill.title = t('pill.tip.' + st);
+  $('#mcp-pill-text').textContent = claudeStateLabel(MCP);
+}
+// Libellé lisible de l'état de Claude : « Claude Desktop actif », « Claude vu il y a 2 h », « Claude branché, pas encore lancé », « Claude à connecter ».
+function claudeStateLabel(m) {
+  const st = m.state || (m.connected ? 'active' : 'none');
+  if (st === 'active') return t('pill.active', { app: m.client || 'Claude' });
+  if (st === 'recent') return t('pill.recent', { when: ago(m.lastSeen && m.lastCall ? (m.lastSeen > m.lastCall ? m.lastSeen : m.lastCall) : (m.lastSeen || m.lastCall)) });
+  return t(st === 'linked' ? 'pill.linked' : 'pill.none');
 }
 
 async function renderConnect() {
