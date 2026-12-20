@@ -54,10 +54,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sidebar::-webkit-scrollbar-thumb { border: 0; background: transparent; }
 .sidebar:hover::-webkit-scrollbar-thumb { background: var(--line2); }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
-.logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(140deg, #8B5CF6, #6D28D9); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(124, 58, 237, .45), inset 0 1px 0 rgba(255, 255, 255, .25); transition: transform .5s var(--spring); flex: none; }
-.logo img { width: 72%; height: 72%; transition: transform .8s var(--out); }
+.logo { width: 42px; height: 42px; border-radius: 12px; overflow: hidden; background: #0B0912; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(124, 58, 237, .35), 0 0 0 1px rgba(167, 139, 250, .18); transition: transform .5s var(--spring); flex: none; }
+/* Logo : le carré « R » remplit le cadre */
+.logo img { width: 100%; height: 100%; display: block; }
 .brand:hover .logo { transform: rotate(-8deg) scale(1.08); }
-.brand:hover .logo img { transform: rotate(180deg); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-text b { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
 .brand-text small { font-family: var(--mono); font-size: 11px; color: var(--accent2); letter-spacing: .24em; }
@@ -409,7 +409,6 @@ body.locked .app { filter: blur(10px) saturate(.6); pointer-events: none; transf
 .login[hidden] { display: none; }
 .login-card { width: min(430px, 100%); background: var(--side); border: 1px solid var(--line2); border-radius: 28px; padding: 38px 30px 30px; text-align: center; box-shadow: 0 40px 90px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: 12px; align-items: center; animation: modalIn .7s var(--spring); }
 .logo.big { width: 76px; height: 76px; border-radius: 22px; margin-bottom: 8px; animation: float 4s ease-in-out infinite; }
-.logo.big img { animation: spinSlow 18s linear infinite; }
 @keyframes float { 50% { transform: translateY(-8px) rotate(-4deg); } }
 @keyframes spinSlow { to { transform: rotate(360deg); } }
 .login-card h1 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -.02em; margin: 0; }
