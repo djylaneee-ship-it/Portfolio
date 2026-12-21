@@ -440,7 +440,7 @@ async function renderOpenSource() {
     <div class="kn-resbar"><span class="kn-count" id="os-count">${t('lib.count', { n: total, num: num(total) })}</span></div>
     <div id="os-list">${items.length ? `<div class="grid stagger">${items.map(osCard).join('')}</div>` : uiEmpty({ ico: 'opensource', title: t('os2.none'), text: t('os2.noneText') })}</div>
     <div class="row more-row" id="more-row" ${items.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
-  $$('[data-ostab]').forEach((b) => b.onclick = () => { osF.tab = b.dataset.ostab; transition(renderOpenSource); });
+  $$('[data-ostab]').forEach((b) => b.onclick = () => { osF.tab = b.dataset.ostab; $$('[data-ostab]').forEach((x) => x.classList.toggle('on', x === b)); refreshOs(); });
   let tm;
   $('#os-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { osF.q = e.target.value; refreshOs(); }, 300); };
   $('#os-cat').onchange = (e) => { osF.cat = e.target.value; refreshOs(); };
@@ -468,6 +468,18 @@ async function refreshOs() {
   if ($('#os-count')) $('#os-count').textContent = t('lib.count', { n: total, num: num(total) });
   bindCards(box, items);
   $('#more-row').hidden = items.length >= total;
+  // « Charger plus » suit les nouveaux filtres (et pas ceux de l'ouverture de la page).
+  $('#more').onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    try {
+      qs.set('offset', items.length);
+      const page = await api('/resources?' + qs);
+      items.push(...page.items);
+      $('#os-list .grid').insertAdjacentHTML('beforeend', page.items.map(osCard).join(''));
+      $('#more-row').hidden = items.length >= total;
+    } catch (err) { toast(err.message, true); }
+    btn.disabled = false;
+  };
 }
 
 // ---------- Skills : un skill Claude par catégorie ----------
