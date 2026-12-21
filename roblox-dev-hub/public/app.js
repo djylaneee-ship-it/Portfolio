@@ -1814,6 +1814,8 @@ async function renderChat() {
     $('#chat').classList.toggle('no-side', AG.hideSide);
   };
   agThread();
+  // Accueil (pas encore de message) : on le montre depuis le haut.
+  if (!AG.messages.length) $('#chat-msgs').scrollTop = 0;
   agListen();
   ta.focus();
   if (typeof cxFitChat === 'function') { cxFitChat(); setTimeout(cxFitChat, 450); }
