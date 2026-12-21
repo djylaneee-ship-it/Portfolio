@@ -68,7 +68,7 @@
     fr: { tag: 'Le hub de dev Roblox branché sur Claude', tip: 'Astuce', steps: ['Démarrage du serveur…', 'Chargement de ta bibliothèque…', 'Préparation des outils de Claude…', 'Connexion à Roblox Studio et Blender…', 'Presque prêt…'],
       tips: ['<b>Ctrl + K</b> ouvre la recherche depuis n’importe quelle page.', 'Fermer la fenêtre garde Rovex dans la zone de notification : Claude reste connecté.', 'Branche Claude en deux minutes depuis la page <b>Connexion Claude</b>.', 'Glisse une image dans le <b>Chat Claude</b> pour la lui montrer.'] },
     en: { tag: 'The Roblox dev hub plugged into Claude', tip: 'Tip', steps: ['Starting the server…', 'Loading your library…', 'Getting Claude’s tools ready…', 'Linking Roblox Studio and Blender…', 'Almost ready…'],
-      tips: ['<b>Ctrl + K</b> opens search from any page.', 'Closing the window keeps Rovex in the tray: Claude stays connected.', 'Plug Claude in two minutes from the <b>Connect Claude</b> page.', 'Drop an image in <b>Claude chat</b> to show it to Claude.'] },
+      tips: ['<b>Ctrl + K</b> opens search from any page.', 'Closing the window keeps Rovex in the tray: Claude stays connected.', 'Plug in Claude in two minutes from the <b>Connect Claude</b> page.', 'Drop an image in <b>Claude chat</b> to show it to Claude.'] },
     es: { tag: 'El hub de desarrollo Roblox conectado a Claude', tip: 'Consejo', steps: ['Iniciando el servidor…', 'Cargando tu biblioteca…', 'Preparando las herramientas de Claude…', 'Conectando Roblox Studio y Blender…', 'Casi listo…'],
       tips: ['<b>Ctrl + K</b> abre la búsqueda desde cualquier página.', 'Cerrar la ventana deja Rovex en la bandeja: Claude sigue conectado.', 'Conecta Claude en dos minutos desde la página <b>Conectar Claude</b>.', 'Suelta una imagen en el <b>Chat Claude</b> para enseñársela.'] },
     pt: { tag: 'O hub de desenvolvimento Roblox ligado ao Claude', tip: 'Dica', steps: ['Iniciando o servidor…', 'Carregando sua biblioteca…', 'Preparando as ferramentas do Claude…', 'Conectando o Roblox Studio e o Blender…', 'Quase pronto…'],
@@ -105,7 +105,7 @@
 
   // Astuces : une au hasard, puis la suivante toutes les 4,5 s.
   let tip = Math.floor(Math.random() * TXT.tips.length);
-  const showTip = () => { $('tip-txt').innerHTML = TXT.tip + ' : ' + TXT.tips[tip]; };
+  const showTip = () => { $('tip-txt').innerHTML = TXT.tip + (L === 'fr' ? ' : ' : ': ') + TXT.tips[tip]; };
   showTip();
   setInterval(() => {
     $('tip').classList.add('fade');
