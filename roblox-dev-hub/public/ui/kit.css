@@ -1,0 +1,20 @@
+/* Kit d'interface partagé (refonte 2.43) : icônes, pastilles d'état, états vides, onglets. */
+svg.ico { width: 1.15em; height: 1.15em; stroke-width: 1.8; vertical-align: -0.18em; }
+.ui-chip { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; background: var(--panel2); border: 1px solid var(--line2); color: var(--muted2); }
+.ui-chip > i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.ui-chip svg.ico { width: 14px; height: 14px; }
+.ui-chip.ok { color: var(--ok2); background: rgba(52, 211, 153, .08); border-color: rgba(52, 211, 153, .28); }
+.ui-chip.warn { color: var(--warn); background: rgba(252, 211, 77, .07); border-color: rgba(252, 211, 77, .28); }
+.ui-chip.err { color: #FCA5A5; background: rgba(248, 113, 113, .08); border-color: rgba(248, 113, 113, .3); }
+.ui-chip.info { color: #93C5FD; background: rgba(96, 165, 250, .08); border-color: rgba(96, 165, 250, .28); }
+.ui-chip.accent { color: var(--accent3); background: rgba(124, 58, 237, .14); border-color: rgba(167, 139, 250, .32); }
+.ui-empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 40px 24px; border: 1px dashed var(--line2); border-radius: 20px; color: var(--muted); }
+.ui-empty-ico { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--panel2); color: var(--accent2); margin-bottom: 4px; }
+.ui-empty-ico svg.ico { width: 22px; height: 22px; }
+.ui-empty b { color: var(--text); font-size: 15px; }
+.ui-empty p { margin: 0; max-width: 46ch; font-size: 13.5px; }
+.ui-empty .btn { margin-top: 8px; }
+.ui-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.ui-tab { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--muted2); font-weight: 600; font-size: 13px; cursor: pointer; transition: background .2s, color .2s; }
+.ui-tab:hover { color: var(--text); background: rgba(255, 255, 255, .03); }
+.ui-tab.on { color: #fff; background: linear-gradient(135deg, rgba(139, 92, 246, .9), rgba(124, 58, 237, .9)); box-shadow: 0 6px 18px rgba(124, 58, 237, .3); }
