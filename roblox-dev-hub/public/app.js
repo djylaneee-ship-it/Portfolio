@@ -178,9 +178,24 @@ let renderDone = 0;
 let lastRender = null;
 const pageSkel = () => `<div class="page-skel" role="status" aria-live="polite"><span class="skel ps-eye"></span><span class="skel ps-title"></span><span class="skel ps-sub"></span>
   <div class="ps-row"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div><span class="sr-only">${t('loading')}</span></div>`;
+// Fine barre de progression en haut de l'écran quand une page met du temps à venir.
+const pageBar = (() => { const el = document.createElement('div'); el.className = 'page-progress'; el.setAttribute('aria-hidden', 'true'); document.body.append(el); return el; })();
+let pageBarTimer = null;
+function pageBarStart() {
+  clearTimeout(pageBarTimer);
+  pageBar.classList.remove('done', 'on');
+  pageBarTimer = setTimeout(() => { void pageBar.offsetWidth; pageBar.classList.add('on'); }, 140);
+}
+function pageBarEnd() {
+  clearTimeout(pageBarTimer);
+  if (!pageBar.classList.contains('on')) return;
+  pageBar.classList.add('done');
+  pageBarTimer = setTimeout(() => pageBar.classList.remove('on', 'done'), 420);
+}
 async function transition(render) {
   const seq = ++renderSeq;
   lastRender = render;
+  pageBarStart();
   const animate = !reduced && !document.body.classList.contains('no-anim');
   if (animate && view.childElementCount) {
     view.classList.remove('entering');
@@ -197,7 +212,7 @@ async function transition(render) {
     window.scrollTo(0, 0);
     view.classList.remove('leaving');
   }, 420);
-  try { await render(); } finally { clearTimeout(slow); }
+  try { await render(); } finally { clearTimeout(slow); if (seq === renderSeq) pageBarEnd(); }
   if (seq !== renderSeq) {
     // Une ancienne page finie après la nouvelle l'a écrasée : on réaffiche la bonne.
     if (renderDone === renderSeq && lastRender) transition(lastRender);
@@ -282,7 +297,8 @@ function renderSession() {
 const TOAST_ICONS = { ok: 'check', err: 'alert', warn: 'alert', info: 'info' };
 function toast(msg, err, opts = {}) {
   if (msg && typeof msg === 'object') { opts = msg; msg = opts.msg || opts.text || ''; err = opts.type || opts.err; }
-  const kind = err === true ? 'err' : ['err', 'warn', 'info', 'ok'].includes(err) ? err : 'ok';
+  // Compatibilité : toute valeur vraie autre que 'warn' | 'info' | 'ok' reste une erreur, comme avant.
+  const kind = ['err', 'warn', 'info', 'ok'].includes(err) ? err : err ? 'err' : 'ok';
   const dur = Number(opts.duration) || (kind === 'err' ? 5200 : opts.action ? 6000 : 3600);
   const box = $('#toasts');
   if (!box) return;
@@ -370,7 +386,7 @@ function bindCards(root, list) {
 
 function grid(list, emptyMsg = '') {
   if (!list.length) {
-    return `<div class="empty"><b>${t('empty.title')}</b>${emptyMsg || t('empty.text')}
+    return `<div class="empty"><span class="ui-empty-ico">${typeof icon === 'function' ? icon('search') : ''}</span><b>${t('empty.title')}</b>${emptyMsg || t('empty.text')}
       <div class="row"><button class="btn primary admin-only" onclick="openAdd()">${t('empty.add')}</button>
       <a class="btn" href="#/youtube?q=${encodeURIComponent($('#search').value || 'roblox studio')}">${t('nav.youtube')}</a></div></div>`;
   }

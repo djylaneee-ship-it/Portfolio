@@ -71,10 +71,13 @@
     const r = document.documentElement.style;
     const panel = mix(bg, accent, 0.06);
     const panel2 = mix(bg, accent, 0.11);
+    const rad = Math.max(4, Math.min(30, Number(c.radius) || 18));
     const vars = {
       '--bg': bg, '--side': mix(bg, accent, 0.03), '--panel': media ? rgba(panel, glass) : panel, '--panel2': media ? rgba(panel2, glass) : panel2,
       '--line': mix(bg, accent, 0.16), '--line2': mix(bg, accent, 0.22), '--accent': accent, '--accent2': accent2, '--accent3': accent3,
-      '--accent-bg': mix(bg, accent, 0.2), '--radius': `${Math.max(4, Math.min(30, Number(c.radius) || 18))}px`,
+      '--accent-bg': mix(bg, accent, 0.2), '--radius': `${rad}px`, '--line3': mix(bg, accent, 0.32),
+      // Jetons d'arrondi du design system, réglés par « Arrondi des coins » (18 px par défaut → 10 / 14 / 20 / 26)
+      '--r-sm': `${Math.max(3, rad - 8)}px`, '--r-md': `${Math.max(4, rad - 4)}px`, '--r-lg': `${rad + 2}px`, '--r-xl': `${rad + 8}px`,
       '--side-bg': media ? rgba(mix(bg, accent, 0.03), Math.min(0.92, glass)) : rgba(mix(bg, accent, 0.03), 0.92),
       '--top-bg': media ? 'transparent' : bg,
     };
