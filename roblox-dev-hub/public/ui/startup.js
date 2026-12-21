@@ -85,6 +85,20 @@
   let open = false;
   let timer = null;
 
+  // Écran 2 : bouton pour brancher Claude, ou son état s'il est déjà branché.
+  const mcp = () => (typeof MCP !== 'undefined' && MCP ? MCP : {});
+  const claudeState = () => mcp().state || (mcp().connected ? 'active' : 'none');
+  const claudeLinked = () => claudeState() !== 'none' && typeof claudeStateLabel === 'function';
+  function claude() {
+    const m = mcp();
+    const st = claudeState();
+    if (!claudeLinked()) {
+      return `<a class="btn primary st-plug" href="#/connect" data-go>${icon('connect')}${t('st.w2.cta')}</a><small class="st-note">${t('st.w2.note')}</small>`;
+    }
+    return `<a class="btn st-plug" href="#/connect" data-go>${icon('connect')}${t('st.w2.seen')}</a>
+      <div class="st-pills st-state">${uiChip(esc(claudeStateLabel(m)), st === 'active' ? 'ok' : 'warn')}</div>`;
+  }
+
   function slides() {
     const tool = (ico, route, title, text) => `<a class="st-tool" href="#/${route}" data-go>${icon(ico)}<b>${t(title)}</b><small>${t(text)}</small></a>`;
     return [
@@ -93,9 +107,8 @@
        <h2>${t('st.w1.title')}</h2><p>${t('st.w1.text')}</p>
        <div class="st-pills">${uiChip(t('st.w1.p1'), 'accent', 'library')}${uiChip(t('st.w1.p2'), 'accent', 'examples')}${uiChip(t('st.w1.p3'), 'accent', 'skills')}</div>`,
       `<div class="st-art st-art-plug"><span class="st-node">${icon('chat')}<small>Claude</small></span><span class="st-wire"><i></i></span><span class="st-node rx"><img src="logo.png" alt=""><small>Rovex</small></span></div>
-       <h2>${t('st.w2.title')}</h2><p>${t('st.w2.text')}</p>
-       <a class="btn primary st-plug" href="#/connect" data-go>${icon('connect')}${t('st.w2.cta')}</a>
-       <small class="st-note">${t('st.w2.note')}</small>`,
+       <h2>${t(claudeLinked() ? 'st.w2.titleOk' : 'st.w2.title')}</h2><p>${t('st.w2.text')}</p>
+       ${claude()}`,
       `<h2>${t('st.w3.title')}</h2><p>${t('st.w3.text')}</p>
        <div class="st-tools">
          ${tool('robloxstudio', 'robloxstudio', 'st.w3.studio', 'st.w3.studioText')}

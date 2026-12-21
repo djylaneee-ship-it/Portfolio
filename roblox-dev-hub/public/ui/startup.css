@@ -162,7 +162,7 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
   box-shadow: 0 40px 100px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); animation: st-w-in .45s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)) both; }
 .st-w-x { position: absolute; top: 14px; right: 14px; }
 .st-w-step { color: var(--accent2); font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.st-w-body { display: grid; align-items: center; min-height: 380px; margin-top: 6px; }
+.st-w-body { display: grid; align-items: center; min-height: 392px; margin-top: 6px; }
 .st-slide { display: flex; flex-direction: column; align-items: center; text-align: center; animation: st-slide .38s var(--ease, cubic-bezier(.2, .8, .2, 1)) both; }
 .st-slide h2 { margin: 16px 0 8px; font: 700 23px/1.22 var(--display); letter-spacing: -.01em; color: var(--text); }
 .st-slide p { max-width: 48ch; margin: 0 auto; color: var(--muted2); font-size: 14.5px; line-height: 1.6; }
@@ -194,6 +194,7 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
 .st-plug { margin-top: 20px; min-height: 46px; padding: 0 20px; }
 .st-plug svg.ico { width: 18px; height: 18px; vertical-align: 0; }
 .st-note { display: block; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.st-pills.st-state { margin-top: 12px; }
 
 /* Écran 3 : les outils. */
 .st-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 20px; text-align: left; }

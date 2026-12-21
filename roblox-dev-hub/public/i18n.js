@@ -1392,7 +1392,7 @@ const I18N = {
     "st.login.f3d": "Make your visuals, edit your videos and ship thumbnails people want to click.",
     "st.login.title": "Sign in",
     "st.login.idLabel": "Access ID",
-    "st.login.busy": "Signing in…",
+    "st.login.busy": "Checking your ID…",
     "st.login.done": "You’re in!",
     "st.login.lang": "Language",
     "st.err.empty": "Enter your ID",
@@ -1436,6 +1436,8 @@ const I18N = {
     "st.w3.yt": "YouTube channels",
     "st.w3.ytText": "The Roblox channels and tutorials that work.",
     "st.login.paste": "Paste",
+    "st.w2.seen": "See the connection",
+    "st.w2.titleOk": "Claude is plugged in",
   },
 
   fr: {
@@ -2826,7 +2828,7 @@ const I18N = {
     "st.login.f3d": "Crée tes visuels, monte tes vidéos et sors des miniatures qui donnent envie de cliquer.",
     "st.login.title": "Connexion",
     "st.login.idLabel": "ID d’accès",
-    "st.login.busy": "Connexion…",
+    "st.login.busy": "Vérification de ton ID…",
     "st.login.done": "C’est bon !",
     "st.login.lang": "Langue",
     "st.err.empty": "Entre ton ID",
@@ -2870,6 +2872,8 @@ const I18N = {
     "st.w3.yt": "Chaînes YouTube",
     "st.w3.ytText": "Les chaînes et tutos Roblox qui marchent.",
     "st.login.paste": "Coller",
+    "st.w2.seen": "Voir la connexion",
+    "st.w2.titleOk": "Claude est branché",
   },
 
   es: {
@@ -4260,7 +4264,7 @@ const I18N = {
     "st.login.f3d": "Crea tus visuales, edita tus vídeos y saca miniaturas que dan ganas de hacer clic.",
     "st.login.title": "Iniciar sesión",
     "st.login.idLabel": "ID de acceso",
-    "st.login.busy": "Conectando…",
+    "st.login.busy": "Comprobando tu ID…",
     "st.login.done": "¡Listo!",
     "st.login.lang": "Idioma",
     "st.err.empty": "Introduce tu ID",
@@ -4304,6 +4308,8 @@ const I18N = {
     "st.w3.yt": "Canales de YouTube",
     "st.w3.ytText": "Los canales y tutoriales de Roblox que funcionan.",
     "st.login.paste": "Pegar",
+    "st.w2.seen": "Ver la conexión",
+    "st.w2.titleOk": "Claude está conectado",
   },
 
   pt: {
@@ -5694,7 +5700,7 @@ const I18N = {
     "st.login.f3d": "Crie seus visuais, edite seus vídeos e faça miniaturas que dão vontade de clicar.",
     "st.login.title": "Entrar",
     "st.login.idLabel": "ID de acesso",
-    "st.login.busy": "Entrando…",
+    "st.login.busy": "Verificando seu ID…",
     "st.login.done": "Pronto!",
     "st.login.lang": "Idioma",
     "st.err.empty": "Digite seu ID",
@@ -5738,6 +5744,8 @@ const I18N = {
     "st.w3.yt": "Canais do YouTube",
     "st.w3.ytText": "Os canais e tutoriais de Roblox que funcionam.",
     "st.login.paste": "Colar",
+    "st.w2.seen": "Ver a conexão",
+    "st.w2.titleOk": "O Claude está ligado",
   },
 };
 
