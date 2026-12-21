@@ -9,6 +9,7 @@ const team = require('./team');
 const web = require('./web');
 const skills = require('./skills');
 const gen = require('./gen');
+const thumbgen = require('./thumbgen');
 const studio = require('./studio');
 const blender = require('./blender');
 const rbxupload = require('./rbxupload');
@@ -197,6 +198,22 @@ const TOOLS = [
         title: { type: 'string', description: 'Name to save it under in the library.' },
       },
       required: ['prompt'],
+    },
+  },
+  {
+    name: 'generate_roblox_thumbnail',
+    description: 'Make Roblox game thumbnails (16:9) or game icons (square) built to get clicks (high CTR): one big expressive Roblox character, one focal point, saturated contrasting colors, and an empty third kept free for the title. Rovex makes several variants (hero on the left or right, different emotions) with a free image AI (the user\'s free Cloudflare Workers AI or Pollinations key, else the Rovex generator) and saves them in the library. The AI never writes the title: the user adds it in Rovex (Image studio, click a variant), drawn with a bold outlined font and a readability check at 300 px and 150 px.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: 'Game name.' },
+        genre: { type: 'string', enum: ['simulator', 'obby', 'horror', 'tycoon', 'combat', 'td', 'other'], description: 'Default: other.' },
+        scene: { type: 'string', description: 'The scene in a few words (English works best).' },
+        character: { type: 'string', description: 'The hero (a Roblox avatar) and what it holds or does.' },
+        palette: { type: 'string', enum: ['vivid', 'neon', 'dark', 'gold', 'fire', 'royal'], description: 'Colors. Default: chosen from the genre.' },
+        format: { type: 'string', enum: ['thumbnail', 'icon'], description: 'thumbnail = 16:9 (exported 1920x1080), icon = square (exported 512x512). Default: thumbnail.' },
+        count: { type: 'number', description: 'Variants, 1 to 4. Default 4 (Roblox thumbnail personalization tests up to 5).' },
+      },
     },
   },
   {
@@ -1021,6 +1038,13 @@ async function call(name, a = {}) {
     case 'generate_image': {
       const out = await gen.generateImage(state, a);
       store.save(state);
+      return out;
+    }
+    case 'generate_roblox_thumbnail': {
+      const out = await thumbgen.generate(state, a);
+      store.save(state);
+      out.images = out.items.map((it) => { try { return fs.readFileSync(it.path); } catch { return null; } }).filter(Boolean);
+      out.next = 'Show the variants to the user. The title is not in the images: the user adds it in Rovex (Image studio, click a variant).';
       return out;
     }
     case 'load_skill': {
