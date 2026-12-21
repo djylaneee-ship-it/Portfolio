@@ -552,97 +552,6 @@ async function refreshOs() {
 }
 
 // ---------- Skills : un skill Claude par catégorie ----------
-async function renderSkills() {
-  const data = await api('/skills');
-  view.innerHTML = `
-    ${pageHead(t('sk.eyebrow'), t('sk.title'), t('sk.sub'), `<button class="btn primary admin-only" id="sk-code">${data.codeInstalled ? '✓ ' + t('sk.codeUpdate') : t('sk.codeInstall')}</button>`)}
-    <div class="flow">
-      ${[['🎯', 'sk.f1'], ['📥', 'sk.f2'], ['📚', 'sk.f3'], ['⚙️', 'sk.f4']].map(([ico, k], i) => `<div class="flow-step" style="--i:${i}"><span>${ico}</span><b>${t(k + 't')}</b><small>${t(k)}</small></div>`).join('<i class="flow-arrow">→</i>')}
-    </div>
-    <button class="sk-core" data-sk="core" data-spot>
-      <span class="badge-ico">◆</span>
-      <span><code>${esc(data.core.name)}</code>${data.core.custom ? ` <span class="st review">${t('sk.custom')}</span>` : ''}<h3>${t('sk.core')}</h3><small>${t('sk.coreDesc')}</small></span>
-    </button>
-    <div class="sk-grid">${data.skills.map((x) => {
-      const c = cat(x.id);
-      return `<button class="sk-card ${x.enabled ? '' : 'off'}" style="--c:${c.color}" data-sk="${x.id}" data-spot>
-        <span class="top"><span class="badge-ico">${esc(c.badge)}</span>${x.custom ? `<span class="st review">${t('sk.custom')}</span>` : ''}${x.enabled ? '' : `<span class="st draft">${t('sk.disabled')}</span>`}</span>
-        <code>${esc(x.name)}</code><h3>${esc(c.label)}</h3>
-        <span class="sk-counts"><span>📘 ${x.totals.examples}</span><span>🎬 ${num(x.totals.resources)}</span><span>📦 ${num(x.totals.opensource)}</span></span>
-      </button>`;
-    }).join('')}</div>
-    <div class="two-col">
-      <div class="panel" data-spot><h3>🖥️ Claude Desktop</h3><p>${t('sk.desktop')}</p></div>
-      <div class="panel" data-spot><h3>⌨️ Claude Code</h3><p>${t('sk.code', { dir: esc(data.codeDir) })}</p></div>
-    </div>`;
-  $$('[data-sk]').forEach((b) => b.onclick = () => openSkill(b.dataset.sk));
-  const btn = $('#sk-code');
-  if (btn) btn.onclick = async () => {
-    btn.disabled = true;
-    try { const r = await api('/skills/install-code', { method: 'POST' }); toast(t('sk.codeDone', { n: r.installed.length })); transition(renderSkills); }
-    catch (e) { toast(e.message, true); btn.disabled = false; }
-  };
-}
-
-async function openCore() {
-  const sk = await api('/skills/core');
-  openModal(`
-    <div class="card-cat"><span class="dot" style="background:#a970ff"></span><span class="mono">${esc(sk.name)}</span></div>
-    <h2 class="detail-title" style="margin-top:8px">${t('sk.core')}</h2>
-    <p class="sub" style="margin-bottom:18px">${t('sk.coreDesc')}</p>
-    <div class="field"><label>${t('sk.instr')}</label><textarea id="sk-instr" style="min-height:420px" spellcheck="false" ${isAdmin() ? '' : 'readonly'}>${esc(sk.instructions)}</textarea></div>
-    <div class="row admin-only">
-      <button class="btn primary" id="sk-save">${t('save')}</button>
-      <button class="btn" id="sk-reset">${t('cn.default')}</button>
-    </div>`);
-  if (!isAdmin()) return;
-  $('#sk-save').onclick = async () => { await api('/skills/core', { method: 'PUT', body: { instructions: $('#sk-instr').value } }); toast(t('toast.saved')); closeModal(); transition(renderSkills); };
-  $('#sk-reset').onclick = () => {
-    $('#sk-instr').value = sk.defaultInstructions;
-    $('#sk-instr').animate([{ background: 'rgba(124,58,237,.25)' }, { background: 'transparent' }], { duration: 700 });
-  };
-}
-
-async function openSkill(id) {
-  if (id === 'core') return openCore();
-  const sk = await api('/skills/' + id);
-  const c = cat(id);
-  const ctx = sk.context;
-  const list = (items, fmt) => items.length ? `<ul class="sk-list">${items.map(fmt).join('')}</ul>` : `<p class="sub" style="font-size:13px">${t('sk.empty')}</p>`;
-  openModal(`
-    <div class="card-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.label)} · <span class="mono">${esc(sk.name)}</span></div>
-    <h2 class="detail-title" style="margin-top:8px">${t('sk.skillOf', { cat: esc(c.label) })}</h2>
-    <p class="sub" style="margin-bottom:6px">${esc(sk.description || '')}</p>
-    <p class="sub" style="margin-bottom:18px">${t('sk.modalSub')}</p>
-    <div class="row admin-only" style="margin-bottom:18px">
-      <label class="switch"><input type="checkbox" id="sk-on" ${sk.enabled ? 'checked' : ''}><span></span></label><span>${t('sk.enabled')}</span>
-    </div>
-    <div class="field"><label>${t('sk.instr')}</label><textarea id="sk-instr" style="min-height:320px" spellcheck="false" ${isAdmin() ? '' : 'readonly'}>${esc(sk.instructions)}</textarea></div>
-    <div class="field" ${id === 'audio' ? 'hidden' : ''}><label>${t('sk.art')}</label><textarea id="sk-art" style="min-height:80px" spellcheck="false" ${isAdmin() ? '' : 'readonly'}>${esc(sk.art || '')}</textarea></div>
-    <div class="row admin-only" style="margin-bottom:22px">
-      <button class="btn primary" id="sk-save">${t('save')}</button>
-      <button class="btn" id="sk-reset">${t('cn.default')}</button>
-      <a class="btn" href="/api/skills/${id}/zip" download>⬇ ${t('sk.zip')}</a>
-    </div>
-    <p class="label">${t('sk.reads')}</p>
-    <div class="two">
-      <div><b>📘 ${t('sk.examples', { n: ctx.totals.examples })}</b>${list(ctx.examples, (e) => `<li>${esc(e.title)} <span class="mono">${esc(e.file)}</span></li>`)}</div>
-      <div><b>📦 ${t('sk.os', { n: num(ctx.totals.opensource) })}</b>${list(ctx.opensource, (r) => `<li>${esc(r.title)}${r.stars ? ` <span class="mono">★ ${r.stars}</span>` : ''}</li>`)}</div>
-    </div>
-    <b style="display:block;margin-top:14px">🎬 ${t('sk.res', { n: num(ctx.totals.resources) })}</b>
-    ${list(ctx.resources.slice(0, 12), (r) => `<li>${esc(r.title)} <span class="mono">${esc(typeLabel(r.type))}</span>${r.notes ? ' 📝' : ''}</li>`)}
-    <p class="label">SKILL.md</p>
-    <div class="code"><pre>${esc(sk.skillMd)}</pre></div>`);
-  if (!isAdmin()) return;
-  $('#sk-on').onchange = async (e) => { await api('/skills/' + id, { method: 'PUT', body: { enabled: e.target.checked } }); toast(t('toast.saved')); };
-  $('#sk-save').onclick = async () => { await api('/skills/' + id, { method: 'PUT', body: { instructions: $('#sk-instr').value, art: $('#sk-art').value } }); toast(t('toast.saved')); closeModal(); transition(renderSkills); };
-  $('#sk-reset').onclick = () => {
-    $('#sk-instr').value = sk.defaultInstructions;
-    $('#sk-art').value = sk.defaultArt || '';
-    $('#sk-instr').animate([{ background: 'rgba(124,58,237,.25)' }, { background: 'transparent' }], { duration: 700 });
-  };
-}
-
 // ---------- Prompts : tu écris en vrac, l'IA (Groq) en fait un prompt détaillé pour Claude + Rovex ----------
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch {}
@@ -655,105 +564,6 @@ async function copyText(text) {
 }
 
 let BOOST = null; // dernier résultat affiché
-
-function boostResult(b) {
-  return `<div class="panel boost-out" data-spot id="pb-result">
-    <div class="section-head" style="margin-bottom:12px"><h3 style="margin:0">🚀 ${t('pb.result')}</h3>
-      <div class="row"><button class="btn primary" data-send="desktop">🚀 ${t('pb.send')}</button><button class="btn" id="pb-copy">${t('pb.copy')}</button><button class="btn" id="pb-again">↻ ${t('pb.again')}</button></div></div>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">${t('pb.from')} « ${esc(b.input.length > 140 ? b.input.slice(0, 137) + '…' : b.input)} »</p>
-    <textarea class="input boost-text" id="pb-out" spellcheck="false">${esc(b.output)}</textarea>
-    <div class="row pb-send-row"><span class="sub" style="font-size:13px">${t('pb.sendOther')}</span><button class="btn small" data-send="code">⌨️ Claude Code</button><button class="btn small" data-send="web">🌐 claude.ai</button></div>
-    <p class="sub" style="font-size:13px;margin:10px 0 0">${t('pb.paste')}</p>
-  </div>`;
-}
-
-async function renderPrompts() {
-  const g = await api('/gen/boost');
-  const q = g.quota;
-  const left = q && q.ok ? (q.unlimited ? t('st.unlimited') : t('st.left', { n: Math.max(0, q.limit - q.used), limit: q.limit })) : '';
-  view.innerHTML = `
-    ${pageHead(t('pb.eyebrow'), t('pb.title'), t('pb.sub'))}
-    <div class="flow">
-      ${[['✍️', 'pb.f1'], ['🧠', 'pb.f2'], ['🚀', 'pb.f3']].map(([ico, k], i) => `<div class="flow-step" style="--i:${i}"><span>${ico}</span><b>${t(k + 't')}</b><small>${t(k)}</small></div>`).join('<i class="flow-arrow">→</i>')}
-    </div>
-    <div class="panel" data-spot>
-      <h3>✨ ${t('pb.boxTitle')} ${g.available ? `<span class="st validated">${t('st.ready')}</span>${left ? ` <span class="st review">${esc(left)}</span>` : ''}` : `<span class="st draft">${t('st.off')}</span>`}</h3>
-      ${g.available ? `<form id="pb-form">
-        <textarea class="input boost-in" id="pb-in" required placeholder="${t('pb.ph')}"></textarea>
-        ${dirBar()}
-        <div class="row" style="margin-top:12px">
-          <select class="select" id="pb-cat" style="padding:11px 14px"><option value="">${t('pb.autoCat')}</option>${catOptions('')}</select>
-          <button class="btn primary" id="pb-go">✨ ${t('pb.go')}</button>
-          <span class="sub" style="font-size:13px">${t('pb.hint')}</span>
-        </div>
-      </form>` : `<p>${t(isAdmin() ? 'pb.setup' : 'st.soon')}</p>`}
-    </div>
-    <div id="pb-slot">${BOOST ? boostResult(BOOST) : ''}</div>
-    ${isAdmin() && g.available ? `<div class="panel" data-spot><h3>👑 ${t('pb.limTitle')}</h3><p>${t('pb.limText')}</p>
-      <div class="row"><label class="lim">${t('pb.limLbl')} <input class="input" id="pb-lim" type="number" min="0" max="1000" value="${q && q.limit != null ? q.limit : 50}"></label>
-      <button class="btn primary" id="pb-lim-save">${t('save')}</button></div></div>` : ''}
-    ${g.history.length ? `<div class="section-head"><h2>${t('pb.history')}</h2></div>
-      <div class="boost-list">${g.history.map((h, i) => `<button class="boost-item" data-boost="${i}" style="--i:${i}"><b>${esc(h.input)}</b><small>${h.category ? esc(cat(h.category).label) + ' · ' : ''}${ago(h.at)}</small></button>`).join('')}</div>` : ''}`;
-  stagger($('.boost-list') || view);
-  const bindResult = () => {
-    const c = $('#pb-copy');
-    if (!c) return;
-    c.onclick = async () => {
-      const ok = await copyText($('#pb-out').value);
-      if (!ok) return toast(t('toast.copyFail'), true);
-      c.textContent = '✓ ' + t('copied');
-      setTimeout(() => (c.textContent = t('pb.copy')), 1600);
-      toast(t('pb.copied'));
-    };
-    // Envoi à Claude : le prompt est copié, puis Claude s'ouvre avec une nouvelle conversation pré-remplie.
-    $$('[data-send]').forEach((b) => b.onclick = async () => {
-      const text = $('#pb-out').value;
-      await copyText(text);
-      try {
-        const r = await api('/claude/send', { method: 'POST', body: { text, target: b.dataset.send } });
-        if (!r.opened) window.location.href = r.link;
-        toast(t(r.plain ? 'pb.sentPaste' : r.truncated ? 'pb.sentLong' : 'pb.sent'));
-      } catch (err) { toast(err.message, true); }
-    });
-    $('#pb-again').onclick = () => {
-      $('#pb-in').value = BOOST.input;
-      $('#pb-cat').value = BOOST.category || '';
-      $('#pb-form').requestSubmit();
-    };
-  };
-  const show = (b) => {
-    BOOST = b;
-    $('#pb-slot').innerHTML = boostResult(b);
-    bindResult();
-    $('#pb-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  bindResult();
-  if ($('#pb-in')) bindDirBar($('#pb-form'), $('#pb-in'));
-  const form = $('#pb-form');
-  if (form) form.onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = $('#pb-go');
-    const input = $('#pb-in').value.trim();
-    if (!input) return;
-    btn.disabled = true;
-    btn.textContent = '⏳ ' + t('pb.working');
-    try {
-      const out = await api('/gen/enhance', { method: 'POST', body: { text: input, category: $('#pb-cat').value || undefined } });
-      BOOST = { input, output: out.text, category: $('#pb-cat').value };
-      transition(renderPrompts);
-    } catch (err) {
-      toast(err.message, true);
-      btn.disabled = false;
-      btn.textContent = '✨ ' + t('pb.go');
-    }
-  };
-  $$('[data-boost]').forEach((b) => b.onclick = () => show(g.history[Number(b.dataset.boost)]));
-  const ls = $('#pb-lim-save');
-  if (ls) ls.onclick = async () => {
-    try { await api('/gen/limits', { method: 'PUT', body: { texts: $('#pb-lim').value } }); toast(t('toast.saved')); }
-    catch (e) { toast(e.message, true); }
-  };
-}
 
 // ---------- Studio IA : Claude génère des images via Rovex (clé de l'admin, limite par ID et par jour) ----------
 function genCard(r) {
@@ -1190,68 +1000,6 @@ function claudeStateLabel(m) {
   if (st === 'active') return t('pill.active', { app: m.client || 'Claude' });
   if (st === 'recent') return t('pill.recent', { when: ago(m.lastSeen && m.lastCall ? (m.lastSeen > m.lastCall ? m.lastSeen : m.lastCall) : (m.lastSeen || m.lastCall)) });
   return t(st === 'linked' ? 'pill.linked' : 'pill.none');
-}
-
-async function renderConnect() {
-  await refreshMcp();
-  const m = MCP;
-  // Claude Desktop n'accepte que des serveurs lancés par une commande (pas d'adresse http dans son fichier).
-  const cfg = JSON.stringify({ mcpServers: { 'rovex-hub': m.desktopEntry || { command: 'node', args: [m.mcpPath] } } }, null, 2);
-  view.innerHTML = `
-    ${pageHead(t('cn.eyebrow'), t('nav.connect'), t('cn.sub'), `
-      <div class="server-card ${m.connected ? '' : 'off'}"><span class="pulse"></span><div><b>${m.connected ? t('cn.statusOn') : t('cn.statusOff')}</b><small>${esc(m.url.replace('http://', ''))}${m.lastCall ? ' · ' + ago(m.lastCall) : ''}</small></div>
-      <button class="btn small" data-copy="${esc(m.url)}">${t('copy')}</button></div>`)}
-    <a class="panel cn-chat" href="#/chat" data-spot><span>💬</span><div><b>${t('cn.chatTitle')}</b><p>${t('cn.chatText')}</p></div>${ARROW}</a>
-    <div class="panel diag" id="cn-diag" data-spot><div class="skel" style="min-height:140px"></div></div>
-    <div class="claude-apps" id="claude-apps"><div class="skel" style="min-height:150px"></div><div class="skel" style="min-height:150px"></div></div>
-    <div class="steps">
-      <div class="panel" data-spot><span class="num">1</span><h3>${t('cn.s1')}</h3><p>${t('cn.s1t')}</p></div>
-      <div class="panel" data-spot><span class="num">2</span><h3>${t('cn.s2')}</h3><p>${t('cn.s2t')}</p>
-        <div class="codebox"><code>${esc(cfg)}</code></div>
-        <div class="row" style="margin-top:12px"><button class="btn" data-copy="${esc(cfg)}">${t('cn.copyCfg')}</button><button class="btn" data-copy="claude mcp add --transport http rovex-hub ${esc(m.url)}">${t('cn.copyCmd')}</button></div></div>
-      <div class="panel" data-spot><span class="num">3</span><h3>${t('cn.s3')}</h3><p>${t('cn.s3t')}</p>
-        <div class="field"><label>${t('cn.testLabel')}</label><input id="cn-q" value="${esc(t('cn.testQ'))}"></div>
-        <button class="btn primary" id="cn-test">${t('cn.testGo')}</button><div class="test-out" id="cn-out"></div></div>
-    </div>
-    <div class="panel" data-spot><h3>${t('cn.othersTitle')}</h3><p>${t('cn.othersText')}</p>
-      <div class="clients-grid">${[
-        ['Cursor', '~/.cursor/mcp.json', JSON.stringify({ mcpServers: { 'rovex-hub': { url: m.url } } }, null, 2)],
-        ['Windsurf', '~/.codeium/windsurf/mcp_config.json', JSON.stringify({ mcpServers: { 'rovex-hub': { serverUrl: m.url } } }, null, 2)],
-        ['VS Code (Copilot)', '.vscode/mcp.json', JSON.stringify({ servers: { 'rovex-hub': { type: 'http', url: m.url } } }, null, 2)],
-        ['Codex CLI', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
-      ].map(([name, file, snippet]) => `<div class="client"><b>${name}</b><small class="mono">${esc(file)}</small><div class="codebox"><code>${esc(snippet)}</code></div><button class="btn small" data-copy="${esc(snippet)}">${t('copy')}</button></div>`).join('')}</div></div>
-    <div class="two-col admin-only">
-      <div class="panel" data-spot><h3>${t('cn.tools')}</h3><p>${t('cn.toolsT')}</p>
-        ${(m.tools || []).map((x) => `<div class="tool"><div><b>${esc(x.name)}</b><small>${esc(t('tool.' + x.name))}</small></div>
-          <label class="switch"><input type="checkbox" data-tool="${x.name}" ${x.enabled ? 'checked' : ''}><span></span></label></div>`).join('')}
-      </div>
-      <div class="panel" data-spot><h3>${t('cn.instr')}</h3><p>${t('cn.instrT')}</p>
-        <textarea class="input big" id="cn-instr" spellcheck="false">${esc(m.instructions || '')}</textarea>
-        <div class="row" style="margin-top:14px"><button class="btn primary" id="cn-save">${t('save')}</button><button class="btn" id="cn-default">${t('cn.default')}</button></div>
-      </div>
-    </div>
-    <div class="panel" data-spot><div class="section-head"><h3 style="margin:0">${t('act.title')}</h3><span class="live"><span class="pulse"></span>${t('act.live')}</span></div><div id="cn-log">${activityList(m.log)}</div></div>`;
-  bindCopy(view);
-  loadClaudeApps();
-  loadDiag();
-  $$('[data-tool]').forEach((i) => i.onchange = async () => {
-    await api('/mcp', { method: 'PUT', body: { tools: { [i.dataset.tool]: i.checked } } });
-    toast(t('toast.saved'));
-  });
-  $('#cn-save').onclick = async () => { await api('/mcp', { method: 'PUT', body: { instructions: $('#cn-instr').value } }); toast(t('toast.saved')); };
-  $('#cn-default').onclick = () => {
-    $('#cn-instr').value = m.defaultInstructions;
-    $('#cn-instr').animate([{ background: 'rgba(124,58,237,.25)' }, { background: 'transparent' }], { duration: 700 });
-  };
-  $('#cn-test').onclick = async (e) => {
-    const b = e.currentTarget; b.disabled = true;
-    try {
-      const r = await api('/mcp/test', { method: 'POST', body: { query: $('#cn-q').value } });
-      const rows = [...r.examples.map((x) => [t('term.example') + ' · ' + statusLabel(x.status), x.title]), ...r.results.map((x) => [typeLabel(x.type), x.title])];
-      $('#cn-out').innerHTML = rows.length ? rows.map(([a, b2], i) => `<div style="--i:${i}"><b style="font-weight:600">${esc(b2)}</b><span>${esc(a)}</span></div>`).join('') : `<p class="sub">${t('yt.none')}</p>`;
-    } catch (err) { toast(err.message, true); }
-    b.disabled = false;
-  };
 }
 
 // ---------- Blender : l'add-on « Claude Blender MCP » ; Rovex donne ses outils à Claude (modélisation, animations R6) ----------
@@ -2010,7 +1758,7 @@ async function renderChat() {
         <div class="chat-head"><span class="bot-av"><img src="logo.png" alt=""></span><div><b>Claude</b><small>${t('ag.subtitle')}</small></div>
           <span class="ag-pill" id="ag-pill"></span>
           <button class="btn small primary" id="ag-connect">${t('ag.connectDesktop')}</button>
-          <button class="icon-btn" id="ag-clear" title="${t('ag.clear')}"><svg class="line" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          <button class="icon-btn" id="ag-clear" title="${t('ag.clear')}">${icon('trash')}</button>
           <button class="icon-btn" id="chat-side-btn" title="${t('ag.activity')}"><svg class="line" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button></div>
         <div class="chat-msgs" id="chat-msgs"></div>
         <div class="ag-offbar" id="ag-offbar" hidden>${t('ag.offbar')} <button class="btn small" data-connect>${t('ag.connectDesktop')}</button></div>
@@ -2022,7 +1770,7 @@ async function renderChat() {
           <div class="chat-input-row">
             <label class="icon-btn chat-attach" title="${t('ag.attach')}"><input type="file" id="chat-file" accept="image/*,video/*" multiple hidden><svg class="line" viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></label>
             <small class="muted">${t('ag.hint2')}</small>
-            <button class="btn chat-boost" type="button" id="chat-boost" title="${t('ag.boostTitle')}">✨ <span>${t('ag.boost')}</span></button>
+            <button class="btn chat-boost" type="button" id="chat-boost" title="${t('ag.boostTitle')}">${icon('wand')}<span>${t('ag.boost')}</span></button>
             <button class="btn primary chat-send" id="chat-send" title="${t('ag.send')}"><svg class="line" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
         </form>
       </section>
@@ -2068,6 +1816,7 @@ async function renderChat() {
   agThread();
   agListen();
   ta.focus();
+  if (typeof cxFitChat === 'function') { cxFitChat(); setTimeout(cxFitChat, 450); }
 }
 
 // ---------- Deux espaces : Création (skills, textures, prompts…) et Ressources (bibliothèque, open source…) ----------
@@ -2304,7 +2053,8 @@ async function renderDev() {
 }
 
 // ---------- Niveau de Claude ----------
-const BADGE_ICONS = { firstCall: '🔌', calls50: '⚡', calls500: '🚀', examples5: '📘', examples25: '📚', resources1k: '🗂️', resources10k: '🌌', allRounder: '🧭', master: '👑' };
+// Icônes du kit (ui/kit.js) pour chaque badge.
+const BADGE_ICONS = { firstCall: 'connect', calls50: 'explore', calls500: 'rocket', examples5: 'examples', examples25: 'library', resources1k: 'folders', resources10k: 'globe', allRounder: 'target', master: 'favorites' };
 
 // Anneau de progression (SVG) ; la valeur s'anime après l'insertion.
 function ring(pct, inner, mini) {
@@ -2339,53 +2089,6 @@ function xpChart(history) {
     <div class="xpmeta"><span>${date(history[0].d)}</span><span>${date(history[history.length - 1].d)}</span></div>`;
 }
 
-async function renderLevel() {
-  const lv = await api('/level');
-  const cats = [...lv.categories].sort((a, b) => b.mastery - a.mastery);
-  view.innerHTML = `
-    ${pageHead(t('lv.eyebrow'), t('lv.title'), t('lv.sub'))}
-    <section class="lv-hero" data-spot>
-      ${ring(lv.progress, `<small>${t('lv.level')}</small><b>${lv.level}</b><span>${t('lvt.' + lv.title)}</span>`)}
-      <div style="position:relative;z-index:1">
-        <p class="eyebrow">${t('lv.understanding', { n: lv.overall })}</p>
-        <h2 class="lv-title">${t('lvt.' + lv.title)} · ${t('lv.level')} ${lv.level}</h2>
-        <p class="sub">${t('lv.desc', { strong: cat(lv.strongest).label, weak: cat(lv.weakest).label })}</p>
-        <div class="xpbar"><i data-w="${lv.progress}"></i></div>
-        <div class="xpmeta"><span><b data-count="${lv.xp}">0</b> XP</span><span>${t('lv.next', { n: num(lv.levelNext - lv.xp), level: lv.level + 1 })}</span></div>
-        <p class="lv-note">${t('lv.note')}</p>
-      </div>
-    </section>
-    <div class="stats">
-      <div class="stat"><b data-count="${lv.totals.calls}">0</b><span>${t('lv.calls')}</span></div>
-      <div class="stat"><b data-count="${lv.totals.examplesUsed}">0</b><span>${t('lv.examplesUsed')}</span></div>
-      <div class="stat"><b data-count="${lv.totals.validated}">0</b><span>${t('stat.examples')}</span></div>
-      <div class="stat"><b data-count="${lv.totals.resources}">0</b><span>${t('stat.resources')}</span></div>
-      <div class="stat"><b data-count="${lv.overall}">0</b><span>${t('lv.overall')}</span></div>
-    </div>
-    <div class="two-col">
-      <div class="panel" data-spot>
-        <h3>${t('lv.mastery')}</h3><p>${t('lv.masteryT')}</p>
-        <div class="mastery">${cats.map((c) => { const k = cat(c.id); return `
-          <div class="mrow" style="--c:${k.color}"><span class="name"><span class="dot" style="background:${k.color}"></span>${esc(k.label)}</span>
-            <div class="bar"><i data-w="${c.mastery}"></i></div><span class="pct">${c.mastery}%</span>
-            <small>${t('lv.catDetail', { e: c.examples, r: num(c.resources), u: c.uses })}</small></div>`; }).join('')}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:24px">
-        <div class="panel" data-spot><h3>${t('lv.chart')}</h3>${xpChart(lv.history)}</div>
-        <div class="panel" data-spot><h3>${t('lv.tips')}</h3><div class="tips">${lv.tips.map((x) => {
-          const label = t('tip.' + x.k, { cat: x.p ? cat(x.p.cat).label : '' });
-          const href = x.k === 'addExamples' ? '#/examples' : x.k === 'explore' ? '#/explore' : '#/connect';
-          return isAdmin() ? `<a href="${href}">💡 <span>${label}</span></a>` : `<div>💡 <span>${label}</span></div>`;
-        }).join('') || `<div>🏆 <span>${t('tip.none')}</span></div>`}</div></div>
-      </div>
-    </div>
-    <div class="panel" data-spot><h3>${t('lv.badges')}</h3><p>${t('lv.badgesT', { n: lv.badges.filter((b) => b.done).length, total: lv.badges.length })}</p>
-      <div class="badges">${lv.badges.map((b) => `<div class="bdg ${b.done ? 'done' : ''}"><span class="ico">${BADGE_ICONS[b.id]}</span><b>${t('bdg.' + b.id)}</b><small>${t('bdgd.' + b.id)}</small></div>`).join('')}</div>
-    </div>`;
-  animateBars(view);
-  checkLevelUp(lv);
-}
-
 // Célébration quand le niveau a monté depuis la dernière visite.
 function checkLevelUp(lv) {
   let seen = 0;
@@ -2407,104 +2110,6 @@ function checkLevelUp(lv) {
   const close = () => { el.style.transition = 'opacity .4s'; el.style.opacity = 0; setTimeout(() => el.remove(), 400); };
   el.onclick = close;
   setTimeout(close, 4200);
-}
-
-// Claude Desktop / Claude Code détectés sur ce PC.
-// Diagnostic de la connexion : une ligne par maillon (vert / orange / rouge) avec quoi faire, et un bouton qui répare ce qui peut l'être.
-async function loadDiag() {
-  const box = $('#cn-diag');
-  if (!box) return;
-  let r;
-  try { r = await api('/claude/diagnose'); } catch (e) { box.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
-  const level = (x) => (x.ok === true ? 'ok' : x.ok === 'warn' || x.optional ? 'warn' : 'ko');
-  const icon = { ok: '✅', warn: '⚠️', ko: '❌' };
-  const bad = r.checks.filter((x) => level(x) === 'ko');
-  box.innerHTML = `
-    <div class="section-head"><div><h3 style="margin:0">${t('cn.diagTitle')}</h3><p class="sub" style="margin:4px 0 0">${t('cn.diagText')}</p></div>
-      <span class="state ${bad.length ? 'warn' : 'on'}"><span class="pulse"></span>${bad.length ? t('cn.diagIssues', { n: bad.length }) : t('cn.diagAllOk')}</span></div>
-    <div class="diag-list">${r.checks.map((x) => { const l = level(x); return `<div class="diag-row ${l}"><span>${icon[l]}</span><div>
-      <b>${t('dg.' + x.id)}${x.optional && l !== 'ok' ? ` <small>· ${t('dg.optional')}</small>` : ''}</b>
-      ${x.when ? `<small class="mono">${t('cl.lastSeen', { when: ago(x.when) })}</small>` : x.detail ? `<small class="mono">${esc(x.detail)}</small>` : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? `<small class="mono">${t('dg.never')}</small>` : ''}
-      ${l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}</div></div>`; }).join('')}</div>
-    ${r.others.length ? `<p class="sub" style="margin:12px 0 0">${t('cn.othersSeen', { list: esc(r.others.map((o) => o.name).join(', ')) })}</p>` : ''}
-    <div class="row" style="margin-top:14px">${r.fixable ? `<button class="btn primary" id="dg-fix">🔧 ${t('cn.diagFix')}</button>` : ''}<button class="btn" id="dg-run">${t('cn.diagRun')}</button></div>`;
-  $('#dg-run').onclick = () => { box.innerHTML = '<div class="skel" style="min-height:140px"></div>'; loadDiag(); };
-  const fix = $('#dg-fix');
-  if (fix) fix.onclick = async () => {
-    fix.disabled = true;
-    try {
-      for (const x of r.checks.filter((c) => c.fix)) await api('/claude/' + x.fix, { method: 'POST' });
-      toast(t('toast.saved'));
-    } catch (e) { toast(e.message, true); }
-    loadDiag(); loadClaudeApps();
-  };
-}
-
-async function loadClaudeApps() {
-  const box = $('#claude-apps');
-  if (!box) return;
-  let st;
-  try { st = await api('/claude'); } catch (e) { box.innerHTML = ''; return; }
-  const d = st.desktop;
-  const c = st.code;
-  const state = (on, txt) => `<span class="state ${on ? 'on' : ''}"><span class="pulse"></span>${txt}</span>`;
-  // « Ajouté » = la config contient Rovex ; « Actif » = Claude a vraiment lancé Rovex (poignée de main MCP).
-  const seen = (cl) => (cl ? ' · ' + t('cl.lastSeen', { when: ago(cl.lastSeen) }) : '');
-  const dOn = d.linked && d.client && d.client.alive;
-  const cOn = c.linked && c.client && c.client.alive;
-  box.innerHTML = `
-    <div class="panel app-card" data-spot><span class="ico">🖥️</span><div style="flex:1">
-      <h3>Claude Desktop</h3>
-      ${!d.installed ? state(false, t('cl.notFound')) : d.outdated ? `<span class="state warn"><span class="pulse"></span>${t('cl.broken')}</span>` : dOn ? state(true, t('cl.active') + seen(d.client)) : d.linked ? `<span class="state warn"><span class="pulse"></span>${t('cl.added')}</span>` : state(false, t('cl.notLinked'))}
-      <p>${!d.installed ? t('cl.desktopMissing') : d.outdated ? t('cl.brokenText') : dOn ? t('cl.activeText') : d.linked ? t('cl.restart') : t('cl.desktopFound')}</p>
-      <div class="row">${d.installed ? (d.linked ? `<button class="btn" id="cl-unlink">${t('cl.unlink')}</button>` : `<button class="btn primary" id="cl-link">${t('cl.link')}</button>`) : '<a class="btn" href="https://claude.ai/download" target="_blank">' + t('cl.download') + '</a>'}
-        ${d.linked && (!dOn || d.outdated) ? `<button class="btn ${d.outdated ? 'primary' : ''}" id="cl-repair">${t('cl.repair')}</button><button class="btn" id="cl-recheck">${t('cl.recheck')}</button>` : ''}</div>
-      ${d.linked && !dOn ? `<p style="margin:12px 0 0;font-size:12.5px">${t('cl.logs')}</p>` : ''}
-    </div></div>
-    <div class="panel app-card" data-spot><span class="ico">⌨️</span><div style="flex:1">
-      <h3>Claude Code${c.version ? ` <small class="sub">${esc(c.version)}</small>` : ''}</h3>
-      ${!c.installed ? state(false, t('cl.notFound')) : c.outdated ? `<span class="state warn"><span class="pulse"></span>${t('cl.broken')}</span>` : cOn ? state(true, t('cl.active') + seen(c.client)) : c.linked ? `<span class="state warn"><span class="pulse"></span>${t('cl.addedCode')}</span>` : state(false, t('cl.notLinked'))}
-      <p>${!c.installed ? t('cl.codeMissing') : c.outdated ? t('cl.codeBroken') : c.linked ? t('cl.codeOk') : t('cl.codeFound')}</p>
-      <div class="row">${c.installed && (!c.linked || c.outdated) ? `<button class="btn primary" id="cl-code">${c.outdated ? t('cl.repair') : t('cl.link')}</button>` : ''}
-        <button class="btn ${c.installed ? '' : 'primary'}" id="cl-guide">📘 ${t('cg.open')}</button>
-        ${c.linked && !c.outdated ? `<button class="btn" id="cl-code-off">${t('cl.unlink')}</button>` : ''}
-        ${!cOn ? `<button class="btn" id="cl-recheck2">${t('cl.recheck')}</button>` : ''}</div>
-    </div></div>`;
-  stagger(box); box.classList.add('stagger');
-  const act = (id, fn) => { const b = $('#' + id); if (b) b.onclick = async () => { b.disabled = true; try { await fn(); toast(t('toast.saved')); } catch (e) { toast(e.message, true); } loadClaudeApps(); }; };
-  act('cl-link', () => api('/claude/desktop', { method: 'POST' }));
-  act('cl-unlink', () => api('/claude/desktop', { method: 'DELETE' }));
-  act('cl-repair', () => api('/claude/desktop', { method: 'POST' }));
-  act('cl-code', () => api('/claude/code', { method: 'POST' }));
-  act('cl-code-off', () => api('/claude/code', { method: 'DELETE' }));
-  for (const id of ['cl-recheck', 'cl-recheck2']) if ($('#' + id)) $('#' + id).onclick = () => { loadClaudeApps(); refreshMcp(); };
-  if ($('#cl-guide')) $('#cl-guide').onclick = () => codeGuide(c);
-}
-
-// Guide pas à pas : installer Claude Code sur Windows, le brancher à Rovex, vérifier, s'en servir.
-function codeGuide(c) {
-  const box = (code) => `<div class="codebox"><code>${esc(code)}</code><button class="btn small" data-copy="${esc(code)}">${t('copy')}</button></div>`;
-  const step = (n, title, body) => `<div class="cg-step"><span class="num">${n}</span><div><h3>${title}</h3>${body}</div></div>`;
-  openModal(`<div class="cg">
-    <h2>📘 ${t('cg.title')}</h2>
-    <p class="sub">${t('cg.intro')}</p>
-    ${step(1, t('cg.s1'), `<p>${t('cg.s1t')}</p>`)}
-    ${step(2, t('cg.s2'), `<p>${t('cg.s2t')}</p>${box('irm https://claude.ai/install.ps1 | iex')}
-      <p class="sub">${t('cg.s2cmd')}</p>${box('curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd')}
-      <p>${t('cg.s2check')}</p>${box('claude --version')}<p class="sub">${t('cg.s2alt')}</p>`)}
-    ${step(3, t('cg.s3'), `<p>${t('cg.s3t')}</p>${box('claude')}`)}
-    ${step(4, t('cg.s4'), `<p>${t('cg.s4t')}</p>${c.installed ? `<button class="btn primary" id="cg-link">${c.linked && !c.outdated ? '✓ ' + t('cl.addedCode') : t('cl.link')}</button>` : `<p class="sub">${t('cg.s4wait')}</p>`}`)}
-    ${step(5, t('cg.s5'), `<p>${t('cg.s5t')}</p>${box('/mcp')}<p class="sub">${t('cg.s5cli')}</p>${box('claude mcp list')}`)}
-    ${step(6, t('cg.s6'), `<p>${t('cg.s6t')}</p>${box(t('cg.s6ex'))}`)}
-    <details class="cg-more"><summary>${t('cg.manual')}</summary><p>${t('cg.manualT')}</p>${box(c.command || '')}</details>
-    <details class="cg-more"><summary>${t('cg.trouble')}</summary><ul>${['cg.t1', 'cg.t2', 'cg.t3', 'cg.t4'].map((k) => `<li>${t(k)}</li>`).join('')}</ul></details>
-  </div>`);
-  const b = $('#cg-link');
-  if (b) b.onclick = async () => {
-    b.disabled = true;
-    try { await api('/claude/code', { method: 'POST' }); b.textContent = '✓ ' + t('cl.addedCode'); toast(t('toast.saved')); loadClaudeApps(); }
-    catch (e) { b.disabled = false; toast(e.message, true); }
-  };
 }
 
 // ---------- Admin ----------
