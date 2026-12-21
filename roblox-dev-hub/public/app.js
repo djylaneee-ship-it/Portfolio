@@ -210,6 +210,11 @@ async function transition(render) {
 // ---------- Connexion ----------
 // Écran de connexion (mise en page, champ d'ID, langues et visite de bienvenue : ui/startup.js).
 function showLogin(msg = '') {
+  // Premier lancement : langue du système (en / es / pt), sinon le français, comme l'écran de démarrage.
+  let chosen = null;
+  try { chosen = localStorage.getItem('rdh-lang'); } catch {}
+  const sys = String(navigator.language || '').slice(0, 2);
+  if (!chosen) setLang(['en', 'es', 'pt'].includes(sys) ? sys : 'fr');
   document.body.classList.add('locked');
   $('#login').hidden = false;
   $('#login').classList.remove('leaving');

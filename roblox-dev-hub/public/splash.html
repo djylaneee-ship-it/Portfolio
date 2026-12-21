@@ -39,6 +39,7 @@
   .tip svg { width: 15px; height: 15px; flex: none; margin-top: 1px; fill: none; stroke: #A78BFA; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .tip b { color: #E4DDF5; font-weight: 600; }
   .tip.fade { opacity: 0; }
+  .ver { position: absolute; top: 16px; right: 18px; color: #6E6589; font: 500 10.5px/1 'JetBrains Mono', Consolas, monospace; letter-spacing: .06em; }
   @keyframes cardIn { from { opacity: 0; transform: scale(.94) translateY(8px); } }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
   @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
@@ -55,6 +56,7 @@
     <p class="tag" id="tag"></p>
     <div class="bar"><i id="fill"></i></div>
     <div class="status" id="status"><span id="msg"></span></div>
+    <span class="ver" id="ver"></span>
     <div class="tip" id="tip"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span id="tip-txt"></span></div>
   </div>
 </div>
@@ -75,6 +77,9 @@
   document.documentElement.lang = L;
   const $ = (id) => document.getElementById(id);
   $('tag').textContent = TXT.tag;
+  // Version passée par electron.js (?v=2.43.0).
+  const v = new URLSearchParams(location.search).get('v');
+  if (v && /^[\w.-]{1,20}$/.test(v)) $('ver').textContent = 'v' + v;
 
   // Phrases d'étape qui défilent (glissement vers le haut).
   let step = 0;

@@ -13,11 +13,12 @@
     langs.innerHTML = LANGS.map(([k, l]) => `<button type="button" data-lang="${k}" title="${esc(l)}" class="${k === LANG ? 'on' : ''}" aria-pressed="${k === LANG}">${k.toUpperCase()}</button>`).join('');
   }
   drawLangs();
+  // Langue changée ailleurs (menu, premier lancement) : applyStatic() met à jour <html lang>.
+  new MutationObserver(drawLangs).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   langs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
     if (!b || b.dataset.lang === LANG) return;
     setLang(b.dataset.lang);
-    drawLangs();
     // Les textes changent : petit fondu pour que ce ne soit pas brutal.
     login.classList.remove('st-relang');
     void login.offsetWidth;
