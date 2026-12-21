@@ -166,9 +166,13 @@ function movePill() {
   const pill = $('#nav-pill');
   const a = $('#nav a.active');
   if (!a || a.offsetParent === null) { pill.style.opacity = 0; return; }
+  // Première apparition (ou retour après avoir été cachée) : la pastille se pose sans traverser le menu.
+  const appear = pill.style.opacity !== '1';
+  if (appear) pill.style.transition = 'none';
   pill.style.opacity = 1;
   pill.style.height = a.offsetHeight + 'px';
   pill.style.transform = `translateY(${a.offsetTop}px)`;
+  if (appear) { void pill.offsetWidth; pill.style.transition = ''; }
 }
 
 // Change de page : sortie très courte (fondu), puis entrée en fondu + glissement, éléments en cascade.
@@ -2159,8 +2163,11 @@ function moveSpacePill() {
   const b = $('#space-switch button.on');
   const pill = $('#sw-pill');
   if (!b || !pill) return;
+  const first = !pill.style.width;
+  if (first) pill.style.transition = 'none';
   pill.style.width = b.offsetWidth + 'px';
   pill.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (first) { void pill.offsetWidth; pill.style.transition = ''; }
 }
 $$('#space-switch button').forEach((b) => b.onclick = () => {
   const s = b.dataset.space;
@@ -3363,7 +3370,10 @@ async function route() {
   const name = path === 'library' && params.get('cat') ? '' : path === 'project' ? 'cowork' : path;
   const sp = spaceOf(path);
   if (sp && sp !== SPACE) applySpace(sp);
-  $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === name));
+  $$('#nav a').forEach((a) => {
+    a.classList.toggle('active', a.dataset.route === name);
+    if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   $$('#side-cats a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#/library?cat=' + params.get('cat')));
   $$('#side-places-list a').forEach((a) => a.classList.toggle('active', path === 'place' && a.dataset.s === (params.get('s') || '')));
   movePill();

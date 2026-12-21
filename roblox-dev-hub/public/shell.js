@@ -64,6 +64,9 @@ function palItems(q) {
   const seen = new Set();
   const all = [...pages, ...extra].filter((x) => { const k = x.href || x.label; if (seen.has(k)) return false; seen.add(k); return true; });
   const hit = all.filter((x) => words.every((w) => norm(`${x.label} ${x.sec}`).includes(w)));
+  // Les pages dont le nom correspond passent avant celles trouvées par leur section (tri stable).
+  const byName = (x) => (words.every((w) => norm(x.label).includes(w)) ? (norm(x.label).startsWith(words[0] || '') ? 0 : 1) : 2);
+  if (words.length) hit.sort((a, b) => byName(a) - byName(b));
   // recherche dans la bibliothèque : en premier seulement si aucune page ne correspond
   if (q.trim()) hit[hit.length ? 'push' : 'unshift']({ kind: 'search', label: t('shell.searchLib', { q: q.trim() }), sec: t('nav.library'), run: () => { location.hash = '#/library?q=' + encodeURIComponent(q.trim()); } });
   return hit.length > 12 ? [...hit.slice(0, 11), hit[hit.length - 1]] : hit;
