@@ -1382,6 +1382,12 @@ const I18N = {
     "home.claudeActiveText": "Claude is using Rovex right now. Click to see what it reads and the activity log.",
     "home.claudeRecentText": "Claude is not running right now. Open Claude Desktop or Claude Code: Rovex is ready.",
     "home.linkedText": "Rovex is in Claude’s config but Claude has not started it yet: quit Claude completely and reopen it, then run the check-up.",
+    "ds.setGeneral": "General",
+    "ds.setGeneralText": "Your version, the language and automatic updates.",
+    "ds.setSources": "Content sources",
+    "ds.setSourcesText": "Where resources come from, and the optional keys that make searches more reliable.",
+    "ds.setAdvanced": "Advanced",
+    "ds.setAdvancedText": "Developer mode and a backup of your data.",
   },
 
   fr: {
@@ -2762,6 +2768,12 @@ const I18N = {
     "home.claudeActiveText": "Claude utilise Rovex en ce moment. Clique pour voir ce qu’il lit et le journal d’activité.",
     "home.claudeRecentText": "Claude ne tourne pas en ce moment. Ouvre Claude Desktop ou Claude Code : Rovex est prêt.",
     "home.linkedText": "Rovex est dans la config de Claude mais Claude ne l’a pas encore lancé : quitte complètement Claude, rouvre-le, puis lance le diagnostic.",
+    "ds.setGeneral": "Général",
+    "ds.setGeneralText": "Ta version, la langue et les mises à jour automatiques.",
+    "ds.setSources": "Sources de contenu",
+    "ds.setSourcesText": "D’où viennent les ressources, et les clés facultatives qui rendent les recherches plus fiables.",
+    "ds.setAdvanced": "Avancé",
+    "ds.setAdvancedText": "Le mode développeur et une sauvegarde de tes données.",
   },
 
   es: {
@@ -4142,6 +4154,12 @@ const I18N = {
     "home.claudeActiveText": "Claude está usando Rovex ahora mismo. Haz clic para ver lo que lee y el registro de actividad.",
     "home.claudeRecentText": "Claude no está en marcha ahora. Abre Claude Desktop o Claude Code: Rovex está listo.",
     "home.linkedText": "Rovex está en la configuración de Claude pero Claude aún no lo ha iniciado: cierra Claude por completo, vuelve a abrirlo y ejecuta el diagnóstico.",
+    "ds.setGeneral": "General",
+    "ds.setGeneralText": "Tu versión, el idioma y las actualizaciones automáticas.",
+    "ds.setSources": "Fuentes de contenido",
+    "ds.setSourcesText": "De dónde vienen los recursos, y las claves opcionales que hacen las búsquedas más fiables.",
+    "ds.setAdvanced": "Avanzado",
+    "ds.setAdvancedText": "El modo desarrollador y una copia de seguridad de tus datos.",
   },
 
   pt: {
@@ -5522,6 +5540,12 @@ const I18N = {
     "home.claudeActiveText": "O Claude está a usar o Rovex agora. Clique para ver o que ele lê e o registo de atividade.",
     "home.claudeRecentText": "O Claude não está a correr agora. Abra o Claude Desktop ou o Claude Code: o Rovex está pronto.",
     "home.linkedText": "O Rovex está na configuração do Claude mas o Claude ainda não o iniciou: feche o Claude por completo, reabra-o e execute o diagnóstico.",
+    "ds.setGeneral": "Geral",
+    "ds.setGeneralText": "Sua versão, o idioma e as atualizações automáticas.",
+    "ds.setSources": "Fontes de conteúdo",
+    "ds.setSourcesText": "De onde vêm os recursos, e as chaves opcionais que deixam as buscas mais confiáveis.",
+    "ds.setAdvanced": "Avançado",
+    "ds.setAdvancedText": "O modo desenvolvedor e um backup dos seus dados.",
   },
 };
 

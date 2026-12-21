@@ -49,7 +49,9 @@ const catOptions = (sel) => META.categories.map((c) => `<option value="${c.id}" 
 const svgPath = (d) => `<svg class="fill" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 
 function ago(d) {
-  const s = Math.max(1, (Date.now() - Date.parse(d)) / 1000);
+  const at = typeof d === 'number' ? d : Date.parse(d);
+  if (!Number.isFinite(at)) return ''; // date absente ou illisible : rien plutôt qu'une erreur
+  const s = Math.max(1, (Date.now() - at) / 1000);
   const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
   if (s < 60) return rtf.format(-Math.round(s), 'second');
   if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
@@ -99,7 +101,7 @@ async function api(path, opts = {}) {
 // Onde au clic sur les boutons et puces.
 document.addEventListener('pointerdown', (e) => {
   const el = e.target.closest('.btn, .chip, .int, .tabs button');
-  if (!el || reduced) return;
+  if (!el || reduced || el.hasAttribute('data-tip')) return;
   const r = el.getBoundingClientRect();
   const s = Math.max(r.width, r.height);
   const w = document.createElement('span');
@@ -166,45 +168,85 @@ function movePill() {
   const pill = $('#nav-pill');
   const a = $('#nav a.active');
   if (!a || a.offsetParent === null) { pill.style.opacity = 0; return; }
+  // Première apparition (ou retour après avoir été cachée) : la pastille se pose sans traverser le menu.
+  const appear = pill.style.opacity !== '1';
+  if (appear) pill.style.transition = 'none';
   pill.style.opacity = 1;
   pill.style.height = a.offsetHeight + 'px';
   pill.style.transform = `translateY(${a.offsetTop}px)`;
+  if (appear) { void pill.offsetWidth; pill.style.transition = ''; }
 }
 
-// Change de page avec une animation de sortie puis d'entrée.
+// Le lien de la page ouverte reste visible dans le menu (pas caché sous la carte utilisateur en bas).
+function revealActiveNav() {
+  const a = $('#nav a.active');
+  const side = a && a.closest('.sidebar');
+  if (!side || a.offsetParent === null || side.scrollHeight <= side.clientHeight) return;
+  const foot = $('#side-user');
+  const r = a.getBoundingClientRect();
+  const sr = side.getBoundingClientRect();
+  const low = sr.bottom - (foot ? foot.offsetHeight : 0) - 12;
+  const high = sr.top + 12;
+  const delta = r.bottom > low ? r.bottom - low : r.top < high ? r.top - high : 0;
+  if (delta) side.scrollBy({ top: delta, behavior: reduced ? 'auto' : 'smooth' });
+}
+
+// Change de page : sortie très courte (fondu), puis entrée en fondu + glissement, éléments en cascade.
+// Le haut de page est remis pendant que la vue est invisible : ni saut ni flash.
 let renderSeq = 0;
 let renderDone = 0;
 let lastRender = null;
+const pageSkel = () => `<div class="page-skel" role="status" aria-live="polite"><span class="skel ps-eye"></span><span class="skel ps-title"></span><span class="skel ps-sub"></span>
+  <div class="ps-row"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div><span class="sr-only">${t('loading')}</span></div>`;
+// Fine barre de progression en haut de l'écran quand une page met du temps à venir.
+const pageBar = (() => { const el = document.createElement('div'); el.className = 'page-progress'; el.setAttribute('aria-hidden', 'true'); document.body.append(el); return el; })();
+let pageBarTimer = null;
+function pageBarStart() {
+  clearTimeout(pageBarTimer);
+  pageBar.classList.remove('done', 'on');
+  pageBarTimer = setTimeout(() => { void pageBar.offsetWidth; pageBar.classList.add('on'); }, 140);
+}
+function pageBarEnd() {
+  clearTimeout(pageBarTimer);
+  if (!pageBar.classList.contains('on')) return;
+  pageBar.classList.add('done');
+  pageBarTimer = setTimeout(() => pageBar.classList.remove('on', 'done'), 420);
+}
 async function transition(render) {
   const seq = ++renderSeq;
   lastRender = render;
-  if (!reduced && view.childElementCount) {
+  pageBarStart();
+  const animate = !reduced && !document.body.classList.contains('no-anim');
+  if (animate && view.childElementCount) {
+    view.classList.remove('entering');
     view.classList.add('leaving');
-    await sleep(110);
+    await sleep(90);
   }
   if (seq !== renderSeq) return;
   view.classList.remove('entering');
-  // Page lente (serveur occupé) : un indicateur de chargement plutôt qu'une page vide.
+  // Page lente (serveur occupé) : un squelette plutôt qu'une page vide.
   const before = view.firstChild;
   const slow = setTimeout(() => {
     if (seq !== renderSeq || view.firstChild !== before) return;
+    view.innerHTML = pageSkel();
+    window.scrollTo(0, 0);
     view.classList.remove('leaving');
-    view.innerHTML = `<div class="page-loading"><span class="spinner"></span>${t('loading')}</div>`;
-  }, 700);
-  try { await render(); } finally { clearTimeout(slow); }
+  }, 420);
+  try { await render(); } finally { clearTimeout(slow); if (seq === renderSeq) pageBarEnd(); }
   if (seq !== renderSeq) {
     // Une ancienne page finie après la nouvelle l'a écrasée : on réaffiche la bonne.
     if (renderDone === renderSeq && lastRender) transition(lastRender);
     return;
   }
   renderDone = seq;
+  window.scrollTo(0, 0);
   stagger(view);
   for (const g of $$('.grid, .cat-grid, .stats, .ch-grid, .ex-list, .codes', view)) { g.classList.add('stagger'); stagger(g); }
+  // Pas de double animation : un bloc qui contient une grille en cascade n'est pas animé lui-même.
+  for (const c of view.children) c.classList.toggle('no-enter', c.classList.contains('stagger') || Boolean(c.querySelector('.stagger')));
   view.classList.remove('leaving');
-  void view.offsetWidth;
-  view.classList.add('entering');
+  if (animate) { void view.offsetWidth; view.classList.add('entering'); }
   countUp(view);
-  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 }
 
 // ---------- Connexion ----------
@@ -253,18 +295,16 @@ function renderSession() {
   document.body.classList.toggle('role-user', !isAdmin());
   const name = SESSION.label && SESSION.label !== 'Admin' ? SESSION.label : isAdmin() ? t('session.admin') : t('session.member');
   const initials = name.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'RH';
+  // Carte utilisateur compacte (toujours visible en bas du menu) : avatar, nom, rôle, réglages, déconnexion.
   $('#side-user').innerHTML = `
     <div class="who"><span class="avatar">${esc(initials)}</span>
-      <span class="meta"><b>${esc(name)}</b><small>${isAdmin() ? t('session.admin') + ' · ' : ''}${SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })}</small></span>
+      <span class="meta"><b title="${esc(name)}">${esc(name)}</b><small title="${esc((isAdmin() ? t('session.admin') + ' · ' : '') + (SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })))}">${isAdmin() ? t('session.admin') + ' · ' : ''}${SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })}</small></span>
+      <a class="icon-btn admin-only" href="#/settings" title="${esc(t('nav.settings'))}" aria-label="${esc(t('nav.settings'))}"><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+      <button class="icon-btn" id="logout" type="button" title="${esc(t('session.logout'))}" aria-label="${esc(t('session.logout'))}"><svg class="line" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
     </div>
-    <div class="side-actions">
-      <a class="btn small admin-only" href="#/settings"><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>${t('nav.settings')}</a>
-      <button class="btn small" id="logout"><svg class="line" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>${t('session.logout')}</button>
-    </div>
-    <div class="ver" id="side-ver"></div>
-    <div class="row">${langSelect('side-lang')}</div>`;
+    <div class="side-foot"><span class="ver" id="side-ver"></span>${langSelect('side-lang')}</div>`;
   $('#side-lang').onchange = (e) => setLang(e.target.value);
-  api('/version').then((v) => { const el = $('#side-ver'); if (el) el.textContent = 'Rovex Hub v' + v.version; }).catch(() => {});
+  api('/version').then((v) => { const el = $('#side-ver'); if (el) { el.textContent = 'v' + v.version; el.title = 'Rovex Hub ' + v.version; } }).catch(() => {});
   watchUpdates();
   watchPlaces();
   loadCustom();
@@ -272,12 +312,50 @@ function renderSession() {
   $('#logout').onclick = async () => { await api('/logout', { method: 'POST' }); location.reload(); };
 }
 
-function toast(msg, err) {
+// Notification : toast(msg, err) comme avant ; err peut aussi valoir 'warn' ou 'info'.
+// Options : toast(msg, err, { title, action: { label, run }, duration }) ou toast({ msg, title, type, action, duration }).
+const TOAST_ICONS = { ok: 'check', err: 'alert', warn: 'alert', info: 'info' };
+function toast(msg, err, opts = {}) {
+  if (msg && typeof msg === 'object') { opts = msg; msg = opts.msg || opts.text || ''; err = opts.type || opts.err; }
+  // Compatibilité : toute valeur vraie autre que 'warn' | 'info' | 'ok' reste une erreur, comme avant.
+  const kind = ['err', 'warn', 'info', 'ok'].includes(err) ? err : err ? 'err' : 'ok';
+  const dur = Number(opts.duration) || (kind === 'err' ? 5200 : opts.action ? 6000 : 3600);
+  const box = $('#toasts');
+  if (!box) return;
   const el = document.createElement('div');
-  el.className = 'toast' + (err ? ' err' : '');
-  el.textContent = msg;
-  $('#toasts').append(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, 3600);
+  el.className = 'toast ' + kind;
+  el.setAttribute('role', kind === 'err' ? 'alert' : 'status');
+  el.style.setProperty('--dur', dur + 'ms');
+  const ico = typeof icon === 'function' ? icon(TOAST_ICONS[kind]) : '';
+  el.innerHTML = `<span class="toast-ic">${ico}</span><div class="toast-tx">${opts.title ? '<b></b>' : ''}<span></span></div>
+    ${opts.action ? '<button class="toast-act" type="button"></button>' : ''}<button class="toast-x" type="button" aria-label="${esc(t('close'))}">${typeof icon === 'function' ? icon('x') : '×'}</button><i class="toast-bar"></i>`;
+  if (opts.title) el.querySelector('.toast-tx b').textContent = opts.title;
+  el.querySelector('.toast-tx span').textContent = String(msg ?? '');
+  let left = dur;
+  let start = Date.now();
+  let timer = null;
+  const close = () => {
+    if (el.classList.contains('out')) return;
+    clearTimeout(timer);
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 240);
+  };
+  const arm = () => { start = Date.now(); clearTimeout(timer); timer = setTimeout(close, left); };
+  // Survol : le compte à rebours s'arrête (la barre aussi).
+  el.addEventListener('mouseenter', () => { clearTimeout(timer); left = Math.max(800, left - (Date.now() - start)); });
+  el.addEventListener('mouseleave', arm);
+  el.querySelector('.toast-x').onclick = close;
+  if (opts.action) {
+    const b = el.querySelector('.toast-act');
+    b.textContent = opts.action.label || 'OK';
+    b.onclick = () => { try { opts.action.run && opts.action.run(); } finally { close(); } };
+  }
+  box.append(el);
+  // 4 notifications au plus : la plus ancienne part.
+  const all = [...box.children].filter((x) => !x.classList.contains('out'));
+  if (all.length > 4) all[0].querySelector('.toast-x').click();
+  arm();
+  return el;
 }
 
 function ytId(url) {
@@ -328,15 +406,16 @@ function bindCards(root, list) {
 
 function grid(list, emptyMsg = '') {
   if (!list.length) {
-    return `<div class="empty"><b>${t('empty.title')}</b>${emptyMsg || t('empty.text')}
+    return `<div class="empty"><span class="ui-empty-ico">${typeof icon === 'function' ? icon('search') : ''}</span><b>${t('empty.title')}</b>${emptyMsg || t('empty.text')}
       <div class="row"><button class="btn primary admin-only" onclick="openAdd()">${t('empty.add')}</button>
       <a class="btn" href="#/youtube?q=${encodeURIComponent($('#search').value || 'roblox studio')}">${t('nav.youtube')}</a></div></div>`;
   }
   return `<div class="grid">${list.map(card).join('')}</div>`;
 }
 
+// En-tête de page : petit sur-titre, titre, une phrase qui dit à quoi sert la page, actions à droite.
 function pageHead(eyebrow, title, sub, actions = '') {
-  return `<div class="page-head"><div><p class="eyebrow">${eyebrow}</p><h1 class="h1">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
+  return `<div class="page-head"><div class="ph-text">${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h1 class="h1">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${actions ? `<div class="row ph-actions">${actions}</div>` : ''}</div>`;
 }
 
 // ---------- Accueil ----------
@@ -2087,7 +2166,12 @@ function applySpace(s) {
   if (cats) cats.parentElement.classList.toggle('other-space', SPACE !== 'resources');
   const places = $('#side-places');
   if (places) places.classList.toggle('other-space', SPACE !== 'create');
-  $$('#space-switch button').forEach((b) => b.classList.toggle('on', b.dataset.space === SPACE));
+  $$('#space-switch button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.space === SPACE);
+    b.setAttribute('aria-selected', String(b.dataset.space === SPACE));
+    const l = b.querySelector('b');
+    if (l) b.title = l.textContent; // utile quand seules les icônes restent (écran étroit)
+  });
   moveSpacePill();
   movePill();
 }
@@ -2095,8 +2179,11 @@ function moveSpacePill() {
   const b = $('#space-switch button.on');
   const pill = $('#sw-pill');
   if (!b || !pill) return;
+  const first = !pill.style.width;
+  if (first) pill.style.transition = 'none';
   pill.style.width = b.offsetWidth + 'px';
-  pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
+  pill.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (first) { void pill.offsetWidth; pill.style.transition = ''; }
 }
 $$('#space-switch button').forEach((b) => b.onclick = () => {
   const s = b.dataset.space;
@@ -2146,20 +2233,20 @@ async function renderCustom() {
   CUSTOM = RovexTheme.merge(CUSTOM || {});
   const c = CUSTOM;
   const P = RovexTheme.PRESETS;
-  const bgTypes = [['aurora', '🌌'], ['gradient', '🌈'], ['image', '🖼️'], ['video', '🎬'], ['none', '⬛']];
+  const bgTypes = [['aurora', icon('spark')], ['gradient', icon('palette')], ['image', icon('image')], ['video', icon('film')], ['none', icon('minus')]];
   const slider = (id, label, min, max, step, val, fmt) => `<label class="cu-slider"><span>${label} <b id="${id}-v">${fmt(val)}</b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
   const color = (k, label) => `<label class="cu-color"><input type="color" data-color="${k}" value="${c[k] || (P[c.theme] || P.violet)[k === 'bgColor' ? 'bg' : k]}"><span>${label}</span>${c[k] ? `<button class="btn small" data-uncolor="${k}">${t('cu.auto')}</button>` : `<small>${t('cu.auto')}</small>`}</label>`;
   view.innerHTML = `
-    ${pageHead('ROVEX HUB', t('nav.custom'), t('cu.sub'), `<button class="btn" id="cu-export">⬇ ${t('cu.export')}</button><label class="btn">⬆ ${t('cu.import')}<input type="file" id="cu-import" accept="application/json,.json" hidden></label><button class="btn danger" id="cu-reset">${t('cu.reset')}</button>`)}
-    <div class="panel" data-spot><h3>🎨 ${t('cu.theme')}</h3>
+    ${pageHead(t('navsec.app'), t('nav.custom'), t('cu.sub'), `<button class="btn" id="cu-export">${icon('download')}${t('cu.export')}</button><label class="btn">${icon('upload')}${t('cu.import')}<input type="file" id="cu-import" accept="application/json,.json" hidden></label><button class="btn danger" id="cu-reset">${t('cu.reset')}</button>`)}
+    <div class="panel" data-spot><h3>${icon('palette')}${t('cu.theme')}</h3>
       <div class="cu-themes">${Object.entries(P).map(([k, p]) => `<button class="cu-theme ${c.theme === k ? 'on' : ''}" data-theme="${k}" style="--a:${p.accent};--b:${p.accent2};--c:${p.aurora[1]};--bg:${p.bg}"><i></i><b>${esc(p.label)}</b></button>`).join('')}</div>
       <div class="cu-colors">${color('accent', t('cu.accent'))}${color('accent2', t('cu.accent2'))}${color('accent3', t('cu.accent3'))}${color('bgColor', t('cu.bgColor'))}</div>
     </div>
-    <div class="panel" data-spot><h3>🖼️ ${t('cu.bg')}</h3><p>${t('cu.bgText')}</p>
+    <div class="panel" data-spot><h3>${icon('image')}${t('cu.bg')}</h3><p>${t('cu.bgText')}</p>
       <div class="chips">${bgTypes.map(([k, ico]) => `<button class="chip ${c.bg.type === k ? 'on' : ''}" data-bg="${k}">${ico} ${t('cu.bg.' + k)}</button>`).join('')}</div>
       <div class="cu-media" ${['image', 'video'].includes(c.bg.type) ? '' : 'hidden'}>
         <div class="row" style="margin-top:14px">
-          <label class="btn primary">⬆ ${t('cu.upload')}<input type="file" id="cu-file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden></label>
+          <label class="btn primary">${icon('upload')}${t('cu.upload')}<input type="file" id="cu-file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden></label>
           <input class="input" id="cu-url" style="flex:1;min-width:220px" placeholder="${t('cu.urlPh')}" value="${esc(c.bg.src && !c.bg.src.startsWith('/media/') ? c.bg.src : '')}">
           <button class="btn" id="cu-url-ok">${t('cu.useUrl')}</button>
         </div>
@@ -2172,7 +2259,7 @@ async function renderCustom() {
         ${slider('cu-glass', t('cu.glass'), 0.2, 1, 0.02, c.glass, (v) => Math.round(v * 100) + '%')}
       </div>
     </div>
-    <div class="panel" data-spot><h3>🔤 ${t('cu.text')}</h3>
+    <div class="panel" data-spot><h3>${icon('sliders')}${t('cu.text')}</h3>
       <div class="row"><select class="select" id="cu-font">${Object.entries(RovexTheme.FONTS).map(([k, f]) => `<option value="${k}" ${c.font === k ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}</select>
         <label class="switch"><input type="checkbox" id="cu-anim" ${c.animations !== false ? 'checked' : ''}><span></span></label><span>${t('cu.anim')}</span></div>
       <div class="cu-sliders">
@@ -2180,7 +2267,7 @@ async function renderCustom() {
         ${slider('cu-radius', t('cu.radius'), 4, 30, 1, c.radius, (v) => v + 'px')}
       </div>
     </div>
-    <div class="panel" data-spot><h3>🧩 ${t('cu.css')}</h3><p>${t('cu.cssText')}</p>
+    <div class="panel" data-spot><h3>${icon('terminal')}${t('cu.css')}</h3><p>${t('cu.cssText')}</p>
       <textarea class="input big" id="cu-css" spellcheck="false" style="min-height:160px;font-family:var(--mono);font-size:12.5px" placeholder=".sidebar { border-right-color: hotpink; }">${esc(c.css || '')}</textarea>
       <div class="row" style="margin-top:12px"><button class="btn primary" id="cu-css-ok">${t('save')}</button></div>
     </div>`;
@@ -2274,22 +2361,22 @@ async function renderDev() {
   view.innerHTML = `
     ${pageHead(t('dev.eyebrow'), t('nav.dev'), t('dev.sub', { v: esc(v.version || '?') }))}
     <div class="two-col">
-      <div class="panel" data-spot><h3>⚡ ${t('dev.liveTitle')}</h3><p>${t('dev.liveText')}</p>
-        <div class="row"><a class="btn primary" href="#/custom">🎨 ${t('nav.custom')}</a><a class="btn" href="#/connect">🔌 ${t('nav.connect')}</a></div></div>
-      <div class="panel" data-spot><h3>🤝 ${t('dev.teamTitle')}</h3><p>${t('dev.teamText')}</p>
-        <div class="row"><a class="btn" href="${REPO}/settings/access" target="_blank" rel="noopener">👥 ${t('dev.invite')}</a><a class="btn" href="${REPO}/pulls" target="_blank" rel="noopener">🔀 ${t('dev.prs')}</a></div></div>
+      <div class="panel" data-spot><h3>${icon('wand')}${t('dev.liveTitle')}</h3><p>${t('dev.liveText')}</p>
+        <div class="row"><a class="btn primary" href="#/custom">${icon('palette')}${t('nav.custom')}</a><a class="btn" href="#/connect">${icon('connect')}${t('nav.connect')}</a></div></div>
+      <div class="panel" data-spot><h3>${icon('team')}${t('dev.teamTitle')}</h3><p>${t('dev.teamText')}</p>
+        <div class="row"><a class="btn" href="${REPO}/settings/access" target="_blank" rel="noopener">${icon('user')}${t('dev.invite')}</a><a class="btn" href="${REPO}/pulls" target="_blank" rel="noopener">${icon('link')}${t('dev.prs')}</a></div></div>
     </div>
     <div class="steps">
       <div class="panel" data-spot><span class="num">1</span><h3>${t('dev.s1')}</h3><p>${t('dev.s1t')}</p>
-        <div class="row"><button class="btn primary" id="dev-code">⌨️ ${t('dev.openCode')}</button><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">🌐 ${t('dev.openWeb')}</a></div></div>
+        <div class="row"><button class="btn primary" id="dev-code">${icon('terminal')}${t('dev.openCode')}</button><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">${icon('globe')}${t('dev.openWeb')}</a></div></div>
       <div class="panel" data-spot><span class="num">2</span><h3>${t('dev.s2')}</h3><p>${t('dev.s2t')}</p>
         <div class="codebox"><code>${esc(cmds.replace(/\\n/g, '\n'))}</code></div>
         <button class="btn" style="margin-top:10px" data-copy="${esc(cmds.replace(/\\n/g, '\n'))}">${t('copy')}</button></div>
       <div class="panel" data-spot><span class="num">3</span><h3>${t('dev.s3')}</h3><p>${t('dev.s3t')}</p></div>
     </div>
-    <div class="panel" data-spot><h3>🧠 ${t('dev.promptTitle')}</h3><p>${t('dev.promptText')}</p>
+    <div class="panel" data-spot><h3>${icon('prompts')}${t('dev.promptTitle')}</h3><p>${t('dev.promptText')}</p>
       <textarea class="input big" id="dev-prompt" spellcheck="false" style="min-height:150px">${esc(prompt)}</textarea>
-      <div class="row" style="margin-top:12px"><button class="btn primary" id="dev-send">🚀 ${t('dev.sendCode')}</button><button class="btn" id="dev-copy">${t('copy')}</button></div></div>`;
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="dev-send">${icon('rocket')}${t('dev.sendCode')}</button><button class="btn" id="dev-copy">${t('copy')}</button></div></div>`;
   bindCopy(view);
   const send = async () => {
     const text = $('#dev-prompt').value;
@@ -2524,16 +2611,16 @@ async function renderAdmin() {
   if (codesErr) codes = [];
   const actives = codes.filter((c) => c.status === 'active').length;
   view.innerHTML = `
-    ${pageHead('ADMIN', t('admin.title'), t('admin.sub'))}
-    ${codesErr ? `<div class="panel warn-panel" data-spot><h3>⚠️ ${t('admin.offTitle')}</h3><p>${esc(codesErr)} ${t('admin.offText')}</p><button class="btn primary" id="admin-retry">${t('admin.retry')}</button></div>` : ''}
+    ${pageHead(t('nav.admin'), t('admin.title'), t('admin.sub'))}
+    ${codesErr ? `<div class="panel warn-panel" data-spot><h3>${icon('alert')}${t('admin.offTitle')}</h3><p>${esc(codesErr)} ${t('admin.offText')}</p><button class="btn primary" id="admin-retry">${t('admin.retry')}</button></div>` : ''}
     <div class="panel" data-spot>
-      <h3>${t('admin.create')}</h3>
+      <h3>${icon('plus')}${t('admin.create')}</h3>
       <form class="row" id="code-form">
         <input class="input" name="label" style="flex:2;min-width:200px" placeholder="${t('admin.forWho')}">
         <select class="select" name="days" style="flex:1;min-width:150px;padding:11px 14px">
           ${[[1, 'd1'], [7, 'd7'], [30, 'd30'], [90, 'd90'], [365, 'd365'], [0, 'forever']].map(([v, k]) => `<option value="${v}" ${v === 30 ? 'selected' : ''}>${t('admin.' + k)}</option>`).join('')}
         </select>
-        <label class="chip" id="admin-toggle"><input type="checkbox" name="admin" hidden>👑 ${t('admin.rights')}</label>
+        <label class="chip" id="admin-toggle"><input type="checkbox" name="admin" hidden>${icon('admin')}${t('admin.rights')}</label>
         <button class="btn primary">${t('admin.createGo')}</button>
       </form>
       <div id="new-code"></div>
@@ -2541,7 +2628,7 @@ async function renderAdmin() {
     <div class="section-head"><h2>${t('admin.count', { n: codes.length })} · ${t('admin.activeCount', { n: actives })}</h2></div>
     <div class="codes">${codes.map((c) => `
       <div class="code-row ${c.status}">
-        <div class="code-main"><code>${esc(c.code)}</code><b>${c.admin ? '👑 ' : ''}${esc(c.label || t('admin.noName'))}</b>
+        <div class="code-main"><code>${esc(c.code)}</code><b>${c.admin ? icon('admin') + ' ' : ''}${esc(c.label || t('admin.noName'))}</b>
           <small>${c.admin ? t('session.admin') + ' · ' : ''}${!c.expiresAt ? t('admin.never') : t(c.status === 'expired' ? 'admin.expiredOn' : 'admin.expiresOn', { date: date(c.expiresAt) })} · ${t('admin.logins', { n: c.uses })}${c.lastUsed ? ' · ' + t('admin.lastLogin', { date: dateTime(c.lastUsed) }) : ''}</small>
           ${devicesHtml(c)}</div>
         <span class="status ${c.status}">${t('status.' + c.status)}</span>
@@ -2555,7 +2642,7 @@ async function renderAdmin() {
       </div>`).join('') || `<div class="empty"><b>${t('admin.none')}</b>${t('admin.noneText')}</div>`}</div>
     <div class="two-col">
       <div class="panel" data-spot>
-        <h3>🔑 ${t('admin.keyTitle')}</h3>
+        <h3>${icon('key')}${t('admin.keyTitle')}</h3>
         <p>${t('admin.keyFile')}</p>
         ${codeBox(info.keyFile)}
         ${info.master ? `<div class="row" style="margin-top:14px"><button class="btn danger" id="reset-key">${t('admin.resetKey')}</button></div>` : `<p class="sub" style="margin-top:14px;font-size:13px">${t('admin.masterOnly')}</p>`}
@@ -2629,7 +2716,7 @@ async function renderUpdate() {
   const ver = await api('/version').catch(() => ({}));
   const u = ver.update || {};
   view.innerHTML = `
-    ${pageHead('ROVEX HUB', t('nav.update'), t('upd.sub'))}
+    ${pageHead(t('navsec.app'), t('nav.update'), t('upd.sub'))}
     <div class="panel upd-hero" data-spot>
       <div class="upd-ver"><small>${t('upd.yours')}</small><b>v${esc(ver.version || '?')}</b></div>
       <div class="upd-main">
@@ -2638,12 +2725,13 @@ async function renderUpdate() {
         <div class="row">
           <button class="btn primary" id="upd-check" ${ver.desktop ? '' : 'disabled'}>${t('upd.check')}</button>
           <button class="btn primary" id="upd-install" ${u.state === 'ready' ? '' : 'hidden'}>${t('upd.install')}</button>
+          <a class="btn ghost" href="#/changelog">${icon('changelog')}${t('nav.changelog')}</a>
         </div>
       </div>
     </div>
     <div class="two-col">
-      <div class="panel" data-spot><h3>🔄 ${t('upd.autoTitle')}</h3><p>${t('upd.autoText')}</p></div>
-      <div class="panel" data-spot><h3>⬇️ ${t('upd.manualTitle')}</h3><p>${t('upd.manualText')}</p>
+      <div class="panel" data-spot><h3>${icon('refresh')}${t('upd.autoTitle')}</h3><p>${t('upd.autoText')}</p></div>
+      <div class="panel" data-spot><h3>${icon('download')}${t('upd.manualTitle')}</h3><p>${t('upd.manualText')}</p>
         <a class="btn" href="https://github.com/djylaneee-ship-it/Portfolio/releases/latest" target="_blank" rel="noopener">${t('upd.manualBtn')}</a></div>
     </div>`;
   const show = (v) => {
@@ -2698,16 +2786,18 @@ function watchUpdates() {
 async function renderSettings() {
   const [s, ver] = await Promise.all([api('/settings'), api('/version').catch(() => ({}))]);
   view.innerHTML = `
-    ${pageHead('ROVEX HUB', t('nav.settings'), t('set.sub'))}
-    <a class="panel upd-link" href="#/update" data-spot><h3>⬆️ ${t('upd.title')}</h3><p>${t('upd.current', { v: esc(ver.version || '?') })} ${updState(ver.update)}</p></a>
-    <div class="two-col">
-      <div class="panel" data-spot><h3>${t('set.langTitle')}</h3><p>${t('set.langText')}</p>${langSelect('set-lang')}</div>
-      <div class="panel" data-spot><h3>${t('set.autoTitle')}</h3>
+    ${pageHead(t('navsec.app'), t('nav.settings'), t('set.sub'))}
+    <div class="section-head set-sec"><div><h2>${t('ds.setGeneral')}</h2><p>${t('ds.setGeneralText')}</p></div></div>
+    <div class="set-grid">
+      <a class="panel upd-link" href="#/update" data-spot><h3>${icon('update')}${t('upd.title')}</h3><p>${t('upd.current', { v: esc(ver.version || '?') })} ${updState(ver.update)}</p></a>
+      <div class="panel" data-spot><h3>${icon('globe')}${t('set.langTitle')}</h3><p>${t('set.langText')}</p>${langSelect('set-lang')}</div>
+      <div class="panel" data-spot><h3>${icon('clock')}${t('set.autoTitle')}</h3>
         <p>${t('set.autoText')}${s.lastAutoSync ? ' ' + t('set.autoLast', { date: dateTime(s.lastAutoSync) }) : ''}</p>
         <select class="select" id="auto">${[0, 1, 6, 12, 24].map((v) => `<option value="${v}" ${Number(s.autoSyncHours) === v ? 'selected' : ''}>${t('set.auto' + v)}</option>`).join('')}</select></div>
     </div>
+    <div class="section-head set-sec"><div><h2>${t('ds.setSources')}</h2><p>${t('ds.setSourcesText')}</p></div></div>
     <div class="panel" data-spot>
-      <h3>☁️ ${t('set.cloudTitle')}</h3>
+      <h3>${icon('refresh')}${t('set.cloudTitle')}</h3>
       <p>${s.lastLibSync ? `<b>${t('set.libLast', { date: dateTime(s.lastLibSync), n: num(s.lastLibAdded) })}</b><br>` : ''}${t('set.cloudText')} ${s.lastCloudSync ? t('set.cloudLast', { date: dateTime(s.lastCloudSync), n: num(s.lastCloudAdded) }) + (s.cloudUpdatedAt ? ' ' + t('set.cloudFile', { date: dateTime(s.cloudUpdatedAt) }) : '') : t('set.cloudNever')}</p>
       <form class="row" id="cloud-form">
         <input class="input" id="cloud-url" style="flex:1;min-width:260px" value="${esc(s.cloudUrl)}" placeholder="${t('set.cloudPh')}">
@@ -2717,7 +2807,7 @@ async function renderSettings() {
     </div>
     <div class="two-col">
       <div class="panel" data-spot>
-        <h3>${t('set.ytTitle')}</h3><p>${t('set.ytText')}</p>
+        <h3>${icon('youtube')}${t('set.ytTitle')}</h3><p>${t('set.ytText')}</p>
         <form class="row" id="key-form">
           <input class="input" id="key" style="flex:1;min-width:200px" placeholder="${s.hasKey ? t('set.keySaved') + ' ' + esc(s.youtubeApiKey) : t('set.pasteKey')}">
           <button class="btn primary">${t('save')}</button>
@@ -2725,20 +2815,23 @@ async function renderSettings() {
         </form>
       </div>
       <div class="panel" data-spot>
-        <h3>${t('set.ghTitle')}</h3><p>${t('set.ghText')}</p>
+        <h3>${icon('opensource')}${t('set.ghTitle')}</h3><p>${t('set.ghText')}</p>
         <form class="row" id="gh-form">
           <input class="input" id="gh" style="flex:1;min-width:200px" placeholder="${s.hasGithub ? t('set.tokenSaved') : t('set.pasteToken')}">
           <button class="btn primary">${t('save')}</button>
         </form>
       </div>
     </div>
-    <div class="panel" data-spot>
-      <h3>🛠️ ${t('dev.toggleTitle')}</h3><p>${t('dev.toggleText')}</p>
-      <div class="row"><label class="switch"><input type="checkbox" id="dev-on" ${DEVMODE ? 'checked' : ''}><span></span></label><span>${t('dev.toggle')}</span></div>
-    </div>
-    <div class="panel" data-spot>
-      <h3>${t('set.backupTitle')}</h3><p>${t('set.backupText')}</p>
-      <a class="btn" href="/api/export" download="rovex-hub.json">${t('set.export')}</a>
+    <div class="section-head set-sec"><div><h2>${t('ds.setAdvanced')}</h2><p>${t('ds.setAdvancedText')}</p></div></div>
+    <div class="two-col">
+      <div class="panel" data-spot>
+        <h3>${icon('dev')}${t('dev.toggleTitle')}</h3><p>${t('dev.toggleText')}</p>
+        <div class="row"><label class="switch"><input type="checkbox" id="dev-on" ${DEVMODE ? 'checked' : ''}><span></span></label><span>${t('dev.toggle')}</span></div>
+      </div>
+      <div class="panel" data-spot>
+        <h3>${icon('download')}${t('set.backupTitle')}</h3><p>${t('set.backupText')}</p>
+        <a class="btn" href="/api/export" download="rovex-hub.json">${icon('download')}${t('set.export')}</a>
+      </div>
     </div>`;
   $('#set-lang').onchange = (e) => setLang(e.target.value);
   $('#dev-on').onchange = async (e) => {
@@ -3239,22 +3332,48 @@ function bindDirBar(root, ta) {
 }
 
 // ---------- Fenêtre ----------
+// Fenêtre : apparition en ressort, fond flouté, focus gardé dans la fenêtre (Tab), rendu à l'élément d'avant à la fermeture.
+let modalReturn = null;
+const MODAL_FOCUS = 'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function openModal(html) {
+  const wasOpen = !$('#modal').hidden;
   $('#modal-body').innerHTML = html;
   $('#modal').hidden = false;
   document.body.style.overflow = 'hidden';
   bindCopy($('#modal-body'));
+  if (!wasOpen) modalReturn = document.activeElement;
+  // Focus sur le premier champ (sinon la fenêtre elle-même) sans faire défiler.
+  requestAnimationFrame(() => {
+    const card = $('.modal-card');
+    if (!card || $('#modal').hidden || card.contains(document.activeElement)) return;
+    const first = $('#modal-body').querySelector('input:not([type=hidden]):not([disabled]), textarea, select');
+    if (first) first.focus({ preventScroll: true });
+    else { card.tabIndex = -1; card.focus({ preventScroll: true }); }
+  });
 }
 async function closeModal() {
   const card = $('.modal-card');
   if (!reduced && !$('#modal').hidden) {
-    await card.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(20px) scale(.95)' }], { duration: 180, easing: 'ease-in' }).finished;
+    await card.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.97)' }], { duration: 160, easing: 'cubic-bezier(.4, 0, 1, 1)' }).finished;
   }
   $('#modal').hidden = true;
   $('#modal-body').innerHTML = '';
   document.body.style.overflow = '';
+  const back = modalReturn;
+  modalReturn = null;
+  if (back && back.isConnected && typeof back.focus === 'function') back.focus({ preventScroll: true });
 }
 $('#modal').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeModal(); });
+// Piège de focus simple : Tab tourne dans la fenêtre ouverte.
+$('#modal').addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || $('#modal').hidden) return;
+  const items = $$(MODAL_FOCUS, $('.modal-card')).filter((x) => x.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !$('.modal-card').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 // ---------- Navigation ----------
 async function refreshStats() {
@@ -3273,10 +3392,14 @@ async function route() {
   const name = path === 'library' && params.get('cat') ? '' : path === 'project' ? 'cowork' : path;
   const sp = spaceOf(path);
   if (sp && sp !== SPACE) applySpace(sp);
-  $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === name));
+  $$('#nav a').forEach((a) => {
+    a.classList.toggle('active', a.dataset.route === name);
+    if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   $$('#side-cats a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#/library?cat=' + params.get('cat')));
   $$('#side-places-list a').forEach((a) => a.classList.toggle('active', path === 'place' && a.dataset.s === (params.get('s') || '')));
   movePill();
+  revealActiveNav();
   document.body.classList.remove('menu');
   // En quittant le chat, les Claudes continuent : on arrête seulement de suivre le flux.
   if (path !== 'chat') { agClose(); document.body.classList.remove('chat-mode'); }
@@ -3301,8 +3424,8 @@ async function route() {
     renderDone = renderSeq;
     console.error('[Rovex] page', path, e);
     if (!['timeout', 'offline'].includes(e.key) && !e.key) reportError({ message: `page ${path}: ${e.message}`, error: e });
-    view.classList.remove('leaving');
-    view.innerHTML = `<div class="empty page-error"><b>${t('err.oops')}</b><span>${esc(e.message)}</span>
+    view.classList.remove('leaving', 'entering');
+    view.innerHTML = `<div class="empty page-error"><span class="ui-empty-ico">${typeof icon === 'function' ? icon('alert') : ''}</span><b>${t('err.oops')}</b><span>${esc(e.message)}</span>
       <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="page-retry">${t('err.retry')}</button></div></div>`;
     $('#page-retry').onclick = () => route();
   }

@@ -53,14 +53,20 @@ function palItems(q) {
       const sec = (() => { let el = a.previousElementSibling; while (el && !el.classList.contains('nav-sec')) el = el.previousElementSibling; return el ? el.textContent : ''; })();
       return { kind: 'page', label: (a.querySelector('span') || a).textContent, sec, href: a.getAttribute('href'), icon: (a.querySelector('svg') || {}).outerHTML || '' };
     });
+  const ico = (n) => (typeof icon === 'function' ? icon(n) : '');
+  const admin = !document.body.classList.contains('role-user');
   const extra = [
-    { kind: 'page', label: t('nav.settings'), sec: t('navsec.app'), href: '#/settings', icon: '' },
-    { kind: 'page', label: t('nav.custom'), sec: t('navsec.app'), href: '#/custom', icon: '' },
+    // Réglages : page d'admin, jamais proposée à un membre
+    ...(admin ? [{ kind: 'page', label: t('nav.settings'), sec: t('navsec.app'), href: '#/settings', icon: ico('sliders') }] : []),
+    { kind: 'page', label: t('nav.custom'), sec: t('navsec.app'), href: '#/custom', icon: ico('palette') },
     { kind: 'action', label: t(document.body.classList.contains('rail') ? 'shell.expand' : 'shell.collapse'), sec: t('shell.actions'), run: () => { const on = !document.body.classList.contains('rail'); const p = shellPrefs(); p.rail = on; shellSave(p); applyRail(on); } },
   ];
   const seen = new Set();
   const all = [...pages, ...extra].filter((x) => { const k = x.href || x.label; if (seen.has(k)) return false; seen.add(k); return true; });
   const hit = all.filter((x) => words.every((w) => norm(`${x.label} ${x.sec}`).includes(w)));
+  // Les pages dont le nom correspond passent avant celles trouvées par leur section (tri stable).
+  const byName = (x) => (words.every((w) => norm(x.label).includes(w)) ? (norm(x.label).startsWith(words[0] || '') ? 0 : 1) : 2);
+  if (words.length) hit.sort((a, b) => byName(a) - byName(b));
   // recherche dans la bibliothèque : en premier seulement si aucune page ne correspond
   if (q.trim()) hit[hit.length ? 'push' : 'unshift']({ kind: 'search', label: t('shell.searchLib', { q: q.trim() }), sec: t('nav.library'), run: () => { location.hash = '#/library?q=' + encodeURIComponent(q.trim()); } });
   return hit.length > 12 ? [...hit.slice(0, 11), hit[hit.length - 1]] : hit;
@@ -69,7 +75,7 @@ function palRender() {
   const q = $('#pal-q').value;
   PAL.items = palItems(q);
   PAL.sel = Math.min(PAL.sel, Math.max(0, PAL.items.length - 1));
-  $('#pal-list').innerHTML = PAL.items.length ? PAL.items.map((x, i) => `<button class="pal-row ${i === PAL.sel ? 'on' : ''}" data-i="${i}">
+  $('#pal-list').innerHTML = PAL.items.length ? PAL.items.map((x, i) => `<button class="pal-row ${i === PAL.sel ? 'on' : ''}" data-i="${i}" style="--i:${i}">
       <span class="pal-ic">${x.icon || (x.kind === 'search' ? '<svg class="line" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' : '<svg class="line" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>')}</span>
       <b>${esc(x.label)}</b><small>${esc(x.sec || '')}</small></button>`).join('') : `<p class="pal-empty">${t('shell.nothing')}</p>`;
   const on = $('#pal-list .pal-row.on');
@@ -92,6 +98,9 @@ function palOpen() {
     <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> ${t('shell.move')}</span><span><kbd>Enter</kbd> ${t('shell.open')}</span></div></div>`;
   document.body.append(el);
   PAL = { el, items: [], sel: 0 };
+  // Apparition animée ; la cascade des lignes ne joue qu'à l'ouverture (pas à chaque lettre tapée).
+  el.classList.add('anim');
+  setTimeout(() => el.classList.remove('anim'), 450);
   requestAnimationFrame(() => el.classList.add('in'));
   const q = $('#pal-q');
   q.focus();
@@ -111,12 +120,29 @@ function palClose() {
   if (!PAL) return;
   const el = PAL.el;
   PAL = null;
+  // La palette qui part ne garde ni ses id ni les clics : une palette rouverte tout de suite reste la seule active.
+  el.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  el.style.pointerEvents = 'none';
   el.classList.remove('in');
-  setTimeout(() => el.remove(), 160);
+  setTimeout(() => el.remove(), 200);
+}
+
+// ---------- Sélecteur d'espaces : icônes du kit ----------
+const SPACE_ICONS = { create: 'wand', resources: 'library', cowork: 'cowork', forge: 'forge' };
+function spaceIcons() {
+  if (typeof icon !== 'function') return;
+  for (const b of $$('#space-switch button')) {
+    const s = b.querySelector('.sw-ic');
+    if (s && !s.firstChild) s.innerHTML = icon(SPACE_ICONS[b.dataset.space] || 'dot');
+  }
 }
 
 // ---------- Mise en route ----------
 (function shellInit() {
+  spaceIcons();
+  if (typeof moveSpacePill === 'function') requestAnimationFrame(moveSpacePill);
+  // Les polices chargées changent la largeur des boutons : la pastille se recale.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (typeof moveSpacePill === 'function') moveSpacePill(); movePill(); });
   const p = shellPrefs();
   applyRail(Boolean(p.rail));
   shellTitles();
