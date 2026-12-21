@@ -59,6 +59,7 @@ function bxHero(d) {
         <span class="switch"><input type="checkbox" id="bx-on" ${d.enabled ? 'checked' : ''}><span></span></span></label>
       <div class="bx-last">${icon(last ? (last.ok ? 'check' : 'x') : 'terminal')}<span><small>${t('bl.lastCmd')}</small>
         ${last ? `<b class="mono">${esc(last.command)}</b><em>${ago(last.at)} · ${t('bl.ms', { n: last.ms })}</em>` : `<em>${t('bl.noCmd')}</em>`}</span></div>
+      ${['closed', 'stopped', 'protocol', 'dropped'].includes(st) ? `<div class="bx-scan"><button class="btn small" id="bx-scan">${icon('search')} ${t('bl.scan')}</button><div id="bx-scan-out"></div></div>` : ''}
     </div>
   </section>`;
 }
@@ -218,6 +219,8 @@ function bxPaint(d, anim = false) {
   if (hs) hs.innerHTML = bxHistory(d);
   const g = $('#bx-guide-slot');
   if (g) { g.innerHTML = bxGuide(d); bxBindGuide(); }
+  const sc = $('#bx-scan');
+  if (sc) sc.onclick = () => bxScan(sc);
   $('#bx-on').onchange = async (e) => {
     e.target.disabled = true;
     try { bxPaint(await api('/blender', { method: 'PUT', body: { enabled: e.target.checked } }), true); toast(e.target.checked ? t('bl.onToast') : t('bl.offToast')); } catch (er) { toast(er.message, true); e.target.checked = !e.target.checked; }
@@ -267,6 +270,28 @@ function bxReport(d) {
   if (d.error) lines.push(d.error);
   if (d.last) lines.push(`${t('bl.lastCmd')} : ${d.last.command} (${d.last.ok ? 'OK' : d.last.error})`);
   return lines.join('\n');
+}
+
+// « Chercher sur d'autres ports » : l'add-on écoute peut-être sur un autre port que celui réglé ici.
+async function bxScan(btn) {
+  btn.disabled = true; btn.classList.add('loading');
+  const out = $('#bx-scan-out');
+  try {
+    const r = await api('/blender?scan=1');
+    const f = r.found || [];
+    if (out) {
+      out.innerHTML = f.length ? f.map((x) => `<div class="bx-found">${icon('check')}<span>${esc(t('bl.found', { port: x.port, v: x.addon }))}</span><button class="btn small primary" data-port="${Number(x.port)}">${t('bl.usePort')}</button></div>`).join('')
+        : `<small class="bx-help">${esc(t('bl.notFound', { a: (r.scanned || [])[0] || 9876, b: (r.scanned || [])[1] || 9885 }))}</small>`;
+      $$('[data-port]', out).forEach((b) => b.onclick = async () => {
+        try {
+          bxPaint(await api('/blender', { method: 'PUT', body: { port: Number(b.dataset.port) } }), true);
+          if ($('#bx-port')) $('#bx-port').value = b.dataset.port;
+          toast(t('toast.saved'));
+        } catch (er) { toast(er.message, true); }
+      });
+    }
+  } catch (e) { if (out) out.innerHTML = `<small class="bx-help">${esc(e.message)}</small>`; }
+  btn.disabled = false; btn.classList.remove('loading');
 }
 
 // Bouton « Tester la connexion » : ping, puis résultat lisible (et le diagnostic s'anime).

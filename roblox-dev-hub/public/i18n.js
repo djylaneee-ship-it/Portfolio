@@ -1515,6 +1515,10 @@ const I18N = {
     "bl.report": "Copy report",
     "bl.reportHelp": "Copies the check results to paste on Discord when you ask for help",
     "bl.reportCopied": "Report copied: paste it on Discord to get help",
+    "bl.scan": "Search other ports",
+    "bl.found": "Add-on v{v} found on port {port}",
+    "bl.usePort": "Use this port",
+    "bl.notFound": "No add-on found on ports {a} to {b}: open Blender and start the add-on server.",
   },
 
   fr: {
@@ -3028,6 +3032,10 @@ const I18N = {
     "bl.report": "Copier le rapport",
     "bl.reportHelp": "Copie le résultat du diagnostic, à coller sur Discord pour demander de l’aide",
     "bl.reportCopied": "Rapport copié : colle-le sur Discord pour avoir de l’aide",
+    "bl.scan": "Chercher sur d’autres ports",
+    "bl.found": "Add-on v{v} trouvé sur le port {port}",
+    "bl.usePort": "Utiliser ce port",
+    "bl.notFound": "Aucun add-on trouvé sur les ports {a} à {b} : ouvre Blender et démarre le serveur de l’add-on.",
   },
 
   es: {
@@ -4541,6 +4549,10 @@ const I18N = {
     "bl.report": "Copiar el informe",
     "bl.reportHelp": "Copia el resultado del diagnóstico para pegarlo en Discord cuando pidas ayuda",
     "bl.reportCopied": "Informe copiado: pégalo en Discord para recibir ayuda",
+    "bl.scan": "Buscar en otros puertos",
+    "bl.found": "Add-on v{v} encontrado en el puerto {port}",
+    "bl.usePort": "Usar este puerto",
+    "bl.notFound": "No se encontró el add-on en los puertos {a} a {b}: abre Blender e inicia el servidor del add-on.",
   },
 
   pt: {
@@ -6054,6 +6066,10 @@ const I18N = {
     "bl.report": "Copiar o relatório",
     "bl.reportHelp": "Copia o resultado do diagnóstico para colar no Discord quando pedir ajuda",
     "bl.reportCopied": "Relatório copiado: cole no Discord para receber ajuda",
+    "bl.scan": "Procurar em outras portas",
+    "bl.found": "Add-on v{v} encontrado na porta {port}",
+    "bl.usePort": "Usar esta porta",
+    "bl.notFound": "Nenhum add-on encontrado nas portas {a} a {b}: abra o Blender e inicie o servidor do add-on.",
   },
 };
 

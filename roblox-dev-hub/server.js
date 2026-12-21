@@ -718,7 +718,7 @@ routes.push(
   // Avec les images de référence (et les images clés des vidéos), le message peut peser plusieurs Mo.
   ['POST', /^\/api\/agents\/send$/, async (req) => { agentLocal(req); return agents.send(JSON.parse((await readBody(req, 40 * 1024 * 1024)).toString('utf8') || '{}')); }],
   // Blender (add-on Claude Blender MCP sur ce PC).
-  ['GET', /^\/api\/blender$/, async (req) => { agentLocal(req); return blender.status(); }],
+  ['GET', /^\/api\/blender$/, async (req, m, url) => { agentLocal(req); return blender.status({ scan: url.searchParams.get('scan') === '1' }); }],
   ['PUT', /^\/api\/blender$/, async (req) => { agentLocal(req); blender.writeSettings(await json(req)); return blender.status(); }],
   ['POST', /^\/api\/blender\/addon$/, async (req) => {
     agentLocal(req);

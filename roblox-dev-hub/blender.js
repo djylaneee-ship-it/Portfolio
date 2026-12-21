@@ -229,8 +229,23 @@ const FAMILIES = [
   { id: 'export', tools: ['r6_export', 'blender_save_file', 'blender_execute_python'] },
 ];
 
+// Cherche l'add-on sur les ports voisins (le port a pu être changé dans les préférences de l'add-on).
+const SCAN_PORTS = Array.from({ length: 10 }, (_, i) => 9876 + i);
+async function scan() {
+  const { port } = readSettings();
+  const found = [];
+  await Promise.all(SCAN_PORTS.filter((p) => p !== port).map(async (p) => {
+    try {
+      const r = await sendOnce('ping', {}, 1500, p);
+      if (r && typeof r === 'object' && 'addon_version' in r) found.push({ port: p, addon: String(r.addon_version || '?'), blender: r.blender || '', file: r.file ? String(r.file).split(/[\\/]/).pop() : '' });
+    } catch {}
+  }));
+  return found.sort((a, b) => a.port - b.port);
+}
+
 // Pour la page Blender de l'app : Blender répond-il, quelle version, quelle panne ? + diagnostic pas à pas.
-async function status() {
+// opts.scan : cherche aussi l'add-on sur les autres ports (bouton de la page).
+async function status(opts = {}) {
   const s = readSettings();
   const t0 = Date.now();
   let ping = null;
@@ -256,6 +271,7 @@ async function status() {
     blender: ping && ping.blender, file: ping && ping.file, addon: ping && ping.addon_version, addonOld, addonVersion: ADDON_VERSION,
     error, tools: SPEC.tools.length, families: FAMILIES, last: history[0] || null, history: history.slice(0, 6),
     exportDir: EXPORT_DIR, addonZip: ADDON_ZIP, addonFile: path.basename(ADDON_ZIP),
+    ...(opts.scan && { found: await scan(), scanned: [SCAN_PORTS[0], SCAN_PORTS[SCAN_PORTS.length - 1]] }),
   };
 }
 
