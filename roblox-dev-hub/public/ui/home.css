@@ -78,7 +78,12 @@
 @keyframes hmGrow { from { transform: scaleX(0); } }
 .hm-start.all .hm-bar i { background: linear-gradient(90deg, var(--ok), var(--ok2)); box-shadow: 0 0 12px rgba(52, 211, 153, .45); }
 .hm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.hm-step { display: flex; gap: 12px; padding: 14px; border-radius: var(--r-md, 14px); background: rgba(9, 7, 15, .45); border: 1px solid var(--line); transition: border-color var(--dur-2, .24s), background var(--dur-2, .24s); }
+.hm-steps > li { display: flex; min-width: 0; }
+.hm-step { flex: 1; min-width: 0; display: flex; gap: 12px; padding: 14px; border-radius: var(--r-md, 14px); background: rgba(9, 7, 15, .45); border: 1px solid var(--line); color: inherit; transition: border-color var(--dur-2, .24s), background var(--dur-2, .24s), transform var(--dur-2, .24s) var(--ease, cubic-bezier(.2, .8, .2, 1)); }
+a.hm-step:hover { border-color: rgba(167, 139, 250, .5); background: rgba(124, 58, 237, .1); transform: translateY(-2px); }
+a.hm-step:hover .hm-link { color: var(--text); }
+a.hm-step:active { transform: scale(.98); }
+a.hm-step:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 .hm-step.next { border-color: rgba(167, 139, 250, .45); background: rgba(124, 58, 237, .08); }
 .hm-step-mark { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.5px solid var(--line2); color: var(--muted2); font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
 .hm-step.next .hm-step-mark { border-color: var(--accent2); color: var(--accent3); box-shadow: 0 0 0 4px rgba(124, 58, 237, .15); }
@@ -204,6 +209,6 @@
   .hm-steps, .hm-quick, .hm-recent { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hm-svc, .hm-tile, .hm-res, .hm-nums a, .hm-level, .hm-cat, .hm-bar i, .hm-step-mark, .hm-act.is-new { transition: none !important; animation: none !important; }
+  .hm-svc, .hm-tile, .hm-res, .hm-nums a, .hm-level, .hm-cat, .hm-step, .hm-bar i, .hm-step-mark, .hm-act.is-new { transition: none !important; animation: none !important; }
   .view.entering .hm-quick > *, .view.entering .hm-recent > *, .view.entering .hm-cats > *, .view.entering .hm-state > * { animation: none !important; }
 }

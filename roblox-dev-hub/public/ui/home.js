@@ -250,11 +250,11 @@ function hmRenderStart() {
       </div>
     </div>
     <ol class="hm-steps">${steps.map(([k, ok, href, ico], i) => `
-      <li class="hm-step ${ok ? 'done' : ''} ${i === next ? 'next' : ''}">
+      <li>${ok ? '<div' : `<a href="${href}"`} class="hm-step ${ok ? 'done' : ''} ${i === next ? 'next' : ''}">
         <span class="hm-step-mark">${ok ? icon('check') : `<span>${i + 1}</span>`}</span>
-        <div class="hm-step-txt"><b>${t('hm.step.' + k)}</b><small>${t('hm.step.' + k + 'T')}</small>
-          ${ok ? `<span class="hm-step-ok">${t('hm.step.ok')}</span>` : `<a class="hm-link" href="${href}">${icon(ico)}${t('hm.step.go.' + k)}</a>`}</div>
-      </li>`).join('')}</ol>`;
+        <span class="hm-step-txt"><b>${t('hm.step.' + k)}</b><small>${t('hm.step.' + k + 'T')}</small>
+          ${ok ? `<span class="hm-step-ok">${t('hm.step.ok')}</span>` : `<span class="hm-link">${icon(ico)}${t('hm.step.go.' + k)}</span>`}</span>
+      ${ok ? '</div>' : '</a>'}</li>`).join('')}</ol>`;
   if (box.dataset.sig === html) return;
   box.dataset.sig = html;
   box.classList.toggle('all', all);
@@ -334,7 +334,8 @@ function activityList(log) {
     const label = t('hm.tool.' + fam, { tool: l.tool });
     // Les identifiants bruts (ex. « afed524e ») ne sont pas des recherches lisibles : on les cache.
     const q = l.q && !/^[0-9a-f-]{6,}$/i.test(l.q) ? l.q : '';
-    const cats = l.category ? l.category.split(' + ').map((x) => cat(x).label).join(' + ') : '';
+    // Catégorie inconnue (texte libre) : on garde son nom plutôt que la clé de traduction.
+    const cats = l.category ? l.category.split(' + ').map((x) => { const lb = cat(x).label; return lb === 'cat.' + x ? x : lb; }).join(' + ') : '';
     const isNew = prev && l.t > prev;
     return `<li class="hm-act ${isNew ? 'is-new' : ''}">
       <span class="hm-act-ico">${icon(ico)}</span>
