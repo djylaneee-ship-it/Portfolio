@@ -686,7 +686,10 @@ a.stat { display: block; }
 body.desktop::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 1000; -webkit-app-region: drag; }
 body.desktop .main { padding-top: 46px; }
 body.desktop .topbar { margin-top: -46px; padding-top: 46px; }
+/* App de bureau : la barre en verre reste sous la zone de déplacement de la fenêtre (34 px), sinon ses boutons ne répondent plus */
+body.desktop .topbar.scrolled { padding-top: 40px; }
 body.desktop .sidebar { padding-top: 44px; }
+body.desktop .rail-btn { top: 49px; }
 body.desktop .modal, body.desktop .login { padding-top: 40px; }
 .side-user .ver { font: 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
 .warn-panel { border-color: #5B4517; background: linear-gradient(180deg, #1C160A, var(--panel)); }
