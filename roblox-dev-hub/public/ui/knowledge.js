@@ -418,7 +418,7 @@ function knChFill(st, { total, followed, items }) {
   const filtered = Boolean(st.q || st.cat);
   $('#kn-chcount').textContent = filtered ? t('kn.ch.matches', { n: total, num: num(total) }) : t('kn.ch.followed', { n: num(followed) });
   const grid = $('#ch-grid');
-  grid.innerHTML = items.length ? items.map(chCard).join('') : knChEmpty(filtered);
+  grid.innerHTML = items.length ? items.map(chCard).join('') : knChEmpty(st);
   grid.classList.add('stagger');
   stagger(grid);
   $('#more-row').hidden = items.length >= total;
@@ -444,9 +444,10 @@ async function knChReload(st) {
   }
 }
 
-const knChEmpty = (q) => uiEmpty(q
+const knChEmpty = (st = {}) => uiEmpty(st.q
   ? { ico: 'search', title: t('kn.ch.noMatchT'), text: t('kn.ch.noMatchText') }
-  : { ico: 'channels', title: t('ch.none'), text: t('kn.ch.noneText') });
+  : st.cat ? { ico: 'filter', title: t('kn.ch.noCatT'), text: t('kn.ch.noCatText') }
+    : { ico: 'channels', title: t('ch.none'), text: t('kn.ch.noneText') });
 
 const knAvatar = (src, name, cls = 'kn-av') => {
   const letter = esc((String(name || '?').replace(/^@/, '')[0] || '?').toUpperCase());
