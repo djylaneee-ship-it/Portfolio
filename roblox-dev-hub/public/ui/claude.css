@@ -255,7 +255,7 @@
 .cx-lv-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 36px; padding: 28px 36px; border-radius: var(--r-xl, 26px); border: 1px solid var(--line2); background: radial-gradient(90% 120% at 0% 50%, rgba(124, 58, 237, .24), transparent 60%), linear-gradient(180deg, var(--panel2), var(--panel)); box-shadow: var(--shadow-1, 0 10px 30px rgba(0, 0, 0, .25)); }
 .cx-lv-ring .ring { width: 210px; height: 210px; }
 .cx-lv-ring .ring .in b { font-size: 64px; }
-.cx-lv-ring .ring .in span { font: 600 12px var(--mono); color: var(--muted2); margin-top: 2px; }
+.cx-lv-ring .ring .in span { font: 600 11.5px/1.35 Inter, system-ui, sans-serif; color: var(--muted2); margin: 4px auto 0; max-width: 118px; }
 .cx-lv-main { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .cx-lv-main h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; background: linear-gradient(180deg, #fff, var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cx-lv-main > p { margin: 0; color: var(--muted2); font-size: 14px; }

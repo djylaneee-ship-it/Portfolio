@@ -210,7 +210,7 @@ async function loadDiag() {
   try { r = await api('/claude/diagnose'); CX_DIAG = r; }
   catch (e) {
     box.innerHTML = uiEmpty({ ico: 'alert', title: t('cx.diagErr'), text: esc(e.message), action: `<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button>` });
-    $('#dg-run').onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
+    $('#dg-run', box).onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
     return;
   }
   const level = (x) => (x.ok === true ? 'ok' : x.ok === 'warn' || x.optional ? 'warn' : 'ko');
@@ -245,8 +245,8 @@ async function loadDiag() {
     }).join('')}</div>
     ${r.others.length ? `<p class="cx-note">${icon('info')}<span>${t('cn.othersSeen', { list: esc(r.others.map((o) => o.name).join(', ')) })}</span></p>` : ''}
     <div class="cx-diag-foot">${r.fixable ? `<button class="btn primary" id="dg-fix">${icon('wrench')}<span>${t('cn.diagFix')}</span></button>` : ''}<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button></div>`;
-  $('#dg-run').onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
-  const fix = $('#dg-fix');
+  $('#dg-run', box).onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
+  const fix = $('#dg-fix', box);
   if (fix) fix.onclick = async () => {
     fix.disabled = true;
     try {
@@ -721,7 +721,7 @@ async function renderLevel() {
   view.innerHTML = `
     ${pageHead(t('lv.eyebrow'), t('lv.title'), t('lv.sub'))}
     <section class="cx-lv-hero" data-spot>
-      <div class="cx-lv-ring">${ring(lv.progress, `<small>${t('lv.level')}</small><b>${lv.level}</b><span>${lv.progress}%</span>`)}</div>
+      <div class="cx-lv-ring">${ring(lv.progress, `<small>${t('lv.level')}</small><b>${lv.level}</b><span>${t('cx.toNext', { n: lv.progress, level: lv.level + 1 })}</span>`)}</div>
       <div class="cx-lv-main">
         ${uiChip(t('lv.understanding', { n: lv.overall }), 'accent', 'spark')}
         <h2>${t('lvt.' + lv.title)}</h2>

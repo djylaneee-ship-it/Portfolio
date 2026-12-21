@@ -1464,6 +1464,7 @@ const I18N = {
     "cx.badgeDone": "Unlocked",
     "cx.badgeLocked": "Still locked",
     "cx.pHead": "Prompts that work",
+    "cx.toNext": "{n}% to level {level}",
   },
 
   fr: {
@@ -2926,6 +2927,7 @@ const I18N = {
     "cx.badgeDone": "Débloqué",
     "cx.badgeLocked": "À débloquer",
     "cx.pHead": "Des prompts qui marchent",
+    "cx.toNext": "{n} % vers le niveau {level}",
   },
 
   es: {
@@ -4388,6 +4390,7 @@ const I18N = {
     "cx.badgeDone": "Desbloqueado",
     "cx.badgeLocked": "Por desbloquear",
     "cx.pHead": "Prompts que funcionan",
+    "cx.toNext": "{n} % hacia el nivel {level}",
   },
 
   pt: {
@@ -5850,6 +5853,7 @@ const I18N = {
     "cx.badgeDone": "Desbloqueado",
     "cx.badgeLocked": "A desbloquear",
     "cx.pHead": "Prompts que funcionam",
+    "cx.toNext": "{n}% até o nível {level}",
   },
 };
 
