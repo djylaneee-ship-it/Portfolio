@@ -916,12 +916,12 @@ async function renderExplore() {
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
         <div id="job"><div class="panel kn-idle"><span class="kn-finder-ico">${icon('clock')}</span><div><h3>${t('ex.idle')}</h3><p>${t('ex.idleText')}</p></div></div></div>
-        <div class="panel kn-qf" data-spot><h3>${icon('admin')}${t('qf.title')}</h3><p>${t('qf.text')}</p><button class="btn" id="qf-clean">${t('qf.clean')}</button></div>
+        <div class="panel kn-qf" data-spot><h3 class="kn-h3">${icon('admin')}${t('qf.title')}</h3><p>${t('qf.text')}</p><button class="btn" id="qf-clean">${t('qf.clean')}</button></div>
       </div>
     </div>
     <div class="panel" data-spot>
       <div class="row" style="justify-content:space-between;align-items:center">
-        <div style="flex:1;min-width:260px"><h3>${icon('opensource')}${t('os.title')}</h3><p style="margin:0">${t('os.text')}</p></div>
+        <div style="flex:1;min-width:260px"><h3 class="kn-h3">${icon('opensource')}${t('os.title')}</h3><p style="margin:0">${t('os.text')}</p></div>
         <div class="row" id="os-src">${[['github', 'GitHub'], ['devforum', t('os.forum')], ['store', 'Creator Store']].map(([v, l]) => `<label class="kn-chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}
         <button class="btn primary" id="os-go">${icon('download')}${t('os.go')}</button><a class="btn" href="#/opensource">${t('os2.see')}</a></div>
       </div>
@@ -981,7 +981,7 @@ async function watchJob() {
     const prog = Object.entries(st.progress || {});
     const fresh = !box.querySelector('.job');
     box.innerHTML = `<div class="panel job" data-spot>
-      <div class="section-head"><h3 style="margin:0">${st.running ? '' : icon('check', 'kn-ok')}${esc(modeLabel(st.mode))}</h3><span class="live">${st.running ? `<span class="pulse"></span>${t('job.running')}` : t('job.finished')}</span></div>
+      <div class="section-head"><h3 class="kn-h3" style="margin:0">${st.running ? '' : icon('check', 'kn-ok')}${esc(modeLabel(st.mode))}</h3><span class="live">${st.running ? `<span class="pulse"></span>${t('job.running')}` : t('job.finished')}</span></div>
       ${(prog.length ? prog : [['all', { done: st.step, total: st.steps }]]).map(([src, p]) => {
         const v = st.running ? Math.round((p.done / Math.max(p.total, 1)) * 100) : 100;
         return `<div class="prog"><div class="top">${esc((SOURCES.find((s) => s[0] === src) || [0, t('job.steps')])[1])}<span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`;
@@ -2857,7 +2857,7 @@ async function renderFolders(params) {
         </div>
       </section></div>`
     : uiEmpty({ ico: 'folders', title: t('fd.noneTitle'), text: t('fd.noneText'), action: `<button class="btn primary" id="fd-new2">${icon('plus')}${t('fd.new')}</button>` })}
-    <div class="panel fd-howto" data-spot><h3>${icon('info')}${t('fd.howTitle')}</h3><p>${t('fd.howText')}</p>
+    <div class="panel fd-howto" data-spot><h3 class="kn-h3">${icon('info')}${t('fd.howTitle')}</h3><p>${t('fd.howText')}</p>
       <pre class="fd-ex">fais une épée de feu comme mes références
 !reference: library/Épées/Feu/
 !skill: vfx, modeling

@@ -198,8 +198,8 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .kn-chc-vids[hidden] { display: none; }
 
 /* ---------- Exploration, open source, exemples ---------- */
-.kn-qf h3, #view h3:has(> svg.ico) { display: flex; align-items: center; gap: 9px; }
-#view h3 > svg.ico { width: 18px; height: 18px; color: var(--accent3); flex: none; }
+.kn-h3 { display: flex; align-items: center; gap: 9px; }
+.kn-h3 > svg.ico { width: 18px; height: 18px; color: var(--accent3); flex: none; }
 .kn-idle { display: flex; align-items: flex-start; gap: 14px; }
 .kn-idle h3 { margin: 0 0 4px; }
 .kn-idle p { margin: 0; }
