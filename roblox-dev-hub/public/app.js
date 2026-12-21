@@ -2694,21 +2694,21 @@ let FD_OPEN = '';
 const fdTree = (list) => {
   const kids = (pid) => list.filter((f) => (f.parent || '') === pid);
   const walk = (pid, depth) => kids(pid).map((f) => `<button class="fd-node ${f.id === FD_OPEN ? 'on' : ''}" data-f="${f.id}" style="--d:${depth}">
-      <span>📁 ${esc(f.name)}</span><small>${f.count}</small></button>${walk(f.id, depth + 1)}`).join('');
+      <span>${icon('folders')}${esc(f.name)}</span><small>${f.count}</small></button>${walk(f.id, depth + 1)}`).join('');
   return walk('', 0);
 };
 function fdThumb(i) {
   const bg = (u) => `<span class="fd-img" style="background-image:url('${esc(u)}')"></span>`;
-  if (i.kind === 'texture') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">✨</span>`;
+  if (i.kind === 'texture') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">${icon('textures')}</span>`;
   if (i.kind === 'resource') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">${svgPath(TYPE_ICONS[i.type] || TYPE_ICONS.article)}</span>`;
   const p = (i.previews || [])[0] || (i.media === 'image' ? i.file : '');
   return p ? bg('/media/' + p) : `<span class="fd-img ph">${svgPath(TYPE_ICONS.fichier)}</span>`;
 }
 function fdKind(i) {
-  if (i.kind === 'texture') return `✨ ${t('fd.k.texture')}${i.flipbook ? ' · ' + esc(i.flipbook) : ''}`;
-  if (i.kind === 'resource') return `📚 ${typeLabel(i.type || 'article')}`;
-  if (i.media === 'video') return `▶ ${t('fd.k.video')}${i.duration ? ' · ' + i.duration + ' s' : ''}`;
-  return i.media === 'image' ? `🖼️ ${t('fd.k.image')}` : `📄 ${t('fd.k.file')}`;
+  if (i.kind === 'texture') return `${icon('textures')} ${t('fd.k.texture')}${i.flipbook ? ' · ' + esc(i.flipbook) : ''}`;
+  if (i.kind === 'resource') return `${icon(knIco(i.type || 'article'))} ${typeLabel(i.type || 'article')}`;
+  if (i.media === 'video') return `${icon('video')} ${t('fd.k.video')}${i.duration ? ' · ' + i.duration + ' s' : ''}`;
+  return i.media === 'image' ? `${icon('image')} ${t('fd.k.image')}` : `${icon('download')} ${t('fd.k.file')}`;
 }
 
 // Images et vidéos importées : un aperçu léger pour Claude (images clés d'une vidéo), fait ici comme dans le chat.
@@ -2734,7 +2734,7 @@ async function fdUpload(fid, files) {
 async function pickFolder() {
   const list = await fdList();
   return new Promise((done) => {
-    openModal(`<h2 class="detail-title">📁 ${t('fd.pickTitle')}</h2>
+    openModal(`<h2 class="detail-title">${t('fd.pickTitle')}</h2>
       <div class="fd-pick">${list.length ? list.map((f) => `<button class="fd-pick-row" data-f="${f.id}"><code>${esc(f.path)}</code><small>${f.count}</small></button>`).join('') : `<p class="sub">${t('fd.none')}</p>`}</div>
       <form class="row" id="fd-pick-new" style="margin-top:16px"><input class="input" name="name" placeholder="${t('fd.newPh')}" style="flex:1" required><button class="btn primary">+ ${t('fd.new')}</button></form>`);
     let chosen = null;
@@ -2755,7 +2755,7 @@ async function addToFolder(body) {
 
 // Fenêtre de choix : ressources de la bibliothèque ou textures VFX à ranger dans le dossier ouvert.
 function fdPicker(fid, kind) {
-  openModal(`<h2 class="detail-title">${kind === 'texture' ? '✨ ' + t('fd.fromTex') : '📚 ' + t('fd.fromLib')}</h2>
+  openModal(`<h2 class="detail-title">${kind === 'texture' ? t('fd.fromTex') : t('fd.fromLib')}</h2>
     <input class="input" id="fdp-q" placeholder="${t(kind === 'texture' ? 'tx.search' : 'fd.searchLib')}" style="width:100%;margin-bottom:14px">
     <div class="fdp-grid" id="fdp-res"></div>`);
   const added = new Set();
@@ -2775,7 +2775,7 @@ function fdPicker(fid, kind) {
     }
     if (!$('#fdp-res')) return;
     $('#fdp-res').innerHTML = rows.length ? rows.map((x, n) => `<button class="fdp-row ${added.has(x.ref) ? 'on' : ''}" data-n="${n}">
-        <span class="fd-img ${x.thumb ? '' : 'ph'}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''} data-thumb="${kind === 'texture' ? esc(x.ref) : ''}">${x.thumb ? '' : kind === 'texture' ? '✨' : '📄'}</span>
+        <span class="fd-img ${x.thumb ? '' : 'ph'}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''} data-thumb="${kind === 'texture' ? esc(x.ref) : ''}">${x.thumb ? '' : icon(kind === 'texture' ? 'textures' : 'library')}</span>
         <span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><i>${added.has(x.ref) ? '✓' : '+'}</i></button>`).join('') : `<p class="sub">${t('tx.none')}</p>`;
     $$('.fdp-row').forEach((b) => b.onclick = async () => {
       const x = rows[Number(b.dataset.n)];
@@ -2831,7 +2831,7 @@ async function renderFolders(params) {
             <button class="btn small danger" id="fd-del">${t('delete')}</button></div>
         </div>
         <div class="row fd-actions">
-          <label class="btn primary">⬆ ${t('fd.import')}<input type="file" id="fd-file" multiple hidden></label>
+          <label class="btn primary">${icon('upload')}${t('fd.import')}<input type="file" id="fd-file" multiple hidden></label>
           <button class="btn" id="fd-lib">${icon('library')}${t('fd.fromLib')}</button>
           <button class="btn" id="fd-tex">${icon('textures')}${t('fd.fromTex')}</button>
         </div>

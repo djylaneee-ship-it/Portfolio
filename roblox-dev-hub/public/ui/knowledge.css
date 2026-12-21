@@ -229,3 +229,7 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 
 /* Exemples : sous-titres simples (les petites capitales restent pour les en-têtes de page) */
 .ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); }
+.fd-tree button > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.fd-tree button > span svg.ico { width: 15px; height: 15px; color: var(--accent3); flex: none; }
+.fd-card small svg.ico, .fd-item small svg.ico { width: 13px; height: 13px; vertical-align: -2px; color: var(--accent3); }
+.fd-img.ph svg.ico { width: 24px; height: 24px; color: var(--accent2); }

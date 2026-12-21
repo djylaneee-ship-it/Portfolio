@@ -310,7 +310,7 @@ async function loadYoutube(q) {
         <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img src="${esc(v.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()"><span class="fb">${icon('video')}</span><span class="play">${PLAY}</span>${v.duration ? `<span class="kn-dur">${esc(v.duration)}</span>` : ''}</a>
         <div class="card-body"><h3 title="${esc(v.title)}">${esc(v.title)}</h3>
           <div class="meta"><span class="kn-src">${esc(v.author)}</span>${v.views ? `<span class="kn-views">${icon('eye')}${esc(v.views)}</span>` : ''}</div>
-          <div class="kn-yt-actions"><button class="btn small primary admin-only" data-add="${i}">${icon('plus')}${t('add')}</button><a class="btn small" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('external')}${t('view')}</a></div>
+          <div class="kn-yt-actions"><button class="btn small admin-only" data-add="${i}">${icon('plus')}${t('add')}</button><a class="btn small" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('external')}${t('view')}</a></div>
         </div>
       </article>`).join('')}</div>`;
   const addOne = async (b) => {
@@ -320,7 +320,6 @@ async function loadYoutube(q) {
     try {
       await api('/resources', { method: 'POST', body: { ...v, type: 'video', category: guess(v.title + ' ' + q) } });
       b.innerHTML = icon('check') + t('added');
-      b.classList.remove('primary');
       b.classList.add('kn-done');
     } catch (e) { b.disabled = false; toast(e.message, true); }
   };
@@ -402,7 +401,7 @@ function chCard(c) {
         <button type="button" class="icon-btn admin-only kn-danger" data-del="${c.id}" data-name="${esc(name)}" title="${t('ch.unlink')}" aria-label="${t('ch.unlink')}">${icon('trash')}</button>
       </div>
     </div>
-    <div class="kn-chc-meta">${cc ? `<span class="kn-cat"><i style="background:${cc.color}"></i>${esc(cc.label)}</span>` : ''}<span class="kn-when" data-when>${icon('clock')}${c.lastFetch ? t('kn.ch.fetched', { when: ago(c.lastFetch) }) : t('kn.ch.never')}</span></div>
+    <div class="kn-chc-meta">${cc ? `<span class="kn-cat"><i style="background:${cc.color}"></i>${esc(cc.label)}</span>` : ''}<span class="kn-when" data-when>${c.lastFetch ? icon('clock') + t('kn.ch.fetched', { when: ago(c.lastFetch) }) : ''}</span></div>
     <div class="kn-chc-vids" hidden></div>
   </article>`;
 }
