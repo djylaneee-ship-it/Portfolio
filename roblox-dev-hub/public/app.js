@@ -892,9 +892,9 @@ async function renderExplore() {
     <div class="explore-grid">
       <div class="panel" data-spot>
         <h3>${t('ex.cats')}</h3>
-        <div class="row" id="ex-cats">${cats.map((c) => `<label class="chip on"><input type="checkbox" value="${c.id}" checked hidden><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</label>`).join('')}</div>
+        <div class="kn-chips" id="ex-cats">${cats.map((c) => `<label class="kn-chip on"><input type="checkbox" value="${c.id}" checked hidden><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</label>`).join('')}</div>
         <h3 style="margin-top:22px">${t('ex.sources')}</h3>
-        <div class="row" id="ex-src">${SOURCES.slice(0, 3).map(([v, l]) => `<label class="chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}</div>
+        <div class="kn-chips" id="ex-src">${SOURCES.slice(0, 3).map(([v, l]) => `<label class="kn-chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}</div>
         <h3 style="margin-top:22px">${t('ex.intensity')}</h3>
         <div class="int-grid" id="ex-int">
           ${[['rapide', 'fast'], ['normal', 'normal'], ['massif', 'massive']].map(([v, k]) => `<label class="int ${v === 'normal' ? 'on' : ''}"><input type="radio" name="int" value="${v}" ${v === 'normal' ? 'checked' : ''} hidden><b>${t('ex.' + k + 'T')}</b><small>${t('ex.' + k + 'D')}</small></label>`).join('')}
@@ -910,7 +910,7 @@ async function renderExplore() {
     <div class="panel" data-spot>
       <div class="row" style="justify-content:space-between;align-items:center">
         <div style="flex:1;min-width:260px"><h3>${icon('opensource')}${t('os.title')}</h3><p style="margin:0">${t('os.text')}</p></div>
-        <div class="row" id="os-src">${[['github', 'GitHub'], ['devforum', t('os.forum')], ['store', 'Creator Store']].map(([v, l]) => `<label class="chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}
+        <div class="row" id="os-src">${[['github', 'GitHub'], ['devforum', t('os.forum')], ['store', 'Creator Store']].map(([v, l]) => `<label class="kn-chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}
         <button class="btn primary" id="os-go">${icon('download')}${t('os.go')}</button><a class="btn" href="#/opensource">${t('os2.see')}</a></div>
       </div>
     </div>`;
