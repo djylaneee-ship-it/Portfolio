@@ -183,7 +183,8 @@ function hmClaudeInfo(m) {
   const st = hmClaudeState(m);
   if (st === 'unknown') return { tone: 'muted', chip: t('hm.unknown'), detail: t('hm.unknownT'), href: '#/connect', label: t('hm.open') };
   const n = hmCallsToday(m);
-  const calls = n ? t('hm.cl.calls', { n }) : t('hm.cl.noCalls');
+  // Le journal reçu garde les 30 derniers appels : au-delà, « 30+ ».
+  const calls = n ? t('hm.cl.calls', { n: n >= 30 ? '30+' : n }) : t('hm.cl.noCalls');
   if (st === 'active') return { tone: 'ok', chip: t('hm.cl.active'), detail: `${esc(claudeStateLabel(m))} · ${calls}`, href: '#/connect', label: t('hm.seeActivity') };
   if (st === 'recent') return { tone: 'info', chip: t('hm.cl.recent'), detail: `${esc(claudeStateLabel(m))} · ${calls}`, href: '#/connect', label: t('hm.seeActivity') };
   if (st === 'linked') return { tone: 'warn', chip: t('hm.cl.linked'), detail: t('hm.cl.linkedT'), href: '#/connect', label: t('hm.connect'), primary: true };
