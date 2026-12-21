@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 5679,
- "runs": 1482,
+ "cursor": 5685,
+ "runs": 1483,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -39023,20 +39023,20 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/art-design-support": 595,
-  "forum:help-and-feedback/game-design-support": 370,
-  "forum:help-and-feedback/building-support": 220,
-  "forum:resources/community-resources": 140,
-  "forum:help-and-feedback/creations-feedback": 115,
-  "devto:gamedev": 90,
-  "sketchfab:roblox": "1920",
-  "sketchfab:roblox low poly": "1920",
-  "sketchfab:roblox character": "1320",
-  "sketchfab:roblox ugc": "840",
-  "forum:resources/community-tutorials": 10,
-  "forum:updates/announcements": 10,
+  "forum:help-and-feedback/art-design-support": 640,
+  "forum:help-and-feedback/game-design-support": 415,
+  "forum:help-and-feedback/building-support": 265,
+  "forum:resources/community-resources": 185,
+  "forum:help-and-feedback/creations-feedback": 160,
+  "devto:gamedev": 135,
+  "sketchfab:roblox": "3000",
+  "forum:resources/community-tutorials": 55,
+  "forum:updates/announcements": 55,
+  "sketchfab:roblox low poly": "840",
+  "sketchfab:roblox ugc": "240",
   "sketchfab:roblox map": "240",
   "sketchfab:roblox weapon": "240",
+  "sketchfab:roblox character": "240",
   "sketchfab:roblox pet": "240",
   "store:decal:ui": "MTBfMV8xXzMw_41872fe8f64c2c45bac875d16b88ed95",
   "store:decal:icon": "MTBfMV8xXzMw_ac73895a948bcbb76450c2c0f26debec",
@@ -39050,8 +39050,14 @@
   "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
   "store:decal:fire": "MTBfMV8xXzMw_63dcaf1f99fcbd86f56123ae31899a46",
   "store:decal:glow": "MTBfMV8xXzMw_43c8ce564a9390e04cd5bf2f7f6c9470",
-  "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674"
+  "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
+  "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
+  "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
+  "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
+  "store:decal:emoji": "MTBfMV8xXzMw_aaaa0cbca9fc890f91773d296147e433",
+  "store:decal:sky": "MTBfMV8xXzMw_6750a3db89074d543a98725d324da671",
+  "store:decal:grass": "NF8xXzFfMzA=_eb2a95f56e59d1cb1465f2ba6ce62158"
  },
  "migrated": false,
- "updatedAt": "2026-12-21T21:29:55.790Z"
+ "updatedAt": "2026-12-21T22:24:30.191Z"
 }
