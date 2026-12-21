@@ -178,9 +178,12 @@
   }
   window.rovexWelcome = welcome; // pour la revoir depuis la console ou un futur bouton
 
+  // Échap pressé juste avant (pop-up fermée au démarrage) : on ne surgit pas, la visite attendra le prochain lancement.
+  let lastEsc = 0;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lastEsc = Date.now(); }, true);
   function maybeWelcome() {
     if (seen() || open || timer) return;
-    timer = setTimeout(() => { timer = null; if (!seen()) welcome(); }, fresh ? 1100 : 700);
+    timer = setTimeout(() => { timer = null; if (!seen() && Date.now() - lastEsc > 8000) welcome(); }, fresh ? 900 : 600);
   }
 
   // Branchement sans toucher à renderSession : on l'enveloppe.
