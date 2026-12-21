@@ -587,6 +587,26 @@ const routes = [
     await studio.bridge.waitReady(10e3);
     return robloxStudioInfo();
   }],
+  // Places ouvertes dans Studio, avec leur fiche (version de Studio, publication, packs Rovex) et la place pilotée.
+  ['GET', /^\/api\/robloxstudio\/places$/, async (req, m, url) => robloxStudioPlaces(url.searchParams.get('force') === '1')],
+  // Choix de la place que Claude pilote quand plusieurs sont ouvertes.
+  ['PUT', /^\/api\/robloxstudio\/active$/, async (req) => {
+    const b = await json(req);
+    const cur = studio.readSettings();
+    if (b.id === null || b.id === '') delete cur.activeStudio;
+    else cur.activeStudio = { id: String(b.id).slice(0, 200), name: String(b.name || '').slice(0, 200) };
+    studio.writeSettings(cur);
+    // Serveur MCP de Studio qui sait changer de Studio actif : on le lui dit aussi.
+    const setter = cur.activeStudio && place.toolOf(/^set_active_studio$/);
+    if (setter) {
+      const p = (setter.inputSchema && setter.inputSchema.properties) || {};
+      const k = Object.keys(p).find((x) => /studio_?id|^id$/i.test(x)) || 'studio_id';
+      try { await place.callTool(setter, { [k]: cur.activeStudio.id }, 10e3); } catch {}
+    }
+    return robloxStudioPlaces(false);
+  }],
+  // « Tester la connexion » : étapes lues sans rien changer dans la place (pont, outils, places, fiche de la place).
+  ['POST', /^\/api\/robloxstudio\/test$/, async () => robloxStudioTest()],
   // Personnalisation de l'app (gardée sur ce PC) : thème, fond d'écran, police, CSS libre.
   ['GET', /^\/api\/custom$/, () => ({ custom: state.settings.custom || null, devMode: Boolean(state.settings.devMode) })],
   ['PUT', /^\/api\/custom$/, async (req) => {
@@ -663,12 +683,14 @@ const routes = [
   ['PUT', /^\/api\/robloxstudio\/assets$/, async (req) => rbxassets.setAuto((await json(req)).auto)],
   ['POST', /^\/api\/robloxstudio\/assets$/, async (req) => {
     const b = await json(req);
+    place.ensureReady();
     const list = b.studioId ? (await place.studios(true)).filter((s) => s.id === String(b.studioId)).concat([{ id: String(b.studioId) }]).slice(0, 1) : await place.studios(true);
     if (!list.length) throw Object.assign(new Error('No place open in Roblox Studio'), { key: 'rsNoPlace' });
     const out = [];
     for (const s of list) {
       try { const r = await rbxassets.run(s.id, s.name, { force: b.force !== false }); out.push({ id: s.id, ok: true, report: r.report, items: (r.summary || []).length, scriptsRemoved: r.scriptsRemoved || 0 }); }
-      catch (e) { out.push({ id: s.id, ok: false, error: e.message }); }
+      catch (e) { out.push({ id: s.id, ok: false, error: e.message, key: e.key || '', vars: e.vars }); }
+      probeCache.delete(s.id);
     }
     return { places: out };
   }],
@@ -768,8 +790,8 @@ routes.push(
   }],
 );
 
-const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
-const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
+const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/test|\/active|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
+const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets|\/places)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
 const clientIp = (req) => req.socket.remoteAddress || '';
@@ -1052,9 +1074,81 @@ async function sharedPull() {
   if (changed) syncCodeSkills();
   return changed;
 }
+// Fiches des places (en parallèle, 15 s au plus chacune ; gardées 20 s).
+let probeCache = new Map();
+async function robloxStudioPlaces(force) {
+  const ready = studio.bridge.state === 'ready';
+  const list = ready ? await place.studios(force).catch(() => []) : [];
+  const assets = rbxassets.status();
+  const active = studio.bridge.activeStudio();
+  const places = await Promise.all(list.map(async (p) => {
+    const c = probeCache.get(p.id);
+    let info = null;
+    let error = null;
+    if (!force && c && Date.now() - c.at < 20e3) ({ info, error } = c);
+    else {
+      try { info = await place.probe(p.id); } catch (e) { error = { message: e.message, key: e.key || '' }; }
+      probeCache.set(p.id, { at: Date.now(), info, error });
+    }
+    const imp = assets.places.find((x) => x.id === p.id) || null;
+    return { ...p, info, error, import: imp, active: Boolean(active && active.id === p.id) };
+  }));
+  return {
+    ready, state: studio.bridge.state, places, active: active || null, multiple: places.length > 1,
+    assetsVersion: assets.version, assetsAuto: assets.auto,
+  };
+}
+
+async function robloxStudioTest() {
+  const steps = [];
+  const t0 = Date.now();
+  const step = async (id, fn) => {
+    const s0 = Date.now();
+    try { const r = await fn(); steps.push({ id, ok: true, ms: Date.now() - s0, ...r }); return true; }
+    catch (e) { steps.push({ id, ok: false, ms: Date.now() - s0, error: e.message, key: e.key || '' }); return false; }
+  };
+  const fail = (key, msg) => { throw Object.assign(new Error(msg), { key }); };
+  const ok1 = await step('bridge', async () => {
+    const s = studio.readSettings();
+    if (!s.enabled) fail('rsOff', 'The Roblox Studio bridge is off');
+    if (studio.bridge.state === 'starting') await studio.bridge.waitReady(8e3);
+    const st = studio.bridge.status();
+    if (st.state !== 'ready') fail(st.errorKey || 'rsNotConnected', st.error || 'Roblox Studio is not connected');
+    return { detail: [st.server && st.server.name, st.server && st.server.version].filter(Boolean).join(' ') };
+  });
+  let ok2 = false;
+  if (ok1) {
+    ok2 = await step('tools', async () => {
+      const names = studio.bridge.tools.map((x) => x.name);
+      if (!names.length) fail('rsNoTools', 'Roblox Studio gave no tools');
+      if (!place.toolOf(/^(execute_luau|run_code)$/)) fail('rsNoLuau', 'This Roblox Studio server cannot run Luau');
+      return { detail: String(names.length), n: names.length };
+    });
+  }
+  let list = [];
+  if (ok2) {
+    await step('places', async () => {
+      list = await place.studios(true);
+      if (!list.length) fail('rsNoPlace', 'No place open in Roblox Studio');
+      return { detail: list.map((x) => x.name).join(', '), n: list.length };
+    });
+  }
+  if (list.length) {
+    const active = studio.bridge.activeStudio();
+    const target = (active && list.find((x) => x.id === active.id)) || list[0];
+    await step('probe', async () => {
+      const r = await place.probe(target.id);
+      probeCache.set(target.id, { at: Date.now(), info: r, error: null });
+      return { detail: r.name, info: r, place: target.name };
+    });
+  }
+  return { ok: steps.length === 4 && steps.every((x) => x.ok), ms: Date.now() - t0, steps };
+}
+
 function robloxStudioInfo() {
   const s = studio.readSettings();
   return {
+    active: studio.bridge.activeStudio(),
     enabled: Boolean(s.enabled),
     config: s.config || JSON.stringify(studio.DEFAULT_CONFIG, null, 2),
     defaultConfig: JSON.stringify(studio.DEFAULT_CONFIG, null, 2),
