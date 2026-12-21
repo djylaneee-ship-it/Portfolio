@@ -33,6 +33,11 @@
 .chat-conv { border-radius: 10px; }
 .chat-conv.active { background: color-mix(in srgb, var(--accent) 18%, var(--panel2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent2) 20%, transparent); }
 
+.chat-main { border-radius: var(--r-lg, 20px); box-shadow: var(--shadow-1); }
+.chat-head { padding: 12px 14px 12px 16px; background: linear-gradient(180deg, rgba(255, 255, 255, .02), transparent); }
+.chat-head small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.chat-head .ag-pill { flex: none; }
+
 /* ---------- Équipe IA ---------- */
 .tm-av { border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 

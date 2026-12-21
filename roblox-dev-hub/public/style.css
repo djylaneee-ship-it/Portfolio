@@ -126,7 +126,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; margin: -22px -36px 0; padding: 16px 36px 12px; background: transparent; border-bottom: 1px solid transparent; transition: background-color var(--dur-3), border-color var(--dur-3), padding var(--dur-3) var(--ease), box-shadow var(--dur-3); }
 .topbar.scrolled { padding-top: 10px; padding-bottom: 10px; background: color-mix(in srgb, var(--top-bg, var(--bg)) 76%, transparent); backdrop-filter: blur(18px) saturate(1.4); border-bottom-color: var(--line); box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .6); }
 .topbar > * { flex: none; }
-.search { flex: 1 1 240px; min-width: 140px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 13px; border-radius: 12px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line2); color: var(--muted); cursor: text; transition: border-color var(--dur-1), box-shadow var(--dur-2), background-color var(--dur-1); }
+.search { flex: 1 1 240px; min-width: 120px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 13px; border-radius: 12px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line2); color: var(--muted); cursor: text; transition: border-color var(--dur-1), box-shadow var(--dur-2), background-color var(--dur-1); }
 .search:hover { border-color: var(--line3); }
 .search:focus-within { border-color: var(--accent2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); background: var(--panel); }
 .search svg { width: 17px; height: 17px; }
@@ -144,7 +144,7 @@ kbd { font-family: var(--mono); font-size: 10.5px; line-height: 1; padding: 4px 
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
 .menu-btn { display: none !important; }
 #add-btn { height: 40px; min-height: 40px; }
-@media (max-width: 1360px) {
+@media (max-width: 1420px) {
   #add-btn { width: 40px; padding: 0; }
   #add-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .status-pill { max-width: 200px; }

@@ -2146,7 +2146,12 @@ function applySpace(s) {
   if (cats) cats.parentElement.classList.toggle('other-space', SPACE !== 'resources');
   const places = $('#side-places');
   if (places) places.classList.toggle('other-space', SPACE !== 'create');
-  $$('#space-switch button').forEach((b) => b.classList.toggle('on', b.dataset.space === SPACE));
+  $$('#space-switch button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.space === SPACE);
+    b.setAttribute('aria-selected', String(b.dataset.space === SPACE));
+    const l = b.querySelector('b');
+    if (l) b.title = l.textContent; // utile quand seules les icônes restent (écran étroit)
+  });
   moveSpacePill();
   movePill();
 }

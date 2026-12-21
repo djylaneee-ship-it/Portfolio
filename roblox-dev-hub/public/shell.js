@@ -131,8 +131,6 @@ function spaceIcons() {
   for (const b of $$('#space-switch button')) {
     const s = b.querySelector('.sw-ic');
     if (s && !s.firstChild) s.innerHTML = icon(SPACE_ICONS[b.dataset.space] || 'dot');
-    const l = b.querySelector('b');
-    if (l) b.title = l.textContent;
   }
 }
 
