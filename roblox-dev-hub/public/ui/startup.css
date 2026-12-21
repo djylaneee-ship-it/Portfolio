@@ -237,4 +237,5 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
 /* Mouvement réduit : tout est immédiat. */
 @media (prefers-reduced-motion: reduce) {
   .login *, .login *::before, .st-welcome, .st-welcome *, body.st-enter .sidebar, body.st-enter .main { animation: none !important; transition: none !important; }
+  .login .spinner { animation: spin .9s linear infinite !important; } /* le chargement doit rester visible */
 }
