@@ -1503,7 +1503,6 @@ body.chat-mode .view { gap: 0; }
 .app { transition: grid-template-columns .3s var(--out); }
 .rail-btn { position: absolute; top: 22px; right: 12px; width: 30px; height: 30px; border-color: transparent; opacity: .55; transition: opacity var(--dur-1), background-color var(--dur-1), transform var(--dur-2) var(--ease); }
 .rail-btn:hover { opacity: 1; }
-.sidebar { position: sticky; }
 .nav-sec { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; border-radius: 8px; transition: color var(--dur-1); }
 .nav-sec:hover, .nav-sec:focus-visible { color: var(--soft); outline: none; }
 .nav-sec::after { content: ''; width: 5px; height: 5px; margin-right: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0; transition: transform var(--dur-2) var(--ease), opacity var(--dur-1); }
@@ -1512,8 +1511,11 @@ body.chat-mode .view { gap: 0; }
 /* Menu en icônes seules (mode rail) */
 body.rail .app { grid-template-columns: 72px 1fr; }
 body.rail .sidebar { padding: 18px 10px 0; }
-body.rail .brand-text, body.rail .nav a span, body.rail .nav-sec, body.rail .sidebar > div:not(.side-user):not(#side-job), body.rail .side-user > :not(.who), body.rail .who .meta, body.rail .who .icon-btn, body.rail .nav-dot { display: none !important; }
+body.rail .brand-text, body.rail .nav a span, body.rail .sidebar > div:not(.side-user):not(#side-job), body.rail .side-user > :not(.who), body.rail .who .meta, body.rail .who .icon-btn, body.rail .nav-dot { display: none !important; }
 body.rail .nav a { justify-content: center; padding: 0; }
+/* En mode rail, les titres de section deviennent de fins séparateurs */
+body.rail .nav-sec { height: 1px; min-height: 0; margin: 8px 10px; padding: 0; overflow: hidden; font-size: 0; color: transparent; background: var(--line); pointer-events: none; }
+body.rail .nav-sec::after { display: none; }
 body.rail .nav a.folded { display: flex; }
 body.rail .nav-pill::before { left: -10px; }
 body.rail .brand { justify-content: center; padding: 0; }

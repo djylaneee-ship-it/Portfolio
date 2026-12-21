@@ -1,1 +1,50 @@
-/* Refonte 2.43 : styles de la zone « ds ». */
+/* Refonte 2.43 : styles de la zone « ds » (pages sans agent dédié : Chat, Équipe IA, Co-work, Éditeur vidéo,
+   Apprentissage, Dossiers, Exploration, Mise à jour, Journal, Apparence, Réglages, Admin, Dev). */
+
+/* ---------- Réglages, Mise à jour, Admin, Dev, Apparence ---------- */
+.upd-link { transition: border-color var(--dur-2, .24s), transform var(--dur-2, .24s) var(--ease, ease); }
+.upd-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent2) 40%, var(--line)); }
+.upd-hero { gap: 24px; }
+.upd-ver { border-radius: var(--r-lg, 20px); padding: 16px 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent)); }
+.upd-ver small { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; }
+.upd-ver b { font-size: 30px; font-weight: 700; }
+.upd-bar { height: 6px; }
+.warn-panel { border-color: rgba(252, 211, 77, .28); background: linear-gradient(180deg, rgba(252, 211, 77, .06), var(--panel) 70%); }
+.warn-panel h3 svg.ico { color: var(--warn); }
+.new-code { border-radius: var(--r-lg, 20px); border-color: rgba(52, 211, 153, .5); background: linear-gradient(180deg, rgba(52, 211, 153, .06), rgba(7, 5, 12, .8)); }
+.new-code strong { font-size: 22px; letter-spacing: 1.5px; }
+.code-row { padding: 12px 16px; gap: 14px; }
+.code-row .btn.small { min-height: 30px; }
+.code-main code { font-size: 13px; }
+.code-main b svg.ico { color: var(--warn); width: 14px; height: 14px; }
+#admin-toggle svg.ico { width: 15px; height: 15px; }
+.devs ul { border-radius: var(--r-md, 14px); }
+.cu-theme { border-radius: var(--r-md, 14px); background: color-mix(in srgb, var(--panel2) 85%, transparent); transition: transform var(--dur-2, .24s) var(--ease, ease), border-color var(--dur-1, .16s), box-shadow var(--dur-2, .24s); }
+.cu-theme:hover { transform: translateY(-2px); border-color: var(--line2); }
+.cu-theme.on { box-shadow: 0 0 0 2px var(--a), 0 10px 26px -12px var(--a); }
+.cu-theme i { height: 42px; }
+.cu-color { border-radius: 12px; background: color-mix(in srgb, var(--panel2) 80%, transparent); }
+.cu-slider { font-size: 12.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips .chip svg.ico { width: 15px; height: 15px; }
+
+/* ---------- Chat Claude (visuel) ---------- */
+.chat-list, .chat-side { border-radius: var(--r-lg, 20px); background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: var(--shadow-1); }
+.chat-conv { border-radius: 10px; }
+.chat-conv.active { background: color-mix(in srgb, var(--accent) 18%, var(--panel2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent2) 20%, transparent); }
+
+/* ---------- Équipe IA ---------- */
+.tm-av { border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* ---------- Éditeur vidéo : liste des projets ---------- */
+.vd-proj { border-radius: var(--r-lg, 20px); }
+.vd-proj:hover { border-color: color-mix(in srgb, var(--accent2) 45%, var(--line)); box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .8); }
+
+/* ---------- Journal des mises à jour ---------- */
+.perf-cards > * { border-radius: var(--r-md, 14px); }
+
+/* ---------- Écran étroit : en-têtes et barres d'actions s'empilent proprement ---------- */
+@media (max-width: 760px) {
+  .page-head .ph-actions .btn { flex: 1 1 auto; }
+  .code-row { align-items: flex-start; }
+}
