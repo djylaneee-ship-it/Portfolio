@@ -2,6 +2,11 @@
 // kind : new (nouveauté), fix (correction), perf (plus rapide). Textes dans les 4 langues (en, fr, es, pt).
 // À chaque nouvelle version : ajoute une entrée ici, en même temps que "version" de package.json.
 window.CHANGELOG = [
+  { v: '2.43.2', d: '2026-12-21', kind: 'fix',
+    en: ['A folded menu section keeps its title: click it to open it again'],
+    fr: ['Une catégorie pliée du menu garde son titre : un clic la rouvre'],
+    es: ['Una sección plegada del menú conserva su título: un clic la vuelve a abrir'],
+    pt: ['Uma secção recolhida do menu mantém o título: um clique volta a abri-la'] },
   { v: '2.43.1', d: '2026-12-21', kind: 'new',
     en: ['AI Team is now a live thread: see what your AIs say and send each other, and the tasks they hand over, like a chat', 'Codex (OpenAI) can connect to Rovex: one click on Connect Claude → My apps'],
     fr: ['L’Équipe IA devient un fil en direct : tu vois ce que tes IA se disent et s’envoient, et les tâches qu’elles se passent, comme une discussion', 'Codex (OpenAI) se connecte à Rovex : un clic dans Connexion Claude → Mes applis'],
