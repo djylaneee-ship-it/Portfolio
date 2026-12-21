@@ -48,6 +48,9 @@
 
 /* ---------- Équipe IA ---------- */
 .tm-av { border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+/* État d'un agent : texte coupé proprement avec « … » (impossible dans un conteneur flex) */
+.tm-state { display: block; }
+.tm-state i { display: inline-block; margin-right: 7px; vertical-align: 0; }
 
 /* ---------- Éditeur vidéo : liste des projets ---------- */
 .vd-proj { border-radius: var(--r-lg, 20px); }

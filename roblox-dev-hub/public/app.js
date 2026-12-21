@@ -177,6 +177,20 @@ function movePill() {
   if (appear) { void pill.offsetWidth; pill.style.transition = ''; }
 }
 
+// Le lien de la page ouverte reste visible dans le menu (pas caché sous la carte utilisateur en bas).
+function revealActiveNav() {
+  const a = $('#nav a.active');
+  const side = a && a.closest('.sidebar');
+  if (!side || a.offsetParent === null || side.scrollHeight <= side.clientHeight) return;
+  const foot = $('#side-user');
+  const r = a.getBoundingClientRect();
+  const sr = side.getBoundingClientRect();
+  const low = sr.bottom - (foot ? foot.offsetHeight : 0) - 12;
+  const high = sr.top + 12;
+  const delta = r.bottom > low ? r.bottom - low : r.top < high ? r.top - high : 0;
+  if (delta) side.scrollBy({ top: delta, behavior: reduced ? 'auto' : 'smooth' });
+}
+
 // Change de page : sortie très courte (fondu), puis entrée en fondu + glissement, éléments en cascade.
 // Le haut de page est remis pendant que la vue est invisible : ni saut ni flash.
 let renderSeq = 0;
@@ -284,7 +298,7 @@ function renderSession() {
   // Carte utilisateur compacte (toujours visible en bas du menu) : avatar, nom, rôle, réglages, déconnexion.
   $('#side-user').innerHTML = `
     <div class="who"><span class="avatar">${esc(initials)}</span>
-      <span class="meta"><b>${esc(name)}</b><small>${isAdmin() ? t('session.admin') + ' · ' : ''}${SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })}</small></span>
+      <span class="meta"><b title="${esc(name)}">${esc(name)}</b><small title="${esc((isAdmin() ? t('session.admin') + ' · ' : '') + (SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })))}">${isAdmin() ? t('session.admin') + ' · ' : ''}${SESSION.permanent ? t('session.permanent') : t('session.until', { date: date(SESSION.expiresAt) })}</small></span>
       <a class="icon-btn admin-only" href="#/settings" title="${esc(t('nav.settings'))}" aria-label="${esc(t('nav.settings'))}"><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
       <button class="icon-btn" id="logout" type="button" title="${esc(t('session.logout'))}" aria-label="${esc(t('session.logout'))}"><svg class="line" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
     </div>
@@ -3385,6 +3399,7 @@ async function route() {
   $$('#side-cats a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#/library?cat=' + params.get('cat')));
   $$('#side-places-list a').forEach((a) => a.classList.toggle('active', path === 'place' && a.dataset.s === (params.get('s') || '')));
   movePill();
+  revealActiveNav();
   document.body.classList.remove('menu');
   // En quittant le chat, les Claudes continuent : on arrête seulement de suivre le flux.
   if (path !== 'chat') { agClose(); document.body.classList.remove('chat-mode'); }
