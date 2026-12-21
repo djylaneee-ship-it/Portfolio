@@ -50,7 +50,7 @@ function tools() {
 // Blender est-il lancé sur ce PC ? (pour dire « Blender fermé » ou « add-on pas démarré ») : true, false ou null (inconnu).
 let procCache = { at: 0, value: null };
 function blenderRunning() {
-  if (Date.now() - procCache.at < 5000) return Promise.resolve(procCache.value);
+  if (Date.now() - procCache.at < 15000) return Promise.resolve(procCache.value);
   return new Promise((resolve) => {
     const done = (v) => { procCache = { at: Date.now(), value: v }; resolve(v); };
     try {

@@ -1512,6 +1512,9 @@ const I18N = {
     "bl.guideSub0": "{total} steps, only once · Blender 4.2 or newer",
     "bl.now": "Do this now",
     "bl.nowReady": "Blender is connected: Claude can work in your scene",
+    "bl.report": "Copy report",
+    "bl.reportHelp": "Copies the check results to paste on Discord when you ask for help",
+    "bl.reportCopied": "Report copied: paste it on Discord to get help",
   },
 
   fr: {
@@ -3022,6 +3025,9 @@ const I18N = {
     "bl.guideSub0": "{total} étapes, à faire une seule fois · Blender 4.2 ou plus récent",
     "bl.now": "À faire maintenant",
     "bl.nowReady": "Blender est connecté : Claude peut travailler dans ta scène",
+    "bl.report": "Copier le rapport",
+    "bl.reportHelp": "Copie le résultat du diagnostic, à coller sur Discord pour demander de l’aide",
+    "bl.reportCopied": "Rapport copié : colle-le sur Discord pour avoir de l’aide",
   },
 
   es: {
@@ -4532,6 +4538,9 @@ const I18N = {
     "bl.guideSub0": "{total} pasos, solo una vez · Blender 4.2 o más reciente",
     "bl.now": "Hazlo ahora",
     "bl.nowReady": "Blender está conectado: Claude puede trabajar en tu escena",
+    "bl.report": "Copiar el informe",
+    "bl.reportHelp": "Copia el resultado del diagnóstico para pegarlo en Discord cuando pidas ayuda",
+    "bl.reportCopied": "Informe copiado: pégalo en Discord para recibir ayuda",
   },
 
   pt: {
@@ -6042,6 +6051,9 @@ const I18N = {
     "bl.guideSub0": "{total} passos, só uma vez · Blender 4.2 ou mais recente",
     "bl.now": "Faça agora",
     "bl.nowReady": "O Blender está conectado: o Claude pode trabalhar na sua cena",
+    "bl.report": "Copiar o relatório",
+    "bl.reportHelp": "Copia o resultado do diagnóstico para colar no Discord quando pedir ajuda",
+    "bl.reportCopied": "Relatório copiado: cole no Discord para receber ajuda",
   },
 };
 

@@ -29,7 +29,7 @@ const bxFile = (f) => (f ? String(f).split(/[\\/]/).pop() : '');
 function bxPathBox(full) {
   const parts = String(full || '').split(/[\\/]/).filter(Boolean);
   const short = parts.length > 3 ? '…/' + parts.slice(-3).join('/') : String(full || '');
-  return `<div class="bx-pathbox"><code class="mono" title="${esc(full)}">${esc(short)}</code><button class="btn small" data-copy="${esc(full)}">${icon('copy')} ${t('copy')}</button></div>`;
+  return `<div class="bx-pathbox"><code class="mono" title="${esc(full)}">${esc(short)}</code><button class="btn small" data-bxcopy="${esc(full)}">${icon('copy')}<span>${t('copy')}</span></button></div>`;
 }
 
 // Carte d'état : grand voyant, explication, faits (version, add-on, port, latence), interrupteur et dernière commande.
@@ -106,7 +106,7 @@ function bxGuide(d) {
         <span class="bx-step-ico">${icon(ok ? 'check' : ico)}<em>${i + 1}</em></span>
         <div class="bx-step-body"><b>${t(k)}${i === now ? ` <span class="bx-now">${t('bl.now')}</span>` : ''}</b><p>${t(kt)}</p>${extra ? `<div class="bx-step-extra">${extra}</div>` : ''}${i === 0 ? '<div id="bx-addon-out"></div>' : ''}</div>
       </li>`).join('')}</ol>
-      <p class="bx-note">${icon('info')} ${t('bl.guideNote')}</p></div></div>
+      <p class="bx-note">${icon('info')} ${st === 'old' ? esc(t('bl.old', { v: d.addon || '?', n: d.addonVersion })) : t('bl.guideNote')}</p></div></div>
   </section>`;
 }
 
@@ -120,7 +120,7 @@ function bxFamilies(d) {
       return `<article class="bx-fam" style="--i:${i}" data-spot>
         <div class="bx-fam-top"><span class="bx-fam-ico">${icon(meta.ico)}</span>${uiChip(t('bl.nTools', { n: f.tools.length }), 'muted')}</div>
         <b>${t('bl.fam.' + f.id)}</b><p>${t('bl.fam.' + f.id + 'T')}</p>
-        <div class="bx-ideas">${meta.ideas.map((k) => `<button class="bx-idea" data-copy="${esc(t(k))}" title="${esc(t('bl.copyIdea'))}">${icon('copy')}<span>${esc(t(k))}</span></button>`).join('')}</div>
+        <div class="bx-ideas">${meta.ideas.map((k) => `<button class="bx-idea" data-bxcopy="${esc(t(k))}" title="${esc(t('bl.copyIdea'))}">${icon('copy')}<span>${esc(t(k))}</span></button>`).join('')}</div>
         <details class="bx-tools"><summary>${t('bl.seeTools')}</summary><div>${f.tools.map((n) => `<code>${esc(n)}</code>`).join('')}</div></details>
       </article>`;
     }).join('')}</div>
@@ -186,7 +186,7 @@ function bxMeshy(m) {
         <div><b title="${esc(x.name || x.id)}">${esc(x.name || x.id)}</b><small>${esc(kindLabel(x.kind))} · ${ago(x.at)}</small>
         ${uiChip(t(k, { p: x.progress || 0 }), tone)}</div></div>`;
     }).join('')}</div><p class="bx-help">${t('my.folder')}</p>${bxPathBox(m.outDir)}`
-      : uiEmpty({ ico: 'cube', title: t('bl.myEmpty'), text: t('bl.myEmptyT'), action: `<div class="bx-ideas center">${['my.idea1', 'my.idea2'].map((k) => `<button class="bx-idea" data-copy="${esc(t(k))}">${icon('copy')}<span>${esc(t(k))}</span></button>`).join('')}</div>` })}
+      : uiEmpty({ ico: 'cube', title: t('bl.myEmpty'), text: t('bl.myEmptyT'), action: `<div class="bx-ideas center">${['my.idea1', 'my.idea2'].map((k) => `<button class="bx-idea" data-bxcopy="${esc(t(k))}">${icon('copy')}<span>${esc(t(k))}</span></button>`).join('')}</div>` })}
   </section>`;
 }
 
@@ -197,6 +197,7 @@ function bxPaint(d, anim = false) {
   const sig = JSON.stringify([d.reach, d.connected, d.enabled, d.port, d.addon, d.blender, d.file, d.last, d.history, d.checks]);
   if (!anim && sig === bxSig) return;
   bxSig = sig;
+  bxData = d;
   const st = bxState(d);
   const changed = bxLast && bxLast !== st;
   bxLast = st;
@@ -229,8 +230,36 @@ function bxBindGuide() {
     a.href = '/api/blender/addon'; a.download = String(r.path || '').split(/[\\/]/).pop() || 'claude_blender_mcp.zip';
     document.body.appendChild(a); a.click(); a.remove();
     $('#bx-addon-out').innerHTML = `<small class="bx-help">${t('bl.addonPath')}</small>${bxPathBox(r.path)}`;
-    bindCopy($('#bx-addon-out'));
+    bxBindCopy($('#bx-addon-out'));
   };
+}
+
+// Copier (exemples, chemins) en gardant l'icône et la mise en forme du bouton.
+function bxBindCopy(root) {
+  $$('[data-bxcopy]', root).forEach((b) => b.onclick = async (e) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(b.dataset.bxcopy);
+      if (b.classList.contains('copied')) return;
+      const html = b.innerHTML;
+      b.classList.add('copied');
+      b.innerHTML = `${icon('check')}<span>${t('copied')}</span>`;
+      setTimeout(() => { b.innerHTML = html; b.classList.remove('copied'); }, 1300);
+    } catch { toast(t('toast.copyFail'), true); }
+  });
+}
+
+// Rapport du diagnostic en texte, à coller sur Discord pour demander de l'aide.
+let bxData = null;
+function bxReport(d) {
+  const st = bxState(d);
+  const mark = (ok) => (ok === true ? '✅' : ok === false ? '❌' : '➖');
+  const lines = [`Rovex Hub · Blender — ${t('bl.st.' + st)}`,
+    `Blender ${d.blender || '?'} · add-on ${d.addon || '?'} (${t('bl.fact.need', { v: d.addonVersion })}) · 127.0.0.1:${d.port} · ${d.enabled ? t('bl.toolsOn', { n: d.tools }) : t('bl.toolsOffChip')}`,
+    ...(d.checks || []).map((c) => `${mark(c.ok)} ${t('bl.chk.' + c.id, { port: c.port })}`)];
+  if (d.error) lines.push(d.error);
+  if (d.last) lines.push(`${t('bl.lastCmd')} : ${d.last.command} (${d.last.ok ? 'OK' : d.last.error})`);
+  return lines.join('\n');
 }
 
 // Bouton « Tester la connexion » : ping, puis résultat lisible (et le diagnostic s'anime).
@@ -263,7 +292,8 @@ async function renderBlender() {
     ${pageHead(t('bl.eyebrow'), 'Blender', t('bl.lead'), `<button class="btn" id="bx-test">${icon('refresh')} ${t('bl.test')}</button>`)}
     <div id="bx-hero-slot"></div>
     <section class="bx-diag" data-spot>
-      <div class="bx-diag-head"><b>${icon('target')} ${t('bl.diag')}</b><span class="bx-test-out" id="bx-test-out">${t('bl.diagHint')}</span></div>
+      <div class="bx-diag-head"><b>${icon('target')} ${t('bl.diag')}</b><span class="bx-test-out" id="bx-test-out">${t('bl.diagHint')}</span>
+        <button class="btn small bx-report" id="bx-report" title="${esc(t('bl.reportHelp'))}">${icon('copy')} ${t('bl.report')}</button></div>
       <div id="bx-checks-slot"></div>
     </section>
     <div id="bx-guide-slot"></div>
@@ -274,8 +304,11 @@ async function renderBlender() {
   bxSig = '';
   bxLast = '';
   bxPaint(d, true);
-  bindCopy(view);
+  bxBindCopy(view);
   $('#bx-test').onclick = (e) => bxTest(e.currentTarget);
+  $('#bx-report').onclick = async () => {
+    try { await navigator.clipboard.writeText(bxReport(bxData || d)); toast(t('bl.reportCopied')); } catch { toast(t('toast.copyFail'), true); }
+  };
   $('#bx-cfg').onsubmit = async (e) => {
     e.preventDefault();
     const v = Number($('#bx-port').value);
@@ -305,7 +338,7 @@ async function bxRefreshMeshy() {
   const m = await api('/meshy').catch((e) => { toast(e.message, true); return null; });
   if (!m || !document.body.contains(el)) return;
   el.outerHTML = bxMeshy(m);
-  bindCopy($('.bx-meshy'));
+  bxBindCopy($('.bx-meshy'));
   bxBindMeshy();
 }
 function bxBindMeshy() {
