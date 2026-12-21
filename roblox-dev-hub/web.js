@@ -58,7 +58,7 @@ async function importUrl(url) {
       thumbnail: youtubeThumb(url), category: guessCategory(j.title), source: 'youtube',
     };
   }
-  if (/youtube\.com\/(@|channel\/|c\/)/i.test(url)) {
+  if (/youtube\.com\/(@|channel\/|c\/|user\/)/i.test(url)) {
     const info = await resolveChannel(url);
     return { title: info.name, url, type: 'chaine', author: info.name, thumbnail: info.avatar, category: guessCategory(info.name), source: 'youtube' };
   }
@@ -78,22 +78,11 @@ async function importUrl(url) {
   };
 }
 
-// Transforme @pseudo / URL de chaîne en identifiant UC... (nécessaire pour le flux RSS).
+// Transforme @pseudo / URL de chaîne / lien de vidéo en identifiant UC... : version robuste de crawler.js
+// (chargée à la demande : crawler.js dépend déjà de ce fichier).
 async function resolveChannel(input) {
-  input = String(input).trim();
-  let url;
-  if (/^UC[\w-]{22}$/.test(input)) url = `https://www.youtube.com/channel/${input}`;
-  else if (/^https?:\/\//i.test(input)) url = input;
-  else url = `https://www.youtube.com/@${input.replace(/^@/, '')}`;
-  const html = await (await get(url)).text();
-  const id = (html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/channel_id=(UC[\w-]{22})/) || html.match(/"channelId":"(UC[\w-]{22})"/) || [])[1];
-  if (!id) throw Object.assign(new Error('Channel not found: ' + input), { key: 'channelNotFound', vars: { name: input } });
-  return {
-    channelId: id,
-    name: meta(html, 'og:title') || input,
-    avatar: meta(html, 'og:image'),
-    url: `https://www.youtube.com/channel/${id}`,
-  };
+  const { channelId, name, avatar, url } = await require('./crawler').resolveChannel(input);
+  return { channelId, name, avatar, url }; // même forme qu'avant (mcp.js copie ces champs dans la chaîne)
 }
 
 // Les 15 dernières vidéos d'une chaîne via le flux RSS public (pas de clé API).

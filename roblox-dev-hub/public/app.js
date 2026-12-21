@@ -404,55 +404,9 @@ function ytId(url) {
   return m ? m[1] : null;
 }
 
-// ---------- Cartes ----------
-function card(r) {
-  const c = cat(r.category);
-  const fb = `<span class="fb">${svgPath(TYPE_ICONS[r.type] || TYPE_ICONS.article)}</span>`;
-  const play = r.type === 'video' ? `<span class="play">${PLAY}</span>` : '';
-  const thumb = r.thumbnail
-    ? `<div class="thumb"><img src="${esc(r.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()">${fb}${play}`
-    : r.file && r.type === 'video'
-      ? `<div class="thumb"><video src="/media/${esc(r.file)}#t=1" muted preload="metadata"></video>${play}`
-      : `<div class="thumb ph">${fb}`;
-  return `<article class="card" style="--c:${c.color}" data-id="${r.id}">
-    ${thumb}<span class="badge">${typeLabel(r.type)}</span>
-    <button class="star admin-only ${r.favorite ? 'on' : ''}" data-star="${r.id}" title="${t('card.favorite')}">${STAR}</button></div>
-    <div class="card-body">
-      <div class="card-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</div>
-      <h3>${esc(r.title)}</h3>
-      ${r.tags.length ? `<div class="tags">${r.tags.slice(0, 3).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div>` : ''}
-      <div class="meta">${r.level ? `<span class="lvl ${r.level}">${levelLabel(r.level)}</span>` : ''}<span>${esc(r.author || '')}</span></div>
-    </div></article>`;
-}
+// ---------- Cartes : card(), bindCards(), grid() sont dans ui/knowledge.js ----------
 
-let LIST = [];
-function bindCards(root, list) {
-  LIST = list;
-  root.addEventListener('click', async (e) => {
-    const star = e.target.closest('[data-star]');
-    if (star) {
-      e.stopPropagation();
-      const r = LIST.find((x) => x.id === star.dataset.star);
-      r.favorite = !r.favorite;
-      star.classList.toggle('on', r.favorite);
-      star.animate([{ transform: 'scale(1.6) rotate(-20deg)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-      await api('/resources/' + r.id, { method: 'PUT', body: { favorite: r.favorite } });
-      toast(r.favorite ? t('toast.favAdded') : t('toast.favRemoved'));
-      return;
-    }
-    const el = e.target.closest('.card[data-id]');
-    if (el) openDetail(LIST.find((x) => x.id === el.dataset.id));
-  });
-}
 
-function grid(list, emptyMsg = '') {
-  if (!list.length) {
-    return `<div class="empty"><span class="ui-empty-ico">${typeof icon === 'function' ? icon('search') : ''}</span><b>${t('empty.title')}</b>${emptyMsg || t('empty.text')}
-      <div class="row"><button class="btn primary admin-only" onclick="openAdd()">${t('empty.add')}</button>
-      <a class="btn" href="#/youtube?q=${encodeURIComponent($('#search').value || 'roblox studio')}">${t('nav.youtube')}</a></div></div>`;
-  }
-  return `<div class="grid">${list.map(card).join('')}</div>`;
-}
 
 // En-tête de page : petit sur-titre, titre, une phrase qui dit à quoi sert la page, actions à droite.
 function pageHead(eyebrow, title, sub, actions = '') {
@@ -461,42 +415,7 @@ function pageHead(eyebrow, title, sub, actions = '') {
 
 // ---------- Accueil : renderHome() et activityList() sont dans ui/home.js ----------
 
-// ---------- Bibliothèque ----------
-const filters = { type: '', level: '' };
-async function renderLibrary(params, favorites = false) {
-  const q = params.get('q') || '';
-  const c = params.get('cat') || '';
-  $('#search').value = q;
-  const qs = new URLSearchParams({ q, category: c, type: filters.type, level: filters.level, favorite: favorites ? '1' : '', exclude: favorites ? '' : OS_TYPES.join(','), limit: 60 });
-  const { total, items: list } = await api('/resources?' + qs);
-  const cc = c && cat(c);
-  view.innerHTML = `
-    ${pageHead(cc ? t('lib.category') : t('lib.eyebrow'), favorites ? t('nav.favorites') : cc ? esc(cc.label) : q ? t('lib.results', { q: esc(q) }) : t('nav.library'),
-      `${cc && !favorites ? esc(cc.desc) + ' · ' : ''}${t('lib.count', { n: total, num: num(total) })}`)}
-    <div class="toolbar">
-      <button class="chip ${!filters.type ? 'on' : ''}" data-type="">${t('lib.all')}</button>
-      ${META.types.filter((ty) => favorites || !OS_TYPES.includes(ty)).map((ty) => `<button class="chip ${filters.type === ty ? 'on' : ''}" data-type="${ty}">${typeLabel(ty)}</button>`).join('')}
-      <span class="spacer"></span>
-      <select class="select" id="lvl"><option value="">${t('lib.allLevels')}</option>${LEVELS.map((k) => `<option value="${k}" ${filters.level === k ? 'selected' : ''}>${levelLabel(k)}</option>`).join('')}</select>
-    </div>
-    <div id="list">${grid(list, favorites ? t('lib.favEmpty') : '')}</div>
-    <div class="row more-row" id="more-row" ${list.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
-  $$('[data-type]').forEach((b) => b.onclick = () => { filters.type = b.dataset.type; route(); });
-  $('#lvl').onchange = (e) => { filters.level = e.target.value; route(); };
-  bindCards($('#list'), list);
-  $('#more').onclick = async (e) => {
-    const btn = e.currentTarget; btn.disabled = true;
-    qs.set('offset', list.length);
-    const page = await api('/resources?' + qs);
-    list.push(...page.items);
-    const g = $('#list .grid');
-    const start = g.children.length;
-    g.insertAdjacentHTML('beforeend', page.items.map(card).join(''));
-    [...g.children].slice(start).forEach((el, i) => { el.style.setProperty('--i', Math.min(i, 14)); });
-    btn.disabled = false;
-    $('#more-row').hidden = list.length >= total;
-  };
-}
+// ---------- Bibliothèque : renderLibrary() est dans ui/knowledge.js ----------
 
 // ---------- Open source & systèmes gratuits (séparé de la bibliothèque d'apprentissage) ----------
 const OS_TYPES = ['opensource', 'asset'];
@@ -510,15 +429,15 @@ function osCard(r) {
   const desc = parts.filter((x) => !/^★|^(Luau|Lua|TypeScript|MIT|Apache|GPL|MPL|BSD|Plugin|Modèle gratuit|Free model)\b|^👍/i.test(x)).join(' · ');
   const meta = parts.filter((x) => /^(Luau|Lua|TypeScript|MIT|Apache-2.0|GPL|MPL-2.0|BSD)/.test(x));
   const src = (r.tags || []).includes('github') ? 'GitHub' : (r.tags || []).includes('devforum') ? 'DevForum' : (r.tags || []).includes('plugin') ? t('os2.plugin') : r.type === 'asset' ? t('os2.model') : typeLabel(r.type);
-  const fb = `<span class="fb">${svgPath(TYPE_ICONS[r.type] || TYPE_ICONS.opensource)}</span>`;
-  return `<article class="card" style="--c:${c.color}" data-id="${r.id}">
-    ${r.thumbnail ? `<div class="thumb"><img src="${esc(r.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()">${fb}` : `<div class="thumb ph">${fb}`}
-    <span class="badge">${esc(src)}</span>${r.stars ? `<span class="stars">★ ${shortNum(r.stars)}</span>` : ''}</div>
+  const ico = r.type === 'asset' ? 'cube' : 'opensource';
+  return `<article class="card kn-card kn-os" style="--c:${c.color}" data-id="${r.id}" tabindex="0">
+    <div class="thumb ${r.thumbnail ? '' : 'ph'}">${r.thumbnail ? `<img src="${esc(r.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()">` : ''}<span class="fb">${icon(ico)}</span>
+    ${r.stars ? `<span class="kn-stars">${STAR}${shortNum(r.stars)}</span>` : ''}</div>
     <div class="card-body">
-      <div class="card-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</div>
+      <div class="kn-card-top"><span class="kn-type">${icon(ico)}${esc(src)}</span><span class="kn-cat"><i style="background:${c.color}"></i>${esc(c.label)}</span></div>
       <h3>${esc(r.title)}</h3>
       ${desc ? `<p class="os-desc">${esc(desc)}</p>` : ''}
-      <div class="meta">${meta.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}<span>${esc(r.author || '')}</span></div>
+      <div class="meta">${meta.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}<span class="kn-src">${esc(r.author || '')}</span></div>
     </div></article>`;
 }
 
@@ -526,19 +445,19 @@ async function renderOpenSource() {
   const qs = new URLSearchParams({ types: OS_TYPES.join(','), q: osF.q, category: osF.cat, tag: osF.tab, sort: osF.sort === 'stars' ? 'stars' : '', limit: 60 });
   const { total, items } = await api('/resources?' + qs);
   view.innerHTML = `
-    ${pageHead(t('os2.eyebrow'), t('os2.title'), t('os2.sub'), `<a class="btn primary admin-only" href="#/explore">${BOLT}${t('os.go')}</a>`)}
-    <div class="toolbar">
-      ${OS_TABS.map(([v, k]) => `<button class="chip solid ${osF.tab === v ? 'on' : ''}" data-ostab="${v}">${k.includes('.') ? t(k) : k}</button>`).join('')}
+    ${pageHead(t('os2.eyebrow'), t('os2.title'), t('os2.sub'), `<a class="btn primary admin-only" href="#/explore">${icon('explore')}${t('os.go')}</a>`)}
+    <div class="kn-search">
+      <label class="kn-field">${icon('search')}<input id="os-q" type="search" autocomplete="off" spellcheck="false" placeholder="${t('os2.searchPh')}" value="${esc(osF.q)}"></label>
+      <label class="kn-sort">${icon('filter')}<select id="os-cat" aria-label="${t('f.category')}"><option value="">${t('os2.allCats')}</option>${catOptions(osF.cat)}</select>${icon('chevron-down')}</label>
+      <label class="kn-sort">${icon('sort')}<select id="os-sort"><option value="stars" ${osF.sort === 'stars' ? 'selected' : ''}>${t('os2.byStars')}</option><option value="recent" ${osF.sort === 'recent' ? 'selected' : ''}>${t('os2.byRecent')}</option></select>${icon('chevron-down')}</label>
     </div>
-    <div class="toolbar">
-      <input class="input" id="os-q" style="flex:1;min-width:220px" placeholder="${t('os2.searchPh')}" value="${esc(osF.q)}">
-      <select class="select" id="os-cat" style="padding:11px 14px"><option value="">${t('os2.allCats')}</option>${catOptions(osF.cat)}</select>
-      <select class="select" id="os-sort" style="padding:11px 14px"><option value="stars" ${osF.sort === 'stars' ? 'selected' : ''}>${t('os2.byStars')}</option><option value="recent" ${osF.sort === 'recent' ? 'selected' : ''}>${t('os2.byRecent')}</option></select>
-    </div>
-    <p class="sub">${t('lib.count', { n: total, num: num(total) })}</p>
-    <div id="os-list">${items.length ? `<div class="grid">${items.map(osCard).join('')}</div>` : `<div class="empty"><b>${t('os2.none')}</b>${t('os2.noneText')}</div>`}</div>
+    <div class="kn-frow"><span class="kn-flabel">${t('kn.f.source')}</span><div class="kn-chips">
+      ${OS_TABS.map(([v, k]) => `<button type="button" class="kn-chip ${osF.tab === v ? 'on' : ''}" data-ostab="${v}">${k.includes('.') ? t(k) : k}</button>`).join('')}
+    </div></div>
+    <div class="kn-resbar"><span class="kn-count" id="os-count">${t('lib.count', { n: total, num: num(total) })}</span></div>
+    <div id="os-list">${items.length ? `<div class="grid stagger">${items.map(osCard).join('')}</div>` : uiEmpty({ ico: 'opensource', title: t('os2.none'), text: t('os2.noneText') })}</div>
     <div class="row more-row" id="more-row" ${items.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
-  $$('[data-ostab]').forEach((b) => b.onclick = () => { osF.tab = b.dataset.ostab; transition(renderOpenSource); });
+  $$('[data-ostab]').forEach((b) => b.onclick = () => { osF.tab = b.dataset.ostab; $$('[data-ostab]').forEach((x) => x.classList.toggle('on', x === b)); refreshOs(); });
   let tm;
   $('#os-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { osF.q = e.target.value; refreshOs(); }, 300); };
   $('#os-cat').onchange = (e) => { osF.cat = e.target.value; refreshOs(); };
@@ -561,11 +480,23 @@ async function refreshOs() {
   const { total, items } = await api('/resources?' + qs);
   const box = $('#os-list');
   if (!box) return;
-  box.innerHTML = items.length ? `<div class="grid stagger">${items.map(osCard).join('')}</div>` : `<div class="empty"><b>${t('os2.none')}</b>${t('os2.noneText')}</div>`;
+  box.innerHTML = items.length ? `<div class="grid stagger">${items.map(osCard).join('')}</div>` : uiEmpty({ ico: 'search', title: t('os2.none'), text: t('os2.noneText') });
   if (box.firstElementChild) stagger(box.firstElementChild);
-  $('#os-list').previousElementSibling.textContent = t('lib.count', { n: total, num: num(total) });
+  if ($('#os-count')) $('#os-count').textContent = t('lib.count', { n: total, num: num(total) });
   bindCards(box, items);
   $('#more-row').hidden = items.length >= total;
+  // « Charger plus » suit les nouveaux filtres (et pas ceux de l'ouverture de la page).
+  $('#more').onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    try {
+      qs.set('offset', items.length);
+      const page = await api('/resources?' + qs);
+      items.push(...page.items);
+      $('#os-list .grid').insertAdjacentHTML('beforeend', page.items.map(osCard).join(''));
+      $('#more-row').hidden = items.length >= total;
+    } catch (err) { toast(err.message, true); }
+    btn.disabled = false;
+  };
 }
 
 // ---------- Skills : un skill Claude par catégorie ----------
@@ -683,12 +614,12 @@ async function renderExamples() {
   if (!list.some((e) => e.id === EX_SEL)) EX_SEL = list[0] ? list[0].id : null;
   view.innerHTML = `
     ${pageHead(t('ex2.eyebrow'), t('nav.examples'), t('ex2.sub'),
-      `<label class="btn admin-only">${t('ex2.import')}<input type="file" accept=".lua,.luau,.txt" hidden id="ex-import"></label>
-       <button class="btn primary admin-only" id="ex-new">${PLUS}${t('ex2.new')}</button>`)}
-    <div class="toolbar">
-      <button class="chip solid ${!EX_FILTER ? 'on' : ''}" data-exf="">${t('lib.all')}</button>
-      ${cats.map((c) => `<button class="chip solid ${EX_FILTER === c ? 'on' : ''}" data-exf="${c}">${esc(cat(c).label)}</button>`).join('')}
-    </div>
+      `<label class="btn admin-only">${icon('upload')}${t('ex2.import')}<input type="file" accept=".lua,.luau,.txt" hidden id="ex-import"></label>
+       <button class="btn primary admin-only" id="ex-new">${icon('plus')}${t('ex2.new')}</button>`)}
+    <div class="kn-frow"><span class="kn-flabel">${t('kn.f.cat')}</span><div class="kn-chips">
+      <button type="button" class="kn-chip ${!EX_FILTER ? 'on' : ''}" data-exf="">${t('lib.all')}</button>
+      ${cats.map((c) => `<button type="button" class="kn-chip ${EX_FILTER === c ? 'on' : ''}" data-exf="${c}"><i style="background:${cat(c).color}"></i>${esc(cat(c).label)}</button>`).join('')}
+    </div></div>
     ${list.length ? `<div class="ex-layout">
       <div class="ex-list">${list.map((e) => `
         <button class="ex-item ${e.id === EX_SEL ? 'on' : ''}" data-ex="${e.id}">
@@ -696,7 +627,7 @@ async function renderExamples() {
           <h4>${esc(e.title)}</h4><p>« ${esc(e.prompt)} »</p>
         </button>`).join('')}</div>
       <div class="panel ex-detail" id="ex-detail" data-spot></div>
-    </div>` : `<div class="empty"><b>${t('ex2.none')}</b>${t('ex2.noneText')}</div>`}`;
+    </div>` : uiEmpty({ ico: 'examples', title: t('ex2.none'), text: t('ex2.noneText') })}`;
   $$('[data-exf]').forEach((b) => b.onclick = () => { EX_FILTER = b.dataset.exf; transition(renderExamples); });
   $$('[data-ex]').forEach((b) => b.onclick = () => {
     EX_SEL = b.dataset.ex;
@@ -724,7 +655,7 @@ function showExample(e, animate) {
     <p class="label">${t('ex2.request')}</p>
     <div class="prompt">${esc(e.prompt)}</div>
     <p class="label">${t('ex2.answer')}</p>
-    <div class="code"><div class="code-head"><span>${esc(e.filename)}</span><span class="row" style="gap:12px">${esc(e.language || 'Luau')}<button class="btn small ghost" data-copy="${esc(e.code)}">${t('copy')}</button></span></div><pre>${highlight(e.code)}</pre></div>
+    <div class="code"><div class="code-head"><span>${esc(e.filename)}</span><span class="row" style="gap:12px">${esc(e.language || 'Luau')}<button class="btn small ghost" data-copy="${esc(e.code)}">${icon('copy')}${t('copy')}</button></span></div><pre>${highlight(e.code)}</pre></div>
     ${e.why.length ? `<p class="label">${t('ex2.why')}</p><ul class="why">${e.why.map((w, i) => `<li style="--i:${i}">${esc(w)}</li>`).join('')}</ul>` : ''}
     <div class="ex-foot"><span>${e.sources ? t('ex2.source') + ' ' + esc(e.sources) : ''}</span>
       <span class="row admin-only"><button class="btn" id="ex-edit">${t('ex2.edit')}</button>
@@ -779,49 +710,8 @@ function editExample(e) {
   };
 }
 
-// ---------- YouTube ----------
-async function renderYoutube(params) {
-  const q = params.get('q') || '';
-  view.innerHTML = `
-    ${pageHead('YOUTUBE', t('nav.youtube'), t('yt.sub'))}
-    <form class="toolbar" id="yt-form">
-      <input class="input" id="yt-q" style="flex:1;min-width:220px" placeholder="${t('yt.ph')}" value="${esc(q)}">
-      <button class="btn primary">${t('search')}</button>
-    </form>
-    <div class="row">${['roblox vfx tutorial', 'roblox scripting tutorial', 'moon animator 2', 'roblox ui design', 'roblox gfx blender', 'roblox combat system', 'roblox datastore', 'roblox building tips'].map((x) => `<button class="chip" data-s="${x}">${x}</button>`).join('')}</div>
-    <div id="yt-res"></div>`;
-  $('#yt-form').onsubmit = (e) => { e.preventDefault(); location.hash = '#/youtube?q=' + encodeURIComponent($('#yt-q').value); };
-  $$('[data-s]').forEach((b) => b.onclick = () => { location.hash = '#/youtube?q=' + encodeURIComponent(b.dataset.s); });
-  if (q) loadYoutube(q);
-}
+// ---------- YouTube : renderYoutube() / loadYoutube() sont dans ui/knowledge.js ----------
 
-async function loadYoutube(q) {
-  const out = $('#yt-res');
-  out.innerHTML = `<div class="grid">${'<div class="skel"></div>'.repeat(8)}</div>`;
-  try {
-    const res = await api('/youtube?q=' + encodeURIComponent(q));
-    if (!res.length) { out.innerHTML = `<div class="empty"><b>${t('yt.none')}</b>${t('yt.noneText')}</div>`; return; }
-    out.innerHTML = `<div class="row admin-only" style="margin-bottom:16px"><button class="btn primary" id="add-all">${PLUS}${t('yt.addAll', { n: res.length })}</button></div><div class="grid stagger">${res.map((v, i) => `
-      <article class="card" style="--c:#A78BFA;--i:${Math.min(i, 14)}">
-        <div class="thumb"><img src="${esc(v.thumbnail)}" alt="" loading="lazy"><span class="badge">${esc(v.duration || typeLabel('video'))}</span></div>
-        <div class="card-body"><h3>${esc(v.title)}</h3><div class="meta">${esc(v.author)}${v.views ? ' · ' + esc(v.views) : ''}</div>
-        <div class="row"><button class="btn small primary admin-only" data-add="${i}">${t('add')}</button><a class="btn small" href="${esc(v.url)}" target="_blank">${t('view')}</a></div></div>
-      </article>`).join('')}</div>`;
-    const addOne = async (b) => {
-      if (b.disabled) return;
-      b.disabled = true;
-      const v = res[b.dataset.add];
-      await api('/resources', { method: 'POST', body: { ...v, type: 'video', category: guess(v.title + ' ' + q) } });
-      b.textContent = '✓ ' + t('added');
-    };
-    $$('[data-add]').forEach((b) => b.onclick = async () => { await addOne(b); refreshStats(); });
-    if ($('#add-all')) $('#add-all').onclick = async (e) => {
-      e.currentTarget.disabled = true;
-      for (const b of $$('[data-add]')) await addOne(b);
-      toast(t('yt.addedN', { n: res.length })); refreshStats();
-    };
-  } catch (e) { out.innerHTML = `<div class="panel"><h3>${t('err.generic')}</h3><p>${esc(e.message)}</p></div>`; }
-}
 
 function guess(s) {
   const rules = [['vfx', /vfx|particle|beam|trail|slash|aura|explosion/i], ['animation', /anim|moon|rig|r6|r15/i], ['gui', /\bui\b|gui|hud|menu|shop/i], ['gfx', /gfx|thumbnail|icon|render/i], ['modeling', /blender|model|mesh|texture/i], ['building', /build|map|terrain|light/i], ['audio', /sound|audio|music/i], ['design', /design|monetiz|popular/i]];
@@ -829,68 +719,8 @@ function guess(s) {
   return 'scripting';
 }
 
-// ---------- Chaînes ----------
-async function renderChannels(params) {
-  const q = params.get('q') || '';
-  const { total, followed, items } = await api('/channels?' + new URLSearchParams({ q, limit: 120 }));
-  view.innerHTML = `
-    ${pageHead('YOUTUBE', t('ch.title'), t('ch.sub', { n: followed, num: num(followed) }))}
-    <div class="explore-cards admin-only">
-      <div class="panel" data-spot>
-        <h3>🔎 ${t('ch.findTitle')}</h3>
-        <p>${t('ch.findText')}</p>
-        <div class="row"><button class="btn primary" data-crawl='{"mode":"channels","scope":"dev","intensity":"normal","syncAfter":true}'>${t('ch.findGo')}</button></div>
-      </div>
-      <div class="panel" data-spot>
-        <h3>🔄 ${t('ch.syncTitle')}</h3>
-        <p>${t('ch.syncText')}</p>
-        <div class="row"><button class="btn primary" data-crawl='{"mode":"sync"}'>${t('ch.syncGo')}</button></div>
-      </div>
-    </div>
-    <div id="job"></div>
-    <form class="row admin-only" id="ch-form">
-      <input class="input" id="ch-h" style="flex:2;min-width:200px" placeholder="${t('ch.addPh')}">
-      <select class="select" id="ch-c" style="flex:1;min-width:150px;padding:11px 14px"><option value="">${t('autoCategory')}</option>${catOptions()}</select>
-      <button class="btn primary">${t('ch.link')}</button>
-    </form>
-    <div class="section-head"><h2>${t('ch.count', { n: total, num: num(total) })}</h2>
-      <input class="input" id="ch-q" style="max-width:260px" placeholder="${t('ch.filter')}" value="${esc(q)}"></div>
-    <div class="ch-grid" id="ch-grid">${items.map(chCard).join('') || `<div class="empty" style="grid-column:1/-1"><b>${t('ch.none')}</b>${t('ch.noneText')}</div>`}</div>
-    <div class="row more-row" id="more-row" ${items.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
-  bindCrawlButtons();
-  $('#ch-form').onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = e.submitter; btn.disabled = true;
-    try { await api('/channels', { method: 'POST', body: { handle: $('#ch-h').value, category: $('#ch-c').value } }); toast(t('ch.linked')); refreshStats(); route(); }
-    catch (err) { toast(err.message, true); btn.disabled = false; }
-  };
-  let tm;
-  $('#ch-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { location.hash = '#/channels' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''); }, 300); };
-  if (q) { const i = $('#ch-q'); setTimeout(() => { i.focus(); i.setSelectionRange(q.length, q.length); }, 250); }
-  $('#ch-grid').onclick = async (e) => {
-    const del = e.target.closest('[data-del]');
-    if (!del) return;
-    e.preventDefault();
-    await api('/channels/' + del.dataset.del, { method: 'DELETE' });
-    const el = del.closest('.chc');
-    el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.6)' }], { duration: 300 }).onfinish = () => el.remove();
-    refreshStats();
-  };
-  $('#more').onclick = async () => {
-    const page = await api('/channels?' + new URLSearchParams({ q, limit: 120, offset: $$('#ch-grid .chc').length }));
-    $('#ch-grid').insertAdjacentHTML('beforeend', page.items.map(chCard).join(''));
-    $('#more-row').hidden = $$('#ch-grid .chc').length >= total;
-  };
-  watchJob();
-}
+// ---------- Chaînes : renderChannels() / chCard() sont dans ui/knowledge.js ----------
 
-function chCard(c) {
-  const name = c.name || c.handle;
-  return `<a class="chc" href="https://www.youtube.com/channel/${esc(c.channelId)}" target="_blank" title="${esc(name)}">
-    ${c.avatar ? `<img src="${esc(c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : `<span class="av">${esc(name.replace('@', '')[0] || '?')}</span>`}
-    <b>${esc(name)}</b><small>${esc(c.subscribers || (c.category ? cat(c.category).label : ''))}</small>
-    <button class="del admin-only" data-del="${c.id}" title="${t('ch.unlink')}">✕</button></a>`;
-}
 
 // ---------- Exploration ----------
 const SOURCES = [['youtube', 'YouTube'], ['devforum', 'DevForum Roblox'], ['reddit', 'Reddit'], ['github', 'GitHub'], ['store', 'Creator Store']];
@@ -901,26 +731,26 @@ async function renderExplore() {
     <div class="explore-grid">
       <div class="panel" data-spot>
         <h3>${t('ex.cats')}</h3>
-        <div class="row" id="ex-cats">${cats.map((c) => `<label class="chip on"><input type="checkbox" value="${c.id}" checked hidden><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</label>`).join('')}</div>
+        <div class="kn-chips" id="ex-cats">${cats.map((c) => `<label class="kn-chip on"><input type="checkbox" value="${c.id}" checked hidden><span class="dot" style="background:${c.color}"></span>${esc(c.label)}</label>`).join('')}</div>
         <h3 style="margin-top:22px">${t('ex.sources')}</h3>
-        <div class="row" id="ex-src">${SOURCES.slice(0, 3).map(([v, l]) => `<label class="chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}</div>
+        <div class="kn-chips" id="ex-src">${SOURCES.slice(0, 3).map(([v, l]) => `<label class="kn-chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}</div>
         <h3 style="margin-top:22px">${t('ex.intensity')}</h3>
         <div class="int-grid" id="ex-int">
           ${[['rapide', 'fast'], ['normal', 'normal'], ['massif', 'massive']].map(([v, k]) => `<label class="int ${v === 'normal' ? 'on' : ''}"><input type="radio" name="int" value="${v}" ${v === 'normal' ? 'checked' : ''} hidden><b>${t('ex.' + k + 'T')}</b><small>${t('ex.' + k + 'D')}</small></label>`).join('')}
         </div>
-        <div class="row" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)"><button class="btn primary" id="ex-go">${BOLT}${t('ex.go')}</button>
+        <div class="row" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)"><button class="btn primary" id="ex-go">${icon('explore')}${t('ex.go')}</button>
         <a class="btn" href="#/channels">${t('ch.findTitle')}</a></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
-        <div id="job"><div class="panel"><h3>${t('ex.idle')}</h3><p>${t('ex.idleText')}</p></div></div>
-        <div class="panel" data-spot><h3>🛡️ ${t('qf.title')}</h3><p>${t('qf.text')}</p><button class="btn" id="qf-clean">${t('qf.clean')}</button></div>
+        <div id="job"><div class="panel kn-idle"><span class="kn-finder-ico">${icon('clock')}</span><div><h3>${t('ex.idle')}</h3><p>${t('ex.idleText')}</p></div></div></div>
+        <div class="panel kn-qf" data-spot><h3 class="kn-h3">${icon('admin')}${t('qf.title')}</h3><p>${t('qf.text')}</p><button class="btn" id="qf-clean">${t('qf.clean')}</button></div>
       </div>
     </div>
     <div class="panel" data-spot>
       <div class="row" style="justify-content:space-between;align-items:center">
-        <div style="flex:1;min-width:260px"><h3>📦 ${t('os.title')}</h3><p style="margin:0">${t('os.text')}</p></div>
-        <div class="row" id="os-src">${[['github', 'GitHub'], ['devforum', t('os.forum')], ['store', 'Creator Store']].map(([v, l]) => `<label class="chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}
-        <button class="btn primary" id="os-go">${t('os.go')}</button><a class="btn" href="#/opensource">${t('os2.see')}</a></div>
+        <div style="flex:1;min-width:260px"><h3 class="kn-h3">${icon('opensource')}${t('os.title')}</h3><p style="margin:0">${t('os.text')}</p></div>
+        <div class="row" id="os-src">${[['github', 'GitHub'], ['devforum', t('os.forum')], ['store', 'Creator Store']].map(([v, l]) => `<label class="kn-chip on"><input type="checkbox" value="${v}" checked hidden>${l}</label>`).join('')}
+        <button class="btn primary" id="os-go">${icon('download')}${t('os.go')}</button><a class="btn" href="#/opensource">${t('os2.see')}</a></div>
       </div>
     </div>`;
   const toggle = (l) => l.onclick = (e) => {
@@ -978,7 +808,7 @@ async function watchJob() {
     const prog = Object.entries(st.progress || {});
     const fresh = !box.querySelector('.job');
     box.innerHTML = `<div class="panel job" data-spot>
-      <div class="section-head"><h3 style="margin:0">${st.running ? '' : '✅ '}${esc(modeLabel(st.mode))}</h3><span class="live">${st.running ? `<span class="pulse"></span>${t('job.running')}` : t('job.finished')}</span></div>
+      <div class="section-head"><h3 class="kn-h3" style="margin:0">${st.running ? '' : icon('check', 'kn-ok')}${esc(modeLabel(st.mode))}</h3><span class="live">${st.running ? `<span class="pulse"></span>${t('job.running')}` : t('job.finished')}</span></div>
       ${(prog.length ? prog : [['all', { done: st.step, total: st.steps }]]).map(([src, p]) => {
         const v = st.running ? Math.round((p.done / Math.max(p.total, 1)) * 100) : 100;
         return `<div class="prog"><div class="top">${esc((SOURCES.find((s) => s[0] === src) || [0, t('job.steps')])[1])}<span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`;
@@ -2399,55 +2229,8 @@ async function renderSettings() {
   if ($('#key-del')) $('#key-del').onclick = async () => { await api('/settings', { method: 'PUT', body: { youtubeApiKey: '' } }); toast(t('toast.deleted')); route(); };
 }
 
-// ---------- Détail d'une ressource ----------
-function mediaFor(r) {
-  const id = ytId(r.url);
-  if (id) return `<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${id}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-  if (r.file && r.type === 'video') return `<div class="media"><video src="/media/${esc(r.file)}" controls></video></div>`;
-  if (r.type === 'image') return `<div class="media"><img src="${esc(r.file ? '/media/' + r.file : r.url)}" alt=""></div>`;
-  if (r.thumbnail) return `<div class="media"><img src="${esc(r.thumbnail)}" alt="" referrerpolicy="no-referrer"></div>`;
-  const c = cat(r.category);
-  return `<div class="media thumb ph" style="--c:${c.color};aspect-ratio:21/6"><span class="fb" style="display:grid">${svgPath(TYPE_ICONS[r.type] || TYPE_ICONS.article)}</span></div>`;
-}
+// ---------- Détail d'une ressource : mediaFor() / openDetail() sont dans ui/knowledge.js ----------
 
-function openDetail(r) {
-  const c = cat(r.category);
-  const link = r.url || (r.file ? '/media/' + r.file : '');
-  openModal(`
-    ${mediaFor(r)}
-    <div class="card-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.label)} · ${typeLabel(r.type)}</div>
-    <h2 class="detail-title" style="margin-top:8px">${esc(r.title)}</h2>
-    <p class="sub" style="margin-bottom:20px">${esc(r.author || '')}${r.description ? (r.author ? ' — ' : '') + esc(r.description) : ''}</p>
-    <div class="row" style="margin-bottom:22px">
-      ${link ? `<a class="btn primary" href="${esc(link)}" target="_blank" ${r.file ? 'download' : ''}>${r.file ? t('detail.download') : t('detail.open')} ${ARROW}</a>` : ''}
-      <button class="btn" id="d-folder">📁 ${t('fd.addTo')}</button>
-      <span class="admin-only row"><button class="btn" id="d-fav">${STAR}${r.favorite ? t('detail.unfav') : t('card.favorite')}</button>
-      <button class="btn danger" id="d-del">${t('delete')}</button></span>
-    </div>
-    <form id="d-form" class="admin-only">
-      <div class="field"><label>${t('f.title')}</label><input name="title" value="${esc(r.title)}"></div>
-      <div class="two">
-        <div class="field"><label>${t('f.category')}</label><select name="category">${catOptions(r.category)}</select></div>
-        <div class="field"><label>${t('f.type')}</label><select name="type">${META.types.map((ty) => `<option value="${ty}" ${ty === r.type ? 'selected' : ''}>${typeLabel(ty)}</option>`).join('')}</select></div>
-        <div class="field"><label>${t('f.tagsComma')}</label><input name="tags" value="${esc(r.tags.join(', '))}"></div>
-        <div class="field"><label>${t('f.level')}</label><select name="level"><option value="">—</option>${LEVELS.map((k) => `<option value="${k}" ${k === r.level ? 'selected' : ''}>${levelLabel(k)}</option>`).join('')}</select></div>
-      </div>
-      <div class="field"><label>${t('f.notes')}</label><textarea name="notes" placeholder="${t('f.notesPh')}">${esc(r.notes)}</textarea></div>
-      <button class="btn primary">${t('save')}</button>
-    </form>`);
-  $('#d-form').onsubmit = async (e) => {
-    e.preventDefault();
-    await api('/resources/' + r.id, { method: 'PUT', body: Object.fromEntries(new FormData(e.target)) });
-    toast(t('toast.saved')); closeModal(); refreshStats(); route();
-  };
-  $('#d-folder').onclick = async () => { await closeModal(); addToFolder({ kind: 'resource', ref: r.id }); };
-  $('#d-fav').onclick = async () => { await api('/resources/' + r.id, { method: 'PUT', body: { favorite: !r.favorite } }); closeModal(); refreshStats(); route(); };
-  $('#d-del').onclick = async () => {
-    if (!confirm(t('detail.confirmDelete', { title: r.title }))) return;
-    await api('/resources/' + r.id, { method: 'DELETE' });
-    toast(t('toast.deleted')); closeModal(); refreshStats(); route();
-  };
-}
 
 // ---------- Ajout ----------
 function openAdd(tab = 'link') {
@@ -2561,21 +2344,21 @@ let FD_OPEN = '';
 const fdTree = (list) => {
   const kids = (pid) => list.filter((f) => (f.parent || '') === pid);
   const walk = (pid, depth) => kids(pid).map((f) => `<button class="fd-node ${f.id === FD_OPEN ? 'on' : ''}" data-f="${f.id}" style="--d:${depth}">
-      <span>📁 ${esc(f.name)}</span><small>${f.count}</small></button>${walk(f.id, depth + 1)}`).join('');
+      <span>${icon('folders')}${esc(f.name)}</span><small>${f.count}</small></button>${walk(f.id, depth + 1)}`).join('');
   return walk('', 0);
 };
 function fdThumb(i) {
   const bg = (u) => `<span class="fd-img" style="background-image:url('${esc(u)}')"></span>`;
-  if (i.kind === 'texture') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">✨</span>`;
+  if (i.kind === 'texture') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">${icon('textures')}</span>`;
   if (i.kind === 'resource') return i.thumbnail ? bg(i.thumbnail) : `<span class="fd-img ph">${svgPath(TYPE_ICONS[i.type] || TYPE_ICONS.article)}</span>`;
   const p = (i.previews || [])[0] || (i.media === 'image' ? i.file : '');
   return p ? bg('/media/' + p) : `<span class="fd-img ph">${svgPath(TYPE_ICONS.fichier)}</span>`;
 }
 function fdKind(i) {
-  if (i.kind === 'texture') return `✨ ${t('fd.k.texture')}${i.flipbook ? ' · ' + esc(i.flipbook) : ''}`;
-  if (i.kind === 'resource') return `📚 ${typeLabel(i.type || 'article')}`;
-  if (i.media === 'video') return `▶ ${t('fd.k.video')}${i.duration ? ' · ' + i.duration + ' s' : ''}`;
-  return i.media === 'image' ? `🖼️ ${t('fd.k.image')}` : `📄 ${t('fd.k.file')}`;
+  if (i.kind === 'texture') return `${icon('textures')} ${t('fd.k.texture')}${i.flipbook ? ' · ' + esc(i.flipbook) : ''}`;
+  if (i.kind === 'resource') return `${icon(knIco(i.type || 'article'))} ${typeLabel(i.type || 'article')}`;
+  if (i.media === 'video') return `${icon('video')} ${t('fd.k.video')}${i.duration ? ' · ' + i.duration + ' s' : ''}`;
+  return i.media === 'image' ? `${icon('image')} ${t('fd.k.image')}` : `${icon('download')} ${t('fd.k.file')}`;
 }
 
 // Images et vidéos importées : un aperçu léger pour Claude (images clés d'une vidéo), fait ici comme dans le chat.
@@ -2601,7 +2384,7 @@ async function fdUpload(fid, files) {
 async function pickFolder() {
   const list = await fdList();
   return new Promise((done) => {
-    openModal(`<h2 class="detail-title">📁 ${t('fd.pickTitle')}</h2>
+    openModal(`<h2 class="detail-title">${t('fd.pickTitle')}</h2>
       <div class="fd-pick">${list.length ? list.map((f) => `<button class="fd-pick-row" data-f="${f.id}"><code>${esc(f.path)}</code><small>${f.count}</small></button>`).join('') : `<p class="sub">${t('fd.none')}</p>`}</div>
       <form class="row" id="fd-pick-new" style="margin-top:16px"><input class="input" name="name" placeholder="${t('fd.newPh')}" style="flex:1" required><button class="btn primary">+ ${t('fd.new')}</button></form>`);
     let chosen = null;
@@ -2622,7 +2405,7 @@ async function addToFolder(body) {
 
 // Fenêtre de choix : ressources de la bibliothèque ou textures VFX à ranger dans le dossier ouvert.
 function fdPicker(fid, kind) {
-  openModal(`<h2 class="detail-title">${kind === 'texture' ? '✨ ' + t('fd.fromTex') : '📚 ' + t('fd.fromLib')}</h2>
+  openModal(`<h2 class="detail-title">${kind === 'texture' ? t('fd.fromTex') : t('fd.fromLib')}</h2>
     <input class="input" id="fdp-q" placeholder="${t(kind === 'texture' ? 'tx.search' : 'fd.searchLib')}" style="width:100%;margin-bottom:14px">
     <div class="fdp-grid" id="fdp-res"></div>`);
   const added = new Set();
@@ -2642,7 +2425,7 @@ function fdPicker(fid, kind) {
     }
     if (!$('#fdp-res')) return;
     $('#fdp-res').innerHTML = rows.length ? rows.map((x, n) => `<button class="fdp-row ${added.has(x.ref) ? 'on' : ''}" data-n="${n}">
-        <span class="fd-img ${x.thumb ? '' : 'ph'}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''} data-thumb="${kind === 'texture' ? esc(x.ref) : ''}">${x.thumb ? '' : kind === 'texture' ? '✨' : '📄'}</span>
+        <span class="fd-img ${x.thumb ? '' : 'ph'}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''} data-thumb="${kind === 'texture' ? esc(x.ref) : ''}">${x.thumb ? '' : icon(kind === 'texture' ? 'textures' : 'library')}</span>
         <span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><i>${added.has(x.ref) ? '✓' : '+'}</i></button>`).join('') : `<p class="sub">${t('tx.none')}</p>`;
     $$('.fdp-row').forEach((b) => b.onclick = async () => {
       const x = rows[Number(b.dataset.n)];
@@ -2684,35 +2467,35 @@ async function renderFolders(params) {
   const items = cur ? (await api(`/folders/${cur.id}/items`)).items : [];
   const dir = cur ? `!reference: ${cur.path}` : '';
   view.innerHTML = `
-    ${pageHead(t('lib.eyebrow'), t('nav.folders'), t('fd.sub'), `<button class="btn primary" id="fd-new">+ ${t('fd.new')}</button>`)}
+    ${pageHead(t('lib.eyebrow'), t('nav.folders'), t('fd.sub'), `<button class="btn primary" id="fd-new">${icon('plus')}${t('fd.new')}</button>`)}
     ${list.length ? `<div class="fd-layout">
       <aside class="panel fd-tree" data-spot>${fdTree(list)}</aside>
       <section class="fd-main">
         <div class="panel fd-head" data-spot>
-          <div class="fd-title"><h2>📁 ${esc(cur.name)}</h2>
+          <div class="fd-title"><h2>${icon('folders')} ${esc(cur.name)}</h2>
             <div class="fd-path"><code>${esc(dir)}</code><button class="btn small" data-copy="${esc(dir)}">${t('fd.copy')}</button></div>
             <small class="sub">${t('fd.pathHelp')}</small></div>
           <div class="row fd-tools">
-            <button class="btn small" id="fd-sub">+ ${t('fd.sub2')}</button>
+            <button class="btn small" id="fd-sub">${icon('plus')}${t('fd.sub2')}</button>
             <button class="btn small" id="fd-ren">${t('fd.rename')}</button>
             <button class="btn small danger" id="fd-del">${t('delete')}</button></div>
         </div>
         <div class="row fd-actions">
-          <label class="btn primary">⬆ ${t('fd.import')}<input type="file" id="fd-file" multiple hidden></label>
-          <button class="btn" id="fd-lib">📚 ${t('fd.fromLib')}</button>
-          <button class="btn" id="fd-tex">✨ ${t('fd.fromTex')}</button>
+          <label class="btn primary">${icon('upload')}${t('fd.import')}<input type="file" id="fd-file" multiple hidden></label>
+          <button class="btn" id="fd-lib">${icon('library')}${t('fd.fromLib')}</button>
+          <button class="btn" id="fd-tex">${icon('textures')}${t('fd.fromTex')}</button>
         </div>
         <div class="fd-drop" id="fd-drop">
           ${items.length ? `<div class="fd-grid">${items.map((i) => `<div class="fd-item" data-i="${i.id}">
               <button class="fd-open" data-open="${i.id}">${fdThumb(i)}</button>
               <b title="${esc(i.name)}">${esc(i.name || i.ref)}</b><small>${fdKind(i)}</small>
               <button class="fd-x" data-x="${i.id}" title="${t('delete')}">×</button></div>`).join('')}</div>`
-            : `<div class="empty"><b>${t('fd.emptyTitle')}</b>${t('fd.emptyText')}</div>`}
+            : uiEmpty({ ico: 'folders', title: t('fd.emptyTitle'), text: t('fd.emptyText') })}
           <div class="fd-drop-hint">${t('fd.drop')}</div>
         </div>
       </section></div>`
-    : `<div class="empty"><b>${t('fd.noneTitle')}</b>${t('fd.noneText')}<div class="row"><button class="btn primary" id="fd-new2">+ ${t('fd.new')}</button></div></div>`}
-    <div class="panel fd-howto" data-spot><h3>💡 ${t('fd.howTitle')}</h3><p>${t('fd.howText')}</p>
+    : uiEmpty({ ico: 'folders', title: t('fd.noneTitle'), text: t('fd.noneText'), action: `<button class="btn primary" id="fd-new2">${icon('plus')}${t('fd.new')}</button>` })}
+    <div class="panel fd-howto" data-spot><h3 class="kn-h3">${icon('info')}${t('fd.howTitle')}</h3><p>${t('fd.howText')}</p>
       <pre class="fd-ex">fais une épée de feu comme mes références
 !reference: library/Épées/Feu/
 !skill: vfx, modeling

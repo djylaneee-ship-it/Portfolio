@@ -6,7 +6,7 @@ const db = require('./db');
 const web = require('./web');
 const mcp = require('./mcp');
 const desktop = require('./desktop');
-const { Crawler, youtubeSearch } = require('./crawler');
+const { Crawler, youtubeSearch, resolveChannel: findChannel, channelPreview, channelLatest } = require('./crawler');
 const { Auth, KEY_FILE } = require('./auth');
 const os = require('os');
 const claude = require('./claude');
@@ -71,6 +71,21 @@ const crawler = new Crawler({
   upsert: (d) => db.upsert(state, d, { fresh: true }),
   newId: db.newId,
 });
+
+// Tri de la bibliothèque : « recent » (plus récent d'abord) ou « az » (titre), mis en cache par liste.
+const sortMemo = new WeakMap();
+const TITLE_ORDER = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true }); // 20x plus rapide que localeCompare
+function sortResources(list, order) {
+  if (order !== 'recent' && order !== 'az') return list;
+  const memo = sortMemo.get(list) || {};
+  if (!memo[order]) {
+    memo[order] = order === 'az'
+      ? [...list].map((r) => [String(r.title || '').replace(/^[^\p{L}\p{N}]+/u, ''), r]).sort((a, b) => TITLE_ORDER.compare(a[0], b[0])).map((x) => x[1])
+      : [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
+    sortMemo.set(list, memo);
+  }
+  return memo[order];
+}
 
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
@@ -165,7 +180,8 @@ const routes = [
     });
     const offset = Number(p.get('offset')) || 0;
     const limit = Math.min(Number(p.get('limit')) || 60, 500);
-    return { total: all.length, items: all.slice(offset, offset + limit) };
+    const sorted = sortResources(all, p.get('order') || '');
+    return { total: all.length, items: sorted.slice(offset, offset + limit) };
   }],
   ['POST', /^\/api\/resources$/, async (req) => {
     const r = db.upsert(state, { ...(await json(req)), source: 'manuel' });
@@ -265,17 +281,54 @@ const routes = [
   ['GET', /^\/api\/channels$/, (req, m, url) => {
     const p = url.searchParams;
     const q = (p.get('q') || '').toLowerCase();
-    const all = state.channels.filter((c) => !q || `${c.name} ${c.handle}`.toLowerCase().includes(q));
+    const category = p.get('category') || '';
+    const all = state.channels.filter((c) => (!q || `${c.name} ${c.handle}`.toLowerCase().includes(q)) && (!category || c.category === category));
     const offset = Number(p.get('offset')) || 0;
     return { total: all.length, followed: state.channels.length, items: all.slice(offset, offset + (Number(p.get('limit')) || 120)) };
+  }],
+  // Aperçu d'une chaîne avant de la suivre (nom, @pseudo, lien de chaîne ou de vidéo).
+  ['GET', /^\/api\/channels\/preview$/, async (req, m, url) => {
+    const info = await channelPreview(url.searchParams.get('q') || '');
+    const linked = state.channels.find((c) => c.channelId === info.channelId);
+    return { ...info, linked: linked ? linked.id : '' };
+  }],
+  // Dernières vidéos d'une chaîne suivie, prises dans la bibliothèque (sans réseau).
+  ['GET', /^\/api\/channels\/(\w+)\/videos$/, (req, m) => {
+    const ch = state.channels.find((c) => c.id === m[1]);
+    if (!ch) throw Object.assign(new Error('Not found'), { code: 404, key: 'notFound' });
+    const names = new Set([ch.name, ch.handle].filter(Boolean).map((x) => String(x).toLowerCase()));
+    const items = state.resources.filter((r) => r.type === 'video' && (names.has(String(r.author || '').toLowerCase()) || (r.tags || []).some((tg) => names.has(String(tg).toLowerCase()))));
+    items.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
+    return { total: items.length, items: items.slice(0, 6) };
+  }],
+  // Actualise une seule chaîne : ses dernières vidéos (flux RSS) vont dans la bibliothèque.
+  ['POST', /^\/api\/channels\/(\w+)\/refresh$/, async (req, m) => {
+    const ch = state.channels.find((c) => c.id === m[1]);
+    if (!ch) throw Object.assign(new Error('Not found'), { code: 404, key: 'notFound' });
+    if (!ch.channelId) {
+      const info = await findChannel(ch.handle);
+      Object.assign(ch, { channelId: info.channelId, name: ch.name || info.name, avatar: ch.avatar || info.avatar });
+    }
+    const feed = await channelLatest(ch.channelId, 12000);
+    let added = 0;
+    for (const v of feed) {
+      if (!v.title || !v.url || state.resources.some((r) => r.url === v.url)) continue;
+      const r = { title: v.title, url: v.url, thumbnail: v.thumbnail, author: v.author || ch.name, description: [v.description, v.published].filter(Boolean).join(' · '), type: 'video', category: ch.category || web.guessCategory(v.title), tags: [ch.name || ch.handle, 'youtube'], source: 'exploration' };
+      if (!quality.check(r).ok) continue;
+      db.upsert(state, r, { fresh: true });
+      added++;
+    }
+    ch.lastFetch = new Date().toISOString();
+    persist();
+    return { ok: true, added, found: feed.length, channel: ch };
   }],
   ['POST', /^\/api\/channels$/, async (req) => {
     const body = await json(req);
     const handle = String(body.handle || '').trim();
     if (!handle) throw Object.assign(new Error('Enter a @handle or channel URL'), { key: 'channelMissing' });
-    const info = await web.resolveChannel(handle);
+    const info = await findChannel(handle);
     if (state.channels.some((c) => c.channelId === info.channelId)) throw Object.assign(new Error('Channel already linked'), { key: 'channelExists' });
-    const ch = { id: db.newId(), handle, name: info.name, avatar: info.avatar, channelId: info.channelId, category: body.category || '', lastFetch: null };
+    const ch = { id: db.newId(), handle: info.handle || handle, name: info.name, avatar: info.avatar, channelId: info.channelId, category: body.category || '', subscribers: info.subscribers || '', lastFetch: null };
     state.channels.push(ch);
     db.upsert(state, { title: info.name, url: info.url, type: 'chaine', author: info.name, thumbnail: info.avatar, category: body.category || 'scripting', source: 'veille' });
     persist();
@@ -769,7 +822,7 @@ routes.push(
 );
 
 const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
-const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
+const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/channels\/preview$/, /^\/api\/channels\/\w+\/videos$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
 const clientIp = (req) => req.socket.remoteAddress || '';
