@@ -694,7 +694,10 @@ const routes = [
     }
     return { places: out };
   }],
-  ['GET', /^\/api\/place\/studios$/, async (req, m, url) => ({ ready: studio.bridge.state === 'ready', studios: await place.studios(url.searchParams.get('force') === '1') })],
+  ['GET', /^\/api\/place\/studios$/, async (req, m, url) => {
+    const list = await place.studios(url.searchParams.get('force') === '1');
+    return { ready: studio.bridge.state === 'ready', studios: list, active: (studio.bridge.activeStudio() || {}).id || '' };
+  }],
   ['GET', /^\/api\/place\/scripts$/, (req, m, url) => place.scripts(url.searchParams.get('s') || '')],
   ['POST', /^\/api\/place\/read$/, async (req) => { const b = await json(req); return place.readScript(b.s || '', b.path); }],
   ['POST', /^\/api\/place\/write$/, async (req) => { const b = await json(req); return place.writeScript(b.s || '', b.path, b.source); }],

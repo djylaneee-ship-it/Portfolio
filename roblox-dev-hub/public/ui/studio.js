@@ -312,6 +312,7 @@ async function refreshPlaces(force) {
   if (document.hidden && !force) return;
   const d = await api('/place/studios' + (force ? '?force=1' : '')).catch(() => null);
   PLACES = (d && d.studios) || [];
+  rsActiveId = (d && d.active) || '';
   const dot = $('#rs-dot');
   if (dot && d) dot.hidden = !d.ready;
   const box = $('#side-places');
@@ -417,14 +418,25 @@ async function placeScripts(s, params) {
             <button class="btn primary" id="pl-save">${icon('upload')}${t('pl.save')}</button>
           </div>
         </div>
-        <div class="code-ed"><pre class="gutter" id="pl-gutter"></pre><textarea id="pl-code" spellcheck="false" wrap="off"></textarea></div>
+        <div class="code-ed"><pre class="gutter" id="pl-gutter"></pre><div class="pl-code-wrap" id="pl-wrap"><pre class="pl-hl" id="pl-hl" aria-hidden="true"></pre><textarea id="pl-code" spellcheck="false" wrap="off"></textarea></div></div>
         <div class="pl-foot mono"><span id="pl-stats">${t('rs.lines', { n: lines })} · ${rsKb(new Blob([r.source]).size)}</span><span>${t('rs.saveHint')}</span></div>`;
       const ta = $('#pl-code');
+      const hl = $('#pl-hl');
       ta.value = r.source;
+      // Couleurs du code (mots-clés, textes, commentaires, nombres) dessinées sous la zone de saisie.
+      const canHl = typeof highlight === 'function' && r.source.length < 300e3;
+      $('#pl-wrap').classList.toggle('plain', !canHl);
+      let hlFrame = 0;
+      const paint = () => {
+        if (!canHl) return;
+        cancelAnimationFrame(hlFrame);
+        hlFrame = requestAnimationFrame(() => { hl.innerHTML = highlight(ta.value) + '\n '; hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; });
+      };
       const gutter = () => { $('#pl-gutter').textContent = Array.from({ length: ta.value.split('\n').length }, (_, i) => i + 1).join('\n'); };
       gutter();
-      ta.onscroll = () => { $('#pl-gutter').scrollTop = ta.scrollTop; };
-      ta.oninput = () => { open.dirty = ta.value !== open.source; $('#pl-dirty').hidden = !open.dirty; gutter(); $('#pl-stats').textContent = t('rs.lines', { n: ta.value.split('\n').length }) + ' · ' + rsKb(new Blob([ta.value]).size); };
+      paint();
+      ta.onscroll = () => { $('#pl-gutter').scrollTop = ta.scrollTop; hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; };
+      ta.oninput = () => { open.dirty = ta.value !== open.source; $('#pl-dirty').hidden = !open.dirty; gutter(); paint(); $('#pl-stats').textContent = t('rs.lines', { n: ta.value.split('\n').length }) + ' · ' + rsKb(new Blob([ta.value]).size); };
       ta.onkeydown = (e) => {
         if (e.key === 'Tab') { e.preventDefault(); const a = ta.selectionStart; ta.setRangeText('\t', a, ta.selectionEnd, 'end'); ta.oninput(); }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
