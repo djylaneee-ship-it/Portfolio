@@ -1562,7 +1562,8 @@ const I18N = {
     "im.err.rsNoUpload": "To send an image to Roblox, connect Roblox Studio (Roblox Studio page) or add your Roblox Open Cloud key there.",
     "im.promptUsed": "Prompt used",
     "im.copyPrompt": "Copy the prompt",
-    "im.promptCopied": "Prompt copied."
+    "im.promptCopied": "Prompt copied.",
+    "im.ownNote": "Made with your free key (Cloudflare or Pollinations), without using your Rovex quota. About 20 s per image."
   },
 
   fr: {
@@ -3123,7 +3124,8 @@ const I18N = {
     "im.err.rsNoUpload": "Pour envoyer une image sur Roblox, connecte Roblox Studio (page Roblox Studio) ou ajoute ta clé Roblox Open Cloud sur cette page.",
     "im.promptUsed": "Prompt utilisé",
     "im.copyPrompt": "Copier le prompt",
-    "im.promptCopied": "Prompt copié."
+    "im.promptCopied": "Prompt copié.",
+    "im.ownNote": "Générée avec ta clé gratuite (Cloudflare ou Pollinations), sans toucher à ton quota Rovex. Environ 20 s par image."
   },
 
   es: {
@@ -4684,7 +4686,8 @@ const I18N = {
     "im.err.rsNoUpload": "Para subir una imagen a Roblox, conecta Roblox Studio (página Roblox Studio) o añade allí tu clave de Roblox Open Cloud.",
     "im.promptUsed": "Prompt usado",
     "im.copyPrompt": "Copiar el prompt",
-    "im.promptCopied": "Prompt copiado."
+    "im.promptCopied": "Prompt copiado.",
+    "im.ownNote": "Generada con tu clave gratuita (Cloudflare o Pollinations), sin usar tu cuota de Rovex. Unos 20 s por imagen."
   },
 
   pt: {
@@ -6245,7 +6248,8 @@ const I18N = {
     "im.err.rsNoUpload": "Para enviar uma imagem ao Roblox, conecte o Roblox Studio (página Roblox Studio) ou adicione lá sua chave do Roblox Open Cloud.",
     "im.promptUsed": "Prompt usado",
     "im.copyPrompt": "Copiar o prompt",
-    "im.promptCopied": "Prompt copiado."
+    "im.promptCopied": "Prompt copiado.",
+    "im.ownNote": "Gerada com sua chave gratuita (Cloudflare ou Pollinations), sem usar sua cota do Rovex. Cerca de 20 s por imagem."
   },
 };
 

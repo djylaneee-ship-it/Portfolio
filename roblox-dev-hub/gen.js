@@ -189,19 +189,40 @@ async function generateImage(state, a = {}) {
   const transparent = a.transparent === undefined ? IMAGE_KINDS[kind].transparent : Boolean(a.transparent);
   const n = Math.max(1, Math.min(4, Number(a.count) || 1));
   const size = SIZES.includes(a.size) ? a.size : kind === 'thumbnail' ? '1536x1024' : '1024x1024';
-  if (!credOf(state)) throw err('loginRequired', 'Sign in with your access ID');
+  // Clé gratuite de l'utilisateur (Cloudflare ou Pollinations, page Studio d'images) : elle passe d'abord,
+  // sans toucher au quota partagé ; le générateur Rovex reste le repli (et l'inverse).
+  const thumbgen = require('./thumbgen'); // chargé ici : thumbgen.js dépend de ce fichier
+  const own = thumbgen.hasKeys();
   // Fonction pas encore vue : on redemande tout de suite (elle a pu être installée entre-temps).
-  if (!((await refreshShared()) && shared.info.image) && !((await refreshShared(true)) && shared.info.image)) {
+  const sharedOk = Boolean(credOf(state)) && Boolean(((await refreshShared()) && shared.info.image) || ((await refreshShared(true)) && shared.info.image));
+  if (!sharedOk && !own) {
+    if (!credOf(state)) throw err('loginRequired', 'Sign in with your access ID');
     throw notReady('genShared', 'Image generation is not set up yet');
   }
   // Images de référence : seulement si le générateur sait les lire (OpenAI) ; sinon leur description suffit.
-  const refs = a.use_references === false || !shared.info.refs ? [] : await references(state, { category, ids: Array.isArray(a.reference_ids) ? a.reference_ids : [] });
+  const refs = !sharedOk || a.use_references === false || !shared.info.refs ? [] : await references(state, { category, ids: Array.isArray(a.reference_ids) ? a.reference_ids : [] });
   const finalPrompt = imagePrompt(state, { prompt, kind, category, transparent, refs });
-  const j = await callShared({
-    type: 'image', code: credOf(state), prompt: finalPrompt, n, size, transparent,
-    refs: refs.map((r) => ({ b64: r.data.toString('base64'), mime: r.mime, name: r.title.replace(/[^\w.-]+/g, '_') + '.' + r.ext })),
-  });
-  let images = (j.images || []).map((b) => Buffer.from(b, 'base64'));
+  let j = { images: [] };
+  let images = [];
+  let ownErr = null;
+  if (own && !refs.length) {
+    try {
+      const outs = await thumbgen.ownImages(finalPrompt, size, n);
+      images = outs.map((o) => o.buf);
+      j = { model: `${outs[0].provider} · ${outs[0].model}` };
+    } catch (e) {
+      ownErr = e;
+      if (!sharedOk || e.stop) throw e;
+    }
+  }
+  if (!images.length) {
+    if (!sharedOk) throw ownErr || notReady('genShared', 'Image generation is not set up yet');
+    j = await callShared({
+      type: 'image', code: credOf(state), prompt: finalPrompt, n, size, transparent,
+      refs: refs.map((r) => ({ b64: r.data.toString('base64'), mime: r.mime, name: r.title.replace(/[^\w.-]+/g, '_') + '.' + r.ext })),
+    });
+    images = (j.images || []).map((b) => Buffer.from(b, 'base64'));
+  }
   if (transparent && !j.transparent) images = await Promise.all(images.map(async (b) => (await cutout(b)) || b));
   if (!images.length) throw err('genEmpty', 'No image returned');
   const title = a.title ? String(a.title).slice(0, 80) : titleOf(prompt);

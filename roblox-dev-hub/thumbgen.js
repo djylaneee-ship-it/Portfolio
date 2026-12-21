@@ -171,11 +171,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Une variante : chaque fournisseur à son tour (un nouvel essai après 2 s si c'est passager), puis le suivant.
 async function oneVariant(state, s, prompt, o, seed, skipped, notes) {
-  const [w, h] = o.format === 'icon' ? [1024, 1024] : [1024, 576];
+  const icon = o.format === 'icon';
+  const [w, h] = o.w ? [o.w, o.h] : icon ? [1024, 1024] : [1024, 576];
   const chain = [];
   if (s.cfAccount && s.cfToken) chain.push(['cloudflare', () => viaCloudflare(s, prompt, w, h)]);
-  if (s.polliKey) chain.push(['pollinations', () => viaPollinations(s, prompt, o.format === 'icon' ? 1024 : 1344, o.format === 'icon' ? 1024 : 768, seed)]);
-  chain.push(['rovex', () => viaShared(state, prompt, o.format)]);
+  if (s.polliKey) chain.push(['pollinations', () => viaPollinations(s, prompt, o.w || (icon ? 1024 : 1344), o.h || (icon ? 1024 : 768), seed)]);
+  if (!o.noShared) chain.push(['rovex', () => viaShared(state, prompt, o.format)]);
   let last = null;
   let first = null; // erreur du premier fournisseur (clé refusée, quota…), plus parlante que « générateur Rovex pas prêt »
   for (const [name, call] of chain) {
@@ -241,6 +242,21 @@ async function generate(state, a = {}) {
   return { format, items, provider: results[0].provider, model: results[0].model, notes: [...notes], quota, failed: n - results.length };
 }
 
+// Images libres du Studio (gen.js) avec les clés gratuites de l'utilisateur : Cloudflare, puis Pollinations.
+const hasKeys = () => { const s = settings(); return Boolean((s.cfAccount && s.cfToken) || s.polliKey); };
+async function ownImages(prompt, size = '1024x1024', n = 1) {
+  const s = settings();
+  const [w, h] = String(size).split('x').map((v) => Math.round((Number(v) || 1024) / 16) * 16);
+  const skipped = new Map();
+  const notes = new Set();
+  const base = Math.floor(Math.random() * 1e6);
+  const out = [];
+  for (let i = 0; i < Math.max(1, Math.min(4, n)); i++) {
+    out.push(await oneVariant(null, s, prompt, { format: w === h ? 'icon' : 'thumbnail', w, h, noShared: true }, base + i * 7919, skipped, notes));
+  }
+  return out;
+}
+
 // Image finale composée dans la fenêtre (titre posé par Rovex) : rangée dans la galerie.
 function saveFinal(state, b = {}) {
   const m = String(b.data || '').match(/^data:image\/(png|jpeg);base64,(.+)$/);
@@ -251,4 +267,4 @@ function saveFinal(state, b = {}) {
   return gen.save(state, buf, { title: clean(b.title, 70) || 'Roblox thumbnail', category: 'gfx', kind, prompt: clean(b.prompt, 2000), tags: ['ctr', 'final'] });
 }
 
-module.exports = { status, setKeys, generate, saveFinal, buildPrompt, GENRES, PALETTES, CF_MODEL };
+module.exports = { status, setKeys, generate, saveFinal, buildPrompt, hasKeys, ownImages, GENRES, PALETTES, CF_MODEL };

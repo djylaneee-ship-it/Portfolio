@@ -439,6 +439,8 @@ async function imRedraw(img) {
 // ---------- Image libre / Texture (générateur Rovex + Prompt Booster) ----------
 function imFreeTab(box, texture) {
   const g = IM.g;
+  const own = IM.th.cloudflare.set || IM.th.pollinations.set;
+  const can = g.available || own;
   const kinds = texture ? ['texture', 'vfx'] : ['art', 'icon', 'ui', 'thumbnail', 'vfx'];
   const f = IM.form;
   const kind = kinds.includes(f.kind) ? f.kind : kinds[0];
@@ -454,14 +456,16 @@ function imFreeTab(box, texture) {
         </div>
         <div class="im-form-foot">
           <button type="button" class="btn" id="gen-boost" ${g.text && g.text.available ? '' : 'disabled'} title="${esc(t('im.boostHint'))}">${icon('wand')} ${t('im.boost')}</button>
-          <button class="btn primary" id="gen-go" ${g.available ? '' : 'disabled'}>${icon('spark')} ${t('st.generate')}</button>
+          <button class="btn primary" id="gen-go" ${can ? '' : 'disabled'}>${icon('spark')} ${t('st.generate')}</button>
         </div>
-        <p class="im-note ${g.available ? '' : 'warn'}">${icon(g.available ? 'info' : 'alert')} ${g.available ? t('st.tryNote') : t(isAdmin() ? 'st.limSetup' : 'st.soon')}</p>
+        <p class="im-note ${can ? '' : 'warn'}">${icon(can ? 'info' : 'alert')} ${own ? t('im.ownNote') : g.available ? t('st.tryNote') : t('im.needEngine')}</p>
       </form>
       <a class="panel im-booster" href="#/prompts">${icon('prompts')}<span><b>${t('im.pbTitle')}</b><small>${t('im.pbText')}</small></span>${icon('chevron-right')}</a>
+      ${imKeysPanel()}
     </div>
     <div class="im-col"><div class="panel im-stage" id="im-free-stage"></div></div>
   </div>`;
+  imKeysBind();
   const keep = () => Object.assign(IM.form, { prompt: $('#gen-prompt').value, cat: $('#gen-cat').value });
   $('#gen-prompt').oninput = keep;
   $('#gen-cat').onchange = keep;
