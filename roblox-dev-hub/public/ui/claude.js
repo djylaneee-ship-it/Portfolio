@@ -218,19 +218,30 @@ async function loadDiag() {
   const bad = r.checks.filter((x) => level(x) === 'ko');
   const okN = r.checks.filter((x) => level(x) === 'ok').length;
   const pct = r.checks.length ? Math.round((okN / r.checks.length) * 100) : 0;
+  // Les points rangés par maillon : Rovex, Claude Desktop, Claude Code (dans l'ordre : installé → ajouté → lancé).
+  const GROUPS = [['Rovex Hub', 'connect', ['server', 'bridge', 'lastCall']], ['Claude Desktop', 'monitor', ['desktopInstalled', 'desktopLinked', 'desktopActive']], ['Claude Code', 'terminal', ['codeInstalled', 'codeLinked', 'codeActive']]];
+  const placed = new Set(GROUPS.flatMap((g) => g[2]));
+  const groups = GROUPS.map(([name, ico, ids]) => [name, ico, ids.map((id) => r.checks.find((x) => x.id === id)).filter(Boolean)]);
+  const rest = r.checks.filter((x) => !placed.has(x.id));
+  if (rest.length) groups[0][2].push(...rest);
   box.innerHTML = `
     <div class="cx-diag-head">
       <div><h3>${t('cn.diagTitle')}</h3><p>${t('cn.diagText')}</p></div>
       ${bad.length ? uiChip(t('cn.diagIssues', { n: bad.length }), 'warn', 'alert') : uiChip(t('cx.diagOk'), 'ok', 'check')}
     </div>
     <div class="cx-diag-meter"><div class="cx-meter"><i style="--w:${pct}%"></i></div><span>${t('cx.checksOk', { n: okN, total: r.checks.length })}</span></div>
-    <div class="cx-checks">${r.checks.map((x, i) => {
-      const l = level(x);
-      const sub = x.when ? t('cl.lastSeen', { when: ago(x.when) }) : x.detail ? cxShortPath(x.detail) : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? t('dg.never') : '';
-      return `<div class="cx-check ${l}" style="--i:${i}"><span class="cx-check-ico">${icon(ICO[l])}</span><div class="cx-check-body">
-        <b>${t('dg.' + x.id)}${x.optional && l !== 'ok' ? ` <em>${t('dg.optional')}</em>` : ''}</b>
-        ${sub ? `<small class="mono"${x.detail && !x.when ? ` title="${esc(x.detail)}"` : ''}>${esc(sub)}</small>` : ''}
-        ${l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}</div></div>`;
+    <div class="cx-groups">${groups.map(([name, ico, list], gi) => {
+      const okG = list.filter((x) => level(x) === 'ok').length;
+      return `<div class="cx-group" style="--i:${gi}">
+        <div class="cx-group-head"><span class="cx-group-ico">${icon(ico)}</span><b>${name}</b>${uiChip(`${okG}/${list.length}`, okG === list.length ? 'ok' : list.some((x) => level(x) === 'ko') ? 'err' : 'warn')}</div>
+        ${list.map((x, i) => {
+          const l = level(x);
+          const sub = x.when ? t('cl.lastSeen', { when: ago(x.when) }) : x.detail ? cxShortPath(x.detail) : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? t('dg.never') : '';
+          return `<div class="cx-check ${l}" style="--i:${gi * 3 + i}"><span class="cx-check-ico">${icon(ICO[l])}</span><div class="cx-check-body">
+            <b>${t('dg.' + x.id)}${x.optional && l !== 'ok' ? ` <em>${t('dg.optional')}</em>` : ''}</b>
+            ${sub ? `<small class="mono"${x.detail && !x.when ? ` title="${esc(x.detail)}"` : ''}>${esc(sub)}</small>` : ''}
+            ${l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}</div></div>`;
+        }).join('')}</div>`;
     }).join('')}</div>
     ${r.others.length ? `<p class="cx-note">${icon('info')}<span>${t('cn.othersSeen', { list: esc(r.others.map((o) => o.name).join(', ')) })}</span></p>` : ''}
     <div class="cx-diag-foot">${r.fixable ? `<button class="btn primary" id="dg-fix">${icon('wrench')}<span>${t('cn.diagFix')}</span></button>` : ''}<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button></div>`;

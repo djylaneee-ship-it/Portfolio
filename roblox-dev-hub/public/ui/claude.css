@@ -71,7 +71,13 @@
 .cx-meter { flex: 1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .cx-meter i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--ok)); animation: cx-grow .9s var(--ease, ease-out) both; transform-origin: left; }
 @keyframes cx-grow { from { transform: scaleX(0); } }
-.cx-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.cx-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.cx-group { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--r-lg, 20px); background: rgba(255, 255, 255, .015); border: 1px solid var(--line); }
+.cx-group-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 6px; }
+.cx-group-head b { flex: 1; min-width: 0; font-size: 14px; }
+.cx-group-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(124, 58, 237, .14); color: var(--accent3); }
+.cx-group-ico svg.ico { width: 15px; height: 15px; }
+.cx-group .ui-chip { height: 22px; padding: 0 8px; font-size: 11px; }
 .cx-check { display: flex; gap: 12px; padding: 14px; border-radius: var(--r-md, 14px); background: var(--panel2); border: 1px solid var(--line); animation: cx-up .38s var(--ease, ease-out) both; animation-delay: calc(var(--i, 0) * 35ms); transition: border-color .2s, transform .24s var(--ease, ease-out); }
 .cx-check:hover { transform: translateY(-2px); border-color: var(--line2); }
 .cx-check-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; }
@@ -367,7 +373,7 @@ a.cx-tip:hover { border-color: var(--accent2); transform: translateX(2px); }
 @media (max-width: 1100px) {
   .cx-hero { grid-template-columns: auto minmax(0, 1fr); }
   .cx-hero-act { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; min-width: 0; }
-  .cx-grid2, .cx-apps, .cx-lv-grid, .cx-mastery { grid-template-columns: minmax(0, 1fr); }
+  .cx-grid2, .cx-apps, .cx-lv-grid, .cx-mastery, .cx-groups { grid-template-columns: minmax(0, 1fr); }
   .cx-pm-grid { grid-template-columns: minmax(0, 1fr); }
   .cx-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cx-how-step:nth-child(3)::before { display: none; }
