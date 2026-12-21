@@ -190,7 +190,7 @@ for i, o in enumerate(meshes):
     with rx.edit(o) as bm:
         rx.merge(bm, 0.0001)  # le GLB coupe les sommets aux coutures : on les ressoude pour pouvoir le retravailler
 result = {"objects": [o.name for o in new], "meshes": {o.name: rx.stats(o) for o in meshes}}`;
-  const r = await require('./blender').run(code, 180e3);
+  const r = await require('./blender').run(code, 180e3, 'meshy_import');
   return r && r.result;
 }
 
@@ -211,9 +211,10 @@ async function balance() {
 async function status(check = true) {
   const s = settings();
   const out = { hasKey: Boolean(s.key), keyHint: s.key ? `${s.key.slice(0, 6)}…${s.key.slice(-4)}` : '', outDir: OUT_DIR,
-    tasks: tasks().slice(0, 12).map(({ id, kind, name, status: st, at, glb, thumb }) => ({ id, kind, name, status: st, at, glb, hasThumb: Boolean(thumb) })) };
+    tasks: tasks().slice(0, 12).map(({ id, kind, name, status: st, at, glb, thumb, progress }) => ({ id, kind, name, status: st, at, glb, progress, hasThumb: Boolean(thumb) })) };
+  // errorKey : la page traduit la panne en phrase claire (clé refusée, plus de crédits, Meshy injoignable…).
   if (check && s.key) {
-    try { out.balance = (await balance()).balance; } catch (e) { out.error = e.message; }
+    try { out.balance = (await balance()).balance; } catch (e) { out.error = e.message; out.errorKey = e.key || 'meshyError'; }
   }
   return out;
 }

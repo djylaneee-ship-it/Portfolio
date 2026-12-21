@@ -908,6 +908,13 @@ async function handle(req, res) {
       req.on('close', () => { clearInterval(ping); off(); });
       return;
     }
+    // Zip de l'add-on Blender en téléchargement (navigateur ; dans l'app, il est aussi montré dans l'explorateur).
+    if (req.method === 'GET' && url.pathname === '/api/blender/addon') {
+      if (!isLoopback(req)) return send(res, 403, { error: 'Only on this PC', key: 'chatLocalOnly' });
+      if (!fs.existsSync(blender.ADDON_ZIP)) return send(res, 404, { error: 'Not found', key: 'notFound' });
+      res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${path.basename(blender.ADDON_ZIP)}"` });
+      return fs.createReadStream(blender.ADDON_ZIP).pipe(res);
+    }
     // Miniature d'un modèle Meshy.
     const myThumb = req.method === 'GET' && url.pathname.match(/^\/api\/meshy\/thumb\/([\w-]+)$/);
     if (myThumb) {
