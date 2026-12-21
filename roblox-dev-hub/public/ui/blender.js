@@ -39,11 +39,11 @@ function bxHero(d) {
   const title = !d.enabled && st === 'ready' ? t('bl.st.readyOff') : t('bl.st.' + st);
   const why = !d.enabled && st === 'ready' ? t('bl.why.readyOff') : t('bl.why.' + st, { port: d.port, have: d.addon || '?', need: d.addonVersion });
   const facts = d.connected ? [
-    uiChip('Blender ' + (d.blender || '?'), 'muted', 'blender'),
-    uiChip(t('bl.fact.addon', { v: d.addon || '?' }), d.addonOld ? 'warn' : 'ok', d.addonOld ? 'alert' : 'check'),
-    uiChip(bxFile(d.file) || t('bl.noFile'), 'muted', 'folders'),
-    d.latency !== null && d.latency !== undefined ? uiChip(t('bl.ms', { n: d.latency }), 'muted', 'clock') : '',
-  ] : [uiChip(`127.0.0.1:${d.port}`, 'muted', 'plug'), uiChip(t('bl.fact.need', { v: d.addonVersion }), 'muted', 'download')];
+    uiChip(esc('Blender ' + (d.blender || '?')), 'muted', 'blender'),
+    uiChip(esc(t('bl.fact.addon', { v: d.addon || '?' })), d.addonOld ? 'warn' : 'ok', d.addonOld ? 'alert' : 'check'),
+    uiChip(esc(bxFile(d.file) || t('bl.noFile')), 'muted', 'folders'),
+    d.latency !== null && d.latency !== undefined ? uiChip(esc(t('bl.ms', { n: d.latency })), 'muted', 'clock') : '',
+  ] : [uiChip(esc(`127.0.0.1:${d.port}`), 'muted', 'plug'), uiChip(esc(t('bl.fact.need', { v: d.addonVersion })), 'muted', 'download')];
   const last = d.last;
   return `<section class="bx-hero bx-${st}" data-spot>
     <div class="bx-orb" aria-hidden="true"><span class="bx-ring"></span>${icon('blender')}<i class="bx-badge">${icon(ico)}</i></div>
@@ -184,7 +184,7 @@ function bxMeshy(m) {
       return `<div class="bx-task" style="--i:${i}">
         ${x.hasThumb ? `<img src="/api/meshy/thumb/${esc(x.id)}" alt="" loading="lazy">` : `<span class="bx-noimg">${icon('cube')}</span>`}
         <div><b title="${esc(x.name || x.id)}">${esc(x.name || x.id)}</b><small>${esc(kindLabel(x.kind))} · ${ago(x.at)}</small>
-        ${uiChip(t(k, { p: x.progress || 0 }), tone)}</div></div>`;
+        ${uiChip(esc(t(k, { p: Number(x.progress) || 0 })), tone)}</div></div>`;
     }).join('')}</div><p class="bx-help">${t('my.folder')}</p>${bxPathBox(m.outDir)}`
       : uiEmpty({ ico: 'cube', title: t('bl.myEmpty'), text: t('bl.myEmptyT'), action: `<div class="bx-ideas center">${['my.idea1', 'my.idea2'].map((k) => `<button class="bx-idea" data-bxcopy="${esc(t(k))}">${icon('copy')}<span>${esc(t(k))}</span></button>`).join('')}</div>` })}
   </section>`;
