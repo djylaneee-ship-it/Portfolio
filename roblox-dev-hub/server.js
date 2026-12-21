@@ -281,7 +281,8 @@ const routes = [
   ['GET', /^\/api\/channels$/, (req, m, url) => {
     const p = url.searchParams;
     const q = (p.get('q') || '').toLowerCase();
-    const all = state.channels.filter((c) => !q || `${c.name} ${c.handle}`.toLowerCase().includes(q));
+    const category = p.get('category') || '';
+    const all = state.channels.filter((c) => (!q || `${c.name} ${c.handle}`.toLowerCase().includes(q)) && (!category || c.category === category));
     const offset = Number(p.get('offset')) || 0;
     return { total: all.length, followed: state.channels.length, items: all.slice(offset, offset + (Number(p.get('limit')) || 120)) };
   }],

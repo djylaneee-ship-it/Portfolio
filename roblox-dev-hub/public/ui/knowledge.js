@@ -357,8 +357,10 @@ async function loadYoutube(q) {
 // ---------- Chaînes YouTube ----------
 // Trouver une chaîne (nom, @pseudo, lien de chaîne ou de vidéo) → aperçu → la suivre ; liste des chaînes suivies.
 async function renderChannels(params) {
-  const q = params.get('q') || '';
-  const { total, followed, items } = await api('/channels?' + new URLSearchParams({ q, limit: 60 }));
+  // Filtres de la liste (nom, catégorie) gardés dans l'URL : #/channels?q=…&category=… (pas « cat » : le menu le lit pour la bibliothèque)
+  const st = { q: params.get('q') || '', cat: params.get('category') || '' };
+  const first = await api('/channels?' + new URLSearchParams({ q: st.q, category: st.cat, limit: 60 }));
+  const chip = (v, label) => `<button type="button" class="kn-chip ${st.cat === v ? 'on' : ''}" data-chcat="${v}" aria-pressed="${st.cat === v}">${label}</button>`;
   view.innerHTML = `
     ${pageHead(t('kn.ch.eyebrow'), t('ch.title'), isAdmin() ? t('kn.ch.sub') : t('kn.ch.subMember'),
       `<button class="btn admin-only" data-crawl='{"mode":"channels","scope":"dev","intensity":"normal","syncAfter":true}' title="${esc(t('ch.findText'))}">${icon('explore')}${t('kn.ch.discover')}</button>
@@ -373,11 +375,13 @@ async function renderChannels(params) {
       <div id="kn-chprev"></div>
     </section>
     <div id="job"></div>
-    <div class="section-head kn-ch-head"><h2>${q ? t('kn.ch.matches', { n: total, num: num(total) }) : t('kn.ch.followed', { n: num(followed) })}</h2>
-      <label class="kn-field kn-field-sm">${icon('filter')}<input id="ch-q" type="search" autocomplete="off" placeholder="${t('ch.filter')}" value="${esc(q)}"></label></div>
-    <div class="kn-chlist stagger" id="ch-grid">${items.length ? items.map(chCard).join('') : knChEmpty(q)}</div>
-    <div class="row more-row" id="more-row" ${items.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
-  stagger($('#ch-grid'));
+    <div class="section-head kn-ch-head"><h2 id="kn-chcount"></h2>
+      <label class="kn-field kn-field-sm">${icon('filter')}<input id="ch-q" type="search" autocomplete="off" placeholder="${t('ch.filter')}" value="${esc(st.q)}"></label></div>
+    <div class="kn-frow kn-ch-cats"><span class="kn-flabel">${t('kn.f.cat')}</span><div class="kn-chips">
+      ${chip('', t('kn.f.allCats'))}${META.categories.map((x) => cat(x.id)).map((c) => chip(c.id, `<i style="background:${c.color}"></i>${esc(c.label)}`)).join('')}</div></div>
+    <div class="kn-chlist" id="ch-grid"></div>
+    <div class="row more-row" id="more-row" hidden><button class="btn" id="more">${t('more')}</button></div>`;
+  knChFill(st, first);
   bindCrawlButtons();
   $('#kn-chf').onsubmit = (e) => { e.preventDefault(); knChPreview($('#kn-chq').value); };
   // Un lien collé lance la recherche tout de suite.
@@ -386,8 +390,12 @@ async function renderChannels(params) {
     if (/youtu\.?be|^@|^UC[\w-]{22}$/i.test(v)) knChPreview(v);
   }, 0);
   let tm;
-  $('#ch-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { location.hash = '#/channels' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''); }, 300); };
-  if (q) { const i = $('#ch-q'); setTimeout(() => { i.focus(); i.setSelectionRange(q.length, q.length); }, 250); }
+  $('#ch-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); knChReload(st); }, 260); };
+  $$('[data-chcat]').forEach((b) => b.onclick = () => {
+    st.cat = b.dataset.chcat;
+    $$('[data-chcat]').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    knChReload(st);
+  });
   // Arrivée depuis une vidéo (page YouTube) : on cherche directement sa chaîne.
   const find = params.get('find') || '';
   if (find) { $('#kn-chq').value = find; knChPreview(find); }
@@ -396,13 +404,44 @@ async function renderChannels(params) {
     const btn = e.currentTarget;
     btn.disabled = true;
     try {
-      const page = await api('/channels?' + new URLSearchParams({ q, limit: 60, offset: $$('#ch-grid .kn-chc').length }));
+      const page = await api('/channels?' + new URLSearchParams({ q: st.q, category: st.cat, limit: 60, offset: $$('#ch-grid .kn-chc').length }));
       $('#ch-grid').insertAdjacentHTML('beforeend', page.items.map(chCard).join(''));
-      $('#more-row').hidden = $$('#ch-grid .kn-chc').length >= total;
+      $('#more-row').hidden = $$('#ch-grid .kn-chc').length >= page.total;
     } catch (err) { toast(err.message, true); }
     btn.disabled = false;
   };
   watchJob();
+}
+
+// Remplit la liste des chaînes suivies (titre, cartes, « Charger plus »).
+function knChFill(st, { total, followed, items }) {
+  const filtered = Boolean(st.q || st.cat);
+  $('#kn-chcount').textContent = filtered ? t('kn.ch.matches', { n: total, num: num(total) }) : t('kn.ch.followed', { n: num(followed) });
+  const grid = $('#ch-grid');
+  grid.innerHTML = items.length ? items.map(chCard).join('') : knChEmpty(filtered);
+  grid.classList.add('stagger');
+  stagger(grid);
+  $('#more-row').hidden = items.length >= total;
+}
+
+let KN_CH_SEQ = 0;
+async function knChReload(st) {
+  const seq = ++KN_CH_SEQ;
+  const qs = new URLSearchParams();
+  if (st.q) qs.set('q', st.q);
+  if (st.cat) qs.set('category', st.cat);
+  history.replaceState(null, '', '#/channels' + (qs.toString() ? '?' + qs : ''));
+  $('#ch-grid').classList.add('kn-busy');
+  try {
+    const res = await api('/channels?' + new URLSearchParams({ q: st.q, category: st.cat, limit: 60 }));
+    if (seq !== KN_CH_SEQ || !$('#ch-grid')) return;
+    $('#ch-grid').classList.remove('kn-busy');
+    knChFill(st, res);
+  } catch (e) {
+    if (seq !== KN_CH_SEQ || !$('#ch-grid')) return;
+    $('#ch-grid').classList.remove('kn-busy');
+    toast(e.message, true);
+  }
 }
 
 const knChEmpty = (q) => uiEmpty(q

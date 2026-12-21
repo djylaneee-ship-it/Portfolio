@@ -46,7 +46,7 @@
 .kn-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .kn-link svg.ico { width: 15px; height: 15px; }
 .kn-link[hidden] { display: none; }
-#list.kn-busy, #os-list.kn-busy { opacity: .5; pointer-events: none; transition: opacity var(--dur-2, .24s); }
+#list.kn-busy, #os-list.kn-busy, #ch-grid.kn-busy { opacity: .5; pointer-events: none; transition: opacity var(--dur-2, .24s); }
 
 /* ---------- Cartes ---------- */
 .grid:has(> .kn-card) { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 16px; }
