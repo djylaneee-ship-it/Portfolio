@@ -18,6 +18,7 @@ let bxGuideOpen = null; // null = automatique (ouvert tant que Blender n'est pas
 let bxSig = ''; // dernier état dessiné : on ne redessine (et ne réanime) que si quelque chose a changé
 let bxLast = ''; // dernier état affiché (ready, closed…) pour annoncer les changements
 let bxGen = 0; // une seule boucle de rafraîchissement à la fois
+let bxData = null; // dernier état reçu (rapport à copier)
 
 // État affiché d'après la réponse de Blender : ready, old, closed, stopped, busy, dropped, protocol (error sinon).
 function bxState(d) {
@@ -127,9 +128,16 @@ function bxFamilies(d) {
   </section>`;
 }
 
+// Activité récente : les dernières commandes envoyées à Blender.
+function bxHistory(d) {
+  const hist = d.history || [];
+  return hist.length ? `<ul class="bx-hist">${hist.map((h, i) => `<li class="${h.ok ? 'ok' : 'bad'}" style="--i:${i}">${icon(h.ok ? 'check' : 'x')}
+        <span><b class="mono">${esc(h.command)}</b>${h.ok ? '' : `<small>${esc(h.error)}</small>`}</span><em>${ago(h.at)} · ${t('bl.ms', { n: h.ms })}</em></li>`).join('')}</ul>`
+    : uiEmpty({ ico: 'terminal', title: t('bl.histEmpty'), text: t('bl.histEmptyT') });
+}
+
 // Réglages : port, dossier d'export, fichier de l'add-on, activité récente.
 function bxSettings(d) {
-  const hist = d.history || [];
   return `<div class="bx-grid2">
     <section class="bx-card" data-spot>
       <div class="bx-h"><h3>${icon('sliders')} ${t('bl.cfgTitle')}</h3><p>${t('bl.cfgText')}</p></div>
@@ -144,9 +152,7 @@ function bxSettings(d) {
     </section>
     <section class="bx-card" data-spot>
       <div class="bx-h"><h3>${icon('clock')} ${t('bl.history')}</h3><p>${t('bl.historySub')}</p></div>
-      ${hist.length ? `<ul class="bx-hist">${hist.map((h, i) => `<li class="${h.ok ? 'ok' : 'bad'}" style="--i:${i}">${icon(h.ok ? 'check' : 'x')}
-        <span><b class="mono">${esc(h.command)}</b>${h.ok ? '' : `<small>${esc(h.error)}</small>`}</span><em>${ago(h.at)} · ${t('bl.ms', { n: h.ms })}</em></li>`).join('')}</ul>`
-        : uiEmpty({ ico: 'terminal', title: t('bl.histEmpty'), text: t('bl.histEmptyT') })}
+      <div id="bx-hist-slot">${bxHistory(d)}</div>
     </section>
   </div>`;
 }
@@ -208,6 +214,8 @@ function bxPaint(d, anim = false) {
     else if (['closed', 'stopped', 'dropped'].includes(st)) toast(t('bl.st.' + st), true);
   }
   $('#bx-checks-slot').innerHTML = bxChecks(d, anim);
+  const hs = $('#bx-hist-slot');
+  if (hs) hs.innerHTML = bxHistory(d);
   const g = $('#bx-guide-slot');
   if (g) { g.innerHTML = bxGuide(d); bxBindGuide(); }
   $('#bx-on').onchange = async (e) => {
@@ -250,7 +258,6 @@ function bxBindCopy(root) {
 }
 
 // Rapport du diagnostic en texte, à coller sur Discord pour demander de l'aide.
-let bxData = null;
 function bxReport(d) {
   const st = bxState(d);
   const mark = (ok) => (ok === true ? '✅' : ok === false ? '❌' : '➖');
