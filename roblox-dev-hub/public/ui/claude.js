@@ -129,7 +129,6 @@ async function renderConnect() {
     ['Cursor', 'C', '~/.cursor/mcp.json', JSON.stringify({ mcpServers: { 'rovex-hub': { url: m.url } } }, null, 2)],
     ['Windsurf', 'W', '~/.codeium/windsurf/mcp_config.json', JSON.stringify({ mcpServers: { 'rovex-hub': { serverUrl: m.url } } }, null, 2)],
     ['VS Code (Copilot)', 'VS', '.vscode/mcp.json', JSON.stringify({ servers: { 'rovex-hub': { type: 'http', url: m.url } } }, null, 2)],
-    ['Codex CLI', 'Cx', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
   ];
   view.innerHTML = `
     ${pageHead(t('navsec.claude'), t('nav.connect'), t('cx.cnSub'))}
@@ -302,7 +301,8 @@ async function loadClaudeApps() {
         <button class="btn ${c.installed ? '' : 'primary'}" id="cl-guide">${icon('learn')}<span>${t('cg.open')}</span></button>
         ${c.linked && !c.outdated ? `<button class="btn" id="cl-code-off">${t('cl.unlink')}</button>` : ''}
         ${!cOn ? `<button class="btn" id="cl-recheck2">${icon('refresh')}<span>${t('cl.recheck')}</span></button>` : ''}</div>
-    </div>`;
+    </div>
+    ${cxCodexCard(st.codex)}`;
   stagger(box); box.classList.add('stagger');
   const act = (id, fn) => { const b = $('#' + id); if (b) b.onclick = async () => { b.disabled = true; try { await fn(); toast(t('toast.saved')); } catch (e) { toast(e.message, true); } loadClaudeApps(); refreshMcp(); }; };
   act('cl-link', () => api('/claude/desktop', { method: 'POST' }));
@@ -310,6 +310,9 @@ async function loadClaudeApps() {
   act('cl-repair', () => api('/claude/desktop', { method: 'POST' }));
   act('cl-code', () => api('/claude/code', { method: 'POST' }));
   act('cl-code-off', () => api('/claude/code', { method: 'DELETE' }));
+  act('cl-codex', () => api('/claude/codex', { method: 'POST' }));
+  act('cl-codex-off', () => api('/claude/codex', { method: 'DELETE' }));
+  if ($('#cl-codex-copy')) $('#cl-codex-copy').onclick = async () => { await copyText(st.codex.block); toast(t('cx.codexCopied')); };
   for (const id of ['cl-recheck', 'cl-recheck2']) if ($('#' + id)) $('#' + id).onclick = () => { loadClaudeApps(); refreshMcp(); };
   if ($('#cl-guide')) $('#cl-guide').onclick = () => codeGuide(c);
 }
@@ -813,3 +816,18 @@ function cxFitChat() {
   c.style.setProperty('--chat-top', Math.max(56, Math.min(top, innerHeight - 380)) + 'px');
 }
 window.addEventListener('resize', () => cxFitChat());
+
+// Carte Codex (OpenAI) : Rovex s'ajoute dans ~/.codex/config.toml comme serveur MCP, comme pour Claude Code.
+function cxCodexCard(x) {
+  if (!x) return '';
+  const on = x.linked && x.client && x.client.alive;
+  const chip = !x.installed ? uiChip(t('cl.notFound'), 'muted') : x.outdated ? uiChip(t('cl.broken'), 'warn') : on ? uiChip(t('cl.active') + ' · ' + t('cl.lastSeen', { when: ago(x.client.lastSeen) }), 'ok') : x.linked ? uiChip(t('cx.codexAdded'), 'warn') : uiChip(t('cl.notLinked'), 'muted');
+  const text = !x.installed ? t('cx.codexMissing') : x.outdated ? t('cx.codexBroken') : on ? t('cx.codexActive') : x.linked ? t('cx.codexRestart') : t('cx.codexFound');
+  return `<div class="panel cx-app ${on ? 'on' : ''}" data-spot>
+      <div class="cx-app-top"><span class="cx-app-ico">${icon('terminal')}</span><div><h3>Codex${x.version ? ` <small class="mono">${esc(String(x.version).replace(/^codex(-cli)?\s*/i, ''))}</small>` : ''}</h3>${chip}</div></div>
+      <p>${text}</p>
+      <div class="cx-app-act">${x.installed && (!x.linked || x.outdated) ? `<button class="btn primary" id="cl-codex">${icon(x.outdated ? 'wrench' : 'connect')}<span>${x.outdated ? t('cl.repair') : t('cl.link')}</span></button>` : ''}
+        ${x.linked && !x.outdated ? `<button class="btn" id="cl-codex-off">${t('cl.unlink')}</button>` : ''}
+        <button class="btn" id="cl-codex-copy">${icon('copy')}<span>${t('cx.codexCopy')}</span></button></div>
+    </div>`;
+}

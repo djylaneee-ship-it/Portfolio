@@ -186,4 +186,65 @@ async function unlinkCode() {
   return codeStatus();
 }
 
-module.exports = { desktopStatus, linkDesktop, unlinkDesktop, codeStatus, linkCode, unlinkCode, entry, codeEntry, CODE_FILE };
+// ---------- Codex (OpenAI) : serveur MCP stdio dans ~/.codex/config.toml (ou $CODEX_HOME/config.toml) ----------
+const CODEX_DIR = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
+const CODEX_FILE = path.join(CODEX_DIR, 'config.toml');
+const tomlStr = (x) => JSON.stringify(String(x));
+// Bloc TOML de Rovex : même commande que Claude Code ; délais longs (team_listen attend, la bibliothèque se charge).
+function codexBlock() {
+  const e = entry();
+  const env = Object.entries(e.env || {}).map(([k, v]) => `${k} = ${tomlStr(v)}`).join(', ');
+  return [`[mcp_servers.${NAME}]`, `command = ${tomlStr(e.command)}`, `args = [${e.args.map(tomlStr).join(', ')}]`,
+    ...(env ? [`env = { ${env} }`] : []), 'startup_timeout_sec = 60', 'tool_timeout_sec = 600'].join('\n');
+}
+// Retire la section [mcp_servers.rovex-hub] (et ses sous-tables) sans toucher au reste du fichier.
+function codexStrip(text) {
+  const out = [];
+  let skip = false;
+  for (const line of text.split(/\r?\n/)) {
+    const h = line.match(/^\s*\[([^\]]+)\]\s*$/);
+    if (h) skip = h[1].trim() === `mcp_servers.${NAME}` || h[1].trim().startsWith(`mcp_servers.${NAME}.`);
+    if (!skip) out.push(line);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+let codexCliCache = { at: 0, ok: false, version: '' };
+async function codexCli() {
+  if (Date.now() - codexCliCache.at < 60e3) return codexCliCache;
+  const v = await run('codex --version');
+  codexCliCache = { at: Date.now(), ok: v.ok, version: v.ok ? v.out.trim().split('\n')[0] : '' };
+  return codexCliCache;
+}
+async function codexStatus() {
+  const c = await codexCli();
+  let text = '';
+  try { text = fs.readFileSync(CODEX_FILE, 'utf8'); } catch {}
+  const linked = new RegExp(`^\\s*\\[mcp_servers\\.${NAME}\\]`, 'm').test(text);
+  const block = codexBlock();
+  const outdated = linked && !text.includes(block.split('\n')[1]);
+  return { installed: c.ok || fs.existsSync(CODEX_DIR), cli: c.ok, version: c.version, linked, outdated, file: CODEX_FILE, block };
+}
+async function linkCodex() {
+  const st = await codexStatus();
+  if (!st.installed) throw Object.assign(new Error('Codex not found'), { key: 'codexMissing' });
+  fs.mkdirSync(CODEX_DIR, { recursive: true });
+  let text = '';
+  if (fs.existsSync(CODEX_FILE)) {
+    text = fs.readFileSync(CODEX_FILE, 'utf8');
+    if (!fs.existsSync(CODEX_FILE + '.rovex-backup')) fs.copyFileSync(CODEX_FILE, CODEX_FILE + '.rovex-backup');
+  }
+  const rest = codexStrip(text);
+  fs.writeFileSync(CODEX_FILE + '.tmp', (rest ? rest + '\n\n' : '') + codexBlock() + '\n');
+  fs.renameSync(CODEX_FILE + '.tmp', CODEX_FILE);
+  return codexStatus();
+}
+async function unlinkCodex() {
+  try {
+    const text = fs.readFileSync(CODEX_FILE, 'utf8');
+    fs.writeFileSync(CODEX_FILE + '.tmp', codexStrip(text) + '\n');
+    fs.renameSync(CODEX_FILE + '.tmp', CODEX_FILE);
+  } catch {}
+  return codexStatus();
+}
+
+module.exports = { desktopStatus, linkDesktop, unlinkDesktop, codeStatus, linkCode, unlinkCode, codexStatus, linkCodex, unlinkCodex, entry, codeEntry, CODE_FILE };

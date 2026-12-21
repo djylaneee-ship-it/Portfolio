@@ -546,7 +546,7 @@ const routes = [
     const recent = [lastSeen, log[0] && log[0].t].filter(Boolean).some((ts) => Date.now() - Date.parse(ts) < 24 * 3600e3);
     let linked = false;
     try { linked = claude.desktopStatus().linked || (fs.existsSync(claude.CODE_FILE) && /rovex-hub/.test(fs.readFileSync(claude.CODE_FILE, 'utf8'))); } catch {}
-    const label = (n) => (/claude-ai|claude desktop|^claude$/i.test(n) ? 'Claude Desktop' : /claude-code|claude code/i.test(n) ? 'Claude Code' : n);
+    const label = (n) => (/claude-ai|claude desktop|^claude$/i.test(n) ? 'Claude Desktop' : /claude-code|claude code/i.test(n) ? 'Claude Code' : /codex/i.test(n) ? 'Codex' : n);
     const base = {
       connected: alive.length > 0, state: alive.length ? 'active' : recent ? 'recent' : linked ? 'linked' : 'none',
       client: alive[0] ? label(alive[0].name) : null, lastSeen, clients, lastCall: log[0] ? log[0].t : null, log: log.slice(0, 30),
@@ -581,6 +581,7 @@ const routes = [
     return {
       desktop: { ...claude.desktopStatus(), client: pick(/claude-ai|claude desktop|^claude$/i) },
       code: { ...(await claude.codeStatus()), client: pick(/claude-code|claude code/i) },
+      codex: { ...(await claude.codexStatus()), client: pick(/codex/i) },
       auto: state.settings.autoConnectClaude !== false,
     };
   }],
@@ -641,6 +642,8 @@ const routes = [
     return st;
   }],
   ['DELETE', /^\/api\/claude\/code$/, () => { state.settings.autoConnectCode = false; persist(); return claude.unlinkCode(); }],
+  ['POST', /^\/api\/claude\/codex$/, () => claude.linkCodex()],
+  ['DELETE', /^\/api\/claude\/codex$/, () => claude.unlinkCodex()],
   // Pont Roblox Studio : le JSON MCP de Studio, l'état de la connexion et les outils repassés à Claude.
   ['GET', /^\/api\/robloxstudio$/, () => robloxStudioInfo()],
   ['PUT', /^\/api\/robloxstudio$/, async (req) => {
@@ -876,7 +879,7 @@ routes.push(
   }],
 );
 
-const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/test|\/active|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
+const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/test|\/active|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|codex|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
 // Chaînes vues par l'interface : une seule fiche par chaîne (même channelId ou même @pseudo, on garde la plus complète),
 // les plus suivies d'abord ; les fiches sans nombre d'abonnés vont à la fin. state.channels n'est pas modifié.
 function channelSubs(c) {
