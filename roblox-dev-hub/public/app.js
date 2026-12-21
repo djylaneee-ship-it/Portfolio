@@ -157,7 +157,13 @@ function navSections() {
     let el = h.nextElementSibling;
     let any = false;
     while (el && !el.classList.contains('nav-sec')) {
-      if (el.tagName === 'A' && getComputedStyle(el).display !== 'none') { any = true; break; }
+      if (el.tagName !== 'A') { el = el.nextElementSibling; continue; }
+      // Un lien seulement plié (section fermée) compte comme visible : le titre reste pour pouvoir rouvrir.
+      const folded = el.classList.contains('folded');
+      if (folded) el.classList.remove('folded');
+      const shown = getComputedStyle(el).display !== 'none';
+      if (folded) el.classList.add('folded');
+      if (shown) { any = true; break; }
       el = el.nextElementSibling;
     }
     h.hidden = !any;
