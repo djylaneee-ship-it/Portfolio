@@ -62,6 +62,14 @@
 .st-field.bad #login-code, .st-field.bad.full #login-code { border-color: rgba(248, 113, 113, .6); box-shadow: 0 0 0 4px rgba(248, 113, 113, .12); }
 .st-field.bad .st-ok { opacity: 0; }
 .st-field.long #login-code { font-size: 13px; letter-spacing: .02em; }
+.st-field:not(.filled) #login-code { padding-right: 96px; }
+.st-paste { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line2); background: var(--panel2); color: var(--muted2); font: 600 12px Inter, system-ui, sans-serif; cursor: pointer;
+  transition: opacity var(--dur-1, .16s), color var(--dur-1, .16s), border-color var(--dur-1, .16s), transform var(--dur-1, .16s); }
+.st-paste span { display: inline-flex; }
+.st-paste svg.ico { width: 14px; height: 14px; vertical-align: 0; }
+.st-paste:hover { color: var(--text); border-color: #3A2D57; }
+.st-paste:active { transform: translateY(-50%) scale(.96); }
+.st-field.filled .st-paste { opacity: 0; pointer-events: none; }
 
 /* Bouton : normal → chargement → validé. */
 .login-card .st-go { width: 100%; min-height: 50px; margin-top: 14px; gap: 10px; border-radius: var(--r-md, 14px); font-size: 15px; transition: transform var(--dur-1, .16s), box-shadow var(--dur-2, .24s), background var(--dur-2, .24s); }

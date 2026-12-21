@@ -1435,6 +1435,7 @@ const I18N = {
     "st.w3.imagesText": "Icons, visuals and thumbnails that grab attention.",
     "st.w3.yt": "YouTube channels",
     "st.w3.ytText": "The Roblox channels and tutorials that work.",
+    "st.login.paste": "Paste",
   },
 
   fr: {
@@ -2868,6 +2869,7 @@ const I18N = {
     "st.w3.imagesText": "Icônes, visuels et miniatures qui accrochent.",
     "st.w3.yt": "Chaînes YouTube",
     "st.w3.ytText": "Les chaînes et tutos Roblox qui marchent.",
+    "st.login.paste": "Coller",
   },
 
   es: {
@@ -4301,6 +4303,7 @@ const I18N = {
     "st.w3.imagesText": "Iconos, visuales y miniaturas que llaman la atención.",
     "st.w3.yt": "Canales de YouTube",
     "st.w3.ytText": "Los canales y tutoriales de Roblox que funcionan.",
+    "st.login.paste": "Pegar",
   },
 
   pt: {
@@ -5734,6 +5737,7 @@ const I18N = {
     "st.w3.imagesText": "Ícones, visuais e miniaturas que chamam atenção.",
     "st.w3.yt": "Canais do YouTube",
     "st.w3.ytText": "Os canais e tutoriais de Roblox que funcionam.",
+    "st.login.paste": "Colar",
   },
 };
 

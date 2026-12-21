@@ -55,8 +55,19 @@
     }
     field.classList.toggle('full', complete(input.value));
     field.classList.toggle('long', input.value.length > 20);
+    field.classList.toggle('filled', Boolean(input.value));
     field.classList.remove('bad');
     document.getElementById('login-err').classList.remove('on');
+  });
+
+  // Bouton « Coller » : l'ID vient presque toujours de Discord.
+  document.getElementById('st-paste').addEventListener('click', async () => {
+    let text = '';
+    try { text = await navigator.clipboard.readText(); } catch {}
+    input.focus();
+    if (!text.trim()) return;
+    input.value = text.trim();
+    input.dispatchEvent(new InputEvent('input', { inputType: 'insertFromPaste' }));
   });
 
   // ---------- Entrée dans l'app juste après la connexion ----------
