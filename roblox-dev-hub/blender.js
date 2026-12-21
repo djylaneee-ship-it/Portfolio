@@ -28,9 +28,13 @@ function readSettings() {
 }
 function writeSettings(b = {}) {
   const cur = readSettings();
-  const port = b.port === undefined || b.port === '' ? cur.port : Number(b.port);
-  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
-    throw Object.assign(new Error('Port invalide : choisis un nombre entre 1024 et 65535 (9876 par défaut). / Invalid port (1024-65535).'), { key: 'blPort', code: 400 });
+  let port = cur.port;
+  // Port vérifié seulement quand on le change (un ancien réglage reste utilisable pour allumer / couper les outils).
+  if (b.port !== undefined && b.port !== '') {
+    port = Number(b.port);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+      throw Object.assign(new Error('Port invalide : choisis un nombre entre 1024 et 65535 (9876 par défaut). / Invalid port (1024-65535).'), { key: 'blPort', code: 400 });
+    }
   }
   const next = { enabled: b.enabled === undefined ? cur.enabled : Boolean(b.enabled), port };
   fs.mkdirSync(db.DATA_DIR, { recursive: true });

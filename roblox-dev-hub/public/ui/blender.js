@@ -19,7 +19,7 @@ let bxSig = ''; // dernier état dessiné : on ne redessine (et ne réanime) que
 let bxLast = ''; // dernier état affiché (ready, closed…) pour annoncer les changements
 let bxGen = 0; // une seule boucle de rafraîchissement à la fois
 
-// État affiché : outils coupés = « off » (sauf si Blender répond : on le dit quand même).
+// État affiché d'après la réponse de Blender : ready, old, closed, stopped, busy, dropped, protocol (error sinon).
 function bxState(d) {
   if (d.connected) return d.addonOld ? 'old' : 'ready';
   return BX_LOOK[d.reach] ? d.reach : d.reach ? 'error' : 'closed';
