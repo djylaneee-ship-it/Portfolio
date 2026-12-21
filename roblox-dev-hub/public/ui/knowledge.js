@@ -168,7 +168,7 @@ async function knLibLoad(st, favorites) {
   box.classList.remove('kn-busy');
   const { total, items } = res;
   const filtered = Boolean(st.q || st.type || st.level || (st.cat && !favorites));
-  $('#kn-count').innerHTML = st.q ? t('kn.lib.countQ', { n: num(total), q: esc(st.q) }) : t('lib.count', { n: total, num: num(total) });
+  $('#kn-count').innerHTML = st.q ? t('kn.lib.countQ', { n: total, num: num(total), q: esc(st.q) }) : t('lib.count', { n: total, num: num(total) });
   $('#kn-reset').hidden = !filtered;
   if (!items.length) {
     const ytQ = st.q || (st.cat ? cat(st.cat).label + ' roblox' : 'roblox studio');
@@ -303,7 +303,7 @@ async function loadYoutube(q) {
   }
   if (!document.body.contains(out)) return;
   if (!res.length) { out.innerHTML = uiEmpty({ ico: 'search', title: t('yt.none'), text: t('yt.noneText') }); return; }
-  out.innerHTML = `<div class="kn-resbar"><span class="kn-count">${t('kn.yt.count', { n: res.length, q: esc(q) })}</span>
+  out.innerHTML = `<div class="kn-resbar"><span class="kn-count">${t('kn.yt.count', { n: res.length, num: num(res.length), q: esc(q) })}</span>
       <button class="btn small admin-only" id="add-all">${icon('plus')}${t('yt.addAll', { n: res.length })}</button></div>
     <div class="grid stagger">${res.map((v, i) => `
       <article class="card kn-card kn-yt" style="--c:#A78BFA;--i:${Math.min(i, 14)}">
@@ -350,7 +350,7 @@ async function renderChannels(params) {
       <div id="kn-chprev"></div>
     </section>
     <div id="job"></div>
-    <div class="section-head kn-ch-head"><h2>${q ? t('kn.ch.matches', { n: num(total) }) : t('kn.ch.followed', { n: num(followed) })}</h2>
+    <div class="section-head kn-ch-head"><h2>${q ? t('kn.ch.matches', { n: total, num: num(total) }) : t('kn.ch.followed', { n: num(followed) })}</h2>
       <label class="kn-field kn-field-sm">${icon('filter')}<input id="ch-q" type="search" autocomplete="off" placeholder="${t('ch.filter')}" value="${esc(q)}"></label></div>
     <div class="kn-chlist stagger" id="ch-grid">${items.length ? items.map(chCard).join('') : knChEmpty(q)}</div>
     <div class="row more-row" id="more-row" ${items.length < total ? '' : 'hidden'}><button class="btn" id="more">${t('more')}</button></div>`;
@@ -428,7 +428,7 @@ async function knChAction(e) {
     ref.classList.add('kn-spin');
     try {
       const r = await api('/channels/' + ref.dataset.refresh + '/refresh', { method: 'POST', timeout: 45e3 });
-      toast(r.added ? t('kn.ch.refreshed', { n: r.added }) : t('kn.ch.upToDate'));
+      toast(r.added ? t('kn.ch.refreshed', { n: r.added, num: num(r.added) }) : t('kn.ch.upToDate'));
       $('[data-when]', el).innerHTML = icon('clock') + t('kn.ch.fetched', { when: ago(new Date().toISOString()) });
       if (!$('.kn-chc-vids', el).hidden) knChVideos(el, ref.dataset.refresh);
       if (r.added) refreshStats();
@@ -452,7 +452,7 @@ async function knChVideos(el, id) {
   try { res = await api('/channels/' + id + '/videos'); }
   catch (e) { box.innerHTML = `<p class="kn-muted">${esc(e.message)}</p>`; return; }
   if (!res.items.length) { box.innerHTML = `<p class="kn-muted">${icon('info')}${isAdmin() ? t('kn.ch.noVidsAdmin') : t('kn.ch.noVids')}</p>`; return; }
-  box.innerHTML = `<div class="kn-vids">${res.items.map((r) => knVid({ title: r.title, url: r.url, thumbnail: r.thumbnail, when: r.createdAt, id: r.id })).join('')}</div>
+  box.innerHTML = `<div class="kn-vids">${res.items.map((r) => knVid({ title: r.title, url: r.url, thumbnail: r.thumbnail, when: (String(r.description || '').match(/\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:\d{2})/) || [])[0] || r.createdAt, id: r.id })).join('')}</div>
     ${res.total > res.items.length ? `<a class="kn-link" href="#/library?q=${encodeURIComponent(el.querySelector('.kn-chc-id b').textContent)}&type=video">${t('kn.ch.allVids', { n: num(res.total) })}${icon('arrow-right')}</a>` : ''}`;
   $$('[data-rid]', box).forEach((a) => a.onclick = (e) => {
     const r = res.items.find((x) => x.id === a.dataset.rid);
@@ -485,7 +485,8 @@ async function knChPreview(input) {
   catch (e) {
     if (seq !== KN_PREV_SEQ) return;
     btn.disabled = false;
-    box.innerHTML = `<div class="kn-prev kn-prev-err">${icon('alert')}<div><b>${t('kn.ch.failT')}</b><p>${knErr(e, value)}</p></div></div>`;
+    const failT = ['channelTimeout', 'channelOffline', 'channelBusy', 'channelUnreadable'].includes(e.key) ? 'kn.ch.failNet' : ['channelBadUrl', 'channelNotYoutube', 'channelPlaylist', 'channelMissing'].includes(e.key) ? 'kn.ch.failLink' : 'kn.ch.failT';
+    box.innerHTML = `<div class="kn-prev kn-prev-err">${icon('alert')}<div><b>${t(failT)}</b><p>${knErr(e, value)}</p></div></div>`;
     return;
   }
   if (seq !== KN_PREV_SEQ || !document.body.contains(box)) return;
