@@ -222,13 +222,15 @@ function openDetail(r) {
   const c = cat(r.category);
   const link = r.url || (r.file ? '/media/' + r.file : '');
   const { dur, views } = knStats(r);
-  const desc = String(r.description || '').split(' · ').filter((x) => x && !/^(Durée|Duration)\s/i.test(x) && x.trim() !== views).join(' · ');
+  // La date de publication (ISO, rangée par l'exploration) s'affiche à part, lisible.
+  const iso = (String(r.description || '').match(/\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:\d{2})/) || [])[0];
+  const desc = String(r.description || '').split(' · ').filter((x) => x && !/^(Durée|Duration)\s/i.test(x) && x.trim() !== views && x.trim() !== iso).join(' · ');
   const lvTone = { debutant: 'ok', intermediaire: 'warn', avance: 'err' }[r.level] || 'muted';
   openModal(`<div class="kn-detail">
     ${mediaFor(r)}
     <div class="kn-d-chips">${uiChip(typeLabel(r.type), 'accent', knIco(r.type))}<span class="ui-chip kn-catchip"><i style="background:${c.color}"></i>${esc(c.label)}</span>${r.level ? uiChip(levelLabel(r.level), lvTone) : ''}${dur ? uiChip(esc(dur), 'muted', 'clock') : ''}</div>
     <h2 class="detail-title">${esc(r.title)}</h2>
-    <p class="kn-d-by">${[r.author, knSource(r), views].filter(Boolean).map((x) => esc(x)).join('<span class="kn-sep">·</span>')}</p>
+    <p class="kn-d-by">${[r.author, knSource(r), views, iso && !Number.isNaN(Date.parse(iso)) ? date(iso) : ''].filter(Boolean).map((x) => esc(x)).join('<span class="kn-sep">·</span>')}</p>
     ${desc ? `<p class="kn-d-desc">${esc(desc)}</p>` : ''}
     ${(r.tags || []).length ? `<div class="tags kn-d-tags">${r.tags.slice(0, 8).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div>` : ''}
     <div class="kn-d-actions">
@@ -258,12 +260,30 @@ function openDetail(r) {
     toast(t('toast.saved')); closeModal(); refreshStats(); route();
   };
   $('#d-folder').onclick = async () => { await closeModal(); addToFolder({ kind: 'resource', ref: r.id }); };
+  knRelated(r);
   $('#d-fav').onclick = async () => { await api('/resources/' + r.id, { method: 'PUT', body: { favorite: !r.favorite } }); closeModal(); refreshStats(); route(); };
   $('#d-del').onclick = async () => {
     if (!confirm(t('detail.confirmDelete', { title: r.title }))) return;
     await api('/resources/' + r.id, { method: 'DELETE' });
     toast(t('toast.deleted')); closeModal(); refreshStats(); route();
   };
+}
+
+// Quelques ressources proches (même catégorie, même type) sous le détail.
+async function knRelated(r) {
+  const anchor = $('.kn-d-actions');
+  if (!anchor || !r.category) return;
+  let res;
+  const qs = new URLSearchParams({ category: r.category, type: r.type, exclude: OS_TYPES.includes(r.type) ? '' : OS_TYPES.join(','), limit: 7 });
+  try { res = await api('/resources?' + qs); } catch { return; }
+  const items = res.items.filter((x) => x.id !== r.id).slice(0, 4);
+  if (!items.length || !document.body.contains(anchor)) return;
+  const html = items.map((x) => knVid({ title: x.title, url: x.url || '#', thumbnail: x.thumbnail, text: x.author || knSource(x), id: x.id, ico: knIco(x.type) })).join('');
+  anchor.insertAdjacentHTML('afterend', `<div class="kn-related"><h4>${t('kn.d.related')}</h4><div class="kn-vids">${html}</div></div>`);
+  $$('.kn-related [data-rid]').forEach((a) => a.onclick = (e) => {
+    e.preventDefault();
+    openDetail(items.find((x) => x.id === a.dataset.rid));
+  });
 }
 
 // ---------- YouTube : recherche de vidéos ----------
@@ -357,6 +377,11 @@ async function renderChannels(params) {
   stagger($('#ch-grid'));
   bindCrawlButtons();
   $('#kn-chf').onsubmit = (e) => { e.preventDefault(); knChPreview($('#kn-chq').value); };
+  // Un lien collé lance la recherche tout de suite.
+  $('#kn-chq').onpaste = () => setTimeout(() => {
+    const v = $('#kn-chq').value.trim();
+    if (/youtu\.?be|^@|^UC[\w-]{22}$/i.test(v)) knChPreview(v);
+  }, 0);
   let tm;
   $('#ch-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { location.hash = '#/channels' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''); }, 300); };
   if (q) { const i = $('#ch-q'); setTimeout(() => { i.focus(); i.setSelectionRange(q.length, q.length); }, 250); }
@@ -391,7 +416,7 @@ function chCard(c) {
   const cc = c.category && cat(c.category);
   return `<article class="kn-chc" data-ch="${c.id}">
     <div class="kn-chc-row">
-      <a class="kn-chc-main" href="https://www.youtube.com/channel/${esc(c.channelId)}" target="_blank" rel="noopener" title="${t('kn.ch.openYt')}">
+      <a class="kn-chc-main" href="${c.channelId ? `https://www.youtube.com/channel/${esc(c.channelId)}` : handle ? `https://www.youtube.com/${esc(handle)}` : '#'}" target="_blank" rel="noopener" title="${t('kn.ch.openYt')}">
         ${knAvatar(c.avatar, name)}
         <span class="kn-chc-id"><b>${esc(name)}</b><small>${[handle, c.subscribers].filter(Boolean).map((x) => esc(x)).join(' · ') || '&nbsp;'}</small></span>
       </a>
@@ -464,9 +489,9 @@ async function knChVideos(el, id) {
 
 // Petite vignette de vidéo (aperçu d'une chaîne ou vidéos d'une chaîne suivie).
 function knVid(v) {
-  const when = v.when && !Number.isNaN(Date.parse(v.when)) ? ago(v.when) : esc(v.when || '');
+  const when = v.text ? esc(v.text) : v.when && !Number.isNaN(Date.parse(v.when)) ? ago(v.when) : esc(v.when || '');
   return `<a class="kn-vid" href="${esc(v.url)}" target="_blank" rel="noopener" ${v.id ? `data-rid="${v.id}"` : ''}>
-    <span class="kn-vid-th"><img src="${esc(v.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">${icon('video')}</span>
+    <span class="kn-vid-th">${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${icon(v.ico || 'video')}</span>
     <b title="${esc(v.title)}">${esc(v.title)}</b>${when ? `<small>${when}</small>` : ''}</a>`;
 }
 

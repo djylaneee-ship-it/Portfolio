@@ -227,6 +227,14 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .fd-title h2 { display: flex; align-items: center; gap: 10px; }
 .fd-title h2 svg.ico { width: 20px; height: 20px; color: var(--accent3); flex: none; }
 
+/* Détail : ressources proches */
+.kn-related { margin-top: 18px; }
+.kn-related h4 { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--muted2); }
+.kn-related .kn-vids { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kn-related .kn-vid-th { background: radial-gradient(120% 90% at 25% 15%, rgba(124, 58, 237, .18), transparent 62%), var(--panel2); }
+.kn-related .kn-vid-th svg.ico { width: 22px; height: 22px; color: var(--accent2); }
+@media (max-width: 760px) { .kn-related .kn-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Exemples : sous-titres simples (les petites capitales restent pour les en-têtes de page) */
 .ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); }
 .fd-tree button > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
