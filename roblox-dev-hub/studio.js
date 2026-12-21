@@ -61,6 +61,13 @@ function expand(s) {
     .replace(/^~(?=$|[\\/])/, () => get('HOME') || get('USERPROFILE') || '~');
 }
 
+// Raison lisible d'un arrêt du serveur MCP de Studio, d'après ce qu'il a écrit.
+function exitKey(stderr) {
+  const e = String(stderr || '');
+  if (/not recognized|n.est pas reconnu|cannot find the path|chemin d.acc.s|no such file/i.test(e)) return 'rsNoMcpBat';
+  return 'rsStopped';
+}
+
 class Bridge {
   constructor() {
     this.cfg = null;
@@ -77,6 +84,10 @@ class Bridge {
     this.timer = null;
     this.listeners = new Set();
     this.readyWaiters = [];
+    this.errorKey = '';
+    this.nextAt = 0; // prochain essai automatique (ms)
+    this.readyAt = 0; // connecté depuis (ms)
+    this.knownStudios = []; // dernières places vues (place.js), pour vérifier la place active
   }
 
   onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
@@ -84,8 +95,10 @@ class Bridge {
 
   status() {
     return {
-      state: this.state, error: this.error, name: this.cfg ? this.cfg.name : '',
+      state: this.state, error: this.error, errorKey: this.errorKey, name: this.cfg ? this.cfg.name : '',
       server: this.server, tools: this.tools.map((t) => ({ name: t.name, description: t.description || '' })),
+      retries: this.retry, nextRetryIn: this.state === 'error' && this.nextAt ? Math.max(0, this.nextAt - Date.now()) : 0,
+      readySince: this.readyAt ? new Date(this.readyAt).toISOString() : null,
     };
   }
 
@@ -113,6 +126,7 @@ class Bridge {
     if (!this.cfg) return;
     this.state = 'starting';
     this.error = '';
+    this.errorKey = '';
     this.stderr = '';
     this.buf = '';
     this.emit();
@@ -124,15 +138,15 @@ class Bridge {
         windowsHide: true,
       });
     } catch (e) {
-      return this.fail(e.message);
+      return this.fail(e.message, 'rsSpawn');
     }
     this.proc = proc;
-    proc.on('error', (e) => { if (this.proc === proc) this.proc = null; else return; this.fail(e.code === 'ENOENT' ? `Command not found: ${this.cfg.command}` : e.message); });
+    proc.on('error', (e) => { if (this.proc === proc) this.proc = null; else return; this.fail(e.code === 'ENOENT' ? `Command not found: ${this.cfg.command}` : e.message, e.code !== 'ENOENT' ? 'rsSpawn' : this.cfg.command === DEFAULT_CONFIG.mcpServers.Roblox_Studio.command ? 'rsNoMcpBat' : 'rsNoCommandFound'); });
     proc.on('exit', (code) => {
       if (this.proc !== proc) return;
       this.proc = null;
       const tail = this.stderr.trim().split('\n').slice(-3).join(' ').slice(0, 300);
-      this.fail(`Roblox Studio MCP stopped (code ${code})${tail ? ': ' + tail : ''}`);
+      this.fail(`Roblox Studio MCP stopped (code ${code})${tail ? ': ' + tail : ''}`, exitKey(this.stderr));
     });
     proc.stderr.on('data', (d) => { this.stderr = (this.stderr + d).slice(-4000); });
     proc.stdout.on('data', (d) => this.read(d));
@@ -152,10 +166,11 @@ class Bridge {
       if (this.proc !== proc) return;
       this.state = 'ready';
       this.retry = 0;
+      this.readyAt = Date.now();
       this.emit();
       for (const w of this.readyWaiters.splice(0)) w(true);
     } catch (e) {
-      if (this.proc === proc) { this.kill(); this.fail(e.message); }
+      if (this.proc === proc) { this.kill(); this.fail(e.message, e.key === 'rsTimeout' ? 'rsNoAnswer' : e.key || 'rsSpawn'); }
     }
   }
 
@@ -171,9 +186,11 @@ class Bridge {
     this.tools = all;
   }
 
-  fail(msg) {
+  fail(msg, key = '') {
     this.state = 'error';
     this.error = String(msg || 'error').slice(0, 400);
+    this.errorKey = key;
+    this.readyAt = 0;
     this.tools = [];
     for (const [, p] of this.pending) p.reject(new Error(this.error));
     this.pending.clear();
@@ -182,6 +199,7 @@ class Bridge {
     // Nouvel essai de plus en plus espacé (Studio fermé, MCP pas encore activé…).
     if (this.cfg) {
       const wait = Math.min(60e3, 5e3 * 2 ** this.retry++);
+      this.nextAt = Date.now() + wait;
       clearTimeout(this.timer);
       this.timer = setTimeout(() => this.start(), wait);
       if (this.timer.unref) this.timer.unref();
@@ -201,6 +219,9 @@ class Bridge {
     this.pending.clear();
     this.state = 'off';
     this.error = '';
+    this.errorKey = '';
+    this.readyAt = 0;
+    this.nextAt = 0;
     this.tools = [];
     this.server = null;
     this.emit();
@@ -249,12 +270,12 @@ class Bridge {
   request(method, params, timeout = CALL_TIMEOUT) {
     return new Promise((resolve, reject) => {
       const id = this.nextId++;
-      const t = setTimeout(() => { this.pending.delete(id); reject(new Error(`Roblox Studio did not answer (${method})`)); }, timeout);
+      const t = setTimeout(() => { this.pending.delete(id); reject(Object.assign(new Error(`Roblox Studio did not answer in ${Math.round(timeout / 1000)} s (${method})`), { key: 'rsTimeout' })); }, timeout);
       this.pending.set(id, { resolve: (v) => { clearTimeout(t); resolve(v); }, reject: (e) => { clearTimeout(t); reject(e); } });
       if (!this.write({ jsonrpc: '2.0', id, method, params })) {
         clearTimeout(t);
         this.pending.delete(id);
-        reject(new Error('Roblox Studio is not connected'));
+        reject(Object.assign(new Error('Roblox Studio is not connected'), { key: 'rsNotConnected' }));
       }
     });
   }
@@ -277,7 +298,9 @@ class Bridge {
     return this.tools.map((t) => ({
       name: (PREFIX + t.name).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64),
       title: t.title ? `Roblox Studio · ${t.title}` : undefined,
-      description: `[Roblox Studio, place ouverte] ${t.description || t.name}`,
+      description: `[Roblox Studio, open place] ${t.description || t.name}`
+        + (Object.keys((t.inputSchema && t.inputSchema.properties) || {}).some((k) => /^studio_?id$/i.test(k))
+          ? ' (Without studio_id, Rovex Hub targets the place the user chose on its Roblox Studio page.)' : ''),
       inputSchema: t.inputSchema || { type: 'object', properties: {} },
       _studio: t.name,
     }));
@@ -285,10 +308,30 @@ class Bridge {
 
   owns(name) { return this.exposedTools().some((t) => t.name === name); }
 
+  // Place choisie dans Rovex (page Roblox Studio) : utilisée quand Claude ne précise pas de studio_id.
+  activeStudio() {
+    const a = readSettings().activeStudio;
+    if (!a || !a.id) return null;
+    // Place fermée depuis : on ne l'impose plus.
+    if (this.knownStudios.length && !this.knownStudios.some((x) => x.id === a.id)) return null;
+    return a;
+  }
+
   async call(name, args) {
     const tool = this.exposedTools().find((t) => t.name === name);
-    if (!tool) throw new Error('Roblox Studio is not connected');
-    return this.request('tools/call', { name: tool._studio, arguments: args || {} });
+    if (!tool) throw Object.assign(new Error('Roblox Studio is not connected'), { key: 'rsNotConnected' });
+    const a = { ...(args || {}) };
+    const p = (tool.inputSchema && tool.inputSchema.properties) || {};
+    const idKey = Object.keys(p).find((k) => /^studio_?id$/i.test(k));
+    const active = idKey && !a[idKey] ? this.activeStudio() : null;
+    if (active) a[idKey] = active.id;
+    const out = await this.request('tools/call', { name: tool._studio, arguments: a });
+    // Liste des Studio : Claude apprend aussi quelle place l'utilisateur a choisie dans Rovex.
+    const chosen = /^list_roblox_studios$/.test(tool._studio) && this.activeStudio();
+    if (chosen && out && Array.isArray(out.content)) {
+      out.content.push({ type: 'text', text: `Rovex Hub: the user chose "${chosen.name}" (studio_id: ${chosen.id}) on the Roblox Studio page. Work on this place unless they say otherwise.` });
+    }
+    return out;
   }
 }
 
@@ -299,7 +342,7 @@ function sync() {
   const s = readSettings();
   if (!s.enabled || !s.config) return bridge.configure(null);
   let cfg;
-  try { cfg = parseConfig(s.config); } catch (e) { bridge.configure(null); bridge.state = 'error'; bridge.error = e.message; return; }
+  try { cfg = parseConfig(s.config); } catch (e) { bridge.configure(null); bridge.state = 'error'; bridge.error = e.message; bridge.errorKey = e.key || ''; return; }
   bridge.configure(cfg);
 }
 

@@ -15,15 +15,43 @@ function props(tool) {
   return (tool.inputSchema && tool.inputSchema.properties) || {};
 }
 
-async function callTool(tool, args) {
-  const out = await bridge.request('tools/call', { name: tool.name, arguments: args }, 180e3);
+// Studio pas branché : message clair plutôt qu'une erreur d'outil.
+function ensureReady() {
+  if (bridge.state === 'ready') return;
+  if (bridge.state === 'starting') throw err('rsStarting', 'Rovex is still connecting to Roblox Studio: try again in a few seconds');
+  throw err('rsNotConnected', 'Roblox Studio is not connected to Rovex (Roblox Studio page)');
+}
+
+// Erreur renvoyée par un outil de Studio → clé d'erreur lisible (Studio fermé, version trop ancienne…).
+function toolKey(text) {
+  const s = String(text || '');
+  if (/no (active |roblox )?studio|studio (is )?(not running|closed)|not connected|no place|no instance/i.test(s)) return 'rsStudioClosed';
+  if (/unknown tool|method not found|not supported|unsupported/i.test(s)) return 'rsOldStudio';
+  if (/HttpService|not allowed|lacking (the )?(required )?capability|permission/i.test(s)) return 'rsBlocked';
+  if (/play ?mode|while (the game is )?running|run mode/i.test(s)) return 'rsPlayMode';
+  return 'rsTool';
+}
+
+async function callTool(tool, args, timeout = 180e3) {
+  ensureReady();
+  const out = await bridge.request('tools/call', { name: tool.name, arguments: args }, timeout);
   const text = ((out && out.content) || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n');
-  if (out && out.isError) throw err('rsTool', text.slice(0, 400) || 'Roblox Studio error');
+  if (out && out.isError) throw err(toolKey(text), text.slice(0, 400) || 'Roblox Studio error');
   return { out, text };
 }
 
+// Lecture seule : un nouvel essai après un délai dépassé (Studio occupé un instant), jamais pour une écriture.
+async function retry(fn, tries = 2) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= tries || e.key !== 'rsTimeout' || bridge.state !== 'ready') throw e;
+      await new Promise((r) => setTimeout(r, 400));
+    }
+  }
+}
+
 // --- Studio ouverts ---
-let studiosCache = { at: 0, list: [] };
+let studiosCache = { at: 0, list: [], error: null };
 
 // Lit la réponse de list_roblox_studios (JSON ou texte) en [{ id, name, placeId }].
 function parseStudios(text) {
@@ -50,23 +78,37 @@ function parseStudios(text) {
   return found;
 }
 
+// Une seule demande à la fois (menu, page et import auto demandent souvent en même temps).
+let studiosFlight = null;
 async function studios(force) {
-  if (bridge.state !== 'ready') return [];
+  if (bridge.state !== 'ready') { bridge.knownStudios = []; return []; }
   if (!force && Date.now() - studiosCache.at < 10e3) return studiosCache.list;
-  let list = [];
-  const lister = toolOf(/^list_roblox_studios$/);
-  if (lister) {
-    try { list = parseStudios((await callTool(lister, {})).text); } catch {}
-  }
-  // Serveur sans liste (ancien serveur, un seul Studio) : on demande le nom de la place à Studio.
-  if (!list.length && toolOf(/^(execute_luau|run_code)$/)) {
-    try {
-      const r = await luau(null, 'result = { name = game.Name, placeId = game.PlaceId }');
-      list = [{ id: '', name: r.name || 'Place', placeId: r.placeId || null }];
-    } catch {}
-  }
-  studiosCache = { at: Date.now(), list };
-  return list;
+  if (studiosFlight) return studiosFlight;
+  studiosFlight = (async () => {
+    let list = [];
+    let failed = false;
+    let error = null;
+    const lister = toolOf(/^list_roblox_studios$/);
+    if (lister) {
+      try { list = parseStudios((await retry(() => callTool(lister, {}, 6e3))).text); } catch (e) { failed = true; error = e.key || 'rsTool'; }
+    }
+    // Serveur sans liste (ancien serveur, un seul Studio) : on demande le nom de la place à Studio.
+    // Studio qui ne répond déjà pas à la liste : inutile d'attendre une deuxième fois.
+    if (!list.length && error !== 'rsTimeout' && toolOf(/^(execute_luau|run_code)$/)) {
+      try {
+        const r = await luau(null, 'result = { name = game.Name, placeId = game.PlaceId }', {}, 10e3);
+        list = [{ id: '', name: r.name || 'Place', placeId: r.placeId || null }];
+        failed = false;
+      } catch (e) { failed = failed || !lister; error = error || e.key || 'rsTool'; }
+    }
+    if (list.length) error = null;
+    // Studio occupé un instant : on garde la dernière liste connue (moins d'une minute) plutôt que de tout vider.
+    if (failed && !list.length && studiosCache.list.length && Date.now() - studiosCache.at < 60e3) return studiosCache.list;
+    studiosCache = { at: Date.now(), list, error: failed && !list.length ? error : null };
+    bridge.knownStudios = list;
+    return list;
+  })().finally(() => { studiosFlight = null; });
+  return studiosFlight;
 }
 
 // --- Luau dans Studio (mode Edit) ---
@@ -167,7 +209,8 @@ function luaLit(v) {
   return '{' + Object.entries(v).filter(([, x]) => x !== null && x !== undefined).map(([k, x]) => `[${luaStr(k)}]=${luaLit(x)}`).join(',') + '}';
 }
 
-async function luau(studioId, body, input = {}) {
+async function luau(studioId, body, input = {}, timeout = 180e3) {
+  ensureReady();
   const tool = toolOf(/^(execute_luau|run_code)$/);
   if (!tool) throw err('rsNoLuau', 'This Roblox Studio server cannot run Luau');
   const code = LUAU_HEAD.replace('__INPUT__', () => luaLit(input)) + body + LUAU_TAIL;
@@ -180,8 +223,9 @@ async function luau(studioId, body, input = {}) {
   const dmKey = Object.keys(p).find((k) => /datamodel/i.test(k));
   if (dmKey) args[dmKey] = (p[dmKey].enum || []).find((v) => /^edit$/i.test(v)) || 'Edit';
   const idKey = Object.keys(p).find((k) => /studio_?id/i.test(k));
-  if (idKey && (studioId || req.includes(idKey))) args[idKey] = studioId || ((await studios())[0] || {}).id || '';
-  const { text } = await callTool(tool, args);
+  if (idKey && (studioId || req.includes(idKey))) args[idKey] = studioId || (bridge.activeStudio() || {}).id
+    || (studiosFlight ? (studiosCache.list[0] || {}).id : ((await studios())[0] || {}).id) || '';
+  const { text } = await callTool(tool, args, timeout);
   const m = text.match(/<<ROVEX:([0-9a-f]*):ROVEX>>/);
   if (!m && /<<ROVEX:[0-9a-f]+$/.test(text.trim())) throw err('rsTooBig', 'Roblox Studio cut the answer: too big');
   if (!m) {
@@ -228,14 +272,15 @@ result = { sources = out }
 const BATCH = 150e3;
 
 async function scripts(studioId, withSource = false) {
-  const r = await luau(studioId, LIST_BODY, {});
+  const r = await retry(() => luau(studioId, LIST_BODY, {}, 60e3));
   const list = (r.scripts || []).sort((a, b) => a.full.localeCompare(b.full));
   if (withSource) {
     let batch = [];
     let size = 0;
     const flush = async () => {
       if (!batch.length) return;
-      const got = await luau(studioId, READ_MANY_BODY, { paths: batch.map((x) => x.path) });
+      const paths = batch.map((x) => x.path);
+      const got = await retry(() => luau(studioId, READ_MANY_BODY, { paths }, 60e3));
       batch.forEach((x, i) => { x.source = (got.sources || [])[i] || ''; });
       batch = [];
       size = 0;
@@ -252,14 +297,37 @@ async function scripts(studioId, withSource = false) {
 }
 
 async function readScript(studioId, segs) {
-  return luau(studioId, `
+  if (!Array.isArray(segs) || !segs.length) throw err('rsGone', 'No script path');
+  return retry(() => luau(studioId, `
 local s = resolve(input.path)
 result = { source = getSource(s), class = s.ClassName, full = s:GetFullName() }
-`, { path: segs });
+`, { path: segs }, 30e3));
+}
+
+// --- Fiche d'une place : version de Studio, publication, packs Rovex (lecture seule, rapide) ---
+const PROBE_BODY = `
+local RS = game:GetService("ReplicatedStorage")
+local RunS = game:GetService("RunService")
+local okV, ver = pcall(version)
+local a = RS:FindFirstChild("RovexAssets")
+local assets = nil
+if a then
+  local okN, n = pcall(function() return #a:GetDescendants() end)
+  assets = { version = a:GetAttribute("RovexAssetsVersion") or 0, items = okN and n or 0 }
+end
+local okR, running = pcall(function() return RunS:IsRunning() end)
+result = { name = game.Name, placeId = game.PlaceId, gameId = game.GameId, creatorId = game.CreatorId,
+  studioVersion = okV and ver or "", running = okR and running or false, assets = assets }
+`;
+async function probe(studioId, { timeout = 15e3, tries = 2 } = {}) {
+  const t0 = Date.now();
+  const r = await retry(() => luau(studioId, PROBE_BODY, {}, timeout), tries);
+  return { ...r, published: Number(r.placeId) > 0, ms: Date.now() - t0 };
 }
 
 async function writeScript(studioId, segs, source) {
   if (typeof source !== 'string') throw err('rsTool', 'No source');
+  if (!Array.isArray(segs) || !segs.length) throw err('rsGone', 'No script path');
   return luau(studioId, `
 local s = resolve(input.path)
 local CHS = game:GetService("ChangeHistoryService")
@@ -269,7 +337,7 @@ local ok = pcall(function() SES:UpdateSourceAsync(s, function() return input.sou
 if not ok then s.Source = input.source end
 if rec then pcall(function() CHS:FinishRecording(rec, Enum.FinishRecordingOperation.Commit) end) end
 result = { ok = true, full = s:GetFullName(), size = #getSource(s) }
-`, { path: segs, source });
+`, { path: segs, source }, 60e3);
 }
 
 // --- Réglages du jeu : valeurs simples écrites dans le code ---
@@ -374,4 +442,7 @@ async function setValue(studioId, { path, line, text, kind, value }) {
   return { ok: true, text: lines[i].replace(/\r$/, '') };
 }
 
-module.exports = { luaLit, LUAU_HEAD, LUAU_TAIL, studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf };
+// Dernière erreur de la liste des Studio (Studio occupé, fermé…), null si tout va bien.
+const studiosError = () => studiosCache.error;
+
+module.exports = { studiosError, luaLit, LUAU_HEAD, LUAU_TAIL, studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf, probe, toolKey, ensureReady };
