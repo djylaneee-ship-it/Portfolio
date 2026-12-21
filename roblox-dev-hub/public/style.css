@@ -479,9 +479,9 @@ textarea.big { width: 100%; min-height: 220px; resize: vertical; font: 13px/1.7 
 .preview { display: flex; gap: 14px; align-items: center; background: var(--panel); border-radius: 14px; padding: 12px; margin-bottom: 16px; animation: pop .4s var(--spring); }
 .preview img { width: 140px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 
-.dropzone { position: fixed; inset: 0; z-index: 60; background: rgba(124, 58, 237, .18); backdrop-filter: blur(4px); display: grid; place-items: center; pointer-events: none; animation: fade .2s; }
+.dropzone { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--accent) 14%, rgba(5, 3, 10, .55)); backdrop-filter: blur(8px); display: grid; place-items: center; pointer-events: none; animation: fade .2s; }
 .dropzone[hidden] { display: none; }
-.dropzone div { font-family: var(--display); font-weight: 800; font-size: 34px; text-align: center; border: 3px dashed #fff; border-radius: 26px; padding: 50px 70px; background: rgba(9, 7, 15, .75); animation: modalIn .4s var(--spring); }
+.dropzone div { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.01em; text-align: center; border: 2px dashed color-mix(in srgb, var(--accent2) 75%, transparent); border-radius: var(--r-xl); padding: 44px 64px; background: rgba(9, 7, 15, .82); box-shadow: var(--shadow-2), 0 0 60px -20px var(--accent); animation: modalIn .36s var(--ease-spring); }
 .dropzone small { display: block; font: 600 15px Inter, sans-serif; color: var(--muted2); margin-top: 6px; }
 
 /* Notifications : icône, titre, empilées, glissement, barre de durée, action possible */
@@ -1674,3 +1674,6 @@ details > summary { cursor: pointer; }
 .nav a:focus-visible, .cats a:focus-visible { outline-offset: -2px; }
 .empty .ui-empty-ico { margin: 0 auto 12px; }
 .page-error .ui-empty-ico { margin: 0 auto 6px; color: var(--danger); background: rgba(248, 113, 113, .1); }
+/* Les notifications passent au-dessus du bandeau « mise à jour prête » au lieu de le couvrir */
+body:has(.upd-banner) .toasts { bottom: 96px; }
+.upd-banner { border-radius: var(--r-md); backdrop-filter: blur(14px); box-shadow: var(--shadow-2); }
