@@ -51,7 +51,7 @@ async function renderHome() {
       <div class="hm-head-txt">
         <p class="eyebrow">${t('hm.eyebrow')} · ${esc(new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
         <h1 class="hm-title">${hmGreeting()}</h1>
-        <p class="hm-status" id="hm-status"><span class="hm-status-dot"></span><span>${t('hm.status.loading')}</span></p>
+        <p class="hm-status" id="hm-status" aria-live="polite"><span class="hm-status-dot"></span><span>${t('hm.status.loading')}</span></p>
       </div>
       <div class="hm-head-side">
         <form class="hm-search" id="hm-search" role="search">
@@ -110,7 +110,7 @@ async function renderHome() {
       <a class="btn small" href="#/examples">${icon('examples')}${t('home.addExamples')}</a>
       <a class="btn small" href="#/explore">${icon('explore')}${t('nav.explore')}</a>
     </div>`;
-  for (const g of $$('.hm-quick, .hm-recent, .hm-cats', view)) stagger(g);
+  for (const g of $$('.hm-state, .hm-quick, .hm-recent, .hm-cats', view)) stagger(g);
   $('#hm-search').onsubmit = (e) => {
     e.preventDefault();
     const q = $('#hm-q').value.trim();
@@ -146,7 +146,7 @@ function hmResCard(r) {
     : '';
   return `<button type="button" class="hm-res" data-res="${esc(r.id)}" style="--c:${c.color}">
     <span class="hm-res-th">${svgPath(TYPE_ICONS[r.type] || TYPE_ICONS.article)}${th}${r.type === 'video' ? `<span class="hm-res-play">${PLAY}</span>` : ''}</span>
-    <span class="hm-res-txt"><b>${esc(r.title)}</b><small><i></i>${esc(c.label)} · ${esc(typeLabel(r.type))}</small></span>
+    <span class="hm-res-txt"><b>${esc(r.title)}</b><small><i></i>${[esc(c.label), esc(typeLabel(r.type)), r.createdAt ? esc(ago(r.createdAt)) : ''].filter(Boolean).join(' · ')}</small></span>
   </button>`;
 }
 
@@ -199,7 +199,8 @@ function hmStudioInfo(d, places) {
   const list = places || [];
   const state = d ? (d.enabled ? (d.status && d.status.state) || 'starting' : 'off') : 'error';
   if (list.length) {
-    const names = list.slice(0, 2).map((p) => esc(p.name || p.id)).join(', ') + (list.length > 2 ? ` +${list.length - 2}` : '');
+    // Chaque place ouverte mène à sa page (scripts et réglages du jeu).
+    const names = list.slice(0, 2).map((p) => `<a href="#/place?s=${encodeURIComponent(p.id)}">${esc(p.name || p.id)}</a>`).join(', ') + (list.length > 2 ? ` +${list.length - 2}` : '');
     return { tone: 'ok', chip: t('hm.rs.places', { n: list.length }), detail: names, href: '#/robloxstudio', label: t('hm.open') };
   }
   if (state === 'ready') return { tone: 'ok', chip: t('hm.rs.on'), detail: t('hm.rs.noPlace'), href: '#/robloxstudio', label: t('hm.open') };
@@ -275,7 +276,7 @@ function hmRenderStatus() {
   const key = st === 'active' && studio ? 'ready' : st === 'unknown' ? 'loading' : st;
   const tone = key === 'ready' || key === 'active' ? 'ok' : key === 'recent' ? 'info' : key === 'linked' ? 'warn' : 'muted';
   el.dataset.tone = tone;
-  el.innerHTML = `<span class="hm-status-dot"></span><span>${t('hm.status.' + key)}</span>`;
+  el.innerHTML = `<span class="hm-status-dot"></span><span>${st === 'unknown' ? t('hm.unknownT') : t('hm.status.' + key)}</span>`;
 }
 
 // Charge l'état réel des trois services (la page s'affiche avant, avec des squelettes).
