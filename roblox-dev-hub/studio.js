@@ -298,7 +298,9 @@ class Bridge {
     return this.tools.map((t) => ({
       name: (PREFIX + t.name).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64),
       title: t.title ? `Roblox Studio · ${t.title}` : undefined,
-      description: `[Roblox Studio, place ouverte] ${t.description || t.name}`,
+      description: `[Roblox Studio, open place] ${t.description || t.name}`
+        + (Object.keys((t.inputSchema && t.inputSchema.properties) || {}).some((k) => /^studio_?id$/i.test(k))
+          ? ' (Without studio_id, Rovex Hub targets the place the user chose on its Roblox Studio page.)' : ''),
       inputSchema: t.inputSchema || { type: 'object', properties: {} },
       _studio: t.name,
     }));

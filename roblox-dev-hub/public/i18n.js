@@ -1499,6 +1499,8 @@ const I18N = {
     "rs.h.loadingText": "Rovex is asking Roblox Studio which places are open.",
     "rs.h.busy": "Roblox Studio is slow to answer",
     "rs.e.busyTitle": "Studio is not answering right now",
+    "rs.tech": "Technical details",
+    "rs.copyReport": "Copy the report",
   },
 
   fr: {
@@ -2996,6 +2998,8 @@ const I18N = {
     "rs.h.loadingText": "Rovex demande à Roblox Studio quelles places sont ouvertes.",
     "rs.h.busy": "Roblox Studio met du temps à répondre",
     "rs.e.busyTitle": "Studio ne répond pas en ce moment",
+    "rs.tech": "Détails techniques",
+    "rs.copyReport": "Copier le rapport",
   },
 
   es: {
@@ -4493,6 +4497,8 @@ const I18N = {
     "rs.h.loadingText": "Rovex pregunta a Roblox Studio qué places están abiertos.",
     "rs.h.busy": "Roblox Studio tarda en responder",
     "rs.e.busyTitle": "Studio no responde ahora mismo",
+    "rs.tech": "Detalles técnicos",
+    "rs.copyReport": "Copiar el informe",
   },
 
   pt: {
@@ -5990,6 +5996,8 @@ const I18N = {
     "rs.h.loadingText": "O Rovex pergunta ao Roblox Studio que places estão abertos.",
     "rs.h.busy": "O Roblox Studio está a demorar a responder",
     "rs.e.busyTitle": "O Studio não responde neste momento",
+    "rs.tech": "Detalhes técnicos",
+    "rs.copyReport": "Copiar o relatório",
   },
 };
 

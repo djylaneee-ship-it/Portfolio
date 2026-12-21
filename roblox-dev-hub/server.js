@@ -566,6 +566,7 @@ const routes = [
     const cur = studio.readSettings();
     const next = { ...cur };
     if (typeof b.config === 'string') {
+      agentLocal(req); // la config lance une commande sur ce PC : seulement depuis ce PC
       studio.parseConfig(b.config); // refuse un JSON invalide avant d'enregistrer
       next.config = b.config.trim();
     }

@@ -142,9 +142,10 @@ function rsDrawLive(d, pl, quiet) {
       <div class="rs-checks">
         ${check('connect', t('rs.ck.bridge'), d.enabled ? t('rs.ck.on') : t('rs.ck.off'), d.enabled ? true : null)}
         ${check('robloxstudio', t('rs.ck.server'), state === 'ready' ? (server || t('rs.ck.reached')) : state === 'starting' ? t('rs.ck.starting') : state === 'off' ? '—' : t('rs.ck.unreached'), state === 'ready' ? true : state === 'error' ? false : null)}
-        ${check('layers', t('rs.ck.places'), state !== 'ready' || pl === undefined || (pl && pl.listError) ? '—' : places.length ? t('rs.ck.nPlaces', { n: places.length }) : t('rs.ck.none'), state !== 'ready' || pl === undefined || (pl && pl.listError) ? null : places.length ? true : false)}
+        ${check('layers', t('rs.ck.places'), state !== 'ready' || pl === undefined || (pl && pl.listError) ? '—' : places.length ? t('rs.ck.nPlaces', { n: places.length }) : t('rs.ck.none'), state !== 'ready' || pl === undefined || (pl && pl.listError) || !places.length ? null : true)}
         ${check('target', t('rs.ck.active'), active ? esc(active.name) : places.length ? t('rs.ck.pick') : '—', active ? true : null)}
       </div>
+      ${state === 'error' && st.error ? `<details class="rs-tech"><summary>${icon('terminal')}${t('rs.tech')}</summary><code>${esc(st.error)}</code></details>` : ''}
       <div id="rs-test-out">${rsTestHtml}</div>
     </section>
     <section class="rs-sec">
@@ -184,6 +185,7 @@ function rsDrawLive(d, pl, quiet) {
     } catch (er) { toast(rsErr(er), true); b.disabled = false; }
   });
   $$('[data-import]', $('#rs-live')).forEach((b) => b.onclick = () => rsImport(b, b.dataset.import));
+  rsBindCopy($('#rs-live'));
   $$('[data-act="on"]', $('#rs-live')).forEach((b) => b.onclick = () => { const s = $('#rs-on'); s.checked = true; s.onchange({ target: s }); });
   $$('[data-act="test"]', $('#rs-live')).forEach((b) => b.onclick = () => rsTest($('#rs-test')));
   const dot = $('#rs-dot');
@@ -262,8 +264,12 @@ async function rsTest(b) {
       }
       return esc(s.detail || t('rs.t.ok'));
     };
+    const report = ['Rovex Hub · Roblox Studio', ...ids.map((id) => {
+      const s = by[id];
+      return `${!s ? '-' : s.ok ? 'OK' : 'ERREUR'} ${id}${s ? ` (${s.ms} ms)` : ''}: ${s ? (s.ok ? s.detail || '' : `${s.key || ''} ${s.error || ''}`) : 'skipped'}`.trim();
+    })].join('\n');
     out.innerHTML = `<div class="rs-test ${r.ok ? 'ok' : 'bad'}">
-      <div class="rs-test-title">${icon(r.ok ? 'check' : 'alert')}<b>${r.ok ? t('rs.t.allOk') : t('rs.t.someBad')}</b><small class="mono">${r.ms} ms</small></div>
+      <div class="rs-test-title">${icon(r.ok ? 'check' : 'alert')}<b>${r.ok ? t('rs.t.allOk') : t('rs.t.someBad')}</b><small class="mono">${r.ms} ms</small><button class="btn small" data-rscopy="${esc(report)}">${icon('copy')}${t('rs.copyReport')}</button></div>
       ${ids.map((id) => {
         const s = by[id];
         const cls = !s ? 'skip' : s.ok ? 'ok' : 'bad';
@@ -274,6 +280,7 @@ async function rsTest(b) {
   } catch (e) {
     out.innerHTML = `<div class="rs-test bad"><div class="rs-test-title">${icon('alert')}<b>${t('rs.t.someBad')}</b></div><div class="rs-test-row bad"><span class="rs-test-ico">${icon('x')}</span><div><b>${t('rs.t.bridge')}</b><small>${esc(rsErr(e))}</small></div></div></div>`;
   }
+  rsBindCopy(out);
   rsTestHtml = out.innerHTML.replace(/class="rs-test /, 'class="rs-test quiet ');
   b.disabled = false;
   b.innerHTML = old;
@@ -281,6 +288,13 @@ async function rsTest(b) {
     const [d, pl] = await Promise.all([api('/robloxstudio'), api('/robloxstudio/places').catch(() => null)]);
     if ($('#rs-page')) rsDrawLive(d, pl, true);
   } catch {}
+}
+
+// Copie du rapport de test (l'icône du bouton est gardée).
+function rsBindCopy(root) {
+  $$('[data-rscopy]', root).forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.rscopy); toast(t('copied')); } catch { toast(t('err.generic'), true); }
+  });
 }
 
 // Import des packs d'assets : une place (id) ou toutes (null).
