@@ -23,8 +23,10 @@ function knStats(r) {
 }
 
 // Texte d'erreur humain : clé connue de cette zone, sinon le message du serveur.
-function knErr(e, name = '') {
-  return e && e.key && has('kn.err.' + e.key) ? t('kn.err.' + e.key, { name: esc(name) }) : esc((e && e.message) || t('err.generic'));
+// html = false pour un toast (texte brut, sans échappement).
+function knErr(e, name = '', html = true) {
+  const x = html ? esc : (s) => String(s ?? '');
+  return e && e.key && has('kn.err.' + e.key) ? t('kn.err.' + e.key, { name: x(name) }) : x((e && e.message) || t('err.generic'));
 }
 
 // ---------- Carte de ressource ----------
@@ -461,7 +463,7 @@ async function knChAction(e) {
       $('[data-when]', el).innerHTML = icon('clock') + t('kn.ch.fetched', { when: ago(new Date().toISOString()) });
       if (!$('.kn-chc-vids', el).hidden) knChVideos(el, ref.dataset.refresh);
       if (r.added) refreshStats();
-    } catch (err) { toast(knErr(err), true); }
+    } catch (err) { toast(knErr(err, '', false), true); }
     ref.disabled = false;
     ref.classList.remove('kn-spin');
     return;
@@ -548,7 +550,7 @@ async function knChPreview(input) {
       refreshStats();
       route();
     } catch (e) {
-      toast(knErr(e, p.name), true);
+      toast(knErr(e, p.name, false), true);
       follow.disabled = false;
       follow.innerHTML = icon('plus') + t('kn.ch.follow');
     }
