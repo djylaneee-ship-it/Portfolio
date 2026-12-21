@@ -1557,7 +1557,9 @@ const I18N = {
     "im.tx.clickCopy": "Click to copy the ID",
     "im.tx.emptyText": "Try another word, or reset the filters.",
     "im.tx.reset": "Reset the filters",
-    "im.tx.allColl": "All collections"
+    "im.tx.allColl": "All collections",
+    "im.tx.copied": "Copied!",
+    "im.err.rsNoUpload": "To send an image to Roblox, connect Roblox Studio (Roblox Studio page) or add your Roblox Open Cloud key there."
   },
 
   fr: {
@@ -3113,7 +3115,9 @@ const I18N = {
     "im.tx.clickCopy": "Clic pour copier l’ID",
     "im.tx.emptyText": "Essaie un autre mot, ou remets les filtres à zéro.",
     "im.tx.reset": "Remettre à zéro",
-    "im.tx.allColl": "Toutes les collections"
+    "im.tx.allColl": "Toutes les collections",
+    "im.tx.copied": "Copié !",
+    "im.err.rsNoUpload": "Pour envoyer une image sur Roblox, connecte Roblox Studio (page Roblox Studio) ou ajoute ta clé Roblox Open Cloud sur cette page."
   },
 
   es: {
@@ -4669,7 +4673,9 @@ const I18N = {
     "im.tx.clickCopy": "Clic para copiar el ID",
     "im.tx.emptyText": "Prueba otra palabra o reinicia los filtros.",
     "im.tx.reset": "Reiniciar filtros",
-    "im.tx.allColl": "Todas las colecciones"
+    "im.tx.allColl": "Todas las colecciones",
+    "im.tx.copied": "¡Copiado!",
+    "im.err.rsNoUpload": "Para subir una imagen a Roblox, conecta Roblox Studio (página Roblox Studio) o añade allí tu clave de Roblox Open Cloud."
   },
 
   pt: {
@@ -6225,7 +6231,9 @@ const I18N = {
     "im.tx.clickCopy": "Clique para copiar o ID",
     "im.tx.emptyText": "Tente outra palavra ou limpe os filtros.",
     "im.tx.reset": "Limpar filtros",
-    "im.tx.allColl": "Todas as coleções"
+    "im.tx.allColl": "Todas as coleções",
+    "im.tx.copied": "Copiado!",
+    "im.err.rsNoUpload": "Para enviar uma imagem ao Roblox, conecte o Roblox Studio (página Roblox Studio) ou adicione lá sua chave do Roblox Open Cloud."
   },
 };
 

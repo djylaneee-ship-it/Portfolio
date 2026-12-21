@@ -613,7 +613,7 @@ async function renderTextures(params, build = false) {
   const card = (x, i) => `<button class="tx-card" data-id="${x.id}" style="--i:${i % 24}" aria-label="${esc(t('im.tx.copyId'))} ${x.id}">
       <span class="tx-img ${x.thumb ? '' : 'loading'}" data-thumb="${x.id}" data-grid="${x.flipbook || ''}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''}></span>
       ${x.flipbook ? `<span class="tx-badge">${x.flipbook}</span>` : ''}
-      <span class="tx-copy">${icon('copy')} ${t('im.tx.copyId')}</span>
+      <span class="tx-copy" data-done="${esc(t('im.tx.copied'))}">${icon('copy')} ${t('im.tx.copyId')}</span>
       <b>${esc(x.name || t('tx.noName'))}${x.variant ? ` <small>${esc(x.variant)}</small>` : ''}</b>
       <span class="mono">${x.id}</span>${x.tip ? `<small class="tx-tip">${esc(x.tip)}</small>` : ''}
       <span class="tx-fd" data-fd="${x.id}" title="${t('fd.addTo')}">${icon('folders')}</span>
@@ -659,8 +659,11 @@ async function renderTextures(params, build = false) {
     const box = $('.tx-chips');
     const mb = $('#tx-coll-more');
     if (mb) {
-      mb.hidden = box.closest('.tx-coll').classList.contains('open') || box.scrollHeight <= box.clientHeight + 4;
-      mb.onclick = () => { box.closest('.tx-coll').classList.add('open'); mb.hidden = true; };
+      const row = box.closest('.tx-coll');
+      const clip = !row.classList.contains('open') && box.scrollHeight > box.clientHeight + 4;
+      row.classList.toggle('clip', clip);
+      mb.hidden = !clip;
+      mb.onclick = () => { row.classList.add('open'); row.classList.remove('clip'); mb.hidden = true; };
     }
   };
   $$('.tx-folders .chip').forEach((b) => b.onclick = () => { folder = b.dataset.f; marks(); chips(); draw(); });
