@@ -29,6 +29,8 @@
 .bx-orb > svg.ico { width: 40px; height: 40px; stroke-width: 1.6; }
 .bx-ring { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid rgba(var(--c), .55); opacity: 0; }
 .bx-ready .bx-ring { animation: bxRing 2.4s var(--ease, ease-out) infinite; }
+.bx-hero.bx-changed { animation: bxChanged .6s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)); }
+@keyframes bxChanged { 0% { transform: scale(.985); box-shadow: 0 0 0 0 rgba(var(--c), .5); } 60% { box-shadow: 0 0 0 10px rgba(var(--c), 0); } 100% { transform: none; } }
 @keyframes bxRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.45); opacity: 0; } }
 .bx-badge { position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: var(--bg, #09070F); border: 1px solid rgba(var(--c), .5); color: rgb(var(--c)); font-style: normal; }
@@ -108,6 +110,10 @@
 .bx-step-ico em { position: absolute; top: -7px; left: -7px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 700 10.5px/1 var(--mono, monospace); font-style: normal; color: #fff; background: var(--accent, #7C3AED); border: 2px solid var(--panel2, #1A1428); }
 .bx-step.done .bx-step-ico { color: var(--ok, #34D399); background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .3); }
 .bx-step.done .bx-step-ico em { background: var(--ok, #34D399); color: #062B1E; }
+.bx-step.now { border-color: rgba(167, 139, 250, .55); background: linear-gradient(180deg, rgba(124, 58, 237, .14), rgba(124, 58, 237, .04)), var(--panel2, #1A1428); box-shadow: 0 0 0 3px rgba(124, 58, 237, .12); }
+.bx-now { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-left: 6px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px;
+  color: #fff; background: var(--accent, #7C3AED); animation: bxGlow 2s ease-in-out infinite; }
+@keyframes bxGlow { 50% { box-shadow: 0 0 0 4px rgba(124, 58, 237, .18); } }
 .bx-step-body { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .bx-step-body b { font-size: 14px; }
 .bx-step-body p { margin: 0; color: var(--muted2, #B3ABC6); font-size: 13px; line-height: 1.5; }

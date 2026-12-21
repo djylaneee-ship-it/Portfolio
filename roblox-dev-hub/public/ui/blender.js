@@ -16,6 +16,8 @@ let bxTimer = null;
 let bxBusy = false;
 let bxGuideOpen = null; // null = automatique (ouvert tant que Blender n'est pas connecté)
 let bxSig = ''; // dernier état dessiné : on ne redessine (et ne réanime) que si quelque chose a changé
+let bxLast = ''; // dernier état affiché (ready, closed…) pour annoncer les changements
+let bxGen = 0; // une seule boucle de rafraîchissement à la fois
 
 // État affiché : outils coupés = « off » (sauf si Blender répond : on le dit quand même).
 function bxState(d) {
@@ -89,6 +91,9 @@ function bxGuide(d) {
   ];
   const done = steps.filter((s) => s[3]).length;
   const open = bxGuideOpen === null ? done < steps.length : bxGuideOpen;
+  // Étape à faire maintenant, d'après la panne : add-on ancien → 1, serveur arrêté → 5, outils coupés → 6.
+  const st = bxState(d);
+  const now = st === 'old' ? 0 : st === 'stopped' ? 4 : reach && !d.enabled ? 5 : -1;
   return `<section class="bx-sec bx-guide ${open ? 'open' : ''}" id="bx-guide">
     <button class="bx-sec-head" id="bx-guide-toggle" aria-expanded="${open}">
       <span class="bx-sec-ico">${icon('download')}</span>
@@ -97,9 +102,9 @@ function bxGuide(d) {
       ${icon('chevron-down', 'bx-caret')}
     </button>
     <div class="bx-sec-body"><div class="bx-sec-inner"><ol class="bx-steps">${steps.map(([ico, k, kt, ok, extra], i) => `
-      <li class="bx-step ${ok ? 'done' : ''}" style="--i:${i}">
+      <li class="bx-step ${ok ? 'done' : ''} ${i === now ? 'now' : ''}" style="--i:${i}">
         <span class="bx-step-ico">${icon(ok ? 'check' : ico)}<em>${i + 1}</em></span>
-        <div class="bx-step-body"><b>${t(k)}</b><p>${t(kt)}</p>${extra ? `<div class="bx-step-extra">${extra}</div>` : ''}${i === 0 ? '<div id="bx-addon-out"></div>' : ''}</div>
+        <div class="bx-step-body"><b>${t(k)}${i === now ? ` <span class="bx-now">${t('bl.now')}</span>` : ''}</b><p>${t(kt)}</p>${extra ? `<div class="bx-step-extra">${extra}</div>` : ''}${i === 0 ? '<div id="bx-addon-out"></div>' : ''}</div>
       </li>`).join('')}</ol>
       <p class="bx-note">${icon('info')} ${t('bl.guideNote')}</p></div></div>
   </section>`;
@@ -192,7 +197,15 @@ function bxPaint(d, anim = false) {
   const sig = JSON.stringify([d.reach, d.connected, d.enabled, d.port, d.addon, d.blender, d.file, d.last, d.history, d.checks]);
   if (!anim && sig === bxSig) return;
   bxSig = sig;
+  const st = bxState(d);
+  const changed = bxLast && bxLast !== st;
+  bxLast = st;
   hero.innerHTML = bxHero(d);
+  if (changed) {
+    hero.firstElementChild.classList.add('bx-changed');
+    if (st === 'ready') toast(t('bl.nowReady'));
+    else if (['closed', 'stopped', 'dropped'].includes(st)) toast(t('bl.st.' + st), true);
+  }
   $('#bx-checks-slot').innerHTML = bxChecks(d, anim);
   const g = $('#bx-guide-slot');
   if (g) { g.innerHTML = bxGuide(d); bxBindGuide(); }
@@ -221,14 +234,16 @@ function bxBindGuide() {
 }
 
 // Bouton « Tester la connexion » : ping, puis résultat lisible (et le diagnostic s'anime).
+let bxTesting = false;
 async function bxTest(btn) {
-  if (bxBusy) return;
-  bxBusy = true;
+  if (bxTesting) return;
+  bxTesting = true;
   if (btn) { btn.disabled = true; btn.classList.add('loading'); }
   const out = $('#bx-test-out');
   if (out) { out.className = 'bx-test-out wait'; out.innerHTML = `${icon('refresh', 'bx-spin')} ${t('bl.testing')}`; }
   try {
-    const d = await api('/blender');
+    // petit délai mini : le résultat ne « clignote » pas quand Blender répond en 20 ms
+    const [d] = await Promise.all([api('/blender'), new Promise((r) => setTimeout(r, 450))]);
     bxPaint(d, true);
     const st = bxState(d);
     if (out) {
@@ -239,7 +254,7 @@ async function bxTest(btn) {
     if (out) { out.className = 'bx-test-out bad'; out.innerHTML = `${icon('alert')} ${esc(e.message)}`; }
   }
   if (btn) { btn.disabled = false; btn.classList.remove('loading'); }
-  bxBusy = false;
+  bxTesting = false;
 }
 
 async function renderBlender() {
@@ -257,6 +272,7 @@ async function renderBlender() {
     ${my ? bxMeshy(my) : ''}
   </div>`;
   bxSig = '';
+  bxLast = '';
   bxPaint(d, true);
   bindCopy(view);
   $('#bx-test').onclick = (e) => bxTest(e.currentTarget);
@@ -266,27 +282,47 @@ async function renderBlender() {
     if (!Number.isInteger(v) || v < 1024 || v > 65535) { toast(t('bl.portBad'), true); $('#bx-port').focus(); return; }
     try { bxPaint(await api('/blender', { method: 'PUT', body: { port: v } }), true); toast(t('toast.saved')); } catch (er) { toast(er.message, true); }
   };
+  // Rafraîchit l'état tout seul (Blender ouvert ou fermé entre-temps) tant que la page est affichée.
+  clearTimeout(bxTimer);
+  const gen = ++bxGen;
+  const tick = async () => {
+    if (gen !== bxGen || !document.getElementById('bx-root')) return;
+    if (!document.hidden && !bxBusy && !bxTesting) {
+      bxBusy = true;
+      try { const nd = await api('/blender'); if (document.getElementById('bx-root')) bxPaint(nd); } catch {}
+      bxBusy = false;
+    }
+    if (gen === bxGen && document.getElementById('bx-root')) bxTimer = setTimeout(tick, bxLast === 'ready' ? 10000 : 5000);
+  };
+  bxTimer = setTimeout(tick, bxState(d) === 'ready' ? 10000 : 5000);
+  bxBindMeshy();
+}
+
+// Meshy : on ne redessine que son panneau (clé enregistrée, retirée, vérifiée).
+async function bxRefreshMeshy() {
+  const el = $('.bx-meshy');
+  if (!el) return;
+  const m = await api('/meshy').catch((e) => { toast(e.message, true); return null; });
+  if (!m || !document.body.contains(el)) return;
+  el.outerHTML = bxMeshy(m);
+  bindCopy($('.bx-meshy'));
+  bxBindMeshy();
+}
+function bxBindMeshy() {
   const myForm = $('#my-form');
   if (myForm) myForm.onsubmit = async (e) => {
     e.preventDefault();
-    if (!$('#my-key').value.trim()) { $('#my-key').focus(); return; }
-    try { await api('/meshy', { method: 'PUT', body: { key: $('#my-key').value } }); toast(t('my.saved')); renderBlender(); } catch (er) { toast(er.message, true); }
+    const key = $('#my-key').value.trim();
+    if (!key) { $('#my-key').focus(); return; }
+    const b = myForm.querySelector('button'); b.disabled = true;
+    try { await api('/meshy', { method: 'PUT', body: { key } }); toast(t('my.saved')); await bxRefreshMeshy(); } catch (er) { toast(er.message, true); b.disabled = false; }
   };
   const myDel = $('#my-del');
   if (myDel) myDel.onclick = async () => {
     if (!confirm(t('my.confirmRemove'))) return;
     await api('/meshy', { method: 'PUT', body: { key: '' } }).catch((er) => toast(er.message, true));
-    renderBlender();
+    await bxRefreshMeshy();
   };
   const myCheck = $('#my-check');
-  if (myCheck) myCheck.onclick = () => renderBlender();
-  // Rafraîchit l'état tout seul (Blender ouvert ou fermé entre-temps) tant que la page est affichée.
-  clearInterval(bxTimer);
-  bxTimer = setInterval(async () => {
-    if (!document.getElementById('bx-root')) { clearInterval(bxTimer); return; }
-    if (document.hidden || bxBusy) return;
-    bxBusy = true;
-    try { const nd = await api('/blender'); if (document.getElementById('bx-root')) bxPaint(nd); } catch {}
-    bxBusy = false;
-  }, 8000);
+  if (myCheck) myCheck.onclick = async () => { myCheck.disabled = true; myCheck.classList.add('loading'); await bxRefreshMeshy(); };
 }
