@@ -208,11 +208,30 @@ async function transition(render) {
 }
 
 // ---------- Connexion ----------
+// Écran de connexion (mise en page, champ d'ID, langues et visite de bienvenue : ui/startup.js).
 function showLogin(msg = '') {
   document.body.classList.add('locked');
   $('#login').hidden = false;
-  if (msg) $('#login-err').textContent = msg;
+  $('#login').classList.remove('leaving');
+  // Seul cas d'appel avec un message : l'ID a été utilisé sur un autre appareil.
+  if (msg) showLoginError('otherDevice', msg);
   setTimeout(() => $('#login-code').focus(), 50);
+}
+
+// Erreur de connexion en clair : ce qui s'est passé + quoi faire.
+const LOGIN_ERRORS = { unknownId: 'unknown', idExpired: 'expired', idBlocked: 'blocked', otherDevice: 'device', tooMany: 'tooMany', cloudDown: 'cloud', offline: 'offline', timeout: 'offline', empty: 'empty' };
+function showLoginError(key, msg = '', code = '') {
+  const err = $('#login-err');
+  let k = LOGIN_ERRORS[key];
+  // ID refusé mais trop court : on le dit plutôt que « introuvable ».
+  if (k === 'unknown' && /^RDH-/.test(code) && code.replace(/[^A-Z0-9]/g, '').length < 15) k = 'short';
+  const title = k ? t('st.err.' + k) : t('err.oops');
+  const text = k === 'device' ? msg : k ? t('st.err.' + k + 'Text') : msg || t('err.generic');
+  err.innerHTML = `${icon(k === 'device' ? 'info' : 'alert')}<div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
+  err.classList.toggle('info', k === 'device');
+  err.classList.remove('shake');
+  void err.offsetWidth;
+  err.classList.add('on', 'shake');
 }
 
 $('#login-lang').innerHTML = LANGS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
@@ -220,17 +239,32 @@ $('#login-lang').onchange = (e) => setLang(e.target.value);
 
 $('#login-form').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.submitter; btn.disabled = true;
-  const err = $('#login-err');
-  err.textContent = ''; err.classList.remove('shake');
+  const form = $('#login-form');
+  if (form.classList.contains('busy') || form.classList.contains('done')) return;
+  const input = $('#login-code');
+  // Les tirets ajoutés en tapant ne comptent pas (ex. « RDH-ABCD- »).
+  const code = input.value.trim().toUpperCase().replace(/\s+/g, '').replace(/-+$/, '');
+  if (!code) { showLoginError('empty'); input.focus(); return; }
+  const btn = $('#login-go');
+  btn.disabled = true;
+  form.classList.add('busy');
+  $('#login-err').classList.remove('on', 'shake');
   try {
-    await api('/login', { method: 'POST', body: { code: $('#login-code').value } });
-    $('.login-card').style.animation = 'modalIn .4s reverse forwards';
-    await sleep(300);
+    await api('/login', { method: 'POST', body: { code } });
+    form.classList.replace('busy', 'done');
+    // Après le rechargement, l'app entre en fondu (ui/startup.js).
+    try { sessionStorage.setItem('rovex-login-ok', '1'); } catch {}
+    await sleep(reduced ? 0 : 420);
+    $('#login').classList.add('leaving');
+    await sleep(reduced ? 0 : 460);
     location.reload();
   } catch (ex) {
-    err.textContent = ex.message; void err.offsetWidth; err.classList.add('shake');
+    form.classList.remove('busy');
     btn.disabled = false;
+    showLoginError(ex.key, ex.message, code);
+    $('#st-field').classList.add('bad');
+    input.focus();
+    input.select();
   }
 };
 

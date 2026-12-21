@@ -71,7 +71,7 @@ function freePort(port) {
 }
 
 function showSplash() {
-  splash = new BrowserWindow({ width: 340, height: 360, frame: false, resizable: false, transparent: true, alwaysOnTop: true, skipTaskbar: true, show: false, icon: ICON });
+  splash = new BrowserWindow({ width: 420, height: 460, frame: false, resizable: false, transparent: true, alwaysOnTop: true, skipTaskbar: true, show: false, icon: ICON });
   splash.loadFile(path.join(__dirname, 'public', 'splash.html'));
   splash.once('ready-to-show', () => splash && splash.show());
 }

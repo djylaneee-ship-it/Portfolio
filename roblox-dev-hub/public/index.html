@@ -114,16 +114,42 @@
   </div>
 
   <div class="login" id="login" hidden>
-    <form class="login-card" id="login-form">
-      <span class="logo big"><img src="logo.png" alt=""></span>
-      <h1>ROVEX <b>HUB</b></h1>
-      <p data-i18n="login.text"></p>
-      <input id="login-code" class="input" placeholder="RDH-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
-      <button class="btn primary" data-i18n="login.go"></button>
-      <div class="login-err" id="login-err"></div>
-      <small data-i18n="login.help"></small>
-      <select class="select" id="login-lang" aria-label="Language"></select>
-    </form>
+    <div class="st-bg" aria-hidden="true"><i></i><i></i><i></i><span class="st-grid"></span></div>
+    <div class="st-login">
+      <section class="st-brand">
+        <div class="st-brand-head">
+          <span class="st-logo"><img src="logo.png" alt=""></span>
+          <div class="st-word"><h1>ROVEX <b>HUB</b></h1><small data-i18n="st.login.tagline"></small></div>
+        </div>
+        <h2 class="st-pitch" data-i18n="st.login.pitch"></h2>
+        <ul class="st-feats">
+          <li><span class="st-fi" data-ico="chat"></span><div><b data-i18n="st.login.f1"></b><small data-i18n="st.login.f1d"></small></div></li>
+          <li><span class="st-fi" data-ico="robloxstudio"></span><div><b data-i18n="st.login.f2"></b><small data-i18n="st.login.f2d"></small></div></li>
+          <li><span class="st-fi" data-ico="image"></span><div><b data-i18n="st.login.f3"></b><small data-i18n="st.login.f3d"></small></div></li>
+        </ul>
+      </section>
+      <form class="login-card" id="login-form" novalidate>
+        <h2 class="st-title" data-i18n="st.login.title"></h2>
+        <p data-i18n="login.text"></p>
+        <label class="st-label" for="login-code" data-i18n="st.login.idLabel"></label>
+        <div class="st-field" id="st-field">
+          <span class="st-key" data-ico="key"></span>
+          <input id="login-code" class="input" placeholder="RDH-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <span class="st-ok" data-ico="check"></span>
+        </div>
+        <button class="btn primary st-go" id="login-go">
+          <span class="st-go-txt st-t-go" data-i18n="login.go"></span><span class="st-go-txt st-t-busy" data-i18n="st.login.busy"></span><span class="st-go-txt st-t-done" data-i18n="st.login.done"></span>
+          <span class="st-go-ico st-i-go" data-ico="arrow-right"></span><span class="spinner st-i-busy"></span><span class="st-go-ico st-i-done" data-ico="check"></span>
+        </button>
+        <div class="login-err" id="login-err" role="alert" aria-live="polite"></div>
+        <p class="st-help"><span class="st-help-ico" data-ico="help"></span><span data-i18n="login.help"></span></p>
+        <div class="st-foot">
+          <span class="st-globe"><span data-ico="globe"></span><span data-i18n="st.login.lang"></span></span>
+          <div class="st-langs" id="st-langs" role="group" aria-label="Language"></div>
+          <select class="select" id="login-lang" aria-label="Language"></select>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div class="dropzone" id="dropzone" hidden><div><span data-i18n="drop.title"></span><small data-i18n="drop.sub"></small></div></div>
