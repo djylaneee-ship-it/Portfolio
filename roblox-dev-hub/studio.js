@@ -64,7 +64,7 @@ function expand(s) {
 // Raison lisible d'un arrêt du serveur MCP de Studio, d'après ce qu'il a écrit.
 function exitKey(stderr) {
   const e = String(stderr || '');
-  if (/not recognized|n.est pas reconnu|cannot find|introuvable|no such file|not found/i.test(e)) return 'rsNoMcpBat';
+  if (/not recognized|n.est pas reconnu|cannot find the path|chemin d.acc.s|no such file/i.test(e)) return 'rsNoMcpBat';
   return 'rsStopped';
 }
 
@@ -141,7 +141,7 @@ class Bridge {
       return this.fail(e.message, 'rsSpawn');
     }
     this.proc = proc;
-    proc.on('error', (e) => { if (this.proc === proc) this.proc = null; else return; this.fail(e.code === 'ENOENT' ? `Command not found: ${this.cfg.command}` : e.message, e.code === 'ENOENT' ? 'rsNoCommandFound' : 'rsSpawn'); });
+    proc.on('error', (e) => { if (this.proc === proc) this.proc = null; else return; this.fail(e.code === 'ENOENT' ? `Command not found: ${this.cfg.command}` : e.message, e.code !== 'ENOENT' ? 'rsSpawn' : this.cfg.command === DEFAULT_CONFIG.mcpServers.Roblox_Studio.command ? 'rsNoMcpBat' : 'rsNoCommandFound'); });
     proc.on('exit', (code) => {
       if (this.proc !== proc) return;
       this.proc = null;

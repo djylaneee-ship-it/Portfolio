@@ -1078,7 +1078,7 @@ async function sharedPull() {
   if (changed) syncCodeSkills();
   return changed;
 }
-// Fiches des places (en parallèle, 15 s au plus chacune ; gardées 20 s).
+// Fiches des places (en parallèle, 8 s au plus chacune ; gardées 20 s).
 let probeCache = new Map();
 async function robloxStudioPlaces(force) {
   const ready = studio.bridge.state === 'ready';
@@ -1134,7 +1134,7 @@ async function robloxStudioTest() {
   if (ok2) {
     await step('places', async () => {
       list = await place.studios(true);
-      if (!list.length) fail('rsNoPlace', 'No place open in Roblox Studio');
+      if (!list.length) fail(place.studiosError() || 'rsNoPlace', 'No place open in Roblox Studio');
       return { detail: list.map((x) => x.name).join(', '), n: list.length };
     });
   }
