@@ -248,3 +248,6 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .fd-tree button > span svg.ico { width: 15px; height: 15px; color: var(--accent3); flex: none; }
 .fd-card small svg.ico, .fd-item small svg.ico { width: 13px; height: 13px; vertical-align: -2px; color: var(--accent3); }
 .fd-img.ph svg.ico { width: 24px; height: 24px; color: var(--accent2); }
+
+/* YouTube : bouton « trouver la chaîne » */
+.kn-yt-actions .kn-icon-only { flex: none; width: 34px; padding: 0; justify-content: center; }

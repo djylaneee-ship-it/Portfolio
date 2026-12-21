@@ -330,7 +330,8 @@ async function loadYoutube(q) {
         <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img src="${esc(v.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()"><span class="fb">${icon('video')}</span><span class="play">${PLAY}</span>${v.duration ? `<span class="kn-dur">${esc(v.duration)}</span>` : ''}</a>
         <div class="card-body"><h3 title="${esc(v.title)}">${esc(v.title)}</h3>
           <div class="meta"><span class="kn-src">${esc(v.author)}</span>${v.views ? `<span class="kn-views">${icon('eye')}${esc(v.views)}</span>` : ''}</div>
-          <div class="kn-yt-actions"><button class="btn small admin-only" data-add="${i}">${icon('plus')}${t('add')}</button><a class="btn small" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('external')}${t('view')}</a></div>
+          <div class="kn-yt-actions"><button class="btn small admin-only" data-add="${i}">${icon('plus')}${t('add')}</button><a class="btn small" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('external')}${t('view')}</a>
+            <a class="btn small kn-icon-only" href="#/channels?find=${encodeURIComponent(v.url)}" title="${t('kn.yt.channel')}" aria-label="${t('kn.yt.channel')}">${icon('channels')}</a></div>
         </div>
       </article>`).join('')}</div>`;
   const addOne = async (b) => {
@@ -385,6 +386,9 @@ async function renderChannels(params) {
   let tm;
   $('#ch-q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { location.hash = '#/channels' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''); }, 300); };
   if (q) { const i = $('#ch-q'); setTimeout(() => { i.focus(); i.setSelectionRange(q.length, q.length); }, 250); }
+  // Arrivée depuis une vidéo (page YouTube) : on cherche directement sa chaîne.
+  const find = params.get('find') || '';
+  if (find) { $('#kn-chq').value = find; knChPreview(find); }
   $('#ch-grid').onclick = (e) => knChAction(e);
   $('#more').onclick = async (e) => {
     const btn = e.currentTarget;
