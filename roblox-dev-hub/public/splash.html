@@ -7,7 +7,7 @@
   html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: Inter, 'Segoe UI', system-ui, sans-serif; user-select: none; -webkit-font-smoothing: antialiased; }
   .card { position: absolute; inset: 12px; border-radius: 28px; overflow: hidden; isolation: isolate;
     background: radial-gradient(120% 80% at 50% 0%, #241046 0%, #110A1F 45%, #09070F 100%);
-    border: 1px solid rgba(167, 139, 250, .16); box-shadow: 0 24px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+    border: 1px solid rgba(167, 139, 250, .16); box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .05); /* ombre qui tient dans la marge transparente de 12 px de la fenêtre */
     animation: cardIn .6s var(--spring) both; }
   /* Fond : halos qui dérivent + grille très discrète. */
   .bg i { position: absolute; border-radius: 50%; filter: blur(46px); opacity: .5; z-index: -1; animation: drift 9s ease-in-out infinite alternate; }

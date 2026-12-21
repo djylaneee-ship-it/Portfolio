@@ -81,6 +81,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand { position: sticky; top: -18px; z-index: 4; flex: none; display: flex; align-items: center; gap: 11px; margin: -18px -12px 0; padding: 20px 20px 4px; min-height: 40px; background: var(--side); }
 /* Fondu sous la marque : le menu glisse dessous sans coupure nette (il tient dans l'espace de 14 px avant le menu) */
 .brand::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--side), transparent); pointer-events: none; }
+/* Menu défilé : fondu plus long sous le logo (le premier lien visible n'est plus coupé net sous la marque).
+   Suit le défilement du menu sans JS ; la classe « scrolled » (shell.js) sert de repli. */
+.sidebar.scrolled .brand::after { height: 30px; }
+@supports (animation-timeline: scroll()) {
+  .brand::after { animation: rv-brand-fade linear both; animation-timeline: scroll(nearest block); animation-range: 0px 40px; }
+  @keyframes rv-brand-fade { to { height: 30px; } }
+}
 .logo { width: 36px; height: 36px; border-radius: 10px; overflow: hidden; background: #0B0912; display: grid; place-items: center; box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 0 1px rgba(167, 139, 250, .2); transition: transform .5s var(--ease-spring); flex: none; }
 /* Logo : le carré « R » remplit le cadre */
 .logo img { width: 100%; height: 100%; display: block; }
@@ -1316,7 +1323,7 @@ body.chat-mode .view { gap: 0; }
 .tm-any { font-style: italic; }
 .tm-none { margin: 4px; }
 .tm-send { flex-wrap: nowrap; margin-bottom: 12px; } .tm-send .select { max-width: 180px; }
-.tm-feed { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-bottom: 8px; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.tm-feed { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding-bottom: 32px; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
 .tm-ev { font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--panel2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .tm-ev > small { margin-left: auto; color: var(--muted); font-size: 11px; }
 .tm-ev a { color: var(--accent2); }
@@ -1553,9 +1560,12 @@ body.rail #side-job { display: none !important; }
 .pal-in svg { color: var(--accent2); }
 .pal-in input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text); font-size: 16px; }
 .pal-list { max-height: 52vh; overflow-y: auto; padding: 6px; }
+/* Liste qui continue plus bas : fondu au lieu d'une ligne coupée net. Le fondu tombe sur la marge du bas une fois tout en bas,
+   et la ligne choisie au clavier reste au-dessus du fondu (scroll-padding). */
+.pal-list { padding-bottom: 26px; scroll-padding-bottom: 26px; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 .pal-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 0; border-radius: 11px; background: none; color: var(--muted2); text-align: left; cursor: pointer; transition: background-color .1s; }
 .pal.anim .pal-row { animation: itemIn .24s var(--ease) both; animation-delay: calc(min(var(--i, 0), 10) * 16ms + 40ms); }
-.pal-row b { font-weight: 600; color: var(--text); font-size: 13.5px; }
+.pal-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text); font-size: 13.5px; }
 .pal-row small { margin-left: auto; font-size: 11.5px; color: var(--muted); }
 .pal-row.on { background: color-mix(in srgb, var(--accent) 16%, var(--panel2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent2) 18%, transparent); }
 .pal-row.on .pal-ic { color: var(--accent3); background: color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -1691,8 +1701,9 @@ details > summary { cursor: pointer; }
 body:has(.upd-banner) .toasts { bottom: 96px; }
 .upd-banner { border-radius: var(--r-md); backdrop-filter: blur(14px); box-shadow: var(--shadow-2); }
 
-/* Fenêtre peu haute : menu plus serré pour qu'il tienne (ou presque) sans défiler */
-@media (max-height: 820px) {
+/* Fenêtre peu haute : menu plus serré pour qu'il tienne (ou presque) sans défiler ; pouce de défilement toujours visible */
+@media (max-height: 940px) {
+  .sidebar { scrollbar-color: var(--line2) transparent; }
   .nav a { min-height: 32px; }
   .nav-sec { padding: 9px 10px 3px; }
   .sidebar { gap: 10px; }

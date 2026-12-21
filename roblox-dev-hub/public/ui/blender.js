@@ -87,7 +87,7 @@ function bxGuide(d) {
     ['download', 'bl.g1', 'bl.g1t', reach, `<button class="btn primary small" id="bx-addon">${icon('download')} ${t('bl.download')}</button>`],
     ['sliders', 'bl.g2', 'bl.g2t', reach, `<span class="bx-path">${['Edit', 'Preferences', 'Add-ons'].map((x) => `<kbd>${x}</kbd>`).join(icon('chevron-right'))}</span>`],
     ['upload', 'bl.g3', 'bl.g3t', reach, `<span class="bx-path"><kbd>${icon('chevron-down')}</kbd>${icon('chevron-right')}<kbd>Install from Disk…</kbd></span>`],
-    ['check', 'bl.g4', 'bl.g4t', reach, `<span class="bx-path"><kbd>${icon('check')} Claude Blender MCP</kbd></span>`],
+    ['target', 'bl.g4', 'bl.g4t', reach, `<span class="bx-path"><kbd>${icon('check')} Claude Blender MCP</kbd></span>`],
     ['play', 'bl.g5', 'bl.g5t', reach, `<span class="bx-path"><kbd>N</kbd>${icon('chevron-right')}<kbd>Claude</kbd>${icon('chevron-right')}<kbd>Start Server</kbd></span>`],
     ['connect', 'bl.g6', 'bl.g6t', d.enabled, ''],
   ];

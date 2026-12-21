@@ -244,3 +244,16 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
   .login *, .login *::before, .st-welcome, .st-welcome *, body.st-enter .sidebar, body.st-enter .main { animation: none !important; transition: none !important; }
   .login .spinner { animation: spin .9s linear infinite !important; } /* le chargement doit rester visible */
 }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Visite : indicateur d'étape en texte normal (les petites capitales restent aux en-têtes de page) ; points inactifs visibles */
+.st-w-step { font: 500 12px/1.4 Inter, system-ui, sans-serif; color: var(--muted); letter-spacing: 0; text-transform: none; }
+.st-dots button { background: color-mix(in srgb, var(--accent2) 40%, var(--panel2)); }
+.st-dots button.on { background: var(--accent2); }
+/* Pied de la carte : globe aligné sur « Langue » */
+.st-globe > span:first-child { display: inline-flex; }
+/* Colonne de gauche : titre et cartes d'atouts sur la même largeur */
+.st-feats { max-width: none; }
+.st-brand { max-width: 510px; }
+/* Erreur de connexion : l'ID mis en valeur reste dans la phrase */
+.login-err .st-id { display: inline; font-family: var(--mono, 'JetBrains Mono', monospace); color: var(--text); }

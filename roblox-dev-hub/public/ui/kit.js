@@ -1,6 +1,10 @@
 // Kit d'interface partagé (refonte 2.43) : icônes au trait cohérentes et petits composants.
 // icon('plug') → <svg class="line ico">…</svg> ; les noms des pages du menu marchent aussi (ex. icon('blender')).
 const ICONS = {
+ "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12\"/>",
+ "volume": "<path d=\"M11 5L6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/>",
+ "volume-off": "<path d=\"M11 5L6 9H2v6h4l5 4z\"/><path d=\"M22 9l-6 6M16 9l6 6\"/>",
+ "eye-off": "<path d=\"M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.2A10 10 0 0 1 12 4c6 0 10 8 10 8a18 18 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s4 8 10 8a9.7 9.7 0 0 0 5.4-1.6\"/>",
  "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>",
  "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01\" style=\"stroke-width:2.6\"/>",
  "team": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"16.5\" cy=\"9.5\" r=\"2.5\"/><path d=\"M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14 14.6c.8-.4 1.6-.6 2.5-.6 2.3 0 4.2 1.6 4.8 4\"/>",

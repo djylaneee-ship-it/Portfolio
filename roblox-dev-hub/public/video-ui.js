@@ -1,4 +1,6 @@
 // ---------- Éditeur vidéo (page #/video) : montage façon InVideo, que Claude pilote aussi par MCP (outils video_*) ----------
+// Icônes du kit par type de calque (timeline, inspecteur).
+const VD_KIND_ICO = { video: 'film', image: 'image', audio: 'mic', text: 'edit', color: 'palette', effect: 'wand', shape: 'grid', particles: 'spark', null: 'target', camera: 'video', light: 'spark', adjust: 'sliders', comp: 'layers' };
 // Données et banques de médias dans le serveur (video.js), rendu dans public/video-engine.js. Ici : liste des projets,
 // éditeur (aperçu, timeline, réglages du clip, médias, bibliothèques, textes, effets, sites) et les rendus demandés
 // par Claude (images, export), pris par la fenêtre de l'app. Utilise les outils de app.js.
@@ -50,11 +52,11 @@ async function renderVideo(params) {
     <div class="panel vd-claude" data-spot><b>${icon('chat')} ${t('vd.claudeTitle')}</b><p class="muted">${t('vd.claudeText')}</p></div>
     ${projects.length ? `<div class="vd-projects">${projects.map((p) => `<a class="vd-proj panel" href="#/video?p=${esc(p.id)}" data-spot>
         <span class="vd-cover" style="aspect-ratio:${p.width}/${p.height}">${p.cover ? (p.cover.kind === 'video' ? `<video src="${esc(p.cover.url)}#t=0.5" muted preload="metadata"></video>` : `<img src="${esc(p.cover.url)}" alt="">`) : icon('film')}</span>
-        <b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)} · ${t('vd.nClips', { n: p.clips })}${p.exports ? ` · ${icon('download')} ${p.exports}` : ''}</small>
+        <b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)} · ${t('vd.nClips', { n: p.clips })}${p.exports ? ` · ${t('vd.nExports', { n: p.exports })}` : ''}</small>
         <small class="muted">${ago(p.updatedAt)}</small>
         <span class="vd-proj-acts"><button class="btn" data-exp="${esc(p.id)}" ${p.clips ? '' : 'disabled'}>${icon('film')}<span>${t('vd.export')}</span></button></span>
         <button class="icon-btn vd-del" data-del="${esc(p.id)}" title="${t('vd.delete')}" aria-label="${t('vd.delete')}">${icon('x')}</button></a>`).join('')}</div>`
-      : `<div class="empty"><b>${t('vd.empty')}</b><p>${t('vd.emptyText')}</p></div>`}`;
+      : uiEmpty({ ico: 'video', title: t('vd.empty'), text: t('vd.emptyText') })}`;
   $('#vd-new').onclick = vdNewProject;
   $('#vd-keys').onclick = vdKeysModal;
   // Export sans ouvrir le projet : on choisit le projet, puis les réglages d'export ; le rendu se fait dans cette fenêtre.
@@ -119,7 +121,7 @@ async function renderVideoEditor(id) {
   view.innerHTML = `
     <div class="vd-editor">
       <div class="vd-top">
-        <a class="btn" href="#/video">←</a>
+        <a class="btn" href="#/video" title="${t('back')}" aria-label="${t('back')}">${icon('arrow-left')}</a>
         <input class="input vd-name" id="vd-name" value="${esc(p.name)}">
         <span class="muted small" id="vd-size"></span>
         <span style="flex:1"></span>
@@ -135,9 +137,9 @@ async function renderVideoEditor(id) {
         <section class="vd-stage">
           <div class="vd-canvas-wrap" id="vd-wrap"><canvas id="vd-canvas"></canvas><div class="vd-drop-hint">${t('vd.dropFiles')}</div></div>
           <div class="vd-controls">
-            <button class="btn icon-btn" id="vd-back5" title="-5 s">⏪</button>
-            <button class="btn primary vd-play" id="vd-play">▶</button>
-            <button class="btn icon-btn" id="vd-fwd5" title="+5 s">⏩</button>
+            <button class="btn" id="vd-back5" title="-5 s">${icon('arrow-left')}<small>5 s</small></button>
+            <button class="btn primary vd-play" id="vd-play">${icon('play')}</button>
+            <button class="btn" id="vd-fwd5" title="+5 s"><small>5 s</small>${icon('arrow-right')}</button>
             <span class="mono" id="vd-clock">0:00.0 / 0:00.0</span>
           </div>
         </section>
@@ -145,13 +147,13 @@ async function renderVideoEditor(id) {
       </div>
       <div class="vd-timeline panel">
         <div class="vd-tl-tools">
-          <button class="btn" id="vd-split" title="S">✂ ${t('vd.split')}</button>
-          <button class="btn" id="vd-dup">⧉ ${t('vd.duplicate')}</button>
-          <button class="btn" id="vd-del" title="Suppr">🗑 ${t('vd.remove')}</button>
+          <button class="btn" id="vd-split" title="S">${icon('scissors')} ${t('vd.split')}</button>
+          <button class="btn" id="vd-dup">${icon('copy')} ${t('vd.duplicate')}</button>
+          <button class="btn" id="vd-del" title="Suppr">${icon('trash')} ${t('vd.remove')}</button>
           <button class="btn" id="vd-addv">${icon('plus')}<span>${t('vd.addLayer')}</span></button>
           <button class="btn" id="vd-adda">${icon('plus')}<span>${t('vd.addAudio')}</span></button>
           <span style="flex:1"></span>
-          <label class="muted small">🔍 <input type="range" id="vd-zoom" min="10" max="240" value="60"></label>
+          <label class="muted small">${icon('search')} <input type="range" id="vd-zoom" min="10" max="240" value="60"></label>
         </div>
         <div class="vd-tl" id="vd-tl"></div>
       </div>
@@ -165,7 +167,7 @@ async function renderVideoEditor(id) {
       const c = VD.p.clips.find((x) => x.id === VD.sel);
       if (c && (c.keys || c.expr) && !VD.typing) { clearTimeout(VD.insT); VD.insT = setTimeout(vdInspector, 120); }
       moOverlay();
-    } if (ev.type === 'play' || ev.type === 'pause') $('#vd-play').textContent = VD.engine.playing ? '❚❚' : '▶'; });
+    } if (ev.type === 'play' || ev.type === 'pause') $('#vd-play').innerHTML = icon(VD.engine.playing ? 'pause' : 'play'); });
   vdProbe();
   await VD.engine.whenReady(4000);
   VD.engine.seek(0);
@@ -283,18 +285,18 @@ function vdTimeline() {
   const step = z >= 120 ? 1 : z >= 40 ? 2 : z >= 20 ? 5 : 10;
   const ticks = [];
   for (let s = 0; s <= total; s += step) ticks.push(`<span style="left:${s * z}px">${vdTime(s).replace(/\.\d$/, '')}</span>`);
-  const icon = { video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦', ...MO_KIND_ICON };
+  const kindIco = (k) => icon(VD_KIND_ICO[k] || 'dot');
   const name = (c) => c.kind === 'text' ? c.text : c.kind === 'effect' ? (c.name || t('vd.effect')) : c.kind === 'color' ? t('vd.color') : (c.name || (p.media.find((m) => m.id === c.media) || {}).name || t('vd.k.' + c.kind));
   $('#vd-tl').innerHTML = `
     <div class="vd-heads"><div class="vd-ruler-pad"></div>${p.tracks.map((tr) => `<div class="vd-head ${tr.kind}">
       <b>${esc(tr.name || tr.id)}</b><span>
-      ${tr.kind === 'audio' ? `<button class="icon-btn ${tr.muted ? 'off' : ''}" data-tmute="${tr.id}" title="${t('vd.mute')}">${tr.muted ? '🔇' : '🔊'}</button>` : `<button class="icon-btn ${tr.hidden ? 'off' : ''}" data-thide="${tr.id}" title="${t('vd.hide')}">${tr.hidden ? '🙈' : '👁'}</button>`}
+      ${tr.kind === 'audio' ? `<button class="icon-btn ${tr.muted ? 'off' : ''}" data-tmute="${tr.id}" title="${t('vd.mute')}">${icon(tr.muted ? 'volume-off' : 'volume')}</button>` : `<button class="icon-btn ${tr.hidden ? 'off' : ''}" data-thide="${tr.id}" title="${t('vd.hide')}">${icon(tr.hidden ? 'eye-off' : 'eye')}</button>`}
       <button class="icon-btn" data-tdel="${tr.id}" title="${t('vd.removeTrack')}">×</button></span></div>`).join('')}</div>
     <div class="vd-scroll" id="vd-scroll"><div class="vd-lanes" style="width:${total * z}px">
       <div class="vd-ruler" id="vd-ruler">${ticks.join('')}</div>
       ${p.tracks.map((tr) => `<div class="vd-lane ${tr.kind}" data-lane="${tr.id}">${p.clips.filter((c) => c.track === tr.id).map((c) => `
         <div class="vd-clip k-${c.kind} ${c.id === VD.sel ? 'sel' : ''}" data-clip="${c.id}" style="left:${c.start * z}px;width:${Math.max(4, c.duration * z)}px">
-          <i class="vd-h l" data-h="l"></i><span>${icon[c.kind] || ''} ${esc(String(name(c)).slice(0, 60))}</span>${c.transitionIn ? '<em class="vd-tri">◢</em>' : ''}<i class="vd-h r" data-h="r"></i></div>`).join('')}</div>`).join('')}
+          <i class="vd-h l" data-h="l"></i><span>${kindIco(c.kind)} ${esc(String(name(c)).slice(0, 60))}</span>${c.transitionIn ? '<em class="vd-tri">◢</em>' : ''}<i class="vd-h r" data-h="r"></i></div>`).join('')}</div>`).join('')}
       <div class="vd-ph" id="vd-ph" style="left:${VD.engine.time * z}px"></div>
     </div></div>`;
   const sc = $('#vd-scroll');
@@ -411,11 +413,11 @@ function vdSide() {
   const box = $('#vd-side');
   const p = VD.p;
   if (VD.tab === 'media') {
-    box.innerHTML = `<label class="btn primary vd-upload">⬆ ${t('vd.import')}<input type="file" id="vd-file" multiple accept="video/*,audio/*,image/*" hidden></label>
+    box.innerHTML = `<label class="btn primary vd-upload">${icon('upload')} ${t('vd.import')}<input type="file" id="vd-file" multiple accept="video/*,audio/*,image/*" hidden></label>
       <p class="muted small">${t('vd.importHint')}</p>
       <div class="vd-media">${p.media.map((m) => `<div class="vd-m" draggable="true" data-m="${m.id}" title="${esc(m.name)}${m.source ? `\n${esc(m.source.site)} · ${esc(m.source.author)} · ${esc(m.source.license)}` : ''}">
         <span class="vd-thumb">${m.kind === 'video' ? `<video src="${esc(m.url)}#t=0.5" muted preload="metadata"></video>` : m.kind === 'image' ? `<img src="${esc(m.url)}" alt="">` : '<i>♪</i>'}</span>
-        <small>${esc(m.name)}</small><small class="muted">${m.duration ? vdTime(m.duration) : m.kind === 'image' ? '🖼' : ''}</small>
+        <small>${esc(m.name)}</small><small class="muted">${m.duration ? vdTime(m.duration) : m.kind === 'image' ? icon('image') : ''}</small>
         <span class="vd-m-acts"><button class="icon-btn" data-madd="${m.id}" title="${t('vd.addToTimeline')}">${icon('plus')}</button><button class="icon-btn" data-mdel="${m.id}" title="${t('vd.delete')}">×</button></span></div>`).join('') || `<p class="muted">${t('vd.noMedia')}</p>`}</div>`;
     $('#vd-file').onchange = (e) => vdUpload([...e.target.files]);
     $$('[data-m]').forEach((el) => { el.ondragstart = (e) => { e.dataTransfer.setData('text/x-vd-media', el.dataset.m); e.dataTransfer.effectAllowed = 'copy'; }; });
@@ -487,7 +489,7 @@ async function vdLibrary() {
     <form class="vd-search" id="vd-lib">
       <div class="row"><select class="select" id="vdl-kind">${['music', 'sfx', 'video', 'image'].map((x) => `<option value="${x}" ${x === L.kind ? 'selected' : ''}>${t('vd.kind.' + x)}</option>`).join('')}</select>
         <select class="select" id="vdl-src"><option value="">${t('vd.allSources')}</option>${srcs.map((s) => `<option value="${s.id}" ${s.id === L.source ? 'selected' : ''} ${s.hasKey ? '' : 'disabled'}>${esc(s.name)}${s.hasKey ? '' : ' 🔑'}</option>`).join('')}</select></div>
-      <div class="row"><input class="input" id="vdl-q" value="${esc(L.q)}" placeholder="${t('vd.searchPh')}"><button class="btn primary">🔍</button></div>
+      <div class="row"><input class="input" id="vdl-q" value="${esc(L.q)}" placeholder="${t('vd.searchPh')}"><button class="btn primary" title="${t('search')}" aria-label="${t('search')}">${icon('search')}</button></div>
     </form>
     ${srcs.some((s) => !s.hasKey) ? `<p class="muted small">${t('vd.moreWithKeys')} <a href="#" id="vdl-keys">${t('vd.libraries')}</a></p>` : ''}
     <div class="vd-results" id="vdl-res">${L.results.map(vdResult).join('') || `<p class="muted small">${t('vd.libHint')}</p>`}</div>`;
@@ -568,7 +570,7 @@ function vdInspector() {
   const chk = (k, label, v) => `<label class="vd-chk"><input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}> ${label}</label>`;
   const visual = !['audio', 'camera', 'light'].includes(c.kind);
   const media = c.kind === 'video' || c.kind === 'audio';
-  let html = `<h3>${esc({ video: '🎞', image: '🖼', audio: '♪', text: 'T', color: '■', effect: '✦', ...MO_KIND_ICON }[c.kind])} ${t('vd.k.' + c.kind)}</h3>
+  let html = `<h3>${icon(VD_KIND_ICO[c.kind] || 'dot')} ${t('vd.k.' + c.kind)}</h3>
     <div class="vd-grid2">${num('start', t('vd.start'), 0, 3600, 0.1, c.start)}${num('duration', t('vd.duration'), 0.1, 3600, 0.1, c.duration)}</div>`;
   if (c.kind === 'text') {
     html += `<label>${t('vd.textLabel')}<textarea class="input" data-k="text" rows="3">${esc(c.text)}</textarea></label>
@@ -586,7 +588,7 @@ function vdInspector() {
   if (c.kind === 'effect') {
     const errMsg = VD.engine.effects && VD.engine.effects.errors.get(c.id);
     html += `<label>${t('vd.code')}<textarea class="input mono vd-code" data-k="code" rows="10" spellcheck="false">${esc(c.code)}</textarea></label>
-      ${errMsg ? `<p class="vd-err">⚠ ${esc(errMsg)}</p>` : ''}
+      ${errMsg ? `<p class="vd-err">${icon('alert')} ${esc(errMsg)}</p>` : ''}
       <label>${t('vd.params')}<input class="input mono" data-k="params" value="${esc(JSON.stringify(c.params || {}))}"></label>
       <p class="muted small">${t('vd.codeApi')}</p>`;
   }

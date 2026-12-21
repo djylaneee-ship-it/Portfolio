@@ -430,10 +430,16 @@ const shortNum = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).repl
 function osCard(r) {
   const c = cat(r.category);
   const parts = String(r.description || '').split(' · ');
-  const desc = parts.filter((x) => !/^★|^(Luau|Lua|TypeScript|MIT|Apache|GPL|MPL|BSD|Plugin|Modèle gratuit|Free model)\b|^👍/i.test(x)).join(' · ');
+  // parts[0] est la description ; les suffixes (langage, licence, étoiles…) sont triés à part.
+  const OS_TECH = /^(Luau|Lua|TypeScript|JavaScript|Python|Rust|Go|C\+\+|C#|C|Java|Shell|HTML|CSS|PHP|Jupyter Notebook|AutoHotkey|MeshPart|MIT|Apache-2\.0|[AL]?GPL-[23]\.0|MPL-2\.0|BSD-[23]-Clause|CC0-1\.0|CC-BY[\w.-]*|Unlicense|ISC)$/i;
+  const OS_SKIP = /^(NOASSERTION|Other|Plugin|Modèle gratuit|Free model)$/i;
+  const head = (parts[0] || '').trim();
+  const headIsDesc = head && !/^(★|👍)/.test(head) && !OS_TECH.test(head) && !OS_SKIP.test(head);
+  const rest = (headIsDesc ? parts.slice(1) : parts).map((x) => x.trim());
+  const desc = [headIsDesc ? head : '', ...rest.filter((x) => x && !/^(★|👍)/.test(x) && !OS_TECH.test(x) && !OS_SKIP.test(x))].filter(Boolean).join(' · ');
   // Affichage seulement : sans les codes émojis de GitHub (:zap:) ni les émojis (le texte d'origine reste en base pour la recherche).
   const descShown = desc.replace(/:[a-z][a-z0-9_+-]*:/gi, '').replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s{2,}/g, ' ').trim();
-  const meta = parts.filter((x) => /^(Luau|Lua|TypeScript|MIT|Apache-2.0|GPL|MPL-2.0|BSD)/.test(x));
+  const meta = rest.filter((x) => OS_TECH.test(x)).slice(0, 2);
   const src = (r.tags || []).includes('github') ? 'GitHub' : (r.tags || []).includes('devforum') ? 'DevForum' : (r.tags || []).includes('plugin') ? t('os2.plugin') : r.type === 'asset' ? t('os2.model') : typeLabel(r.type);
   const ico = r.type === 'asset' ? 'cube' : 'opensource';
   return `<article class="card kn-card kn-os" style="--c:${c.color}" data-id="${r.id}" tabindex="0">
@@ -451,7 +457,7 @@ async function renderOpenSource() {
   const qs = new URLSearchParams({ types: OS_TYPES.join(','), q: osF.q, category: osF.cat, tag: osF.tab, sort: osF.sort === 'stars' ? 'stars' : '', limit: 60 });
   const { total, items } = await api('/resources?' + qs);
   view.innerHTML = `
-    ${pageHead(t('os2.eyebrow'), t('os2.title'), t('os2.sub'), `<button class="btn primary admin-only" type="button" data-crawl='{"mode":"opensource","sources":["github","devforum","store"],"intensity":"normal"}'>${icon('explore')}${t('os.go')}</button>`)}
+    ${pageHead(t('os2.eyebrow'), t('os2.title'), t('os2.sub'), `<button class="btn primary admin-only" type="button" data-crawl='{"mode":"opensource","sources":["github","devforum","store"],"intensity":"normal"}'>${icon('download')}${t('os.go')}</button>`)}
     <div class="kn-search">
       <label class="kn-field">${icon('search')}<input id="os-q" type="search" autocomplete="off" spellcheck="false" placeholder="${t('os2.searchPh')}" value="${esc(osF.q)}"></label>
       <label class="kn-sort">${icon('filter')}<select id="os-cat" aria-label="${t('f.category')}"><option value="">${t('os2.allCats')}</option>${catOptions(osF.cat)}</select>${icon('chevron-down')}</label>
@@ -560,7 +566,7 @@ async function renderExamples() {
       `<label class="btn admin-only">${icon('upload')}${t('ex2.import')}<input type="file" accept=".lua,.luau,.txt" hidden id="ex-import"></label>
        <button class="btn primary admin-only" id="ex-new">${icon('plus')}${t('ex2.new')}</button>`)}
     <div class="kn-frow"><span class="kn-flabel">${t('kn.f.cat')}</span><div class="kn-chips">
-      <button type="button" class="kn-chip ${!EX_FILTER ? 'on' : ''}" data-exf="">${t('lib.all')}</button>
+      <button type="button" class="kn-chip ${!EX_FILTER ? 'on' : ''}" data-exf="">${t('kn.f.allCats')}</button>
       ${cats.map((c) => `<button type="button" class="kn-chip ${EX_FILTER === c ? 'on' : ''}" data-exf="${c}"><i style="background:${cat(c).color}"></i>${esc(cat(c).label)}</button>`).join('')}
     </div></div>
     ${list.length ? `<div class="ex-layout">
@@ -602,8 +608,8 @@ function showExample(e, animate) {
     <div class="code"><div class="code-head"><span>${esc(e.filename)}</span><span class="row" style="gap:12px">${esc(e.language || 'Luau')}<button class="btn small ghost" data-copy="${esc(e.code)}">${icon('copy')}${t('copy')}</button></span></div><pre>${highlight(e.code)}</pre></div>
     ${L.why.length ? `<p class="label">${t('ex2.why')}</p><ul class="why">${L.why.map((w, i) => `<li style="--i:${i}">${esc(w)}</li>`).join('')}</ul>` : ''}
     <div class="ex-foot"><span>${e.sources ? t('ex2.source') + ' ' + esc(e.sources) : ''}</span>
-      <span class="row admin-only"><button class="btn" id="ex-edit">${t('ex2.edit')}</button>
-      ${e.status === 'validated' ? `<button class="btn" data-st="draft">${t('ex2.unvalidate')}</button>` : `<button class="btn primary" data-st="validated">${t('ex2.validate')}</button>`}</span></div>`;
+      <span class="row admin-only"><button class="btn" id="ex-edit">${icon('edit')}${t('ex2.edit')}</button>
+      ${e.status === 'validated' ? `<button class="btn" data-st="draft">${icon('arrow-left')}${t('ex2.unvalidate')}</button>` : `<button class="btn primary" data-st="validated">${icon('check')}${t('ex2.validate')}</button>`}</span></div>`;
   if (animate && !reduced) box.animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
   bindCopy(box);
   if (!isAdmin()) return;
@@ -1098,7 +1104,7 @@ async function agBoostSend() {
   } finally {
     ta.disabled = false;
     b.disabled = false;
-    b.innerHTML = `✨ <span>${t('ag.boost')}</span>`;
+    b.innerHTML = `${icon('wand')}<span>${t('ag.boost')}</span>`;
   }
 }
 
@@ -1281,7 +1287,7 @@ async function renderCustom() {
   view.innerHTML = `
     ${pageHead(t('navsec.app'), t('nav.custom'), t('cu.sub'), `<button class="btn" id="cu-export">${icon('download')}${t('cu.export')}</button><label class="btn">${icon('upload')}${t('cu.import')}<input type="file" id="cu-import" accept="application/json,.json" hidden></label><button class="btn danger" id="cu-reset">${t('cu.reset')}</button>`)}
     <div class="panel" data-spot><h3>${icon('palette')}${t('cu.theme')}</h3>
-      <div class="cu-themes">${Object.entries(P).map(([k, p]) => `<button class="cu-theme ${c.theme === k ? 'on' : ''}" data-theme="${k}" style="--a:${p.accent};--b:${p.accent2};--c:${p.aurora[1]};--bg:${p.bg}"><i></i><b>${esc(p.label)}</b></button>`).join('')}</div>
+      <div class="cu-themes">${Object.entries(P).map(([k, p]) => `<button class="cu-theme ${c.theme === k ? 'on' : ''}" data-theme="${k}" style="--a:${p.accent};--b:${p.accent2};--c:${p.aurora[1]};--bg:${p.bg}"><i></i><b>${esc(t('cu.th.' + k) !== 'cu.th.' + k ? t('cu.th.' + k) : p.label)}</b></button>`).join('')}</div>
       <div class="cu-colors">${color('accent', t('cu.accent'))}${color('accent2', t('cu.accent2'))}${color('accent3', t('cu.accent3'))}${color('bgColor', t('cu.bgColor'))}</div>
     </div>
     <div class="panel" data-spot><h3>${icon('image')}${t('cu.bg')}</h3><p>${t('cu.bgText')}</p>
@@ -1401,16 +1407,16 @@ async function renderDev() {
   const cmds = `git clone ${REPO}.git\ncd Portfolio/roblox-dev-hub\nnpm install\nnpm run app`;
   const prompt = t('dev.prompt', { repo: REPO });
   view.innerHTML = `
-    ${pageHead(t('dev.eyebrow'), t('nav.dev'), t('dev.sub', { v: esc(v.version || '?') }))}
+    ${pageHead(t('navsec.app'), t('nav.dev'), t('dev.sub', { v: esc(v.version || '?') }))}
     <div class="two-col">
       <div class="panel" data-spot><h3>${icon('wand')}${t('dev.liveTitle')}</h3><p>${t('dev.liveText')}</p>
-        <div class="row"><a class="btn primary" href="#/custom">${icon('palette')}${t('nav.custom')}</a><a class="btn" href="#/connect">${icon('connect')}${t('nav.connect')}</a></div></div>
+        <div class="row"><a class="btn" href="#/custom">${icon('palette')}${t('nav.custom')}</a><a class="btn" href="#/connect">${icon('connect')}${t('nav.connect')}</a></div></div>
       <div class="panel" data-spot><h3>${icon('team')}${t('dev.teamTitle')}</h3><p>${t('dev.teamText')}</p>
         <div class="row"><a class="btn" href="${REPO}/settings/access" target="_blank" rel="noopener">${icon('user')}${t('dev.invite')}</a><a class="btn" href="${REPO}/pulls" target="_blank" rel="noopener">${icon('link')}${t('dev.prs')}</a></div></div>
     </div>
     <div class="steps">
       <div class="panel" data-spot><span class="num">1</span><h3>${t('dev.s1')}</h3><p>${t('dev.s1t')}</p>
-        <div class="row"><button class="btn primary" id="dev-code">${icon('terminal')}${t('dev.openCode')}</button><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">${icon('globe')}${t('dev.openWeb')}</a></div></div>
+        <div class="row"><button class="btn" id="dev-code">${icon('terminal')}${t('dev.openCode')}</button><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">${icon('globe')}${t('dev.openWeb')}</a></div></div>
       <div class="panel" data-spot><span class="num">2</span><h3>${t('dev.s2')}</h3><p>${t('dev.s2t')}</p>
         <div class="codebox"><code>${esc(cmds.replace(/\\n/g, '\n'))}</code></div>
         <button class="btn" style="margin-top:10px" data-copy="${esc(cmds.replace(/\\n/g, '\n'))}">${t('copy')}</button></div>
@@ -1427,7 +1433,7 @@ async function renderDev() {
     if (r && !r.opened) window.location.href = r.link;
     if (r) toast(t('dev.sent'));
   };
-  $('#dev-code').onclick = send;
+  $('#dev-code').onclick = () => { $('#dev-prompt').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#dev-prompt').focus(); };
   $('#dev-send').onclick = send;
   $('#dev-copy').onclick = async () => { if (await copyText($('#dev-prompt').value)) toast(t('pb.copied')); };
 }
@@ -1485,7 +1491,7 @@ function devicesHtml(c) {
   const now = c.activeDevice ? `<span class="dev-on">● ${t('admin.devOn', { name: esc(c.activeDevice), when: c.activeSince ? ago(c.activeSince) : '' })}</span>` : `<span class="dev-off">○ ${t('admin.devNone')}</span>`;
   if (!list.length) return `<small class="devs-line">${now}</small>`;
   return `<details class="devs"><summary><small class="devs-line">${now} · <b>${t('admin.devCount', { n: list.length })}</b></small></summary>
-    <ul>${list.map((d) => `<li>${d.active ? '🟢' : '⚪'} <b>${esc(d.name || t('admin.devUnknown'))}</b> · ${t('admin.devLogins', { n: d.logins })} · ${t('admin.devLast', { when: ago(d.lastSeen) })}</li>`).join('')}</ul></details>`;
+    <ul>${list.map((d) => `<li><i class="dot" style="background:var(${d.active ? '--ok' : '--muted'})"></i> <b>${esc(d.name || t('admin.devUnknown'))}</b> · ${t('admin.devLogins', { n: d.logins })} · ${t('admin.devLast', { when: ago(d.lastSeen) })}</li>`).join('')}</ul></details>`;
 }
 
 async function renderAdmin() {
@@ -1494,10 +1500,10 @@ async function renderAdmin() {
   if (codesErr) codes = [];
   const actives = codes.filter((c) => c.status === 'active').length;
   view.innerHTML = `
-    ${pageHead(t('nav.admin'), t('admin.title'), t('admin.sub'))}
+    ${pageHead(t('navsec.app'), t('admin.title'), t('admin.sub'))}
     ${codesErr ? `<div class="panel warn-panel" data-spot><h3>${icon('alert')}${t('admin.offTitle')}</h3><p>${esc(codesErr)} ${t('admin.offText')}</p><button class="btn primary" id="admin-retry">${t('admin.retry')}</button></div>` : ''}
     <div class="panel" data-spot>
-      <h3>${icon('plus')}${t('admin.create')}</h3>
+      <h3>${icon('key')}${t('admin.create')}</h3>
       <form class="row" id="code-form">
         <input class="input" name="label" style="flex:2;min-width:200px" placeholder="${t('admin.forWho')}">
         <select class="select" name="days" style="flex:1;min-width:150px;padding:11px 14px">
@@ -1518,11 +1524,11 @@ async function renderAdmin() {
         <div class="row">
           <button class="btn small" data-copy="${esc(c.code)}">${icon('copy')}${t('copy')}</button>
           ${c.activeDevice ? `<button class="btn small ghost" data-kick="${c.id}">${icon('logout')}${t('admin.kick')}</button>` : ''}
-          ${c.expiresAt ? `<button class="btn small ghost" data-extend="${c.id}">${icon('clock')}+30 ${t('admin.daysShort')}</button><button class="btn small ghost" data-forever="${c.id}">${icon('check')}${t('admin.makeForever')}</button>` : ''}
+          ${c.expiresAt ? `<button class="btn small ghost" data-extend="${c.id}">${icon('clock')}+30 ${t('admin.daysShort')}</button><button class="btn small ghost" data-forever="${c.id}">${t('admin.makeForever')}</button>` : ''}
           <button class="btn small ghost" data-block="${c.id}" data-v="${!c.revoked}">${icon('lock')}${c.revoked ? t('admin.unblock') : t('admin.block')}</button>
           <button class="icon-btn" data-remove="${c.id}" title="${esc(t('delete'))}" aria-label="${esc(t('delete'))}">${icon('trash')}</button>
         </div>
-      </div>`).join('') || `<div class="empty"><b>${t('admin.none')}</b>${t('admin.noneText')}</div>`}</div>
+      </div>`).join('') || uiEmpty({ ico: 'key', title: t('admin.none'), text: t('admin.noneText') })}</div>
     <div class="two-col">
       <div class="panel" data-spot>
         <h3>${icon('key')}${t('admin.keyTitle')}</h3>
@@ -1533,8 +1539,8 @@ async function renderAdmin() {
       <div class="panel" data-spot>
         <h3>${icon('globe')}${t('admin.onlineTitle')}</h3>
         <p><span class="status ${info.online && !info.offline ? 'active' : 'expired'}">${t(info.online ? (info.offline ? 'admin.offline' : 'admin.online') : 'admin.local')}</span></p>
-        <p>${t('admin.onlineText')}</p>
-        ${codeBox(info.download)}
+        <p>${t(info.online ? 'admin.onlineText' : 'admin.localText')}</p>
+        ${info.online ? codeBox(info.download) : ''}
         ${info.lastShared ? `<p class="sub" style="margin-top:12px;font-size:13px">${t('admin.lastShared', { date: dateTime(info.lastShared) })}</p>` : ''}
       </div>
     </div>`;
@@ -1578,9 +1584,9 @@ function bindCopy(root = document) {
     e.preventDefault();
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
-      const old = b.textContent;
-      b.textContent = '✓ ' + t('copied');
-      setTimeout(() => (b.textContent = old), 1400);
+      const old = b.innerHTML;
+      b.innerHTML = icon('check') + t('copied');
+      setTimeout(() => (b.innerHTML = old), 1400);
     } catch { toast(t('toast.copyFail'), true); }
   });
 }
@@ -1656,7 +1662,7 @@ function watchUpdates() {
       const el = document.createElement('div');
       el.id = 'upd-banner';
       el.className = 'upd-banner';
-      el.innerHTML = `<span>⬆️ ${t('upd.banner', { v: esc(st.version || '') })}</span><button class="btn primary">${t('upd.install')}</button><button class="icon-btn" aria-label="×">✕</button>`;
+      el.innerHTML = `<span>${icon('update')} ${t('upd.banner', { v: esc(st.version || '') })}</span><button class="btn primary">${t('upd.install')}</button><button class="icon-btn" aria-label="×">${icon('x')}</button>`;
       el.querySelector('.btn').onclick = () => api('/update/install', { method: 'POST' });
       el.querySelector('.icon-btn').onclick = () => el.remove();
       document.body.append(el);
@@ -2231,6 +2237,12 @@ async function route() {
   $$('#nav a').forEach((a) => {
     a.classList.toggle('active', a.dataset.route === name);
     if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  [['#custom-btn', 'custom'], ['#side-user a[href="#/settings"]', 'settings']].forEach(([s, r]) => {
+    const el = $(s);
+    if (!el) return;
+    el.classList.toggle('active', name === r);
+    if (name === r) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
   $$('#side-cats a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#/library?cat=' + params.get('cat')));
   $$('#side-places-list a').forEach((a) => a.classList.toggle('active', path === 'place' && a.dataset.s === (params.get('s') || '')));

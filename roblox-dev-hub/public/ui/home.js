@@ -50,7 +50,7 @@ async function renderHome() {
         <p class="eyebrow">${t('hm.eyebrow')} · ${esc(new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
         <h1 class="hm-title">${hmGreeting()}</h1>
         <p class="hm-status" id="hm-status" aria-live="polite"><span class="hm-status-dot"></span><span>${t('hm.status.loading')}</span></p>
-        <div class="hm-sugg"><span>${t('hm.try')}</span>${t('hm.sugg').split('|').map((q) => `<a href="#/library?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join('')}</div>
+        <div class="hm-sugg"><span>${t('hm.try')}</span>${t('hm.sugg').split('|').map((q) => `<a href="#/library?q=${encodeURIComponent(q)}">${icon('search')}${esc(q)}</a>`).join('')}</div>
       </div>
     </header>
     ${showStart ? `<section class="hm-start panel" id="hm-start"><div class="skel" style="min-height:150px;border-radius:14px"></div></section>` : ''}
@@ -72,14 +72,14 @@ async function renderHome() {
     <div class="hm-cols">
       <section class="panel hm-act-panel">
         <div class="hm-sec-head"><h2>${t('hm.act.title')}</h2>
-          <span class="hm-live" id="hm-live" hidden><span class="pulse"></span>${t('hm.live')}</span></div>
+          <span class="hm-live" id="hm-live" hidden><span class="pulse"></span>${t('hm.live')}</span>
+          <a class="hm-link" href="#/connect">${t('hm.act.all')}${icon('arrow-right')}</a></div>
         <div id="act-list">${activityList((mcp && mcp.log) || [])}</div>
-        <a class="hm-link hm-act-all" href="#/connect">${t('hm.act.all')}${icon('arrow-right')}</a>
       </section>
       <section class="panel hm-lib">
         <div class="hm-sec-head"><h2>${t('hm.lib.title')}</h2><a class="hm-link" href="#/library">${t('home.seeAll')}${icon('arrow-right')}</a></div>
         <div class="hm-nums">
-          <a href="#/library"><b data-count="${STATS.total || 0}">0</b><span>${t('stat.resources')}</span></a>
+          <a href="#/library"><b data-count="${Math.max(0, (STATS.total || 0) - (STATS.opensource || 0))}">0</b><span>${t('stat.resources')}</span></a>
           <a href="#/library"><b data-count="${s.video || 0}">0</b><span>${t('stat.videos')}</span></a>
           <a href="#/opensource"><b data-count="${STATS.opensource || 0}">0</b><span>${t('stat.opensource')}</span></a>
           <a href="#/channels"><b data-count="${STATS.channels || 0}">0</b><span>${t('stat.channels')}</span></a>
@@ -214,9 +214,10 @@ function hmBlenderInfo(d) {
 function hmSteps() {
   const st = hmClaudeState(HM.mcp);
   const m = HM.mcp || {};
+  // L'étape 1 suit l'état réel : déjà servi mais plus branché = « Rebrancher », pas coché.
+  const lost = st === 'none' && Boolean((m.log && m.log.length) || m.lastCall);
   return [
-    // Une question déjà posée prouve que Claude a été branché : l'étape 1 est cochée aussi.
-    ['claude', (st !== 'none' && st !== 'unknown') || Boolean((m.log && m.log.length) || m.lastCall), '#/connect', 'connect'],
+    ['claude', st !== 'none' && st !== 'unknown', '#/connect', 'connect', lost ? 'reconnect' : ''],
     ['ask', Boolean((m.log && m.log.length) || m.lastCall), '#/chat', 'chat'],
     ['studio', hmStudioOn(HM.rs, HM.places), '#/robloxstudio', 'robloxstudio'],
     ['try', hmGet('rovex-hm-tried') === '1', '#/studio', 'image'],
@@ -238,11 +239,11 @@ function hmRenderStart() {
         ${all ? `<button class="btn small" id="hm-start-hide" type="button">${icon('check')}${t('hm.start.hide')}</button>` : ''}
       </div>
     </div>
-    <ol class="hm-steps">${steps.map(([k, ok, href, ico], i) => `
+    <ol class="hm-steps">${steps.map(([k, ok, href, ico, go], i) => `
       <li>${ok ? '<div' : `<a href="${href}"`} class="hm-step ${ok ? 'done' : ''} ${i === next ? 'next' : ''}">
         <span class="hm-step-mark">${ok ? icon('check') : `<span>${i + 1}</span>`}</span>
         <span class="hm-step-txt"><b>${t('hm.step.' + k)}</b><small>${t('hm.step.' + k + 'T')}</small>
-          ${ok ? `<span class="hm-step-ok">${t('hm.step.ok')}</span>` : `<span class="hm-link">${icon(ico)}${t('hm.step.go.' + k)}</span>`}</span>
+          ${ok ? `<span class="hm-step-ok">${t('hm.step.ok')}</span>` : `<span class="hm-link">${icon(ico)}${t('hm.step.go.' + (go || k))}</span>`}</span>
       ${ok ? '</div>' : '</a>'}</li>`).join('')}</ol>`;
   if (box.dataset.sig === html) return;
   box.dataset.sig = html;
@@ -269,9 +270,9 @@ function hmRenderStatus() {
   // Déjà utilisé mais plus branché : on le dit, au lieu de « Commence par brancher Claude ».
   const lost = st === 'none' && Boolean((m.log && m.log.length) || m.lastCall);
   const key = st === 'active' && studio ? 'ready' : st === 'unknown' ? 'loading' : lost ? 'lost' : st;
-  const tone = key === 'ready' || key === 'active' ? 'ok' : key === 'recent' ? 'info' : key === 'linked' ? 'warn' : 'muted';
+  const tone = key === 'ready' || key === 'active' ? 'ok' : key === 'recent' ? 'info' : key === 'linked' || key === 'lost' ? 'warn' : 'muted';
   el.dataset.tone = tone;
-  el.innerHTML = `<span class="hm-status-dot"></span><span>${st === 'unknown' ? t('hm.unknownT') : t('hm.status.' + key)}</span>`;
+  el.innerHTML = `<span class="hm-status-dot"></span><span>${st === 'unknown' ? t('hm.unknownT') : t('hm.status.' + key)}</span>${key === 'lost' ? `<a class="hm-link" href="#/connect">${t('hm.reconnect')}${icon('arrow-right')}</a>` : ''}`;
   // « En direct » seulement quand Claude est vraiment branché et actif.
   const live = $('#hm-live');
   if (live) live.hidden = st !== 'active';
@@ -327,17 +328,19 @@ function activityList(log) {
   }
   const prev = hmSeen;
   hmSeen = log[0].t || '';
+  // Les identifiants bruts (ex. « afed524e ») ne sont pas des recherches lisibles : on les cache,
+  // et le regroupement ×n compare ce qui est affiché.
+  const shownQ = (l) => (l.q && !/^[0-9a-f-]{6,}$/i.test(l.q) ? l.q : '');
   const rows = [];
   for (const l of log) {
     const last = rows[rows.length - 1];
-    if (last && last.tool === l.tool && (last.q || '') === (l.q || '')) { last.n++; continue; }
+    if (last && last.tool === l.tool && shownQ(last) === shownQ(l)) { last.n++; continue; }
     rows.push({ ...l, n: 1 });
   }
   return `<ul class="hm-acts">${rows.slice(0, 6).map((l) => {
     const { fam, ico } = hmToolInfo(l.tool);
     const label = t('hm.tool.' + fam, { tool: l.tool });
-    // Les identifiants bruts (ex. « afed524e ») ne sont pas des recherches lisibles : on les cache.
-    const q = l.q && !/^[0-9a-f-]{6,}$/i.test(l.q) ? l.q : '';
+    const q = shownQ(l);
     // Catégorie inconnue (texte libre) : on garde son nom plutôt que la clé de traduction.
     const cats = l.category ? l.category.split(' + ').map((x) => { const lb = cat(x).label; return lb === 'cat.' + x ? x : lb; }).join(' + ') : '';
     const isNew = prev && l.t > prev;

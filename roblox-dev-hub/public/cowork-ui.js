@@ -60,9 +60,9 @@ async function renderCowork() {
         <span class="cw-card-bar"></span>
         <b>${esc(p.name)}</b>
         <small>${p.role === 'owner' ? t('cw.owner') : t('cw.by', { name: esc(p.owner) })}</small>
-        <span class="cw-card-meta"><span>👥 ${p.members}</span><span>✅ ${p.tasks}</span>${p.myTasks ? `<span class="cw-badge">${t('cw.forYou', { n: p.myTasks })}</span>` : ''}</span>
+        <span class="cw-card-meta"><span>${icon('team')} ${p.members}</span><span>${icon('check')} ${p.tasks}</span>${p.myTasks ? `<span class="cw-badge">${t('cw.forYou', { n: p.myTasks })}</span>` : ''}</span>
       </a>`).join('')}</div>`
-      : `<div class="empty"><b>${t('cw.noneTitle')}</b>${t('cw.noneText')}</div>`}
+      : uiEmpty({ ico: 'cowork', title: t('cw.noneTitle'), text: t('cw.noneText') })}
     ${d.myTasks.length ? `<div class="section-head"><h2>${t('cw.myTasks')}</h2></div>
       <div class="cw-mytasks">${d.myTasks.map((x) => `<a class="cw-mytask" href="#/project?id=${x.project}&task=${x.id}" style="--pc:${esc(x.color)}">
         <span class="cw-dot"></span><b>${esc(x.title || '')}</b><small>${esc(x.projectName)} · ${esc(x.list || '')}</small>${x.due ? `<span class="cw-due ${cwLate(x.due) ? 'late' : ''}">${esc(cwDate(x.due))}</span>` : ''}</a>`).join('')}</div>` : ''}`;
@@ -164,14 +164,14 @@ async function renderProject(params) {
   const p = CW.project;
   view.innerHTML = `
     <div class="cw-head" style="--pc:${esc(p.color)}">
-      <a class="btn small" href="#/cowork">←</a>
+      <a class="btn small" href="#/cowork" title="${t('back')}" aria-label="${t('back')}">${icon('arrow-left')}</a>
       <span class="cw-dot big"></span>
       <h1 class="cw-title">${esc(p.name)}</h1>
       <div class="cw-people" id="cw-people"></div>
       <div class="tabs cw-tabs">
-        <button data-tab="board">✅ ${t('cw.tabBoard')}</button>
-        <button data-tab="ideas">💡 ${t('cw.tabIdeas')}</button>
-        <button data-tab="members">👥 ${t('cw.tabMembers')}</button>
+        <button data-tab="board">${icon('check')} ${t('cw.tabBoard')}</button>
+        <button data-tab="ideas">${icon('spark')} ${t('cw.tabIdeas')}</button>
+        <button data-tab="members">${icon('team')} ${t('cw.tabMembers')}</button>
       </div>
     </div>
     <div id="cw-body"></div>`;
@@ -212,8 +212,8 @@ function cwBoard() {
       ${(d.labels || []).length ? `<div class="cw-labels">${d.labels.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</div>` : ''}
       <b>${esc(d.title || '')}</b>
       <div class="cw-task-meta">
-        ${d.due ? `<span class="cw-due ${cwLate(d.due) && !d.done ? 'late' : ''}">📅 ${esc(cwDate(d.due))}</span>` : ''}
-        ${items.length ? `<span class="${done === items.length ? 'ok' : ''}">☑ ${done}/${items.length}</span>` : ''}
+        ${d.due ? `<span class="cw-due ${cwLate(d.due) && !d.done ? 'late' : ''}">${icon('clock')} ${esc(cwDate(d.due))}</span>` : ''}
+        ${items.length ? `<span class="${done === items.length ? 'ok' : ''}">${icon('check')} ${done}/${items.length}</span>` : ''}
         ${d.desc ? '<span>≡</span>' : ''}
         ${m ? cwAvatar(m, true) : ''}
       </div></div>`;
@@ -224,7 +224,7 @@ function cwBoard() {
     </div>
     <div class="cw-board cw-scroll" id="cw-board">
       ${lists.map((l) => `<section class="cw-col" data-list="${l.id}">
-        <header><b class="cw-col-title" data-rename="${l.id}">${esc(l.data.title || '')}</b>${l.data.done ? '<span class="cw-done-tag">✓</span>' : ''}<small>${tasks(l).length}</small>
+        <header><b class="cw-col-title" data-rename="${l.id}">${esc(l.data.title || '')}</b>${l.data.done ? `<span class="cw-done-tag">${icon('check')}</span>` : ''}<small>${tasks(l).length}</small>
           <button class="icon-btn small" data-colmenu="${l.id}" title="${t('cw.listMenu')}">⋯</button></header>
         <div class="cw-cards" data-drop="${l.id}">${tasks(l).map(card).join('')}</div>
         <form class="cw-add" data-addto="${l.id}"><input class="input" placeholder="+ ${t('cw.addTask')}" maxlength="200"></form>
@@ -288,11 +288,11 @@ function cwListMenu(l) {
   const i = lists.findIndex((x) => x.id === l.id);
   openModal(`<h2 class="detail-title">${esc(l.data.title)}</h2>
     <div class="cw-menu">
-      <button class="btn" data-a="rename">✏️ ${t('fd.rename')}</button>
-      <button class="btn" data-a="left" ${i === 0 ? 'disabled' : ''}>← ${t('cw.moveLeft')}</button>
-      <button class="btn" data-a="right" ${i === lists.length - 1 ? 'disabled' : ''}>${t('cw.moveRight')} →</button>
-      <button class="btn" data-a="done">${l.data.done ? '↺ ' + t('cw.notDoneList') : '✓ ' + t('cw.doneList')}</button>
-      <button class="btn danger" data-a="delete">🗑 ${t('cw.deleteList')}</button>
+      <button class="btn" data-a="rename">${icon('edit')} ${t('fd.rename')}</button>
+      <button class="btn" data-a="left" ${i === 0 ? 'disabled' : ''}>${icon('arrow-left')} ${t('cw.moveLeft')}</button>
+      <button class="btn" data-a="right" ${i === lists.length - 1 ? 'disabled' : ''}>${t('cw.moveRight')} ${icon('arrow-right')}</button>
+      <button class="btn" data-a="done">${l.data.done ? icon('refresh') + ' ' + t('cw.notDoneList') : icon('check') + ' ' + t('cw.doneList')}</button>
+      <button class="btn danger" data-a="delete">${icon('trash')} ${t('cw.deleteList')}</button>
     </div>`);
   $$('.cw-menu [data-a]').forEach((b) => b.onclick = async () => {
     const a = b.dataset.a;
@@ -338,7 +338,7 @@ function cwTaskModal(x) {
       <div class="cw-tm-l">${t('cw.checklist')}${d.checklist.length ? ` <small>${d.checklist.filter((i) => i.done).length}/${d.checklist.length}</small>` : ''}</div>
       <div class="cw-check">${d.checklist.map((it, i) => `<label class="cw-check-row"><input type="checkbox" data-ci="${i}" ${it.done ? 'checked' : ''}><span>${esc(it.t)}</span><button type="button" data-cx="${i}">×</button></label>`).join('')}</div>
       <form id="tm-add" class="row"><input class="input" placeholder="+ ${t('cw.addItem')}" style="flex:1" maxlength="200"></form>
-      <div class="row cw-tm-foot"><small class="sub">${x.updatedBy ? t('cw.editedBy', { name: esc((cwMember(x.updatedBy) || {}).name || '') }) : ''}</small><button class="btn danger small" id="tm-del">🗑 ${t('delete')}</button></div>
+      <div class="row cw-tm-foot"><small class="sub">${x.updatedBy ? t('cw.editedBy', { name: esc((cwMember(x.updatedBy) || {}).name || '') }) : ''}</small><button class="btn danger small" id="tm-del">${icon('trash')} ${t('delete')}</button></div>
     </div>`);
     $('#tm-title').onchange = (e) => { d.title = e.target.value.trim() || d.title; save(); };
     $('#tm-who').onchange = (e) => { d.assignee = e.target.value || undefined; save(); };
@@ -363,23 +363,23 @@ function cwIdeas() {
   for (let f = folder; f; f = f.parent ? CW.nodes.get(f.parent) : null) trail.unshift(f);
   const folders = [...CW.nodes.values()].filter((n) => n.kind === 'folder');
   const tree = (parent, depth) => folders.filter((f) => (f.parent || null) === parent).sort((a, b) => a.pos - b.pos)
-    .map((f) => `<a class="fd-node ${f.id === CW.folder ? 'on' : ''}" href="#/project?id=${CW.id}&tab=ideas&f=${f.id}" style="--d:${depth}"><span>📁 ${esc(f.data.title || '')}</span></a>${tree(f.id, depth + 1)}`).join('');
+    .map((f) => `<a class="fd-node ${f.id === CW.folder ? 'on' : ''}" href="#/project?id=${CW.id}&tab=ideas&f=${f.id}" style="--d:${depth}"><span>${icon('folders')} ${esc(f.data.title || '')}</span></a>${tree(f.id, depth + 1)}`).join('');
   const cards = cwKids(CW.folder, ['folder', 'note', 'image', 'todo', 'link']);
   $('#cw-body').innerHTML = `
     <div class="cw-ideas">
       <aside class="panel fd-tree cw-tree">
-        <a class="fd-node ${!CW.folder ? 'on' : ''}" href="#/project?id=${CW.id}&tab=ideas" style="--d:0"><span>💡 ${t('cw.tabIdeas')}</span></a>
+        <a class="fd-node ${!CW.folder ? 'on' : ''}" href="#/project?id=${CW.id}&tab=ideas" style="--d:0"><span>${icon('spark')} ${t('cw.tabIdeas')}</span></a>
         ${tree(null, 1)}
       </aside>
       <section class="cw-ideas-main">
         <div class="row cw-bar">
           <div class="cw-crumbs"><a href="#/project?id=${CW.id}&tab=ideas">${t('cw.tabIdeas')}</a>${trail.map((f) => ` › <a href="#/project?id=${CW.id}&tab=ideas&f=${f.id}">${esc(f.data.title || '')}</a>`).join('')}</div>
           <div class="row cw-tools">
-            <button class="btn small" data-addcard="note">📝 ${t('cw.note')}</button>
-            <button class="btn small" data-addcard="todo">☑ ${t('cw.checklist')}</button>
-            <label class="btn small">🖼️ ${t('cw.image')}<input type="file" id="cw-img" accept="image/*" multiple hidden></label>
-            <button class="btn small" data-addcard="link">🔗 ${t('cw.link')}</button>
-            <button class="btn small" data-addcard="folder">📁 ${t('cw.folder')}</button>
+            <button class="btn small" data-addcard="note">${icon('edit')} ${t('cw.note')}</button>
+            <button class="btn small" data-addcard="todo">${icon('check')} ${t('cw.checklist')}</button>
+            <label class="btn small">${icon('image')} ${t('cw.image')}<input type="file" id="cw-img" accept="image/*" multiple hidden></label>
+            <button class="btn small" data-addcard="link">${icon('link')} ${t('cw.link')}</button>
+            <button class="btn small" data-addcard="folder">${icon('folders')} ${t('cw.folder')}</button>
           </div>
         </div>
         <div class="cw-canvas-wrap cw-scroll" id="cw-wrap"><div class="cw-canvas" id="cw-canvas">
@@ -394,10 +394,10 @@ function cwIdeas() {
 function cwCard(n) {
   const d = n.data;
   const style = `left:${Math.round(d.x || 40)}px;top:${Math.round(d.y || 40)}px;width:${Math.round(d.w || (n.kind === 'folder' ? 170 : 240))}px`;
-  const head = `<div class="cw-grip" data-grip="${n.id}"><span>${{ note: '📝', todo: '☑', image: '🖼️', link: '🔗', folder: '📁' }[n.kind]}</span><button class="cw-x" data-del="${n.id}" title="${t('delete')}">×</button></div>`;
+  const head = `<div class="cw-grip" data-grip="${n.id}"><span>${icon({ note: 'edit', todo: 'check', image: 'image', link: 'link', folder: 'folders' }[n.kind] || 'dot')}</span><button class="cw-x" data-del="${n.id}" title="${t('delete')}">×</button></div>`;
   if (n.kind === 'folder') {
     const count = cwKids(n.id).length;
-    return `<div class="cw-item cw-folder" data-id="${n.id}" style="${style};--fc:${esc(d.color || '#7c3aed')}">${head}<button class="cw-folder-open" data-open="${n.id}"><span class="cw-folder-ico">📁</span><b>${esc(d.title || '')}</b><small>${t('cw.items', { n: count })}</small></button></div>`;
+    return `<div class="cw-item cw-folder" data-id="${n.id}" style="${style};--fc:${esc(d.color || '#7c3aed')}">${head}<button class="cw-folder-open" data-open="${n.id}"><span class="cw-folder-ico">${icon('folders')}</span><b>${esc(d.title || '')}</b><small>${t('cw.items', { n: count })}</small></button></div>`;
   }
   if (n.kind === 'note') {
     return `<div class="cw-item cw-note" data-id="${n.id}" style="${style};--nc:${esc(d.color || CW_NOTE_COLORS[0])}">${head}
@@ -594,18 +594,18 @@ function cwMembers() {
   const me = cwMember(CW.me) || {};
   $('#cw-body').innerHTML = `
     <div class="two-col">
-      <div class="panel" data-spot><h3>👥 ${t('cw.tabMembers')} · ${CW.members.length}</h3>
+      <div class="panel" data-spot><h3>${icon('team')} ${t('cw.tabMembers')} · ${CW.members.length}</h3>
         <div class="cw-members">${CW.members.map((m) => `<div class="cw-mrow">${cwAvatar(m)}<div><b>${esc(m.name)}${m.id === CW.me ? ` <small>(${t('cw.you')})</small>` : ''}</b><small class="mono">${esc(m.publicId)}</small></div>
           <span class="st ${m.role === 'owner' ? 'validated' : 'review'}">${m.role === 'owner' ? t('cw.ownerRole') : t('cw.memberRole')}</span>
           ${owner && m.role !== 'owner' ? `<button class="btn small danger" data-kick="${esc(m.id)}">${t('cw.remove')}</button>` : ''}</div>`).join('')}</div>
         ${owner ? `<form class="row cw-invite" id="cw-invite"><input class="input" placeholder="RVX-XXXXXXXXXXXX" style="flex:1;min-width:200px" required><button class="btn primary">+ ${t('cw.invite')}</button></form>
           <p class="sub" style="font-size:13px">${t('cw.inviteHelp')}</p>` : ''}
       </div>
-      <div class="panel" data-spot><h3>⚙️ ${t('cw.settings')}</h3>
+      <div class="panel" data-spot><h3>${icon('sliders')} ${t('cw.settings')}</h3>
         <p class="sub" style="font-size:13px">${t('cw.myId')} : <code class="cw-pid">${esc(me.publicId || '')}</code> <button class="btn small" data-copy="${esc(me.publicId || '')}">${t('fd.copy')}</button></p>
-        ${owner ? `<div class="row" style="margin:14px 0"><button class="btn" id="cw-ren">✏️ ${t('cw.renameProject')}</button></div>
+        ${owner ? `<div class="row" style="margin:14px 0"><button class="btn" id="cw-ren">${icon('edit')} ${t('cw.renameProject')}</button></div>
           <div class="cw-colors">${CW_COLORS.map((c) => `<button data-pcolor="${c}" class="${c === CW.project.color ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>
-          <div class="row" style="margin-top:18px"><button class="btn danger" id="cw-delp">🗑 ${t('cw.deleteProject')}</button></div>`
+          <div class="row" style="margin-top:18px"><button class="btn danger" id="cw-delp">${icon('trash')} ${t('cw.deleteProject')}</button></div>`
           : `<div class="row" style="margin-top:14px"><button class="btn danger" id="cw-leave">${t('cw.leave')}</button></div>`}
       </div>
     </div>`;

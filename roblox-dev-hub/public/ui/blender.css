@@ -93,7 +93,10 @@
 .bx-check.ok .bx-check-ico { background: rgba(52, 211, 153, .14); color: var(--ok, #34D399); }
 .bx-check.bad { border-color: rgba(248, 113, 113, .25); }
 .bx-check.bad .bx-check-ico { background: rgba(248, 113, 113, .14); color: #FCA5A5; }
-.bx-check.skip { opacity: .62; }
+/* « Pas encore vérifiable » : texte lisible, seule l'icône est éteinte */
+.bx-check.skip { opacity: 1; }
+.bx-check.skip .bx-check-ico { opacity: .55; }
+.bx-check.skip b { color: var(--muted2); }
 
 /* ---------- Sections (guide repliable) ---------- */
 .bx-sec { border-radius: var(--r-lg, 20px); background: var(--panel, #120E1C); border: 1px solid var(--line, #221B33); overflow: hidden; }
@@ -154,7 +157,7 @@
 .bx-fam-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .bx-fam > b { font-size: 15px; }
 .bx-fam > p { margin: 0; color: var(--muted2, #B3ABC6); font-size: 13px; line-height: 1.5; }
-.bx-ideas { display: grid; gap: 6px; margin-top: auto; padding-top: 6px; }
+.bx-ideas { display: grid; gap: 6px; margin-top: 0; padding-top: 6px; }
 .bx-ideas.center { max-width: 560px; width: 100%; }
 .bx-idea { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 9px 11px; border-radius: 11px; text-align: left; cursor: pointer; font: inherit; font-size: 12.5px; line-height: 1.4;
   color: var(--soft, #CFC8DE); background: rgba(255, 255, 255, .02); border: 1px solid var(--line2, #2A2140);
@@ -247,3 +250,12 @@
 @media (prefers-reduced-motion: reduce) {
   .bx-page *, .bx-page *::before, .bx-page *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Titres de section : Unbounded 17 px partout */
+.bx-diag-head > b { font-family: var(--display, 'Unbounded', sans-serif); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.bx-sec-text b { font-size: 17px; }
+/* Exemples à copier juste sous la description ; « Voir les outils » posé en bas de la carte */
+.bx-tools { margin-top: auto; }
+/* État vide dans une carte déjà bordée : pas de second cadre */
+.bx-card .ui-empty { border: 0; background: rgba(255, 255, 255, .015); }

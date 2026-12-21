@@ -37,10 +37,13 @@ function card(r) {
   const media = r.thumbnail
     ? `<img src="${esc(r.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()">`
     : r.file && r.type === 'video' ? `<video src="/media/${esc(r.file)}#t=1" muted preload="metadata"></video>` : '';
-  return `<article class="card kn-card" style="--c:${c.color}" data-id="${r.id}" tabindex="0">
-    <div class="thumb ${media ? '' : 'ph'}">${media}<span class="fb">${icon(ico)}</span>${r.type === 'video' ? `<span class="play">${PLAY}</span>` : ''}
-      ${dur ? `<span class="kn-dur">${esc(dur)}</span>` : ''}
-      <button class="star admin-only ${r.favorite ? 'on' : ''}" data-star="${r.id}" title="${t('card.favorite')}" aria-label="${t('card.favorite')}">${STAR}</button></div>
+  const star = `<button class="star admin-only ${r.favorite ? 'on' : ''}" data-star="${r.id}" title="${t('card.favorite')}" aria-label="${t('card.favorite')}">${STAR}</button>`;
+  // Sans miniature (docs, articles) : carte compacte, l'icône du type dans une petite tuile à gauche.
+  const flat = !media;
+  return `<article class="card kn-card ${flat ? 'kn-card-flat' : ''}" style="--c:${c.color}" data-id="${r.id}" tabindex="0">
+    <div class="thumb ${media ? '' : 'ph'}">${media}<span class="fb">${icon(ico)}</span>${r.type === 'video' && !flat ? `<span class="play">${PLAY}</span>` : ''}
+      ${dur && !flat ? `<span class="kn-dur">${esc(dur)}</span>` : ''}
+      ${flat ? '' : star}</div>${flat ? star : ''}
     <div class="card-body">
       <div class="kn-card-top"><span class="kn-type">${icon(ico)}${typeLabel(r.type)}</span><span class="kn-cat"><i style="background:${c.color}"></i>${esc(c.label)}</span></div>
       <h3>${esc(r.title)}</h3>
@@ -295,7 +298,7 @@ async function knRelated(r) {
 }
 
 // ---------- YouTube : recherche de vidéos ----------
-const KN_YT_IDEAS = ['roblox vfx tutorial', 'roblox scripting tutorial', 'moon animator 2', 'roblox ui design', 'roblox gfx blender', 'roblox combat system', 'roblox datastore', 'roblox building tips'];
+const KN_YT_IDEAS = [['vfx', 'roblox vfx tutorial'], ['scripting', 'roblox scripting tutorial'], ['moon', 'moon animator 2'], ['ui', 'roblox ui design'], ['gfx', 'roblox gfx blender'], ['combat', 'roblox combat system'], ['datastore', 'roblox datastore'], ['build', 'roblox building tips']];
 async function renderYoutube(params) {
   const q = params.get('q') || '';
   view.innerHTML = `
@@ -304,7 +307,7 @@ async function renderYoutube(params) {
       <label class="kn-field">${icon('youtube')}<input id="yt-q" type="search" autocomplete="off" spellcheck="false" placeholder="${t('yt.ph')}" value="${esc(q)}"></label>
       <button class="btn primary">${icon('search')}${t('search')}</button>
     </form>
-    <div class="kn-frow kn-ideas"><span class="kn-flabel">${t('kn.yt.ideas')}</span><div class="kn-chips">${KN_YT_IDEAS.map((x) => `<button type="button" class="kn-chip ${x === q ? 'on' : ''}" data-s="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+    <div class="kn-frow kn-ideas"><span class="kn-flabel">${t('kn.yt.ideas')}</span><div class="kn-chips">${KN_YT_IDEAS.map(([k, x]) => `<button type="button" class="kn-chip ${x === q ? 'on' : ''}" data-s="${esc(x)}" title="${esc(x)}">${esc(t('kn.yt.idea.' + k))}</button>`).join('')}</div></div>
     <div id="yt-res">${q ? '' : uiEmpty({ ico: 'youtube', title: t('kn.yt.startT'), text: isAdmin() ? t('kn.yt.startText') : t('kn.yt.startTextMember') })}</div>`;
   $('#yt-form').onsubmit = (e) => {
     e.preventDefault();

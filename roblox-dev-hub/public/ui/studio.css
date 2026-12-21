@@ -250,3 +250,11 @@
 
 /* État vide des outils Studio : sur toute la largeur de la grille (plus coupé en deux) */
 .rs-tools > .rs-note { grid-column: 1 / -1; }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Carte d'état : même titre que la page Blender (Unbounded) */
+.rs-hero-text b { font-family: var(--display, 'Unbounded', sans-serif); font-size: 22px; letter-spacing: -.02em; }
+/* Zone de résultat du test vide : pas de ligne de grille en plus (carte équilibrée) */
+#rs-test-out:empty { display: none; }
+/* Packs : grille 2 × 2 propre quand les 4 puces ne tiennent plus sur une ligne */
+@media (max-width: 1360px) { .rs-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }

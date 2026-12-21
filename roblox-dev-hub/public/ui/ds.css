@@ -73,7 +73,7 @@
 
 /* ---------- Corrections 2.43 (revue visuelle) ---------- */
 /* Blocs de code : pas de cadre dans le cadre (annule code:not([class]) de style.css), texte qui passe à la ligne */
-.codebox code { background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.codebox code { background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; color: inherit; white-space: pre-wrap; word-break: break-all; }
 .codebox .btn { font-family: Inter, system-ui, sans-serif; }
 /* IDs d'accès (Admin) : texte vert, pas de barre sombre étirée */
 .code-main code { background: none; border: 0; padding: 0; border-radius: 0; justify-self: start; color: var(--ok2); letter-spacing: 1px; font-size: 13px; }
@@ -97,3 +97,33 @@
 .two-col:has(> .panel[data-spot]):not(.perf-detail):not(:has(.cx-card, .cw-members)) > .panel > :is(form, .row, .btn, .codebox):last-child { margin-top: auto; }
 /* Journal : bouton « Remesurer » en petit, sans grandir la ligne du titre (les 2 colonnes commencent à la même hauteur) */
 #perf-rescan { min-height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; margin: -6px 0; }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Commandes des étapes (Développeur) : une commande par ligne, défilement horizontal au besoin (le bouton Copier reste) */
+.steps .codebox { font-size: 12px; }
+.steps .codebox code { white-space: pre; word-break: normal; overflow-x: auto; }
+/* Personnaliser : l'interrupteur « Animations » n'est plus collé au menu Police ; libellés de champ comme les autres */
+.panel > .row:has(#cu-anim) { margin-top: 14px; }
+.field > span:first-child { font-size: 12.5px; font-weight: 600; color: var(--muted2); }
+/* Personnaliser : grilles sans colonnes vides (curseurs alignés sur 3 colonnes dans les deux cartes) */
+.cu-themes { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+.cu-sliders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cu-sliders { grid-template-columns: 1fr; } }
+/* Réglages : « Rechercher une mise à jour » à gauche et posé en bas, comme les menus des autres cartes */
+.set-grid > .panel > .btn:last-child { align-self: flex-start; margin-top: auto; }
+/* Réglages, source cloud : adresse brute en mono et en petit */
+#cloud-url { font: 12px/1.5 var(--mono, 'JetBrains Mono', monospace); color: var(--muted2); }
+/* Journal des mises à jour : largeur de lecture confortable */
+.cl-body { max-width: 760px; }
+/* Journal et Mise à jour : libellés de carte en texte normal (les petites capitales restent aux en-têtes de page) ; barre disque violette */
+.perf-card small, .upd-ver small { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12.5px; }
+.perf-bar.disk > i { background: linear-gradient(90deg, var(--accent2), var(--accent3)); }
+/* Équipe IA : cartes Agents (pastille hors ligne visible, état moins appuyé, bas de carte aligné) */
+.tm-agent:not(.on):not(.busy) .tm-state i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.tm-state { font-weight: 500; color: var(--muted); }
+.tm-agent > small.muted { margin-top: auto; }
+.tm-agent-top { align-items: flex-start; }
+/* Équipe IA : les deux cartes du haut à la même hauteur */
+.two-col:has(#tm-join) { align-items: stretch; }
+/* Adresse MCP d'une ligne : texte centré face au bouton Copier */
+.cx-card > .codebox { align-items: center; padding-block: 10px; }

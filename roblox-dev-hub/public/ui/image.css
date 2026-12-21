@@ -195,3 +195,18 @@
 .tx-grp { display: flex; align-items: center; gap: 10px 12px; min-width: 0; }
 .tx-grp .chips { min-width: 0; }
 .tx-row:has(> .tx-grp) { column-gap: var(--s-5, 24px); }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Onglets plus près des cartes qu'ils commandent */
+.im-tabs-row { margin: 0 0 -10px; }
+/* Zone d'aperçu : pas de cadre pointillé dans la carte */
+.im-stage .ui-empty { border: 0; padding: 24px; }
+/* Collections : 2 rangées coupées net, bouton « Toutes les collections » juste en dessous des puces */
+.tx-coll { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; column-gap: 12px; row-gap: 8px; }
+.tx-coll .chips { max-height: 66px; }
+.tx-coll.clip .chips { -webkit-mask-image: none; mask-image: none; }
+.tx-coll.open .chips { max-height: none; }
+.tx-coll-more { grid-column: 2; justify-self: start; }
+/* Collections groupées par dossier : petit intitulé discret entre les puces (pas une puce) */
+.tx-chips .tx-sep { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-left: 4px; padding: 0 4px 0 10px; border-left: 1px solid var(--line2); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.tx-chips .tx-sep svg.ico { width: 13px; height: 13px; color: var(--accent2); }

@@ -186,6 +186,8 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .kn-chc-id b { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color var(--dur-1, .16s); }
 .kn-chc-id small { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kn-chc-act { display: flex; align-items: center; gap: 6px; flex: none; }
+/* « Vidéos » toujours au bord droit (admin comme membre) ; Actualiser / Supprimer apparaissent à sa gauche */
+.kn-chc-act .btn.small { order: 2; }
 .kn-chc-act .icon-btn { width: 34px; height: 34px; opacity: 0; transition: opacity var(--dur-1, .16s), background-color var(--dur-1, .16s), border-color var(--dur-1, .16s); }
 /* Actualiser / supprimer : visibles au survol ou au clavier seulement (liste moins chargée, corbeille moins à portée) */
 .kn-chc:hover .kn-chc-act .icon-btn, .kn-chc:focus-within .kn-chc-act .icon-btn { opacity: 1; }
@@ -243,8 +245,9 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 /* Exemples : sous-titres simples (les petites capitales restent pour les en-têtes de page) */
 .ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); margin: 26px 0 8px; }
 .ex-detail h2 + p.label { margin-top: 0; }
-/* Code des exemples : les lignes longues passent à la ligne au lieu d'être coupées au bord */
-.ex-detail .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Code des exemples : jamais de retour à la ligne (le code resterait faux), défilement horizontal de .code pre ; un peu plus petit */
+.ex-detail .code pre { font-size: 12.5px; }
+@media (max-width: 1366px) { .ex-layout { grid-template-columns: 300px minmax(0, 1fr); } }
 .fd-tree button > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .fd-tree button > span svg.ico { width: 15px; height: 15px; color: var(--accent3); flex: none; }
 .fd-card small svg.ico, .fd-item small svg.ico { width: 13px; height: 13px; vertical-align: -2px; color: var(--accent3); }
@@ -255,8 +258,8 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 
 /* Chaînes : le bloc de tâche vide ne crée pas un second écart */
 #job:empty { display: none; }
-/* Bibliothèque et Favoris : un seul champ de recherche (celui de la page) */
-body:has(.kn-search:not([hidden]) #kn-q) .topbar .search { visibility: hidden; }
+/* Bibliothèque, Favoris, Open source, YouTube, Chaînes : un seul champ de recherche (celui de la page) */
+body:has(.view .kn-search:not([hidden])) .topbar .search { visibility: hidden; }
 /* Exploration auto, panneau Open source : texte en pleine largeur, puis sources et actions sur une ligne séparée
    (!important : le bloc a un style en ligne « align-items:center » dans renderExplore) */
 .panel > .row:has(> #os-src) { flex-direction: column; align-items: stretch !important; gap: var(--s-3, 12px); }
@@ -266,3 +269,34 @@ body:has(.kn-search:not([hidden]) #kn-q) .topbar .search { visibility: hidden; }
 #os-src > #os-go { margin-left: auto; }
 /* Variante si renderExplore() range le panneau Open source dans .kn-os-box */
 .kn-os-box { display: grid; gap: 14px; }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* Carte compacte sans miniature : tuile d'icône 40 px teintée de la catégorie, titre sur 2 lignes */
+.kn-card.kn-card-flat { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+.kn-card.kn-card-flat > .thumb, .kn-card.kn-card-flat > .thumb.ph { flex: none; width: 40px; height: 40px; min-height: 0; aspect-ratio: auto; margin: 0; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.kn-card.kn-card-flat > .thumb .fb { width: auto; height: auto; border: 0; background: none; color: var(--c); }
+.kn-card.kn-card-flat > .thumb svg.ico { width: 20px; height: 20px; }
+.kn-card.kn-card-flat > .thumb :is(.play, .kn-stars, .kn-dur, img) { display: none; }
+.kn-card-flat .kn-flat-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.kn-card-flat .kn-flat-ico svg.ico { width: 20px; height: 20px; }
+.kn-card.kn-card-flat .card-body { flex: 1; min-width: 0; padding: 0; }
+.kn-card.kn-card-flat h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kn-card.kn-card-flat .kn-type svg.ico { display: none; }
+.kn-card.kn-card-flat { contain-intrinsic-size: auto 130px; }
+.grid:has(> .kn-card-flat) { align-items: stretch; }
+
+/* Ressource sans image : bandeau plus court, une seule icône par carte */
+.kn-card .thumb.ph { height: 56px; }
+.kn-card .thumb.ph ~ .card-body .kn-type svg.ico { display: none; }
+/* Hauteur estimée des cartes hors écran proche de la vraie (la page ne rétrécit plus en défilant) */
+.kn-card:has(> .thumb.ph):not(.kn-os, .kn-card-flat) { contain-intrinsic-size: auto 210px; }
+.kn-card.kn-os { contain-intrinsic-size: auto 250px; }
+
+/* Filtres de la Bibliothèque : sans encadré, comme sur les autres pages, et plus compacts
+   (une ligne par filtre, défilement horizontal des puces) */
+.kn-filters { padding: 0; gap: 6px; background: none; border: 0; border-radius: 0; }
+.kn-filters .kn-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.kn-filters .kn-chips::-webkit-scrollbar { display: none; }
+
+/* Pastilles de catégorie : des ronds de 7 px partout (Exploration et Exemples compris) */
+.kn-chip > .dot, .ex-top .dot { width: 7px; height: 7px; border-radius: 50%; }

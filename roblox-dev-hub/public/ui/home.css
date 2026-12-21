@@ -213,3 +213,14 @@ a.hm-step:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px
   .hm-svc, .hm-tile, .hm-res, .hm-nums a, .hm-level, .hm-cat, .hm-step, .hm-bar i, .hm-step-mark, .hm-act.is-new { transition: none !important; animation: none !important; }
   .view.entering .hm-quick > *, .view.entering .hm-recent > *, .view.entering .hm-cats > *, .view.entering .hm-state > * { animation: none !important; }
 }
+
+/* ---------- Corrections 2.43 (revue visuelle, passe 2) ---------- */
+/* En-tête : même style que les autres pages (filet, eyebrow violet à losange) */
+.hm-head { padding-bottom: 22px; background: linear-gradient(90deg, var(--line2), color-mix(in srgb, var(--line2) 30%, transparent) 60%, transparent) bottom / 100% 1px no-repeat; }
+.hm-head .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent2); }
+.hm-head .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--accent2); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 90%, transparent); transform: rotate(45deg); flex: none; }
+/* Actions rapides : icônes dans la même famille violette, la teinte de la tuile seulement au survol */
+.hm-tile-ico { color: var(--accent3); background: var(--accent-bg, rgba(124, 58, 237, .14)); border-color: color-mix(in srgb, var(--accent2) 22%, transparent); transition: transform var(--dur-2, .24s) var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)), color var(--dur-2, .24s), background-color var(--dur-2, .24s), border-color var(--dur-2, .24s); }
+.hm-tile:hover .hm-tile-ico { color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--panel2)); border-color: color-mix(in srgb, var(--c) 24%, transparent); }
+/* Ajouts récents sans image : petite tuile d'icône au lieu d'une grande vignette vide */
+.hm-res-th:not(:has(img)) { width: 40px; height: 40px; border-radius: 12px; }

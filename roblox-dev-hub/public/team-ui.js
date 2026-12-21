@@ -28,8 +28,8 @@ function tmBoard() {
   return `<div class="tm-board">${TM_COLS.map((c) => {
     const list = TM.tasks.filter((x) => x.status === c);
     return `<div class="tm-col ${c}"><header><b>${t('tm.col.' + c)}</b><small>${list.length}</small></header>
-      ${list.map((x) => `<button class="tm-card prio-${x.priority}" data-task="${esc(x.id)}"${x.priority === 'high' ? ` title="${esc(t('tm.prio.high'))}"` : ''}><b>${esc(x.title)}</b>
-        <span class="tm-card-meta">${tmWho(x.fromName)} → ${x.to ? tmWho(x.toName) : `<span class="tm-any">${t('tm.anyone')}</span>`}${x.notes.length ? ` · ${icon('chat')} ${x.notes.length}` : ''}${x.priority === 'high' ? ` ${uiChip(t('tm.prio.high'), 'err', 'alert')}` : ''}</span></button>`).join('')
+      ${list.map((x) => `<button class="tm-card ${c !== 'done' ? 'prio-' + x.priority : ''}" data-task="${esc(x.id)}"${x.priority === 'high' && c !== 'done' ? ` title="${esc(t('tm.prio.high'))}"` : ''}><b>${esc(x.title)}</b>
+        <span class="tm-card-meta">${tmWho(x.fromName)} → ${x.to ? tmWho(x.toName) : `<span class="tm-any">${t('tm.anyone')}</span>`}${x.notes.length ? ` · ${icon('chat')} ${x.notes.length}` : ''}${x.priority === 'high' && c !== 'done' ? ` ${uiChip(t('tm.prio.high'), 'err', 'alert')}` : ''}</span></button>`).join('')
         || `<p class="muted small tm-none">${t('tm.colEmpty')}</p>`}</div>`;
   }).join('')}</div>`;
 }
@@ -38,10 +38,11 @@ function tmFeed() {
   if (!TM.events.length) return `<p class="muted small">${t('tm.feedEmpty')}</p>`;
   return TM.events.slice().reverse().map((e) => {
     let what;
-    if (e.kind === 'msg') what = `→ ${e.to === 'all' ? t('tm.all') : tmWho(e.to)}<div class="tm-msg">${esc(e.text).replace(/\n/g, '<br>')}</div>`;
+    let body = '';
+    if (e.kind === 'msg') { what = `→ ${e.to === 'all' ? `<span class="tm-who" style="--h:265">${t('tm.all')}</span>` : tmWho(e.to)}`; body = `<div class="tm-msg">${esc(e.text).replace(/\n/g, '<br>')}</div>`; }
     else if (e.kind === 'join') what = `<span class="muted">${esc(t('tm.joined'))}</span>`;
-    else what = `<span class="muted">${t('tm.ev.' + e.action)}</span> <a href="#" data-task="${esc(e.task.id)}">${esc(e.task.title || '…')}</a>${e.text ? `<div class="tm-msg">${esc(e.text).replace(/\n/g, '<br>')}</div>` : ''}`;
-    return `<div class="tm-ev">${tmWho(e.from)} ${what}<small>${ago(e.t)}</small></div>`;
+    else { what = `<span class="muted">${t('tm.ev.' + e.action)}</span> <a href="#" data-task="${esc(e.task.id)}">${esc(e.task.title || '…')}</a>`; body = e.text ? `<div class="tm-msg">${esc(e.text).replace(/\n/g, '<br>')}</div>` : ''; }
+    return `<div class="tm-ev">${tmWho(e.from)} ${what} <small>${ago(e.t)}</small>${body}</div>`;
   }).join('');
 }
 

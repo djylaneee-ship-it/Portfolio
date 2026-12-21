@@ -17,6 +17,8 @@
 .cx-card-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
 .cx-card-head p { margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .cx-card-head > .row, .cx-card-head > .live, .cx-card-head > .ui-chip { flex: none; align-self: center; }
+/* En-tête sans sous-titre : titre centré sur la tuile d'icône */
+.cx-card-head:not(:has(p)) { align-items: center; }
 .cx-code { margin: 0; padding: 14px 16px; border-radius: var(--r-md, 14px); background: rgba(0, 0, 0, .28); border: 1px solid var(--line); font: 12px/1.6 var(--mono); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
 .cx-mini { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 8px; border: 1px solid var(--line2); background: transparent; color: var(--muted2); cursor: pointer; transition: color .2s, background .2s, transform .2s var(--ease, cubic-bezier(.2, .8, .2, 1)); }
 .cx-mini svg.ico { width: 14px; height: 14px; }
@@ -86,6 +88,9 @@
 .cx-check.warn .cx-check-ico { color: var(--warn); background: rgba(252, 211, 77, .1); }
 .cx-check.ko { border-color: rgba(248, 113, 113, .28); background: linear-gradient(180deg, rgba(248, 113, 113, .06), var(--panel2)); }
 .cx-check.ko .cx-check-ico { color: #FCA5A5; background: rgba(248, 113, 113, .14); }
+/* En attente : « pas encore concerné », plus discret que les autres points */
+.cx-check.wait { background: transparent; border-style: dashed; }
+.cx-check.wait .cx-check-ico { color: var(--muted); background: rgba(255, 255, 255, .04); }
 .cx-check-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .cx-check-body b { font-size: 13.5px; font-weight: 600; }
 /* « optionnel » : toujours sur sa propre ligne sous le titre (même rendu dans les 3 colonnes) */
@@ -162,7 +167,8 @@
 .cx-how-step > span svg.ico { width: 15px; height: 15px; }
 .cx-how-step > div { display: flex; flex-direction: column; min-width: 0; }
 .cx-how-step b { font-size: 12.5px; }
-.cx-how-step small { font-size: 11.5px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cx-how-step small { font-size: 11.5px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cx-how-step small code { padding: 0 4px; margin: 0 1px; }
 .cx-core { width: 100%; display: flex; align-items: center; gap: 18px; padding: 20px 22px; text-align: left; cursor: pointer; color: var(--text); font: inherit; border-radius: var(--r-lg, 20px); border: 1px solid rgba(167, 139, 250, .3); background: linear-gradient(120deg, rgba(124, 58, 237, .16), var(--panel) 65%); transition: transform .24s var(--ease, ease-out), box-shadow .24s, border-color .24s; }
 .cx-core:hover { transform: translateY(-2px); box-shadow: var(--glow, 0 12px 30px rgba(124, 58, 237, .25)); border-color: rgba(196, 181, 253, .45); }
 .cx-core:active { transform: scale(.99); }
@@ -172,7 +178,9 @@
 .cx-core-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .cx-core-top b { font-size: 16px; }
 /* Identifiant du skill : petit et discret (pas de champ sombre étiré par code:not([class])) */
-.cx-core-top code, .cx-sk-top code { font: 11.5px var(--mono); color: var(--muted); background: none; border: 0; padding: 0; align-self: flex-start; }
+.cx-core-top code, .cx-sk-top code { font: 11.5px var(--mono); color: var(--muted); background: none; border: 0; padding: 0; }
+.cx-core-top code { align-self: center; }
+.cx-sk-top code { align-self: flex-start; }
 .cx-core-body > small { color: var(--muted2); font-size: 13px; line-height: 1.5; }
 .cx-core-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
 .cx-core-side > small { font: 11.5px var(--mono); color: var(--muted); }
@@ -275,6 +283,8 @@
 .cx-stat > div { display: flex; flex-direction: column; min-width: 0; }
 .cx-stat b { font: 700 21px/1.15 var(--mono); letter-spacing: -.02em; }
 .cx-stat small { font-size: 12px; color: var(--muted); line-height: 1.3; }
+/* Chiffres alignés sur une même ligne, même si un libellé passe sur 2 lignes */
+.cx-stat { align-items: flex-start; }
 .cx-lv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4, 16px); align-items: stretch; }
 .cx-lv-col { display: flex; flex-direction: column; gap: var(--s-4, 16px); }
 .cx-mastery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
@@ -362,6 +372,9 @@ a.cx-tip:hover { border-color: var(--accent2); transform: translateX(2px); }
 .ag-step:nth-child(2) { animation-delay: 40ms; }
 .ag-step:nth-child(3) { animation-delay: 80ms; }
 .ag-step p { margin: 4px 0 10px; font-size: 12.5px; line-height: 1.5; }
+/* Titres d'étape sur 2 lignes réservées : les descriptions démarrent à la même hauteur */
+.ag-step b { display: block; min-height: 2.7em; }
+.ag-setup { padding-bottom: var(--s-4, 16px); }
 /* Accueil du chat (pas encore de message) : le panneau « Ce que fait Claude » attend, les 3 étapes prennent toute la largeur */
 .chat.solo:has(.ag-setup) { grid-template-columns: minmax(0, 1fr); }
 .chat.solo:has(.ag-setup) .chat-side { display: none; }
@@ -372,12 +385,19 @@ a.cx-tip:hover { border-color: var(--accent2); transform: translateX(2px); }
   .ag-steps { grid-template-columns: minmax(0, 1fr); }
   .ag-step { flex-direction: row; }
   .ag-step .btn { width: auto; }
+  .ag-step b { min-height: 0; }
 }
 
 /* Fenêtre peu haute : le grand logo de l'accueil du chat laisse la place aux 3 étapes */
 @media (max-height: 760px) {
   .ag-setup .logo.big { display: none; }
-  .ag-step p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Accueil du chat plus serré : les 3 étapes et le bouton « Connecter » tiennent au-dessus du composeur */
+  .ag-setup { gap: 10px; }
+  .ag-setup h2 { font-size: 20px; }
+  .ag-setup > p { margin: -4px auto 2px; font-size: 13px; line-height: 1.5; }
+  .ag-step { padding: 12px 14px; gap: 8px; }
+  .ag-step .num { width: 28px; height: 28px; margin-bottom: 0; font-size: 13px; }
+  .ag-step p { margin: 2px 0 8px; line-height: 1.45; }
 }
 
 /* ---------- Écrans plus étroits ---------- */

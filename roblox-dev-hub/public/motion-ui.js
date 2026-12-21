@@ -106,11 +106,11 @@ function moTab(box) {
   const SH = vdNames('mo.shapeNames', Object.keys(MO_SHAPES));
   const PA = vdNames('mo.particleNames', Object.keys(MO_PARTICLES));
   box.innerHTML = `
-    <h4>${t('mo.shapes')}</h4><div class="vd-chips">${Object.keys(MO_SHAPES).map((k) => `<button class="chip" data-mshape="${k}">⬟ ${esc(SH[k])}</button>`).join('')}</div>
-    <h4>${t('mo.particles')}</h4><div class="vd-chips">${Object.keys(MO_PARTICLES).map((k) => `<button class="chip" data-mpart="${k}">✺ ${esc(PA[k])}</button>`).join('')}</div>
+    <h4>${t('mo.shapes')}</h4><div class="vd-chips">${Object.keys(MO_SHAPES).map((k) => `<button class="chip" data-mshape="${k}">${icon('grid')} ${esc(SH[k])}</button>`).join('')}</div>
+    <h4>${t('mo.particles')}</h4><div class="vd-chips">${Object.keys(MO_PARTICLES).map((k) => `<button class="chip" data-mpart="${k}">${icon('spark')} ${esc(PA[k])}</button>`).join('')}</div>
     <h4>${t('mo.layers')}</h4><div class="vd-chips">
-      <button class="chip" data-mkind="camera">🎥 ${t('vd.k.camera')}</button><button class="chip" data-mkind="light">💡 ${t('vd.k.light')}</button>
-      <button class="chip" data-mkind="null">▢ ${t('vd.k.null')}</button><button class="chip" data-mkind="adjust">◐ ${t('vd.k.adjust')}</button></div>
+      <button class="chip" data-mkind="camera">${icon('video')} ${t('vd.k.camera')}</button><button class="chip" data-mkind="light">${icon('spark')} ${t('vd.k.light')}</button>
+      <button class="chip" data-mkind="null">${icon('target')} ${t('vd.k.null')}</button><button class="chip" data-mkind="adjust">${icon('sliders')} ${t('vd.k.adjust')}</button></div>
     <p class="muted small">${t('mo.layersHint')}</p>
     <h4>${t('mo.precomp')}</h4><div class="row"><select class="select" id="mo-comp"><option value="">…</option></select><button class="btn" id="mo-comp-add">＋</button></div>
     <p class="muted small">${t('mo.precompHint')}</p>
@@ -230,7 +230,7 @@ function moSections(c, h) {
       <div class="row">${chk('glow', t('mo.additive'), c.glow)}${chk('randomRotation', t('mo.randomRot'), c.randomRotation)}</div>`;
   }
   if (c.kind === 'camera') {
-    html += `<h4>🎥 ${t('vd.k.camera')}</h4><p class="muted small">${t('mo.cameraHint')}</p>
+    html += `<h4>${icon('video')} ${t('vd.k.camera')}</h4><p class="muted small">${t('mo.cameraHint')}</p>
       <div class="vd-grid2">${num('x', 'X', -2, 3, 0.01, c.x)}${num('y', 'Y', -2, 3, 0.01, c.y)}</div>
       ${num('z', 'Z', -10000, 2000, 1, c.z)}
       <div class="vd-grid2">${num('poiX', t('mo.poi') + ' X', -2, 3, 0.01, c.poiX)}${num('poiY', t('mo.poi') + ' Y', -2, 3, 0.01, c.poiY)}</div>
@@ -242,7 +242,7 @@ function moSections(c, h) {
   }
   if (c.kind === 'light') {
     const LT = ['point', 'parallel', 'ambient', 'spot'];
-    html += `<h4>💡 ${t('vd.k.light')}</h4><p class="muted small">${t('mo.lightHint')}</p>
+    html += `<h4>${icon('spark')} ${t('vd.k.light')}</h4><p class="muted small">${t('mo.lightHint')}</p>
       <div class="vd-grid2">${sel('lightType', t('mo.lightType'), LT, vdNames('mo.lightTypes', LT), c.lightType)}${num('intensity', t('mo.intensity'), 0, 5, 0.01, c.intensity)}</div>
       ${col('color', t('vd.color'), c.color)}
       <div class="vd-grid2">${num('x', 'X', -2, 3, 0.01, c.x)}${num('y', 'Y', -2, 3, 0.01, c.y)}</div>${num('z', 'Z', -5000, 5000, 1, c.z)}
@@ -269,7 +269,7 @@ function moSections(c, h) {
   }
   if (c.kind === 'video') html += `<h4>${t('mo.time')}</h4>${chk('_remap', t('mo.timeRemap'), Boolean(c.keys && c.keys.time))}
     <p class="muted small">${t('mo.timeRemapHint')}</p>
-    <h4>🎯 ${t('mo.tracking3')}</h4><p class="muted small">${t('mo.trackHint')}</p><button class="btn" id="mo-track">🎯 ${t('mo.trackPoint')}</button>`;
+    <h4>${icon('target')} ${t('mo.tracking3')}</h4><p class="muted small">${t('mo.trackHint')}</p><button class="btn" id="mo-track">${icon('target')} ${t('mo.trackPoint')}</button>`;
   if (c.kind === 'audio' || c.kind === 'video') {
     const m = VD.p.media.find((x) => x.id === c.media);
     if (c.kind === 'audio') html += `<p class="muted small">${m && m.env ? '〰 ' + t('mo.audioReady') : t('mo.audioWait')}</p>`;
@@ -277,7 +277,7 @@ function moSections(c, h) {
   }
   // Transformation et composition (calques visibles).
   html += `<h4>${t('mo.transform')}</h4>
-    <div class="row">${chk('threeD', '🧊 ' + t('mo.threeD'), c.threeD)}${chk('motionBlur', '💨 ' + t('mo.motionBlur'), c.motionBlur)}</div>
+    <div class="row">${chk('threeD', icon('cube') + ' ' + t('mo.threeD'), c.threeD)}${chk('motionBlur', icon('trending') + ' ' + t('mo.motionBlur'), c.motionBlur)}</div>
     ${c.threeD ? `${num('z', 'Z', -5000, 5000, 1, c.z)}<div class="vd-grid2">${num('rotX', t('mo.rotX'), -360, 360, 1, c.rotX)}${num('rotY', t('mo.rotY'), -360, 360, 1, c.rotY)}</div>` : ''}
     <div class="vd-grid2">${num('scaleX', t('mo.scaleX'), -5, 5, 0.01, c.scaleX ?? 1)}${num('scaleY', t('mo.scaleY'), -5, 5, 0.01, c.scaleY ?? 1)}</div>
     <div class="vd-grid2">${num('anchorX', t('mo.anchor') + ' X', -2000, 2000, 1, c.anchorX || 0)}${num('anchorY', t('mo.anchor') + ' Y', -2000, 2000, 1, c.anchorY || 0)}</div>
@@ -467,7 +467,7 @@ function moGraph(c, path) {
   let speed = false;
   const W = 640, H = 280, PAD = 28;
   const ENA = vdNames('mo.easeNames', MO_EASES);
-  openModal(`<h2>📈 ${t('mo.graph')} · <span class="mono">${esc(path)}</span></h2>
+  openModal(`<h2>${icon('trending')} ${t('mo.graph')} · <span class="mono">${esc(path)}</span></h2>
     <div class="row"><button class="chip on" id="mog-val">${t('mo.valueGraph')}</button><button class="chip" id="mog-spd">${t('mo.speedGraph')}</button><span style="flex:1"></span><button class="btn" id="mog-add">◆ ${t('mo.addKeyHere')}</button><button class="btn" id="mog-del">× ${t('mo.delKey')}</button></div>
     <canvas id="mog-cv" width="${W}" height="${H}" class="mo-graph"></canvas>
     <div class="mo-graph-low"><div><p class="muted small">${t('mo.easeHint')}</p><div class="vd-chips" id="mog-eases">${MO_EASES.map((e) => `<button class="chip" data-ease="${e}">${esc(ENA[e])}</button>`).join('')}</div>
@@ -666,7 +666,7 @@ function moTrackStart(c) {
   VD.pick = (x, y) => {
     VD.pick = null;
     const others = VD.p.clips.filter((x2) => x2.id !== c.id && x2.kind !== 'audio');
-    openModal(`<h2>🎯 ${t('mo.trackPoint')}</h2>
+    openModal(`<h2>${icon('target')} ${t('mo.trackPoint')}</h2>
       <p class="muted">${t('mo.trackFrom', { t: vdTime(VD.engine.time) })}</p>
       <label>${t('mo.trackMode')}<select class="select" id="mot-mode">
         <option value="null">${t('mo.trackNull')}</option><option value="follow">${t('mo.trackFollow')}</option><option value="stabilize">${t('mo.trackStab')}</option></select></label>
@@ -835,7 +835,7 @@ function moExportModal(p = VD && p, at = VD ? at : 0) {
   if (!dur) return toast(t('vd.emptyTimeline'), true);
   const EN = vdNames('mo.exportNames', Object.keys(MO_EXPORT));
   const aspect = p.width / p.height;
-  openModal(`<h2>🎬 ${t('vd.export')} · ${esc(p.name)}</h2>
+  openModal(`<h2>${icon('film')} ${t('vd.export')} · ${esc(p.name)}</h2>
     <label>${t('mo.exportPreset')}<select class="select" id="moe-preset">${Object.keys(MO_EXPORT).map((k) => `<option value="${k}">${esc(EN[k])}${MO_EXPORT[k] ? ` · ${MO_EXPORT[k].w}×${MO_EXPORT[k].h}` : ''}</option>`).join('')}</select></label>
     <p class="vd-err" id="moe-warn" hidden></p>
     <div class="vd-grid2"><label>${t('mo.resolution')}<select class="select" id="moe-scale">${[0.5, 0.6667, 1, 1.5, 2].map((s) => `<option value="${s}" ${s === 1 ? 'selected' : ''}>${Math.round(p.width * s / 2) * 2}×${Math.round(p.height * s / 2) * 2}</option>`).join('')}</select></label>
@@ -844,7 +844,7 @@ function moExportModal(p = VD && p, at = VD ? at : 0) {
     <label>${t('mo.container')}<select class="select" id="moe-fmt"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM (VP9)</option></select></label></div>
     <div class="vd-grid2"><label>${t('mo.from')}<input class="input" type="number" id="moe-from" min="0" step="0.1" value="0"></label><label>${t('mo.to')}<input class="input" type="number" id="moe-to" min="0" step="0.1" value="${moRound(dur, 0.1)}"></label></div>
     <p class="muted small">${t('mo.exportHint')}</p>
-    <div class="row"><button class="btn" id="moe-png">🖼 ${t('mo.stillPng')}</button><span style="flex:1"></span><button class="btn" id="moe-cancel">${t('vd.cancel')}</button><button class="btn primary" id="moe-go">🎬 ${t('vd.export')}</button></div>`);
+    <div class="row"><button class="btn" id="moe-png">${icon('image')} ${t('mo.stillPng')}</button><span style="flex:1"></span><button class="btn" id="moe-cancel">${t('vd.cancel')}</button><button class="btn primary" id="moe-go">${icon('film')} ${t('vd.export')}</button></div>`);
   const apply = () => {
     const pr = MO_EXPORT[$('#moe-preset').value];
     const warn = $('#moe-warn');

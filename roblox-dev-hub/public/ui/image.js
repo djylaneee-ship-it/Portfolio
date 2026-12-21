@@ -537,6 +537,8 @@ async function imGallery(reload = false) {
   const items = IM.g.items || [];
   const fl = $('#im-gfilter');
   if (fl) {
+    fl.hidden = !items.length;
+    fl.style.display = items.length ? '' : 'none';
     fl.innerHTML = IM_FILTERS.map(([id, k]) => `<button type="button" class="im-chip ${IM.filter === id ? 'on' : ''}" data-f="${id}">${t(k)} <small>${num(items.filter((r) => imInFilter(r, id)).length)}</small></button>`).join('');
     $$('[data-f]', fl).forEach((b) => b.onclick = () => { IM.filter = b.dataset.f; imGallery(); });
   }
@@ -597,10 +599,14 @@ addEventListener('hashchange', txPeekHide);
 // Libellés lisibles des collections et des cartes (les données de vfx-textures.js, lues par le MCP, ne changent pas).
 const TX_MAPS = { ColorMap: 'color', NormalMap: 'normal', RoughnessMap: 'roughness', MetalnessMap: 'metalness', Texture: 'texture', TextureID: 'texture', TextureId: 'texture' };
 const TX_CLASS = /^(MaterialVariant|SurfaceAppearance|MeshPart|SpecialMesh|Decal|Texture) (ColorMap|NormalMap|RoughnessMap|MetalnessMap|Texture|TextureID|TextureId)$/;
+// Classes Roblox traduites (la classe brute reste dans le title).
+const TX_CLS = { MaterialVariant: 'material', SurfaceAppearance: 'surface', MeshPart: 'mesh', SpecialMesh: 'mesh', Decal: 'decal', Texture: 'texture' };
+// « MeshPart · TextureID » devient « Maillage · Texture ».
+const txVariant = (v) => String(v || '').split(' · ').map((p) => (TX_CLS[p] ? t('im.tx.cls.' + TX_CLS[p]) : TX_MAPS[p] ? t('im.tx.map.' + TX_MAPS[p]) : p)).join(' · ');
 function txGroupLabel(label) {
   const s = String(label || '');
   const m = s.match(TX_CLASS);
-  if (m) return `${t('im.tx.map.' + TX_MAPS[m[2]])} (${m[1]})`;
+  if (m) return m[1] === 'Texture' ? t('im.tx.map.' + TX_MAPS[m[2]]) : `${t('im.tx.map.' + TX_MAPS[m[2]])} · ${t('im.tx.cls.' + TX_CLS[m[1]])}`;
   const n = s.match(/^Map (\d+)$/);
   if (n) return t('im.tx.g.map', { n: n[1] });
   const key = 'im.tx.g.' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -611,19 +617,23 @@ function txCardName(x) {
   let name = String(x.name || '');
   if (x.folder && name.startsWith(x.folder + ' · ')) name = name.slice(x.folder.length + 3);
   const m = name.match(TX_CLASS);
-  if (m) return { main: t('im.tx.map.' + TX_MAPS[m[2]]), sub: m[1] };
+  // Numérotées dans leur collection : « Couleur 12 », pour pouvoir citer et retrouver une texture.
+  if (m) return { main: `${t('im.tx.map.' + TX_MAPS[m[2]])}${x.n ? ' ' + x.n : ''}`, sub: t('im.tx.cls.' + TX_CLS[m[1]]) };
   return { main: name, sub: '' };
 }
 const txNameHtml = (x) => {
   const nm = txCardName(x);
-  const sub = [nm.sub, x.variant].filter(Boolean).join(' · ');
-  return `<b title="${esc(x.name || '')}">${esc(nm.main || t('tx.noName'))}${sub ? ` <small>${esc(sub)}</small>` : ''}</b>`;
+  const sub = [nm.sub, txVariant(x.variant)].filter(Boolean).join(' · ');
+  return `<b title="${esc([x.name, x.variant].filter(Boolean).join(' · '))}">${esc(nm.main || t('tx.noName'))}${sub ? ` <small>${esc(sub)}</small>` : ''}</b>`;
 };
 
 async function renderTextures(params, build = false) {
   TEX = await api('/textures');
   const items = TEX.items.filter((x) => (x.kind === 'build') === build);
   const groups = TEX.groups.filter((g) => (g.kind === 'build') === build);
+  // Numéro de chaque texture dans sa collection.
+  const seen = {};
+  items.forEach((x) => { x.n = (seen[x.groupId] = (seen[x.groupId] || 0) + 1); });
   const KINDS = ['particle', 'flipbook', 'decal', 'texture'];
   view.innerHTML = `
     ${build ? pageHead(t('navsec.roblox'), t('nav.buildtex'), t('tx.subBuild', { n: num(items.length) }))
@@ -664,8 +674,16 @@ async function renderTextures(params, build = false) {
     </button>`;
   // Aperçus Roblox : si tout un lot échoue (hors ligne, API des miniatures refusée), une seule note l'explique.
   const noThumbs = () => {
-    if ($('#tx-nothumbs') || !$('#tx-grid-box')) return;
-    $('#tx-grid-box').insertAdjacentHTML('beforebegin', `<p class="im-note warn" id="tx-nothumbs">${icon('alert')} ${t('im.tx.noThumbs')}</p>`);
+    if ($('#tx-nothumbs') || !$('.tx-filters')) return;
+    $('.tx-filters').insertAdjacentHTML('beforeend', `<p class="im-note warn" id="tx-nothumbs">${icon('alert')} <span>${t('im.tx.noThumbs')}</span> <button type="button" class="btn small" id="tx-retry">${icon('refresh')} ${t('im.tx.retry')}</button></p>`);
+    // Réessayer : on relance les aperçus des cartes affichées sans image.
+    $('#tx-retry').onclick = () => {
+      const note = $('#tx-nothumbs');
+      if (note) note.outerHTML = '';
+      const els = $$('#tx-grid-box .tx-img.none');
+      els.forEach((el) => { el.classList.remove('none'); el.classList.add('loading'); el.innerHTML = ''; });
+      loadThumbs(els.map((el) => el.dataset.thumb));
+    };
   };
   const loadThumbs = async (ids) => {
     for (let i = 0; i < ids.length; i += 200) {
@@ -675,7 +693,7 @@ async function renderTextures(params, build = false) {
         const url = map[id];
         const it = items.find((x) => x.id === id);
         if (it && url) it.thumb = url;
-        $$(`[data-thumb="${id}"]`).forEach((el) => { el.classList.remove('loading'); if (url) el.style.backgroundImage = `url('${url}')`; else el.classList.add('none'); });
+        $$(`[data-thumb="${id}"]`).forEach((el) => { el.classList.remove('loading'); if (url) el.style.backgroundImage = `url('${url}')`; else { el.classList.add('none'); el.innerHTML = icon('image'); } });
       }
     }
   };
@@ -704,7 +722,7 @@ async function renderTextures(params, build = false) {
   const chips = () => {
     const gs = groups.filter(inFolder);
     if (group && !gs.some((g) => g.id === group)) group = '';
-    $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} <small>${num(items.filter(inFolder).length)}</small></button>${gs.map((g) => `<button class="chip" data-g="${esc(g.id)}">${build && folder === '*' && g.folder ? `${esc(g.folder)} › ` : ''}${esc(txGroupLabel(g.label))} <small>${g.count}</small></button>`).join('')}`;
+    $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} <small>${num(items.filter(inFolder).length)}</small></button>${gs.map((g, i) => `${build && folder === '*' && (i === 0 || (gs[i - 1].folder || '') !== (g.folder || '')) ? `<span class="tx-sep">${icon('folders')} ${esc(g.folder || t('tx.folderBase'))}</span>` : ''}<button class="chip" data-g="${esc(g.id)}">${esc(txGroupLabel(g.label))} <small>${g.count}</small></button>`).join('')}`;
     $$('.tx-chips .chip').forEach((b) => { b.classList.toggle('on', b.dataset.g === group); b.onclick = () => { group = b.dataset.g; $$('.tx-chips .chip').forEach((c) => c.classList.toggle('on', c === b)); draw(); }; });
     const box = $('.tx-chips');
     const mb = $('#tx-coll-more');

@@ -47,12 +47,12 @@ async function renderLearn(params) {
   const shown = items.filter((l) => (!LN_FILTER.status || l.status === LN_FILTER.status) && (!LN_FILTER.category || l.category === LN_FILTER.category));
   const count = (st) => items.filter((l) => l.status === st).length;
   view.innerHTML = `
-    ${pageHead(t('ln.eyebrow'), t('nav.learn'), t('ln.sub'))}
+    ${pageHead(t('navsec.create'), t('nav.learn'), t('ln.sub'))}
     <div class="flow">
       ${[['video', 'ln.f1'], ['spark', 'ln.f2'], ['check', 'ln.f3']].map(([ico, k], i) => `<div class="flow-step" style="--i:${i}"><span>${icon(ico)}</span><b>${t(k + 't')}</b><small>${t(k)}</small></div>`).join('<i class="flow-arrow">→</i>')}
     </div>
     <form class="panel ln-new" id="ln-form" data-spot>
-      <h3>${icon('plus')} ${t('ln.newTitle')}</h3>
+      <h3>${icon('upload')} ${t('ln.newTitle')}</h3>
       <label class="ln-drop" id="ln-drop"><input type="file" id="ln-file" accept="video/*,image/*" multiple hidden>
         <b>${t('ln.drop')}</b><small>${t('ln.dropHelp')}</small><span id="ln-picked"></span></label>
       <div class="ln-fields">
