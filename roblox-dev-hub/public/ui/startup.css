@@ -39,7 +39,7 @@
 /* ---------- Carte de connexion ---------- */
 .login-card { position: relative; width: 100%; gap: 0; align-items: stretch; text-align: left; padding: 32px 30px 20px; border-radius: var(--r-xl, 26px);
   background: linear-gradient(180deg, rgba(27, 21, 42, .9), rgba(15, 11, 25, .94)); border: 1px solid rgba(167, 139, 250, .16);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05); backdrop-filter: blur(18px); animation: st-card-in .7s var(--ease, cubic-bezier(.2, .8, .2, 1)) .08s both; }
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05); animation: st-card-in .7s var(--ease, cubic-bezier(.2, .8, .2, 1)) .08s both; }
 .login-card::before { content: ''; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(196, 181, 253, .7), transparent); }
 .login-card .st-title { margin: 0; font: 700 23px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.015em; color: var(--text); }
 .login-card p { margin: 6px 0 24px; color: var(--muted2); font-size: 14px; }
@@ -125,7 +125,7 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
 @keyframes st-pop { from { opacity: 0; transform: scale(.5); } }
 @keyframes st-err-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes st-relang { from { opacity: .35; } }
-@keyframes st-out { to { opacity: 0; transform: scale(.97) translateY(-8px); filter: blur(6px); } }
+@keyframes st-out { to { opacity: 0; transform: scale(.97) translateY(-8px); } }
 @keyframes st-fade-out { to { opacity: 0; } }
 @keyframes st-fade { from { opacity: 0; } }
 @keyframes st-side-in { from { opacity: 0; transform: translateX(-14px); } }
