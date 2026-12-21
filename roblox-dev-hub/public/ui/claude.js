@@ -266,7 +266,7 @@ function codeGuide(c) {
       <p class="sub">${t('cg.s2cmd')}</p>${box('curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd')}
       <p>${t('cg.s2check')}</p>${box('claude --version')}<p class="sub">${t('cg.s2alt')}</p>`)}
     ${step(3, t('cg.s3'), `<p>${t('cg.s3t')}</p>${box('claude')}`)}
-    ${step(4, t('cg.s4'), `<p>${t('cg.s4t')}</p>${c.installed ? `<button class="btn primary" id="cg-link">${c.linked && !c.outdated ? '✓ ' + t('cl.addedCode') : t('cl.link')}</button>` : `<p class="sub">${t('cg.s4wait')}</p>`}`)}
+    ${step(4, t('cg.s4'), `<p>${t('cg.s4t')}</p>${c.installed ? `<button class="btn primary" id="cg-link">${c.linked && !c.outdated ? icon('check') + `<span>${t('cl.addedCode')}</span>` : t('cl.link')}</button>` : `<p class="sub">${t('cg.s4wait')}</p>`}`)}
     ${step(5, t('cg.s5'), `<p>${t('cg.s5t')}</p>${box('/mcp')}<p class="sub">${t('cg.s5cli')}</p>${box('claude mcp list')}`)}
     ${step(6, t('cg.s6'), `<p>${t('cg.s6t')}</p>${box(t('cg.s6ex'))}`)}
     <details class="cg-more"><summary>${t('cg.manual')}</summary><p>${t('cg.manualT')}</p>${box(c.command || '')}</details>
@@ -276,7 +276,7 @@ function codeGuide(c) {
   const b = $('#cg-link');
   if (b) b.onclick = async () => {
     b.disabled = true;
-    try { await api('/claude/code', { method: 'POST' }); b.textContent = '✓ ' + t('cl.addedCode'); toast(t('toast.saved')); loadClaudeApps(); }
+    try { await api('/claude/code', { method: 'POST' }); b.innerHTML = icon('check') + `<span>${t('cl.addedCode')}</span>`; toast(t('toast.saved')); loadClaudeApps(); }
     catch (e) { b.disabled = false; toast(e.message, true); }
   };
 }
@@ -458,6 +458,7 @@ async function renderPrompts() {
   const left = q && q.ok ? (q.unlimited ? t('st.unlimited') : t('st.left', { n: Math.max(0, q.limit - q.used), limit: q.limit })) : '';
   const all = cxPromptList(custom);
   const kinds = CX_KINDS.filter(([k]) => all.some((p) => p.kind === k));
+  if (CX_PF.kind && !kinds.some(([k]) => k === CX_PF.kind)) CX_PF.kind = '';
   view.innerHTML = `
     ${pageHead(t('nav.prompts'), t('cx.pHead'), t('cx.pSub'), isAdmin() ? `<button class="btn" id="cx-pnew">${icon('plus')}<span>${t('cx.pNew')}</span></button>` : '')}
     <div class="cx-tabbar" id="cx-ptabs">${uiTabs([['models', t('cx.pModels'), 'prompts'], ['boost', t('cx.pBoost'), 'wand']], CX_PTAB, 'cx-tabs')}</div>
@@ -552,7 +553,7 @@ async function renderPrompts() {
     c.onclick = async () => {
       const ok = await copyText($('#pb-out').value);
       if (!ok) return toast(t('toast.copyFail'), true);
-      c.textContent = '✓ ' + t('copied');
+      c.innerHTML = icon('check') + `<span>${t('copied')}</span>`;
       setTimeout(() => (c.textContent = t('pb.copy')), 1600);
       toast(t('pb.copied'));
     };

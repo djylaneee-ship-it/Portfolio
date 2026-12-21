@@ -212,7 +212,7 @@
 .cx-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .cx-pgrid > .ui-empty { grid-column: 1 / -1; }
 .cx-pgrid.cx-in .cx-pr { animation: cx-up .36s var(--ease, ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
-.cx-pr { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-lg, 20px); background: var(--panel); border: 1px solid var(--line); cursor: pointer; outline: none; transition: transform .24s var(--ease, ease-out), border-color .24s, box-shadow .24s; }
+.cx-pr { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-lg, 20px); background: var(--panel); border: 1px solid var(--line); cursor: pointer; outline: none; transition: transform .24s var(--ease, ease-out), border-color .24s, box-shadow .24s; }
 .cx-pr:hover, .cx-pr:focus-visible { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 40%, var(--line2)); box-shadow: 0 14px 34px rgba(0, 0, 0, .3); }
 .cx-pr-top { display: flex; align-items: center; gap: 12px; }
 .cx-pr-top > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -230,6 +230,8 @@
 .cx-pr-more svg.ico { width: 14px; height: 14px; }
 .cx-pr:hover .cx-pr-more { color: var(--accent3); }
 .cx-pdel { opacity: 0; }
+@container (max-width: 340px) { .cx-pr-more { display: none; } }
+.cx-pr-foot .btn { min-width: 0; }
 .cx-pr:hover .cx-pdel { opacity: 1; }
 .cx-pdel:hover { color: var(--danger); border-color: rgba(248, 113, 113, .4); }
 .cx-pm .sub { margin: 0 0 16px; }
@@ -350,6 +352,13 @@ a.cx-tip:hover { border-color: var(--accent2); transform: translateX(2px); }
 .ag-step:nth-child(3) { animation-delay: 80ms; }
 .ag-step p { margin: 4px 0 10px; font-size: 12.5px; line-height: 1.5; }
 .ag-step .btn { width: 100%; }
+/* Chat étroit : les étapes repassent en liste. */
+.chat-msgs { container-type: inline-size; }
+@container (max-width: 820px) {
+  .ag-steps { grid-template-columns: minmax(0, 1fr); }
+  .ag-step { flex-direction: row; }
+  .ag-step .btn { width: auto; }
+}
 
 /* ---------- Écrans plus étroits ---------- */
 @media (max-width: 1280px) {
