@@ -23,6 +23,7 @@ const quality = require('./quality');
 const skills = require('./skills');
 const cloud = require('./cloud');
 const gen = require('./gen');
+const thumbgen = require('./thumbgen');
 const agents = require('./agents');
 const team = require('./team');
 const blender = require('./blender');
@@ -329,6 +330,33 @@ const routes = [
   ['POST', /^\/api\/gen\/image$/, async (req) => {
     const out = await gen.generateImage(state, await json(req));
     delete out.images;
+    persist();
+    return out;
+  }],
+  // Studio d'images : miniatures Roblox à fort CTR (thumbgen.js : clés gratuites de l'utilisateur gardées sur ce PC).
+  ['GET', /^\/api\/gen\/thumb$/, async () => {
+    await gen.refreshShared();
+    return { ...thumbgen.status(state), genres: Object.keys(thumbgen.GENRES), palettes: thumbgen.PALETTES };
+  }],
+  ['PUT', /^\/api\/gen\/thumb\/keys$/, async (req) => thumbgen.setKeys({ ...(await json(req)), state })],
+  ['POST', /^\/api\/gen\/thumb$/, async (req) => {
+    const out = await thumbgen.generate(state, await json(req));
+    persist();
+    return out;
+  }],
+  ['POST', /^\/api\/gen\/thumb\/save$/, async (req) => {
+    const out = thumbgen.saveFinal(state, await json(req));
+    persist();
+    return out;
+  }],
+  // Prompt Booster des images : une idée en vrac → un prompt d'image précis (quota de textes).
+  ['POST', /^\/api\/gen\/enhance-image$/, async (req) => gen.enhanceImagePrompt(state, await json(req))],
+  // Envoi d'une création sur Roblox (Roblox Studio connecté, ou clé Open Cloud de la page Roblox Studio).
+  ['POST', /^\/api\/gen\/roblox$/, async (req) => {
+    const b = await json(req);
+    const r = state.resources.find((x) => x.id === String(b.id || '') && x.source === 'ai');
+    if (!r) throw Object.assign(new Error('Not found'), { code: 404, key: 'notFound' });
+    const out = await rbxupload.upload(state, { image: r.id, name: r.title });
     persist();
     return out;
   }],

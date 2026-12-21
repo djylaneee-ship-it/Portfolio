@@ -170,7 +170,7 @@ function save(state, buf, meta) {
   fs.writeFileSync(path.join(db.MEDIA_DIR, file), buf);
   const { resource } = db.upsert(state, {
     title: meta.title, type: 'image', category: meta.category,
-    tags: ['ai', meta.kind], file, thumbnail: `/media/${file}`,
+    tags: ['ai', meta.kind, ...(meta.tags || [])], file, thumbnail: `/media/${file}`,
     description: meta.prompt, source: 'ai',
   }, { fresh: true });
   return { id: resource.id, title: resource.title, file, path: path.join(db.MEDIA_DIR, file), url: `/media/${file}` };
@@ -280,9 +280,41 @@ async function enhancePrompt(state, a = {}) {
   return { text, model: j.model, quota: j.quota };
 }
 
+// Prompt Booster pour les images : une idée en vrac (toute langue) → un prompt d'image précis en anglais.
+const IMAGE_BOOST_RULES = `You rewrite a short, rough idea from a Roblox game developer into one precise prompt for a FLUX image model.
+Rules: output ONLY the prompt, in English, one paragraph, under 900 characters, no preamble, no quotes.
+Describe the subject, its pose and expression, the setting, the lighting (strong rim light, soft global illumination), the colors (saturated, complementary) and the render style (high-end Roblox GFX, blocky Roblox avatar proportions, smooth glossy plastic materials).
+Never ask for written text, letters, logos or watermarks in the image. Keep any brand or licensed character out of it.`;
+
+async function enhanceImagePrompt(state, a = {}) {
+  const request = String(a.text || '').trim();
+  if (!request) throw err('genPrompt', 'Describe what you want');
+  if (!credOf(state)) throw err('loginRequired', 'Sign in with your access ID');
+  if (!((await refreshShared()) && shared.info.text) && !((await refreshShared(true)) && shared.info.text)) {
+    throw notReady('genShared', 'Prompt improvement is not set up yet');
+  }
+  const kind = IMAGE_KINDS[a.kind] ? a.kind : 'art';
+  const j = await callShared({ type: 'text', code: credOf(state), system: `${IMAGE_BOOST_RULES}\nWhat it is for: ${IMAGE_KINDS[kind].format}`, prompt: request.slice(0, 2000) });
+  const text = String(j.text || '').replace(/^```[a-z]*\n?|```$/g, '').replace(/^["']|["']$/g, '').trim();
+  if (!text) throw err('genEmpty', 'No answer');
+  return { text, model: j.model, quota: j.quota };
+}
+
+// Générateur partagé « brut » (sans le style du skill) : sert de repli aux miniatures (thumbgen.js).
+async function sharedImage(state, { prompt, size = '1536x1024', n = 1 }) {
+  if (!credOf(state)) throw err('loginRequired', 'Sign in with your access ID');
+  if (!((await refreshShared()) && shared.info.image) && !((await refreshShared(true)) && shared.info.image)) {
+    throw notReady('genShared', 'Image generation is not set up yet');
+  }
+  const j = await callShared({ type: 'image', code: credOf(state), prompt, n, size: SIZES.includes(size) ? size : '1024x1024', transparent: false, refs: [] });
+  const images = (j.images || []).map((b) => Buffer.from(b, 'base64'));
+  if (!images.length) throw err('genEmpty', 'No image returned');
+  return { images, model: j.model || 'rovex', quota: j.quota };
+}
+
 // Les créations IA, les plus récentes d'abord.
 function items(state, limit = 60) {
   return state.resources.filter((r) => r.source === 'ai' && r.type === 'image').slice(0, limit);
 }
 
-module.exports = { status, refreshShared, quota, generateImage, enhancePrompt, items, cutout, IMAGE_KINDS, SIZES };
+module.exports = { status, refreshShared, quota, generateImage, enhancePrompt, enhanceImagePrompt, sharedImage, save, items, cutout, IMAGE_KINDS, SIZES };
