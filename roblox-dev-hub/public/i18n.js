@@ -1382,7 +1382,7 @@ const I18N = {
     "home.claudeActiveText": "Claude is using Rovex right now. Click to see what it reads and the activity log.",
     "home.claudeRecentText": "Claude is not running right now. Open Claude Desktop or Claude Code: Rovex is ready.",
     "home.linkedText": "Rovex is in Claude’s config but Claude has not started it yet: quit Claude completely and reopen it, then run the check-up.",
-    "im.eyebrow": "IMAGE STUDIO",
+    "im.eyebrow": "AI IMAGES",
     "im.title": "Image studio",
     "im.sub": "Make Roblox thumbnails that get clicks, game icons, free images and textures. Download them or send them to Roblox.",
     "im.ready": "Image AI ready",
@@ -1559,7 +1559,10 @@ const I18N = {
     "im.tx.reset": "Reset the filters",
     "im.tx.allColl": "All collections",
     "im.tx.copied": "Copied!",
-    "im.err.rsNoUpload": "To send an image to Roblox, connect Roblox Studio (Roblox Studio page) or add your Roblox Open Cloud key there."
+    "im.err.rsNoUpload": "To send an image to Roblox, connect Roblox Studio (Roblox Studio page) or add your Roblox Open Cloud key there.",
+    "im.promptUsed": "Prompt used",
+    "im.copyPrompt": "Copy the prompt",
+    "im.promptCopied": "Prompt copied."
   },
 
   fr: {
@@ -2940,7 +2943,7 @@ const I18N = {
     "home.claudeActiveText": "Claude utilise Rovex en ce moment. Clique pour voir ce qu’il lit et le journal d’activité.",
     "home.claudeRecentText": "Claude ne tourne pas en ce moment. Ouvre Claude Desktop ou Claude Code : Rovex est prêt.",
     "home.linkedText": "Rovex est dans la config de Claude mais Claude ne l’a pas encore lancé : quitte complètement Claude, rouvre-le, puis lance le diagnostic.",
-    "im.eyebrow": "STUDIO D’IMAGES",
+    "im.eyebrow": "IMAGES IA",
     "im.title": "Studio d’images",
     "im.sub": "Crée des miniatures Roblox qui donnent envie de cliquer, des icônes de jeu, des images libres et des textures. Télécharge-les ou envoie-les sur Roblox.",
     "im.ready": "IA d’images prête",
@@ -3117,7 +3120,10 @@ const I18N = {
     "im.tx.reset": "Remettre à zéro",
     "im.tx.allColl": "Toutes les collections",
     "im.tx.copied": "Copié !",
-    "im.err.rsNoUpload": "Pour envoyer une image sur Roblox, connecte Roblox Studio (page Roblox Studio) ou ajoute ta clé Roblox Open Cloud sur cette page."
+    "im.err.rsNoUpload": "Pour envoyer une image sur Roblox, connecte Roblox Studio (page Roblox Studio) ou ajoute ta clé Roblox Open Cloud sur cette page.",
+    "im.promptUsed": "Prompt utilisé",
+    "im.copyPrompt": "Copier le prompt",
+    "im.promptCopied": "Prompt copié."
   },
 
   es: {
@@ -4498,7 +4504,7 @@ const I18N = {
     "home.claudeActiveText": "Claude está usando Rovex ahora mismo. Haz clic para ver lo que lee y el registro de actividad.",
     "home.claudeRecentText": "Claude no está en marcha ahora. Abre Claude Desktop o Claude Code: Rovex está listo.",
     "home.linkedText": "Rovex está en la configuración de Claude pero Claude aún no lo ha iniciado: cierra Claude por completo, vuelve a abrirlo y ejecuta el diagnóstico.",
-    "im.eyebrow": "ESTUDIO DE IMÁGENES",
+    "im.eyebrow": "IMÁGENES IA",
     "im.title": "Estudio de imágenes",
     "im.sub": "Crea miniaturas de Roblox que dan ganas de hacer clic, iconos de juego, imágenes libres y texturas. Descárgalas o súbelas a Roblox.",
     "im.ready": "IA de imágenes lista",
@@ -4675,7 +4681,10 @@ const I18N = {
     "im.tx.reset": "Reiniciar filtros",
     "im.tx.allColl": "Todas las colecciones",
     "im.tx.copied": "¡Copiado!",
-    "im.err.rsNoUpload": "Para subir una imagen a Roblox, conecta Roblox Studio (página Roblox Studio) o añade allí tu clave de Roblox Open Cloud."
+    "im.err.rsNoUpload": "Para subir una imagen a Roblox, conecta Roblox Studio (página Roblox Studio) o añade allí tu clave de Roblox Open Cloud.",
+    "im.promptUsed": "Prompt usado",
+    "im.copyPrompt": "Copiar el prompt",
+    "im.promptCopied": "Prompt copiado."
   },
 
   pt: {
@@ -6056,7 +6065,7 @@ const I18N = {
     "home.claudeActiveText": "O Claude está a usar o Rovex agora. Clique para ver o que ele lê e o registo de atividade.",
     "home.claudeRecentText": "O Claude não está a correr agora. Abra o Claude Desktop ou o Claude Code: o Rovex está pronto.",
     "home.linkedText": "O Rovex está na configuração do Claude mas o Claude ainda não o iniciou: feche o Claude por completo, reabra-o e execute o diagnóstico.",
-    "im.eyebrow": "ESTÚDIO DE IMAGENS",
+    "im.eyebrow": "IMAGENS IA",
     "im.title": "Estúdio de imagens",
     "im.sub": "Crie miniaturas de Roblox que dão vontade de clicar, ícones de jogo, imagens livres e texturas. Baixe ou envie para o Roblox.",
     "im.ready": "IA de imagens pronta",
@@ -6233,7 +6242,10 @@ const I18N = {
     "im.tx.reset": "Limpar filtros",
     "im.tx.allColl": "Todas as coleções",
     "im.tx.copied": "Copiado!",
-    "im.err.rsNoUpload": "Para enviar uma imagem ao Roblox, conecte o Roblox Studio (página Roblox Studio) ou adicione lá sua chave do Roblox Open Cloud."
+    "im.err.rsNoUpload": "Para enviar uma imagem ao Roblox, conecte o Roblox Studio (página Roblox Studio) ou adicione lá sua chave do Roblox Open Cloud.",
+    "im.promptUsed": "Prompt usado",
+    "im.copyPrompt": "Copiar o prompt",
+    "im.promptCopied": "Prompt copiado."
   },
 };
 

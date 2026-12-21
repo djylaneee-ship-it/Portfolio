@@ -72,6 +72,10 @@
 .im-read-txt b { font-size: 13px; }
 .im-read-txt > span { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
 .im-ed-foot { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.im-promptbox { margin-bottom: var(--s-4, 16px); font-size: 12.5px; }
+.im-promptbox summary { cursor: pointer; display: inline-flex; align-items: center; gap: 7px; color: var(--muted2, #B9B0D6); font-weight: 600; }
+.im-promptbox summary:hover { color: var(--text, #fff); }
+.im-promptbox pre { margin: 10px 0; max-height: 180px; overflow: auto; padding: 12px; border-radius: var(--r-sm, 10px); background: var(--bg, #09070F); border: 1px solid var(--line, #1F1830); font: 12px/1.55 var(--mono, monospace); white-space: pre-wrap; color: var(--soft, #D9D3EE); }
 /* Conseils CTR */
 .im-check summary, .im-keys summary, .im-admin summary { display: flex; align-items: center; gap: 9px; cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; }
 .im-check summary::-webkit-details-marker, .im-keys summary::-webkit-details-marker, .im-admin summary::-webkit-details-marker { display: none; }

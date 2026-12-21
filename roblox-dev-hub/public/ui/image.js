@@ -136,6 +136,7 @@ function imThumbTab(box, format) {
   ['#im-game', '#im-scene', '#im-char', '#im-text'].forEach((s) => { const el = $(s); if (el) el.oninput = keep; });
   $('#im-tform').onsubmit = async (e) => {
     e.preventDefault();
+    if (IM.busy) return toast(t('im.wait'), true);
     keep();
     if (!`${f.game || ''}${f.scene || ''}${f.character || ''}`.trim()) return toast(t('im.err.thumbEmptyForm'), true);
     await imGenerateThumb(format);
@@ -290,6 +291,7 @@ function imEditor(st) {
       </div>
       <div class="im-read"><div class="im-read-prev"><canvas id="im-p1"></canvas><small>${icon1 ? '150 px' : '300 px'}</small></div><div class="im-read-prev"><canvas id="im-p2"></canvas><small>${icon1 ? '64 px' : '150 px'}</small></div>
         <div class="im-read-txt"><b>${t('im.readTitle')}</b><span id="im-contrast"></span></div></div>
+      ${e.prompt ? `<details class="im-promptbox"><summary>${icon('terminal')} ${t('im.promptUsed')}</summary><pre>${esc(e.prompt)}</pre><button type="button" class="btn small" id="im-cp-prompt">${icon('copy')} ${t('im.copyPrompt')}</button></details>` : ''}
       <div class="im-ed-foot">
         <button type="button" class="btn" id="im-save">${icon('folders')} ${t('im.saveGallery')}</button>
         <button type="button" class="btn primary" id="im-dl">${icon('download')} ${t(icon1 ? 'im.dlIcon' : 'im.dlThumb')}</button>
@@ -301,6 +303,8 @@ function imEditor(st) {
   img.src = e.url;
   const redraw = () => img.complete && img.naturalWidth && imRedraw(img);
   $('#im-back').onclick = () => { IM.edit = null; imStage(e.format); };
+  const cp = $('#im-cp-prompt');
+  if (cp) cp.onclick = async () => { if (await copyText(e.prompt)) toast(t('im.promptCopied')); };
   $('#im-ed-text').oninput = (ev) => { e.text = ev.target.value; redraw(); };
   $('#im-ed-size').oninput = (ev) => { e.size = Number(ev.target.value); redraw(); };
   $('#im-ed-y').oninput = (ev) => { e.y = Number(ev.target.value); redraw(); };
@@ -481,6 +485,7 @@ function imFreeTab(box, texture) {
   };
   $('#gen-form').onsubmit = async (ev) => {
     ev.preventDefault();
+    if (IM.busy) return toast(t('im.wait'), true);
     keep();
     const btn = $('#gen-go');
     btn.disabled = true;
@@ -563,7 +568,7 @@ async function imCardAction(e, items) {
     b.classList.remove('busy');
   } else if (act === 'del') {
     if (!confirm(t('st.confirmDel'))) return;
-    await api('/gen/' + r.id, { method: 'DELETE' });
+    try { await api('/gen/' + r.id, { method: 'DELETE' }); } catch (err) { return toast(imErr(err), true); }
     IM.g.items = items.filter((x) => x !== r);
     card.classList.add('im-out');
     setTimeout(() => imGallery(), 200);

@@ -235,7 +235,7 @@ async function generate(state, a = {}) {
   const label = clean(a.label, 30) || kind;
   const items = results.map((r, i) => {
     const saved = gen.save(state, r.buf, { title: `${title} · ${label} ${i + 1}`, category: 'gfx', kind, prompt: r.prompt, tags: ['ctr'] });
-    return { ...saved, side: r.side, emotion: r.emotion, provider: r.provider, model: r.model };
+    return { ...saved, side: r.side, emotion: r.emotion, provider: r.provider, model: r.model, prompt: r.prompt };
   });
   const quota = (results.find((r) => r.quota) || {}).quota;
   return { format, items, provider: results[0].provider, model: results[0].model, notes: [...notes], quota, failed: n - results.length };
