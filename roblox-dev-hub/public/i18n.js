@@ -1438,6 +1438,8 @@ const I18N = {
     "st.login.paste": "Paste",
     "st.w2.seen": "See the connection",
     "st.w2.titleOk": "Claude is plugged in",
+    "st.err.ended": "Session ended",
+    "st.err.endedText": "Your session closed (ID expired, blocked or signed out). Enter your ID to continue.",
   },
 
   fr: {
@@ -2874,6 +2876,8 @@ const I18N = {
     "st.login.paste": "Coller",
     "st.w2.seen": "Voir la connexion",
     "st.w2.titleOk": "Claude est branché",
+    "st.err.ended": "Session terminée",
+    "st.err.endedText": "Ta session s’est fermée (ID expiré, bloqué ou déconnecté). Entre ton ID pour continuer.",
   },
 
   es: {
@@ -4310,6 +4314,8 @@ const I18N = {
     "st.login.paste": "Pegar",
     "st.w2.seen": "Ver la conexión",
     "st.w2.titleOk": "Claude está conectado",
+    "st.err.ended": "Sesión terminada",
+    "st.err.endedText": "Tu sesión se cerró (ID caducado, bloqueado o desconectado). Introduce tu ID para continuar.",
   },
 
   pt: {
@@ -5746,6 +5752,8 @@ const I18N = {
     "st.login.paste": "Colar",
     "st.w2.seen": "Ver a conexão",
     "st.w2.titleOk": "O Claude está ligado",
+    "st.err.ended": "Sessão encerrada",
+    "st.err.endedText": "Sua sessão foi fechada (ID expirado, bloqueado ou desconectado). Digite seu ID para continuar.",
   },
 };
 

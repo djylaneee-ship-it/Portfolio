@@ -218,13 +218,14 @@ function showLogin(msg = '') {
   document.body.classList.add('locked');
   $('#login').hidden = false;
   $('#login').classList.remove('leaving');
-  // Seul cas d'appel avec un message : l'ID a été utilisé sur un autre appareil.
+  // Avec un message : l'ID a été utilisé sur un autre appareil. Sans message en pleine session : elle s'est terminée.
   if (msg) showLoginError('otherDevice', msg);
+  else if (SESSION && SESSION.loggedIn) showLoginError('ended');
   setTimeout(() => $('#login-code').focus(), 50);
 }
 
 // Erreur de connexion en clair : ce qui s'est passé + quoi faire.
-const LOGIN_ERRORS = { unknownId: 'unknown', idExpired: 'expired', idBlocked: 'blocked', otherDevice: 'device', tooMany: 'tooMany', cloudDown: 'cloud', offline: 'offline', timeout: 'offline', empty: 'empty' };
+const LOGIN_ERRORS = { unknownId: 'unknown', idExpired: 'expired', idBlocked: 'blocked', otherDevice: 'device', ended: 'ended', tooMany: 'tooMany', cloudDown: 'cloud', offline: 'offline', timeout: 'offline', empty: 'empty' };
 function showLoginError(key, msg = '', code = '') {
   const err = $('#login-err');
   let k = LOGIN_ERRORS[key];
@@ -232,8 +233,9 @@ function showLoginError(key, msg = '', code = '') {
   if (k === 'unknown' && /^RDH-/.test(code) && code.replace(/[^A-Z0-9]/g, '').length < 15) k = 'short';
   const title = k ? t('st.err.' + k) : t('err.oops');
   const text = k === 'device' ? msg : k ? t('st.err.' + k + 'Text') : msg || t('err.generic');
-  err.innerHTML = `${icon(k === 'device' ? 'info' : 'alert')}<div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
-  err.classList.toggle('info', k === 'device');
+  const info = k === 'device' || k === 'ended';
+  err.innerHTML = `${icon(info ? 'info' : 'alert')}<div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
+  err.classList.toggle('info', info);
   err.classList.remove('shake');
   void err.offsetWidth;
   err.classList.add('on', 'shake');
