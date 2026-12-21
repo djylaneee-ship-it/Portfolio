@@ -1496,6 +1496,8 @@ const I18N = {
     "hm.recentEmpty": "Nothing new yet",
     "hm.recentEmptyT": "New resources show up here as soon as they are added.",
     "hm.adminTools": "Admin tools",
+    "hm.try": "Try:",
+    "hm.sugg": "TweenService|DataStore|ParticleEmitter",
   },
 
   fr: {
@@ -2990,6 +2992,8 @@ const I18N = {
     "hm.recentEmpty": "Rien de nouveau pour l’instant",
     "hm.recentEmptyT": "Les nouvelles ressources s’affichent ici dès qu’elles sont ajoutées.",
     "hm.adminTools": "Outils admin",
+    "hm.try": "Essaie :",
+    "hm.sugg": "TweenService|DataStore|ParticleEmitter",
   },
 
   es: {
@@ -4484,6 +4488,8 @@ const I18N = {
     "hm.recentEmpty": "Nada nuevo por ahora",
     "hm.recentEmptyT": "Los nuevos recursos aparecen aquí en cuanto se añaden.",
     "hm.adminTools": "Herramientas de admin",
+    "hm.try": "Prueba:",
+    "hm.sugg": "TweenService|DataStore|ParticleEmitter",
   },
 
   pt: {
@@ -5978,6 +5984,8 @@ const I18N = {
     "hm.recentEmpty": "Nada de novo por enquanto",
     "hm.recentEmptyT": "Os novos recursos aparecem aqui assim que são adicionados.",
     "hm.adminTools": "Ferramentas de admin",
+    "hm.try": "Experimente:",
+    "hm.sugg": "TweenService|DataStore|ParticleEmitter",
   },
 };
 

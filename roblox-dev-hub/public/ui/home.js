@@ -53,11 +53,14 @@ async function renderHome() {
         <h1 class="hm-title">${hmGreeting()}</h1>
         <p class="hm-status" id="hm-status"><span class="hm-status-dot"></span><span>${t('hm.status.loading')}</span></p>
       </div>
-      <form class="hm-search" id="hm-search" role="search">
-        ${icon('search')}
-        <input id="hm-q" type="search" placeholder="${esc(t('hm.searchPh'))}" autocomplete="off" aria-label="${esc(t('hm.searchPh'))}">
-        <button class="hm-search-go" type="submit" aria-label="${esc(t('hm.searchGo'))}">${icon('arrow-right')}</button>
-      </form>
+      <div class="hm-head-side">
+        <form class="hm-search" id="hm-search" role="search">
+          ${icon('search')}
+          <input id="hm-q" type="search" placeholder="${esc(t('hm.searchPh'))}" autocomplete="off" aria-label="${esc(t('hm.searchPh'))}">
+          <button class="hm-search-go" type="submit" aria-label="${esc(t('hm.searchGo'))}">${icon('arrow-right')}</button>
+        </form>
+        <div class="hm-sugg"><span>${t('hm.try')}</span>${t('hm.sugg').split('|').map((q) => `<a href="#/library?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join('')}</div>
+      </div>
     </header>
     <section class="hm-sec">
       <div class="hm-sec-head"><h2>${t('hm.stateTitle')}</h2><button class="hm-link" id="hm-refresh" type="button">${icon('refresh')}${t('hm.refresh')}</button></div>
@@ -106,7 +109,6 @@ async function renderHome() {
       <span class="hm-admin-label">${icon('admin')}${t('hm.adminTools')}</span>
       <a class="btn small" href="#/examples">${icon('examples')}${t('home.addExamples')}</a>
       <a class="btn small" href="#/explore">${icon('explore')}${t('nav.explore')}</a>
-      <a class="btn small" href="#/connect">${icon('terminal')}${t('act.journal')}</a>
     </div>`;
   for (const g of $$('.hm-quick, .hm-recent, .hm-cats', view)) stagger(g);
   $('#hm-search').onsubmit = (e) => {
@@ -224,7 +226,7 @@ function hmSteps() {
   const st = hmClaudeState(HM.mcp);
   const m = HM.mcp || {};
   return [
-    ['claude', st !== 'none' && st !== 'unknown', '#/connect', 'plug'],
+    ['claude', st !== 'none' && st !== 'unknown', '#/connect', 'connect'],
     ['ask', Boolean((m.log && m.log.length) || m.lastCall), '#/chat', 'chat'],
     ['studio', hmStudioOn(HM.rs, HM.places), '#/robloxstudio', 'robloxstudio'],
     ['try', hmGet('rovex-hm-tried') === '1', '#/studio', 'image'],
@@ -322,7 +324,7 @@ function hmToolInfo(tool) {
 }
 function activityList(log) {
   if (!log || !log.length) {
-    return uiEmpty({ ico: 'chat', title: t('hm.act.emptyT'), text: t('hm.act.emptyX'), action: `<a class="btn small" href="#/connect">${icon('plug')}${t('hm.act.emptyGo')}</a>` });
+    return uiEmpty({ ico: 'chat', title: t('hm.act.emptyT'), text: t('hm.act.emptyX'), action: `<a class="btn small" href="#/connect">${icon('connect')}${t('hm.act.emptyGo')}</a>` });
   }
   const prev = hmSeen;
   hmSeen = log[0].t || '';
