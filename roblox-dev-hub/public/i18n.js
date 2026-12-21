@@ -1460,6 +1460,8 @@ const I18N = {
     'kn.ch.noFeed': 'Its latest videos could not be loaded right now. You can still follow it.',
     'kn.ch.noVideos': 'This channel has no public video yet.',
     'kn.ch.others': 'Not the right one? Other channels:',
+    'kn.ch.subMember': 'Find a Roblox dev channel, see its latest videos and open it on YouTube.',
+    'kn.ch.findTextMember': 'Paste anything that points to the channel: Rovex finds it and shows its latest videos.',
   },
 
   fr: {
@@ -2918,6 +2920,8 @@ const I18N = {
     'kn.ch.noFeed': 'Ses dernières vidéos n’ont pas pu être chargées pour l’instant. Tu peux quand même la suivre.',
     'kn.ch.noVideos': 'Cette chaîne n’a pas encore de vidéo publique.',
     'kn.ch.others': 'Pas la bonne ? Autres chaînes :',
+    'kn.ch.subMember': 'Retrouve une chaîne de dev Roblox, vois ses dernières vidéos et ouvre-la sur YouTube.',
+    'kn.ch.findTextMember': 'Colle n’importe quoi qui mène à la chaîne : Rovex la retrouve et te montre ses dernières vidéos.',
   },
 
   es: {
@@ -4376,6 +4380,8 @@ const I18N = {
     'kn.ch.noFeed': 'No se pudieron cargar sus últimos videos ahora. Igual puedes seguirlo.',
     'kn.ch.noVideos': 'Este canal aún no tiene videos públicos.',
     'kn.ch.others': '¿No es el correcto? Otros canales:',
+    'kn.ch.subMember': 'Encuentra un canal de desarrollo Roblox, mira sus últimos videos y ábrelo en YouTube.',
+    'kn.ch.findTextMember': 'Pega cualquier cosa que lleve al canal: Rovex lo encuentra y te muestra sus últimos videos.',
   },
 
   pt: {
@@ -5834,6 +5840,8 @@ const I18N = {
     'kn.ch.noFeed': 'Não foi possível carregar os últimos vídeos agora. Você ainda pode seguir.',
     'kn.ch.noVideos': 'Este canal ainda não tem vídeos públicos.',
     'kn.ch.others': 'Não é esse? Outros canais:',
+    'kn.ch.subMember': 'Encontre um canal de dev Roblox, veja os últimos vídeos e abra no YouTube.',
+    'kn.ch.findTextMember': 'Cole qualquer coisa que leve ao canal: o Rovex encontra e mostra os últimos vídeos.',
   },
 };
 

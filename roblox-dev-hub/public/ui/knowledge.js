@@ -338,11 +338,11 @@ async function renderChannels(params) {
   const q = params.get('q') || '';
   const { total, followed, items } = await api('/channels?' + new URLSearchParams({ q, limit: 60 }));
   view.innerHTML = `
-    ${pageHead(t('kn.ch.eyebrow'), t('ch.title'), t('kn.ch.sub'),
+    ${pageHead(t('kn.ch.eyebrow'), t('ch.title'), isAdmin() ? t('kn.ch.sub') : t('kn.ch.subMember'),
       `<button class="btn admin-only" data-crawl='{"mode":"channels","scope":"dev","intensity":"normal","syncAfter":true}' title="${esc(t('ch.findText'))}">${icon('explore')}${t('kn.ch.discover')}</button>
        <button class="btn admin-only" data-crawl='{"mode":"sync"}' title="${esc(t('ch.syncText'))}">${icon('refresh')}${t('kn.ch.syncAll')}</button>`)}
     <section class="panel kn-finder">
-      <div class="kn-finder-head"><span class="kn-finder-ico">${icon('search')}</span><div><h2>${t('kn.ch.findT')}</h2><p>${t('kn.ch.findText')}</p></div></div>
+      <div class="kn-finder-head"><span class="kn-finder-ico">${icon('search')}</span><div><h2>${t('kn.ch.findT')}</h2><p>${isAdmin() ? t('kn.ch.findText') : t('kn.ch.findTextMember')}</p></div></div>
       <form class="kn-search" id="kn-chf">
         <label class="kn-field">${icon('youtube')}<input id="kn-chq" autocomplete="off" spellcheck="false" placeholder="${t('kn.ch.ph')}"></label>
         <button class="btn primary" id="kn-chgo">${icon('search')}${t('kn.ch.go')}</button>

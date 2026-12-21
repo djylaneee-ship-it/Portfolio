@@ -226,3 +226,6 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 /* Dossiers */
 .fd-title h2 { display: flex; align-items: center; gap: 10px; }
 .fd-title h2 svg.ico { width: 20px; height: 20px; color: var(--accent3); flex: none; }
+
+/* Exemples : sous-titres simples (les petites capitales restent pour les en-têtes de page) */
+.ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); }
