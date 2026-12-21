@@ -2,6 +2,14 @@
    Apprentissage, Dossiers, Exploration, Mise à jour, Journal, Apparence, Réglages, Admin, Dev). */
 
 /* ---------- Réglages, Mise à jour, Admin, Dev, Apparence ---------- */
+/* Réglages rangés en 3 groupes titrés */
+.set-sec { margin-top: 10px; margin-bottom: -10px; }
+.set-sec:first-of-type { margin-top: 0; }
+.set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.set-grid > .panel { min-width: 0; }
+.set-grid .panel p { margin-bottom: 12px; }
+@media (max-width: 1180px) { .set-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .set-grid { grid-template-columns: 1fr; } }
 .upd-link { transition: border-color var(--dur-2, .24s), transform var(--dur-2, .24s) var(--ease, ease); }
 .upd-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent2) 40%, var(--line)); }
 .upd-hero { gap: 24px; }

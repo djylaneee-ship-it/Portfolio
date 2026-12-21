@@ -2709,6 +2709,7 @@ async function renderUpdate() {
         <div class="row">
           <button class="btn primary" id="upd-check" ${ver.desktop ? '' : 'disabled'}>${t('upd.check')}</button>
           <button class="btn primary" id="upd-install" ${u.state === 'ready' ? '' : 'hidden'}>${t('upd.install')}</button>
+          <a class="btn ghost" href="#/changelog">${icon('changelog')}${t('nav.changelog')}</a>
         </div>
       </div>
     </div>
@@ -2770,13 +2771,15 @@ async function renderSettings() {
   const [s, ver] = await Promise.all([api('/settings'), api('/version').catch(() => ({}))]);
   view.innerHTML = `
     ${pageHead(t('navsec.app'), t('nav.settings'), t('set.sub'))}
-    <a class="panel upd-link" href="#/update" data-spot><h3>${icon('update')}${t('upd.title')}</h3><p>${t('upd.current', { v: esc(ver.version || '?') })} ${updState(ver.update)}</p></a>
-    <div class="two-col">
+    <div class="section-head set-sec"><div><h2>${t('ds.setGeneral')}</h2><p>${t('ds.setGeneralText')}</p></div></div>
+    <div class="set-grid">
+      <a class="panel upd-link" href="#/update" data-spot><h3>${icon('update')}${t('upd.title')}</h3><p>${t('upd.current', { v: esc(ver.version || '?') })} ${updState(ver.update)}</p></a>
       <div class="panel" data-spot><h3>${icon('globe')}${t('set.langTitle')}</h3><p>${t('set.langText')}</p>${langSelect('set-lang')}</div>
       <div class="panel" data-spot><h3>${icon('clock')}${t('set.autoTitle')}</h3>
         <p>${t('set.autoText')}${s.lastAutoSync ? ' ' + t('set.autoLast', { date: dateTime(s.lastAutoSync) }) : ''}</p>
         <select class="select" id="auto">${[0, 1, 6, 12, 24].map((v) => `<option value="${v}" ${Number(s.autoSyncHours) === v ? 'selected' : ''}>${t('set.auto' + v)}</option>`).join('')}</select></div>
     </div>
+    <div class="section-head set-sec"><div><h2>${t('ds.setSources')}</h2><p>${t('ds.setSourcesText')}</p></div></div>
     <div class="panel" data-spot>
       <h3>${icon('refresh')}${t('set.cloudTitle')}</h3>
       <p>${s.lastLibSync ? `<b>${t('set.libLast', { date: dateTime(s.lastLibSync), n: num(s.lastLibAdded) })}</b><br>` : ''}${t('set.cloudText')} ${s.lastCloudSync ? t('set.cloudLast', { date: dateTime(s.lastCloudSync), n: num(s.lastCloudAdded) }) + (s.cloudUpdatedAt ? ' ' + t('set.cloudFile', { date: dateTime(s.cloudUpdatedAt) }) : '') : t('set.cloudNever')}</p>
@@ -2803,13 +2806,16 @@ async function renderSettings() {
         </form>
       </div>
     </div>
-    <div class="panel" data-spot>
-      <h3>${icon('dev')}${t('dev.toggleTitle')}</h3><p>${t('dev.toggleText')}</p>
-      <div class="row"><label class="switch"><input type="checkbox" id="dev-on" ${DEVMODE ? 'checked' : ''}><span></span></label><span>${t('dev.toggle')}</span></div>
-    </div>
-    <div class="panel" data-spot>
-      <h3>${icon('download')}${t('set.backupTitle')}</h3><p>${t('set.backupText')}</p>
-      <a class="btn" href="/api/export" download="rovex-hub.json">${t('set.export')}</a>
+    <div class="section-head set-sec"><div><h2>${t('ds.setAdvanced')}</h2><p>${t('ds.setAdvancedText')}</p></div></div>
+    <div class="two-col">
+      <div class="panel" data-spot>
+        <h3>${icon('dev')}${t('dev.toggleTitle')}</h3><p>${t('dev.toggleText')}</p>
+        <div class="row"><label class="switch"><input type="checkbox" id="dev-on" ${DEVMODE ? 'checked' : ''}><span></span></label><span>${t('dev.toggle')}</span></div>
+      </div>
+      <div class="panel" data-spot>
+        <h3>${icon('download')}${t('set.backupTitle')}</h3><p>${t('set.backupText')}</p>
+        <a class="btn" href="/api/export" download="rovex-hub.json">${icon('download')}${t('set.export')}</a>
+      </div>
     </div>`;
   $('#set-lang').onchange = (e) => setLang(e.target.value);
   $('#dev-on').onchange = async (e) => {
