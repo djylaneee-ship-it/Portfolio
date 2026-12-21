@@ -760,7 +760,7 @@ const I18N = {
     "admin.offTitle": "Online IDs unavailable",
     "admin.offText": "Your admin key still works on this PC. Rovex Hub reconnects to the online database by itself as soon as it responds.",
     "admin.retry": "Try again",
-    "nav.studio": "AI Studio",
+    "nav.studio": "Image studio",
     "st.eyebrow": "AI images",
     "st.title": "AI Studio",
     "st.sub": "Claude cannot draw — Rovex does it for him. Ask Claude “make me a crown icon”: it loads the skill, Rovex adds its style and your reference images, then generates the image.",
@@ -1555,8 +1555,9 @@ const I18N = {
     "im.tx.count": "{n} textures",
     "im.tx.copyId": "Copy the ID",
     "im.tx.clickCopy": "Click to copy the ID",
-    "im.tx.emptyText": "No texture matches these filters. Try another word or reset the filters.",
-    "im.tx.reset": "Reset the filters"
+    "im.tx.emptyText": "Try another word, or reset the filters.",
+    "im.tx.reset": "Reset the filters",
+    "im.tx.allColl": "All collections"
   },
 
   fr: {
@@ -2315,7 +2316,7 @@ const I18N = {
     "admin.offTitle": "IDs en ligne indisponibles",
     "admin.offText": "Ta clé admin marche toujours sur ce PC. Rovex Hub se reconnecte tout seul à la base en ligne dès qu’elle répond.",
     "admin.retry": "Réessayer",
-    "nav.studio": "Studio IA",
+    "nav.studio": "Studio d’images",
     "st.eyebrow": "Images IA",
     "st.title": "Studio IA",
     "st.sub": "Claude ne sait pas dessiner — Rovex le fait pour lui. Demande à Claude « fais-moi un icône de couronne » : il charge le skill, Rovex ajoute son style et tes images de référence, puis génère l’image.",
@@ -3110,8 +3111,9 @@ const I18N = {
     "im.tx.count": "{n} textures",
     "im.tx.copyId": "Copier l’ID",
     "im.tx.clickCopy": "Clic pour copier l’ID",
-    "im.tx.emptyText": "Aucune texture ne correspond à ces filtres. Essaie un autre mot ou remets les filtres à zéro.",
-    "im.tx.reset": "Remettre à zéro"
+    "im.tx.emptyText": "Essaie un autre mot, ou remets les filtres à zéro.",
+    "im.tx.reset": "Remettre à zéro",
+    "im.tx.allColl": "Toutes les collections"
   },
 
   es: {
@@ -3870,7 +3872,7 @@ const I18N = {
     "admin.offTitle": "IDs en línea no disponibles",
     "admin.offText": "Tu clave de admin sigue funcionando en este PC. Rovex Hub se reconecta solo a la base en línea en cuanto responda.",
     "admin.retry": "Reintentar",
-    "nav.studio": "Estudio IA",
+    "nav.studio": "Estudio de imágenes",
     "st.eyebrow": "Imágenes IA",
     "st.title": "Estudio IA",
     "st.sub": "Claude no sabe dibujar — Rovex lo hace por él. Pídele a Claude «hazme un icono de corona»: carga el skill, Rovex añade su estilo y tus imágenes de referencia y genera la imagen.",
@@ -4665,8 +4667,9 @@ const I18N = {
     "im.tx.count": "{n} texturas",
     "im.tx.copyId": "Copiar el ID",
     "im.tx.clickCopy": "Clic para copiar el ID",
-    "im.tx.emptyText": "Ninguna textura coincide con estos filtros. Prueba otra palabra o reinicia los filtros.",
-    "im.tx.reset": "Reiniciar filtros"
+    "im.tx.emptyText": "Prueba otra palabra o reinicia los filtros.",
+    "im.tx.reset": "Reiniciar filtros",
+    "im.tx.allColl": "Todas las colecciones"
   },
 
   pt: {
@@ -5425,7 +5428,7 @@ const I18N = {
     "admin.offTitle": "IDs online indisponíveis",
     "admin.offText": "Sua chave de admin continua funcionando neste PC. O Rovex Hub se reconecta sozinho à base online assim que ela responder.",
     "admin.retry": "Tentar de novo",
-    "nav.studio": "Estúdio IA",
+    "nav.studio": "Estúdio de imagens",
     "st.eyebrow": "Imagens IA",
     "st.title": "Estúdio IA",
     "st.sub": "O Claude não sabe desenhar — o Rovex faz por ele. Peça ao Claude “faz um ícone de coroa”: ele carrega o skill, o Rovex adiciona o estilo e suas imagens de referência e gera a imagem.",
@@ -6220,8 +6223,9 @@ const I18N = {
     "im.tx.count": "{n} texturas",
     "im.tx.copyId": "Copiar o ID",
     "im.tx.clickCopy": "Clique para copiar o ID",
-    "im.tx.emptyText": "Nenhuma textura corresponde a estes filtros. Tente outra palavra ou limpe os filtros.",
-    "im.tx.reset": "Limpar filtros"
+    "im.tx.emptyText": "Tente outra palavra ou limpe os filtros.",
+    "im.tx.reset": "Limpar filtros",
+    "im.tx.allColl": "Todas as coleções"
   },
 };
 

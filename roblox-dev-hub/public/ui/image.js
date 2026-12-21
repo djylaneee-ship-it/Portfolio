@@ -162,7 +162,7 @@ function imStage(format) {
   }
   st.innerHTML = `<div class="im-ph row-between"><div><h3>${icon('layers')} ${t('im.variantsTitle', { n: vs.length })}</h3><p class="muted">${t('im.variantsSub')}</p></div>
       <div class="im-head-chips">${IM.provider ? uiChip(esc(t('im.via.' + IM.provider)), IM.provider === 'rovex' ? 'muted' : 'accent', 'spark') : ''}</div></div>
-    ${IM.notes.length ? `<p class="im-note warn">${icon('info')} ${IM.notes.map((k) => esc(has('im.note.' + k) ? t('im.note.' + k) : k)).join(' · ')}</p>` : ''}
+    ${IM.notes.some((k) => has('im.note.' + k)) ? `<p class="im-note warn">${icon('info')} ${IM.notes.filter((k) => has('im.note.' + k)).map((k) => esc(t('im.note.' + k))).join(' · ')}</p>` : ''}
     <div class="im-variants ${format === 'icon' ? 'sq' : ''}">${vs.map((v, i) => `<button type="button" class="im-var" data-v="${i}" style="--i:${i}">
       <img src="${esc(v.url)}" alt="">
       <span class="im-var-tag">${t(v.side === 'right' ? 'im.heroRight' : 'im.heroLeft')} · ${esc(t('im.emo.' + v.emotion) || v.emotion)}</span>
@@ -178,6 +178,7 @@ async function imGenerateThumb(format) {
   IM.busy = true;
   IM.edit = null;
   imStage(format);
+  imReveal($('#im-stage'));
   const btn = $('#im-tgo');
   if (btn) { btn.disabled = true; btn.innerHTML = `<i class="spinner"></i> ${t('im.working')}`; }
   const t0 = Date.now();
@@ -216,7 +217,7 @@ function imChecklist(format) {
 function imKeysPanel() {
   const cf = IM.th.cloudflare || {};
   const po = IM.th.pollinations || {};
-  return `<details class="panel im-keys" ${cf.set || po.set ? '' : ''}>
+  return `<details class="panel im-keys" ${cf.set || po.set || IM.g.available ? '' : 'open'}>
     <summary>${icon('key')} ${t('im.keysTitle')} <span class="im-head-chips">${cf.set ? uiChip('Cloudflare', 'ok') : ''}${po.set ? uiChip('Pollinations', 'ok') : ''}${!cf.set && !po.set ? uiChip(t('im.keysNone'), 'muted') : ''}</span></summary>
     <p class="muted">${t('im.keysText')}</p>
     <div class="im-key">
@@ -263,8 +264,14 @@ function imOpenEditor(o) {
     $$('.im-tabs [data-tab]').forEach((x) => x.classList.toggle('on', x.dataset.tab === IM.tab));
     imBody();
   } else imStage(o.format);
-  const st = $('#im-stage');
-  if (st) st.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  imReveal($('#im-stage'));
+}
+
+// Fait défiler jusqu'au panneau d'aperçu s'il n'est pas bien visible (barre du haut comprise : scroll-margin-top).
+function imReveal(el) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 140 || r.top > innerHeight * 0.6) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
 function imEditor(st) {
@@ -564,6 +571,11 @@ async function imCardAction(e, items) {
 }
 
 // ---------- Textures VFX et Textures de build ----------
+// Le grand aperçu (position fixe) se cache dès qu'on fait défiler ou qu'on change de page.
+const txPeekHide = () => { const pk = document.getElementById('tx-peek'); if (pk) pk.classList.remove('on'); };
+addEventListener('scroll', txPeekHide, { passive: true, capture: true });
+addEventListener('hashchange', txPeekHide);
+
 async function renderTextures(params, build = false) {
   TEX = await api('/textures');
   const items = TEX.items.filter((x) => (x.kind === 'build') === build);
@@ -572,6 +584,7 @@ async function renderTextures(params, build = false) {
   view.innerHTML = `
     ${build ? pageHead('BUILD', t('nav.buildtex'), t('tx.subBuild', { n: num(items.length) }))
       : pageHead('VFX', t('nav.textures'), t('tx.sub', { n: num(items.length) }), `<button class="btn primary admin-only" id="tx-add">${icon('plus')} ${t('tx.add')}</button>`)}
+    <div class="tx-filters">
     <div class="tx-bar">
       <label class="tx-search">${icon('search')}<input class="input" id="tx-q" placeholder="${t(build ? 'tx.searchBuild' : 'tx.search')}" value="${esc(params.get('q') || '')}"></label>
       <span class="tx-count" id="tx-count"></span>
@@ -579,8 +592,9 @@ async function renderTextures(params, build = false) {
     ${build ? `<div class="tx-row"><span class="tx-lab">${t('im.tx.folders')}</span><div class="chips tx-folders">${['*', ...new Set(groups.map((g) => g.folder || ''))].map((f) => `<button class="chip" data-f="${esc(f)}">${f === '*' ? t('tx.folderAll') : `${icon('folders')} ${esc(f || t('tx.folderBase'))}`} <small>${num(f === '*' ? items.length : items.filter((x) => (x.folder || '') === f).length)}</small></button>`).join('')}</div></div>`
       : `<div class="tx-row"><span class="tx-lab">${t('im.tx.kind')}</span><div class="chips tx-kinds">${['', ...KINDS].map((k) => `<button class="chip" data-k="${k}">${k ? t('tx.kind.' + k) : t('tx.allKinds')} <small>${num(k ? items.filter((x) => x.kind === k).length : items.length)}</small></button>`).join('')}</div>
         <span class="tx-lab">${t('im.tx.grid')}</span><div class="chips tx-grids">${['', '2x2', '4x4', '8x8'].map((g) => `<button class="chip" data-gr="${g}">${g || t('tx.allGrids')}</button>`).join('')}</div></div>`}
-    <div class="tx-row tx-coll"><span class="tx-lab">${t('im.tx.coll')}</span><div class="chips tx-chips"></div></div>
+    <div class="tx-row tx-coll"><span class="tx-lab">${t('im.tx.coll')}</span><div class="chips tx-chips"></div><button type="button" class="btn small tx-coll-more" id="tx-coll-more" hidden>${icon('chevron-down')} ${t('im.tx.allColl')}</button></div>
     ${build ? '' : `<p class="im-note">${icon('info')} ${t('tx.hint')}</p>`}
+    </div>
     <div class="tx-grid" id="tx-grid-box"></div>
     <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="tx-more" hidden>${t('tx.more')}</button></div>`;
   let group = params.get('g') || '';
@@ -642,6 +656,12 @@ async function renderTextures(params, build = false) {
     if (group && !gs.some((g) => g.id === group)) group = '';
     $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} <small>${num(items.filter(inFolder).length)}</small></button>${gs.map((g) => `<button class="chip" data-g="${esc(g.id)}">${build && folder === '*' && g.folder ? `${esc(g.folder)} › ` : ''}${esc(g.label)} <small>${g.count}</small></button>`).join('')}`;
     $$('.tx-chips .chip').forEach((b) => { b.classList.toggle('on', b.dataset.g === group); b.onclick = () => { group = b.dataset.g; $$('.tx-chips .chip').forEach((c) => c.classList.toggle('on', c === b)); draw(); }; });
+    const box = $('.tx-chips');
+    const mb = $('#tx-coll-more');
+    if (mb) {
+      mb.hidden = box.closest('.tx-coll').classList.contains('open') || box.scrollHeight <= box.clientHeight + 4;
+      mb.onclick = () => { box.closest('.tx-coll').classList.add('open'); mb.hidden = true; };
+    }
   };
   $$('.tx-folders .chip').forEach((b) => b.onclick = () => { folder = b.dataset.f; marks(); chips(); draw(); });
   $$('.tx-kinds .chip').forEach((b) => b.onclick = () => { kind = b.dataset.k; if (kind && kind !== 'flipbook') gridF = ''; marks(); draw(); });
@@ -694,10 +714,11 @@ async function renderTextures(params, build = false) {
     if (img.dataset.grid && img.style.backgroundImage) anim = { card: c, els: [img], timer: play([img], Number(img.dataset.grid[0])) };
     peekTimer = setTimeout(() => {
       if (!c.isConnected || !img.style.backgroundImage) return;
-      peek.innerHTML = `<span class="tx-peek-img" style="background-image:${img.style.backgroundImage}"></span>
+      peek.innerHTML = `<span class="tx-peek-img"></span>
         <b>${esc(x.name || t('tx.noName'))}${x.variant ? ` <small>${esc(x.variant)}</small>` : ''}</b>
         <span class="mono">rbxassetid://${x.id}</span>${x.flipbook ? `<span class="tx-peek-meta">Flipbook ${x.flipbook}</span>` : ''}${x.tip ? `<small class="tx-tip">${esc(x.tip)}</small>` : ''}${x.where ? `<small class="muted">${esc(x.where)}</small>` : ''}
         <small class="tx-peek-hint">${icon('copy')} ${t('im.tx.clickCopy')}</small>`;
+      $('.tx-peek-img', peek).style.backgroundImage = img.style.backgroundImage;
       const r = c.getBoundingClientRect();
       const w = 260;
       const left = r.right + 12 + w < innerWidth ? r.right + 12 : Math.max(8, r.left - 12 - w);
@@ -713,7 +734,6 @@ async function renderTextures(params, build = false) {
     }, 320);
   };
   $('#tx-grid-box').onmouseleave = stop;
-  window.addEventListener('scroll', stop, { passive: true, once: true });
   const add = $('#tx-add');
   if (add) add.onclick = () => {
     openModal(`<h2 class="detail-title">${t('tx.add')}</h2><p class="sub" style="margin-bottom:14px">${t('tx.addText')}</p>

@@ -106,7 +106,8 @@
 .im-card { position: relative; transition: transform var(--dur-2, .24s) var(--ease, ease), border-color var(--dur-2, .24s), box-shadow var(--dur-2, .24s), opacity .2s; animation: imIn var(--dur-3, .38s) var(--ease, ease) both; }
 .im-card:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, .45); box-shadow: var(--shadow-1, 0 14px 30px rgba(0, 0, 0, .35)); }
 .im-card.im-out { opacity: 0; transform: scale(.96); }
-.im-media { width: 100%; border: 0; padding: 0; cursor: zoom-in; background-color: #0b0814; aspect-ratio: 16 / 10; }
+.im-media { width: 100%; border: 0; padding: 0; cursor: zoom-in; background-color: #0b0814; aspect-ratio: 16 / 10; overflow: hidden; min-height: 0; display: block; }
+.im-media img { width: 100%; height: 100%; display: block; }
 .im-card.wide .im-media img { object-fit: cover; }
 .im-acts { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(7, 5, 12, .78); backdrop-filter: blur(8px); opacity: 0; transform: translateY(-4px); transition: opacity var(--dur-2, .24s), transform var(--dur-2, .24s); }
 .im-card:hover .im-acts, .im-card:focus-within .im-acts { opacity: 1; transform: none; }
@@ -124,7 +125,9 @@
 @media (max-width: 1100px) { .im-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Textures VFX et de build ---------- */
-.tx-bar { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s-4, 16px); }
+.tx-filters { display: grid; gap: 12px; }
+.tx-filters > * { margin: 0 !important; }
+.tx-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 4px !important; }
 .tx-search { position: relative; flex: 1; min-width: 220px; }
 .tx-search svg.ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted, #8B82A8); pointer-events: none; }
 .tx-search .input { width: 100%; padding-left: 40px; }
@@ -135,10 +138,11 @@
 .tx-row .chip { min-height: 30px; padding: 0 12px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
 .tx-row .chip small { color: var(--muted, #8B82A8); font-weight: 600; }
 .tx-row .chip.on small { color: inherit; opacity: .8; }
-.tx-coll .chips { max-height: 112px; overflow-y: auto; scrollbar-width: thin; }
-.tx-bar + .tx-row, .tx-coll { margin-bottom: 10px; }
-.tx-coll + .im-note { margin: 0 0 var(--s-4, 16px); }
-.tx-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: var(--s-3, 12px); }
+.tx-coll .chips { max-height: 104px; overflow: hidden; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.tx-coll.open .chips { max-height: none; -webkit-mask-image: none; mask-image: none; }
+.tx-coll-more { align-self: flex-start; }
+.im-stage { scroll-margin-top: 140px; }
+.tx-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 0; }
 .tx-grid > .ui-empty { grid-column: 1 / -1; }
 .tx-card { animation: imIn var(--dur-3, .38s) var(--ease, ease) both; animation-delay: calc(var(--i, 0) * 18ms); transition: transform var(--dur-2, .24s) var(--ease, ease), border-color var(--dur-2, .24s), box-shadow var(--dur-2, .24s); }
 .tx-card:hover { transform: translateY(-2px); }

@@ -177,19 +177,22 @@ async function oneVariant(state, s, prompt, o, seed, skipped, notes) {
   if (s.polliKey) chain.push(['pollinations', () => viaPollinations(s, prompt, o.format === 'icon' ? 1024 : 1344, o.format === 'icon' ? 1024 : 768, seed)]);
   chain.push(['rovex', () => viaShared(state, prompt, o.format)]);
   let last = null;
+  let first = null; // erreur du premier fournisseur (clé refusée, quota…), plus parlante que « générateur Rovex pas prêt »
   for (const [name, call] of chain) {
-    if (skipped.has(name)) continue;
+    if (skipped.has(name)) { first = first || skipped.get(name); continue; }
     for (let attempt = 0; attempt < 2; attempt++) {
       try { return await call(); } catch (e) {
         last = e;
         if (e.stop) throw e;
-        if (e.skip) { skipped.add(name); notes.add(e.key); break; }
+        if (name !== 'rovex') first = first || e;
+        if (e.skip) { skipped.set(name, e); notes.add(e.key); break; }
         if (!e.retry || attempt) { notes.add(e.key || 'thumbFailed'); break; }
         await wait(2000);
       }
     }
   }
-  throw last || err('thumbFailed', 'No image generator answered');
+  const rovexOff = last && ['genShared', 'cloudDown', 'loginRequired'].includes(last.key);
+  throw (rovexOff && first) || last || err('thumbFailed', 'No image generator answered');
 }
 
 async function generate(state, a = {}) {
@@ -201,7 +204,7 @@ async function generate(state, a = {}) {
   if (!clean(o.game, 60) && !clean(o.scene, 300) && !clean(o.character, 160)) throw err('thumbEmptyForm', 'Give at least the game name, the scene or the character');
   const n = Math.max(1, Math.min(4, Number(a.count) || 4));
   const s = settings();
-  const skipped = new Set();
+  const skipped = new Map();
   const notes = new Set();
   const base = Math.floor(Math.random() * 1e6);
   const g = GENRES[o.genre];
