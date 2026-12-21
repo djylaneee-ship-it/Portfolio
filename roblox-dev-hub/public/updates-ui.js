@@ -2,12 +2,14 @@
 let PERF_TIMER = null;
 let PERF_HIST = []; // [{ cpu, mem }] des 60 dernières mesures (2 min)
 
+// Nombres au format de la langue (« 39,2 » en français), espace insécable avant l'unité, fine insécable avant %.
+const perfNum = (v, d = 1) => Number(v || 0).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
 function fmtBytes(n) {
   if (!(n >= 0)) return '–';
   const u = ['o', 'Ko', 'Mo', 'Go', 'To'];
   let i = 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
-  return `${n >= 100 || i === 0 ? Math.round(n) : n.toFixed(1)} ${t('perf.unit.' + u[i])}`;
+  return `${n >= 100 || i === 0 ? Math.round(n) : perfNum(n)}\u00a0${t('perf.unit.' + u[i])}`;
 }
 function fmtUptime(s) {
   const h = Math.floor(s / 3600);
@@ -33,10 +35,10 @@ function perfCards(p) {
   const usedPc = p.system.memTotal ? ((p.system.memTotal - p.system.memFree) / p.system.memTotal) * 100 : 0;
   const d = p.disk || {};
   return `
-    <div class="perf-card ${perfLevel(cpuPc, 25, 60)}"><small>${t('perf.cpu')}</small><b>${cpuPc.toFixed(1)} %</b>
+    <div class="perf-card ${perfLevel(cpuPc, 25, 60)}"><small>${t('perf.cpu')}</small><b>${perfNum(cpuPc)}\u202f%</b>
       <span>${t('perf.cpuOf', { n: p.system.cores, pc: p.system.cpu.toFixed(0) })}</span>${perfSpark(PERF_HIST.map((x) => x.cpu), 10)}</div>
     <div class="perf-card ${perfLevel(memPct, 15, 30)}"><small>${t('perf.ram')}</small><b>${fmtBytes(p.mem)}</b>
-      <span>${t('perf.ramOf', { pc: memPct.toFixed(1), used: usedPc.toFixed(0), total: fmtBytes(p.system.memTotal) })}</span>${perfSpark(PERF_HIST.map((x) => x.mem))}</div>
+      <span>${t('perf.ramOf', { pc: perfNum(memPct), used: perfNum(usedPc, 0), total: fmtBytes(p.system.memTotal) })}</span>${perfSpark(PERF_HIST.map((x) => x.mem))}</div>
     <div class="perf-card"><small>${t('perf.disk')}</small><b>${d.rows ? fmtBytes(d.used) : '…'}</b>
       <span>${d.free != null ? t('perf.diskFree', { free: fmtBytes(d.free) }) : t('perf.diskWait')}</span></div>
     <div class="perf-card"><small>${t('perf.uptime')}</small><b>${fmtUptime(p.uptime)}</b><span>v${esc(p.version)} · ${esc(p.system.platform)}</span></div>`;
@@ -47,7 +49,7 @@ function perfProcs(p) {
   const top = Math.max(...list.map((x) => x.mem), 1);
   return list.map((x) => `<div class="perf-row"><span class="perf-name">${esc(t('perf.proc.' + x.type) === 'perf.proc.' + x.type ? x.type : t('perf.proc.' + x.type))}</span>
     <i class="perf-bar"><i style="width:${((x.mem / top) * 100).toFixed(1)}%"></i></i>
-    <span class="perf-num">${fmtBytes(x.mem)}</span><span class="perf-num">${(x.cpu || 0).toFixed(1)} %</span></div>`).join('');
+    <span class="perf-num">${fmtBytes(x.mem)}</span><span class="perf-num">${perfNum(x.cpu)}\u202f%</span></div>`).join('');
 }
 
 function perfDisk(p) {
@@ -56,7 +58,7 @@ function perfDisk(p) {
   const top = Math.max(...d.rows.map((r) => r.size), 1);
   return d.rows.filter((r) => r.size > 0).slice(0, 14).map((r) => `<div class="perf-row"><span class="perf-name" title="${esc(r.path)}">${esc(t('perf.dir.' + r.name) === 'perf.dir.' + r.name ? r.name : t('perf.dir.' + r.name))}</span>
     <i class="perf-bar disk"><i style="width:${((r.size / top) * 100).toFixed(1)}%"></i></i>
-    <span class="perf-num">${fmtBytes(r.size)}</span><button class="icon-btn perf-open" data-path="${esc(r.path)}" title="${t('perf.show')}">📂</button></div>`).join('') || `<p class="sub">${t('perf.diskEmpty')}</p>`;
+    <span class="perf-num">${fmtBytes(r.size)}</span><button class="icon-btn perf-open" data-path="${esc(r.path)}" title="${t('perf.show')}" aria-label="${t('perf.show')}">${icon('external')}</button></div>`).join('') || `<p class="sub">${t('perf.diskEmpty')}</p>`;
 }
 
 function changelogHtml(cur) {
@@ -83,9 +85,14 @@ async function renderChangelog() {
   const errs = (er && er.errors) || [];
   if (p) PERF_HIST = [...PERF_HIST, { cpu: p.cpu, mem: p.mem }].slice(-60);
   view.innerHTML = `
-    ${pageHead('ROVEX HUB', t('nav.changelog'), t('cl.sub'))}
+    ${pageHead(t('navsec.app'), t('nav.changelog'), t('cl.sub'))}
     <div class="panel" data-spot>
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">⚡ ${t('perf.title')}</h3><span class="sub perf-live"><i></i>${t('perf.live')}</span></div>
+      <h3>${icon('changelog')} ${t('cl.title')}</h3>
+      <div class="cl-list">${changelogHtml(ver.version)}</div>
+      ${(window.CHANGELOG || []).length > 8 ? `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="cl-more">${t('cl.more')}</button></div>` : ''}
+    </div>
+    <div class="panel" data-spot>
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${icon('monitor')} ${t('perf.title')}</h3><span class="sub perf-live"><i></i>${t('perf.live')}</span></div>
       <p>${t('perf.text')}</p>
       ${p ? `<div class="perf-cards" id="perf-cards">${perfCards(p)}</div>
       <div class="two-col perf-detail">
@@ -94,16 +101,12 @@ async function renderChangelog() {
       </div>` : `<p class="sub">${t('err.server')}</p>`}
     </div>
     ${errs.length ? `<div class="panel" data-spot>
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">🐞 ${t('err.logTitle')}</h3>
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${icon('alert')} ${t('err.logTitle')}</h3>
         <div class="row"><button class="btn" id="err-copy">${t('err.logCopy')}</button><button class="btn" id="err-clear">${t('err.logClear')}</button></div></div>
       <p>${t('err.logText')}</p>
       <div class="err-list">${errs.slice(0, 12).map((e) => `<details class="err-row"><summary><span class="cl-kind ${e.where === 'server' ? 'fix' : ''}">${t('err.where.' + e.where)}</span><b>${esc(e.message)}</b>${e.count > 1 ? `<small>×${e.count}</small>` : ''}<small>${esc(new Date(e.at).toLocaleString(LANG))} · v${esc(e.version)}${e.page ? ' · ' + esc(e.page) : ''}</small></summary>${e.stack ? `<pre>${esc(e.stack)}</pre>` : ''}</details>`).join('')}</div>
     </div>` : ''}
-    <div class="panel" data-spot>
-      <h3>📝 ${t('cl.title')}</h3>
-      <div class="cl-list">${changelogHtml(ver.version)}</div>
-      ${(window.CHANGELOG || []).length > 8 ? `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="cl-more">${t('cl.more')}</button></div>` : ''}
-    </div>`;
+`;
   if ($('#err-copy')) $('#err-copy').onclick = async () => {
     const txt = `Rovex Hub v${ver.version} · ${navigator.userAgent}\n\n` + errs.map((e) => `[${e.at}] ${e.where} v${e.version} ×${e.count || 1} ${e.page || ''}\n${e.message}\n${e.stack || ''}`).join('\n\n');
     try { await navigator.clipboard.writeText(txt); toast(t('err.logCopied')); } catch { toast(t('err.generic'), true); }

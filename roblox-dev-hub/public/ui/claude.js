@@ -63,18 +63,20 @@ function cxHero(m) {
     ? `<a class="btn primary" href="#/chat">${icon('chat')}<span>${t('cx.openChat')}</span></a>`
     : st === 'linked' ? `<button class="btn primary" id="cx-recheck">${icon('refresh')}<span>${t('cl.recheck')}</span></button>`
       : `<button class="btn primary" id="cx-link">${icon('connect')}<span>${t('cl.link')}</span></button>`;
+  // Bouton secondaire : jamais vers l'onglet déjà ouvert juste en dessous.
   const second = st === 'active'
     ? `<button class="btn" data-goto="log">${icon('clock')}<span>${t('cx.seeLog')}</span></button>`
-    : `<button class="btn" data-goto="diag">${icon('target')}<span>${t('cx.seeDiag')}</span></button>`;
+    : CX_TAB === 'diag' ? `<button class="btn" data-goto="apps">${icon('monitor')}<span>${t('cx.tApps')}</span></button>`
+      : `<button class="btn" data-goto="diag">${icon('target')}<span>${t('cx.seeDiag')}</span></button>`;
   const host = String(m.url || '').replace(/^https?:\/\//, '');
   return `<section class="cx-hero ${st}" data-st="${st}" data-spot>
       <div class="cx-hero-ico"><span class="cx-orbit"></span><span class="cx-orbit two"></span>${icon('connect')}</div>
       <div class="cx-hero-body">
         ${uiChip(t('cx.st.' + st), tone)}
-        <h2>${esc(claudeStateLabel(m))}</h2>
-        <p>${t('cx.stt.' + st)}</p>
+        <h2>${t('cx.h.' + st)}</h2>
+        <p>${t(st === 'none' && when ? 'cx.stt.lost' : 'cx.stt.' + st, { when: when ? ago(when) : '' })}</p>
         <div class="cx-meta">
-          <span>${icon('monitor')}${t('cx.client')} <b>${esc(m.client || '—')}</b></span>
+          ${m.client ? `<span>${icon('monitor')}${t('cx.client')} <b>${esc(m.client)}</b></span>` : ''}
           <span>${icon('clock')}${t('cx.seen')} <b>${when ? ago(when) : t('dg.never')}</b></span>
           <span>${icon('globe')}${t('cx.server')} <code>${esc(host)}</code><button type="button" class="cx-mini" data-cxcopy="${esc(m.url)}" title="${t('copy')}">${icon('copy')}</button></span>
         </div>
@@ -130,7 +132,7 @@ async function renderConnect() {
     ['Codex CLI', 'Cx', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
   ];
   view.innerHTML = `
-    ${pageHead(t('cn.eyebrow'), t('nav.connect'), t('cx.cnSub'))}
+    ${pageHead(t('navsec.claude'), t('nav.connect'), t('cx.cnSub'))}
     ${cxHero(m)}
     <div class="cx-tabbar" id="cx-tabbar">${uiTabs([['diag', t('cx.tDiag'), 'target'], ['apps', t('cx.tApps'), 'monitor'], ['adv', t('cx.tAdv'), 'sliders'], ['log', t('cx.tLog'), 'clock']], CX_TAB, 'cx-tabs')}</div>
     <div class="cx-pane" data-pane="diag"><div class="panel cx-diag" id="cn-diag"><div class="skel" style="min-height:260px"></div></div></div>
@@ -213,8 +215,18 @@ async function loadDiag() {
     $('#dg-run', box).onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
     return;
   }
-  const level = (x) => (x.ok === true ? 'ok' : x.ok === 'warn' || x.optional ? 'warn' : 'ko');
-  const ICO = { ok: 'check', warn: 'alert', ko: 'x' };
+  // Claude Code installé suffit : Claude Desktop absent n'est alors qu'un avertissement,
+  // et ses deux points suivants attendent (rien à réparer tant qu'il n'est pas installé).
+  const byId = (id) => r.checks.find((x) => x.id === id);
+  const codeOk = (byId('codeInstalled') || {}).ok === true;
+  const deskOk = (byId('desktopInstalled') || {}).ok === true;
+  const level = (x) => {
+    if (x.ok === true) return 'ok';
+    if (!deskOk && (x.id === 'desktopLinked' || x.id === 'desktopActive')) return 'wait';
+    if (x.id === 'desktopInstalled' && codeOk) return 'warn';
+    return x.ok === 'warn' || x.optional ? 'warn' : 'ko';
+  };
+  const ICO = { ok: 'check', warn: 'alert', ko: 'x', wait: 'clock' };
   const bad = r.checks.filter((x) => level(x) === 'ko');
   const okN = r.checks.filter((x) => level(x) === 'ok').length;
   const pct = r.checks.length ? Math.round((okN / r.checks.length) * 100) : 0;
@@ -236,15 +248,16 @@ async function loadDiag() {
         <div class="cx-group-head"><span class="cx-group-ico">${icon(ico)}</span><b>${name}</b>${uiChip(`${okG}/${list.length}`, okG === list.length ? 'ok' : list.some((x) => level(x) === 'ko') ? 'err' : 'warn')}</div>
         ${list.map((x, i) => {
           const l = level(x);
-          const sub = x.when ? t('cl.lastSeen', { when: ago(x.when) }) : x.detail ? cxShortPath(x.detail) : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? t('dg.never') : '';
+          const sub = l === 'wait' ? '' : x.when ? t('cl.lastSeen', { when: ago(x.when) }) : x.detail ? cxShortPath(x.detail) : l !== 'ok' && (x.id === 'lastCall' || x.id.endsWith('Active')) ? t('dg.never') : '';
           return `<div class="cx-check ${l}" style="--i:${gi * 3 + i}"><span class="cx-check-ico">${icon(ICO[l])}</span><div class="cx-check-body">
             <b>${t('dg.' + x.id)}${x.optional && l !== 'ok' ? ` <em>${t('dg.optional')}</em>` : ''}</b>
             ${sub ? `<small class="mono"${x.detail && !x.when ? ` title="${esc(x.detail)}"` : ''}>${esc(sub)}</small>` : ''}
-            ${l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}</div></div>`;
+            ${l === 'wait' ? `<p>${t('cx.dgWaitDesktop')}</p>` : l !== 'ok' ? `<p>${t('dg.fix.' + x.id)}</p>` : ''}
+            ${x.id === 'desktopInstalled' && l !== 'ok' ? `<a class="btn small" href="https://claude.ai/download" target="_blank" rel="noopener">${icon('download')}<span>${t('cl.download')}</span></a>` : ''}</div></div>`;
         }).join('')}</div>`;
     }).join('')}</div>
     ${r.others.length ? `<p class="cx-note">${icon('info')}<span>${t('cn.othersSeen', { list: esc(r.others.map((o) => o.name).join(', ')) })}</span></p>` : ''}
-    <div class="cx-diag-foot">${r.fixable ? `<button class="btn primary" id="dg-fix">${icon('wrench')}<span>${t('cn.diagFix')}</span></button>` : ''}<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button></div>`;
+    <div class="cx-diag-foot">${r.fixable ? `<button class="btn" id="dg-fix">${icon('wrench')}<span>${t('cn.diagFix')}</span></button>` : ''}<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button></div>`;
   $('#dg-run', box).onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
   const fix = $('#dg-fix', box);
   if (fix) fix.onclick = async () => {
@@ -332,7 +345,7 @@ async function renderSkills() {
   const on = data.skills.filter((x) => x.enabled).length;
   const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
   view.innerHTML = `
-    ${pageHead(t('sk.eyebrow'), t('sk.title'), t('cx.skSub'), `<button class="btn primary admin-only" id="sk-code">${icon(data.codeInstalled ? 'refresh' : 'download')}<span>${data.codeInstalled ? t('sk.codeUpdate') : t('sk.codeInstall')}</span></button>`)}
+    ${pageHead(t('navsec.claude'), t('sk.title'), t('cx.skSub'), `<button class="btn primary admin-only" id="sk-code">${icon(data.codeInstalled ? 'refresh' : 'download')}<span>${data.codeInstalled ? t('sk.codeUpdate') : t('sk.codeInstall')}</span></button>`)}
     <div class="cx-skbar">
       <div class="cx-how">${[['target', 'sk.f1'], ['download', 'sk.f2'], ['library', 'sk.f3'], ['sliders', 'sk.f4']].map(([ico, k], i) => `<div class="cx-how-step" style="--i:${i}"><span>${icon(ico)}</span><div><b>${t(k + 't')}</b><small>${t(k)}</small></div></div>`).join('')}</div>
     </div>
@@ -343,7 +356,7 @@ async function renderSkills() {
       <span class="cx-core-side"><small>${t('cx.words', { n: num(words(data.core.instructions)) })}</small><span class="btn small">${icon('eye')}<span>${t('cx.seeText')}</span></span></span>
     </button>
     <div class="section-head cx-head2"><div><h2>${t('cx.skList')}</h2><p class="sub">${t('cx.skListT')}</p></div>
-      <div class="row">${uiChip(`${on}/${total} ${t('cx.skActive')}`, on ? 'ok' : 'muted', 'check')}${uiChip(`${data.codeInstalled}/${total} ${t('cx.skInCode')}`, data.codeInstalled ? 'accent' : 'muted', 'terminal')}</div></div>
+      <div class="row">${uiChip(`${on}/${total} ${t('cx.skActive')}`, on ? 'ok' : 'muted', 'check')}${isAdmin() ? uiChip(`${data.codeInstalled}/${total} ${t('cx.skInCode')}`, data.codeInstalled ? 'accent' : 'muted', 'terminal') : ''}</div></div>
     <div class="cx-sk-grid">${data.skills.map((x, i) => {
       const c = cat(x.id);
       return `<article class="cx-sk ${x.enabled ? '' : 'off'}" style="--c:${c.color};--i:${i}" data-sk="${x.id}" data-spot tabindex="0">
@@ -351,8 +364,8 @@ async function renderSkills() {
           ${x.enabled ? uiChip(t('cx.on'), 'ok') : uiChip(t('sk.disabled'), 'muted')}</div>
         <p class="cx-sk-learn"><span>${t('cx.learns')}</span>${esc(c.desc)}</p>
         <div class="cx-sk-stats">
-          <span title="${t('cx.nEx', { n: x.totals.examples })}"><b>${icon('examples')}${num(x.totals.examples)}</b><small>${t('cx.ex')}</small></span>
-          <span title="${t('cx.nRes', { n: num(x.totals.resources) })}"><b>${icon('video')}${num(x.totals.resources)}</b><small>${t('cx.res')}</small></span>
+          <span title="${t('cx.nEx', { n: x.totals.examples })}"><b>${icon('examples')}${num(x.totals.examples)}</b><small>${t('cx.ex', { n: x.totals.examples })}</small></span>
+          <span title="${t('cx.nRes', { n: num(x.totals.resources) })}"><b>${icon('video')}${num(x.totals.resources)}</b><small>${t('cx.res', { n: x.totals.resources })}</small></span>
           <span title="${t('cx.nOs', { n: num(x.totals.opensource) })}"><b>${icon('opensource')}${num(x.totals.opensource)}</b><small>${t('cx.os')}</small></span>
         </div>
         <div class="cx-sk-foot"><small>${icon('changelog')}${t('cx.words', { n: num(words(x.instructions)) })}${x.custom ? ' · ' + t('sk.custom') : ''}</small><span class="btn small">${icon('eye')}<span>${t('cx.seeText')}</span></span></div>
@@ -360,7 +373,7 @@ async function renderSkills() {
     }).join('')}</div>
     <div class="cx-grid2">
       <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('monitor')}</span><div><h3>Claude Desktop</h3><p>${t('sk.desktop')}</p></div></div></div>
-      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('terminal')}</span><div><h3>Claude Code</h3><p>${t('sk.code', { dir: `<code title="${esc(data.codeDir)}">${esc(cxShortPath(data.codeDir))}</code>` })}</p></div></div></div>
+      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('terminal')}</span><div><h3>Claude Code</h3><p>${data.codeInstalled ? t('sk.code', { dir: `<code title="${esc(data.codeDir)}">${esc(cxShortPath(data.codeDir))}</code>` }) : t(isAdmin() ? 'sk.codeNone' : 'sk.codeMember')}</p></div></div></div>
     </div>`;
   $$('[data-sk]').forEach((b) => {
     b.onclick = () => openSkill(b.dataset.sk);
@@ -468,6 +481,11 @@ const cxSlots = (text) => [...new Set([...String(text).matchAll(/\[\[([^\]\n]{1,
 const cxFill = (p, vals = {}) => (typeof fillPrompt === 'function' ? fillPrompt(p.text, vals, { lang: LANG, cat: p.cat, remind: !p.custom }) : p.text);
 // Aperçu d'une carte : les trous en surbrillance.
 const cxPreviewHtml = (text) => esc(text).replace(/\[\[([^\]\n]{1,40})\]\]/g, (_, s) => `<mark>${esc(cxSlotLabel(s))}</mark>`).replace(/\n/g, '<br>');
+// Aperçu des cartes seulement : sans la formule d'ouverture commune (« En utilisant Rovex Hub, ») et sur une ligne.
+const cxCardPreview = (text) => {
+  const s = String(text || '').replace(/^\s*(En utilisant|Using|Usando( o)?) Rovex Hub,\s*/i, '');
+  return cxPreviewHtml(s.charAt(0).toUpperCase() + s.slice(1)).replace(/(<br>)+/g, ' ');
+};
 
 // Envoi au Chat Claude : on ouvre le chat et on pose le prompt dans la zone de saisie (l'utilisateur relit puis envoie).
 function cxToChat(text) {
@@ -504,7 +522,7 @@ async function renderPrompts() {
   const kinds = CX_KINDS.filter(([k]) => all.some((p) => p.kind === k));
   if (CX_PF.kind && !kinds.some(([k]) => k === CX_PF.kind)) CX_PF.kind = '';
   view.innerHTML = `
-    ${pageHead(t('nav.prompts'), t('cx.pHead'), t('cx.pSub'), isAdmin() ? `<button class="btn" id="cx-pnew">${icon('plus')}<span>${t('cx.pNew')}</span></button>` : '')}
+    ${pageHead(t('navsec.claude'), t('cx.pHead'), t('cx.pSub'), isAdmin() ? `<button class="btn" id="cx-pnew">${icon('plus')}<span>${t('cx.pNew')}</span></button>` : '')}
     <div class="cx-tabbar" id="cx-ptabs">${uiTabs([['models', t('cx.pModels'), 'prompts'], ['boost', t('cx.pBoost'), 'wand']], CX_PTAB, 'cx-tabs')}</div>
     <div class="cx-pane" data-pane="models">
       ${loaded && all.length ? `<div class="cx-ptools">
@@ -550,7 +568,7 @@ async function renderPrompts() {
       return `<article class="cx-pr" data-pid="${esc(p.id)}" style="--i:${Math.min(i, 14)};--c:${c ? c.color : '#A78BFA'}" tabindex="0">
         <div class="cx-pr-top"><span class="cx-pr-ico">${icon(p.ico)}</span><div><h3>${esc(p.title)}</h3><small>${t('cx.k.' + p.kind)}${c ? ' · ' + esc(c.label) : ''}</small></div>
           ${p.custom && isAdmin() ? `<button type="button" class="cx-mini cx-pdel" data-pdel="${esc(p.raw)}" title="${t('delete')}">${icon('trash')}</button>` : ''}</div>
-        <p class="cx-pr-text">${cxPreviewHtml(p.text)}</p>
+        <p class="cx-pr-text">${cxCardPreview(p.text)}</p>
         <div class="cx-pr-foot">
           <button type="button" class="btn small" data-pcopy="${esc(p.id)}">${icon('copy')}<span>${t('copy')}</span></button>
           <button type="button" class="btn small cx-soft" data-pchat="${esc(p.id)}">${icon('chat')}<span>${t('cx.toChat')}</span></button>
@@ -719,7 +737,7 @@ async function renderLevel() {
   const cats = [...lv.categories].sort((a, b) => b.mastery - a.mastery);
   const done = lv.badges.filter((b) => b.done).length;
   view.innerHTML = `
-    ${pageHead(t('lv.eyebrow'), t('lv.title'), t('lv.sub'))}
+    ${pageHead(t('navsec.claude'), t('lv.title'), t('lv.sub'))}
     <section class="cx-lv-hero" data-spot>
       <div class="cx-lv-ring">${ring(lv.progress, `<small>${t('lv.level')}</small><b>${lv.level}</b><span>${t('cx.toNext', { n: lv.progress, level: lv.level + 1 })}</span>`)}</div>
       <div class="cx-lv-main">
@@ -732,17 +750,17 @@ async function renderLevel() {
       </div>
     </section>
     <div class="cx-lv-stats">${[['chat', lv.totals.calls, 'lv.calls'], ['examples', lv.totals.examplesUsed, 'lv.examplesUsed'], ['check', lv.totals.validated, 'stat.examples'], ['library', lv.totals.resources, 'stat.resources'], ['target', lv.overall, 'lv.overall']].map(([ico, n, k], i) => `
-      <div class="cx-stat" style="--i:${i}"><span class="cx-tile">${icon(ico)}</span><div><b data-count="${n}">0</b><small>${t(k)}</small></div></div>`).join('')}</div>
+      <div class="cx-stat" style="--i:${i}"><span class="cx-tile">${icon(ico)}</span><div><b>${k === 'lv.overall' ? `<span data-count="${n}">0</span>\u202f%` : `<span data-count="${n}">0</span>`}</b><small>${t(k)}</small></div></div>`).join('')}</div>
     <div class="panel cx-card" data-spot>
       <div class="cx-card-head"><span class="cx-tile">${icon('level')}</span><div><h3>${t('lv.mastery')}</h3><p>${t('lv.masteryT')}</p></div></div>
       <div class="cx-mastery">${cats.map((c, i) => { const k = cat(c.id); return `
         <div class="cx-mrow" style="--c:${k.color};--i:${i}"><span class="cx-mico">${icon(cxCatIco(c.id))}</span>
-          <div class="cx-mbody"><div class="cx-mtop"><b>${esc(k.label)}</b><span>${c.mastery}%</span></div>
+          <div class="cx-mbody"><div class="cx-mtop"><b>${esc(k.label)}</b><span>${c.mastery}\u202f%</span></div>
             <div class="cx-mbar"><i data-w="${c.mastery}"></i></div>
-            <small>${t('lv.catDetail', { e: c.examples, r: num(c.resources), u: c.uses })}</small></div></div>`; }).join('')}</div>
+            <small>${[t('lv.nEx', { n: c.examples }), t('lv.nRes', { n: c.resources, num: num(c.resources) }), t('lv.nUse', { n: c.uses })].join(' · ')}</small></div></div>`; }).join('')}</div>
     </div>
     <div class="cx-lv-grid">
-      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('trending')}</span><div><h3>${t('lv.chart')}</h3></div></div>${xpChart(lv.history)}</div>
+      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('trending')}</span><div><h3>${t('lv.chart')}</h3></div></div>${cxXpChart(lv.history)}</div>
       <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('rocket')}</span><div><h3>${t('lv.tips')}</h3></div></div>
         <div class="cx-tips">${lv.tips.map((x) => {
           const label = t('tip.' + x.k, { cat: x.p ? esc(cat(x.p.cat).label) : '' });
@@ -758,6 +776,27 @@ async function renderLevel() {
     </div>`;
   animateBars(view);
   checkLevelUp(lv);
+}
+
+// Courbe d'XP du Niveau : échelle resserrée entre le min et le max, gain en légende, valeurs aux extrémités.
+function cxXpChart(history) {
+  if (!history || history.length < 2) return `<p class="sub" style="font-size:13.5px">${t('lv.chartEmpty')}</p>`;
+  const first = history[0], end = history[history.length - 1];
+  const gain = end.xp - first.xp;
+  const days = Math.max(1, Math.round((Date.parse(end.d) - Date.parse(first.d)) / 864e5) || history.length - 1);
+  if (gain <= 0) return `<p class="sub" style="font-size:13.5px">${t('lv.chartFlat', { n: days })}</p>`;
+  const W = 700, H = 170, P = 14;
+  const xs = history.map((h) => h.xp);
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  const pts = history.map((h, i) => [P + (i * (W - 2 * P)) / (history.length - 1), H - P - ((h.xp - lo) / (hi - lo || 1)) * (H - 2 * P)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return `<p class="cx-xp-gain"><b>${t('lv.chartGain', { n: num(gain), d: days })}</b></p>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs><linearGradient id="cxchartgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(167,139,250,.12)"/><stop offset="1" stop-color="rgba(167,139,250,0)"/></linearGradient></defs>
+    <path class="area" style="fill:url(#cxchartgrad)" d="${line} L ${last[0]} ${H} L ${pts[0][0]} ${H} Z"/><path class="line" d="${line}"/>
+    <circle class="dot" cx="${last[0]}" cy="${last[1]}" r="6"/></svg>
+    <div class="xpmeta"><span>${date(first.d)} · <b>${num(first.xp)} XP</b></span><span>${date(end.d)} · <b>${num(end.xp)} XP</b></span></div>`;
 }
 
 // ---------- Chat Claude : la hauteur suit la vraie place sous la barre du haut (une ou deux lignes) ----------

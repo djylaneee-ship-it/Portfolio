@@ -18,6 +18,7 @@ const rsKb = (n) => (n >= 1024 ? (n / 1024).toFixed(n >= 10240 ? 0 : 1) + ' Ko' 
 // ---------- Roblox Studio : Rovex se branche sur le serveur MCP de Studio et repasse ses outils à Claude ----------
 let rsPollTimer = null;
 let rsTestHtml = ''; // dernier résultat du test, gardé quand l'état se met à jour
+let rsStudioFound = false; // Roblox Studio trouvé sur ce PC (dossier content), lu au chargement de la page
 async function renderRobloxStudio() {
   rsTestHtml = '';
   // Les places arrivent après coup : Studio peut être lent, la page s'affiche tout de suite.
@@ -25,9 +26,11 @@ async function renderRobloxStudio() {
   const [d, ra] = await Promise.all([api('/robloxstudio'), api('/robloxstudio/assets').catch(() => null)]);
   const st = d.status || {};
   const tools = st.tools || [];
+  rsStudioFound = Boolean(ra && ra.contentDirs);
+  // En-tête : actions secondaires ; « Reconnecter » ne sert que pont allumé. L'action principale est l'interrupteur de la carte d'état.
   view.innerHTML = `
     <div id="rs-page">
-    ${pageHead('ROBLOX STUDIO', t('nav.rstudio'), t('rs.sub'), `<button class="btn" id="rs-retry">${icon('refresh')}${t('rs.retry')}</button><button class="btn primary" id="rs-test">${icon('play')}${t('rs.test')}</button>`)}
+    ${pageHead(t('navsec.roblox'), t('nav.rstudio'), t('rs.sub'), `${d.enabled ? `<button class="btn" id="rs-retry">${icon('refresh')}${t('rs.retry')}</button>` : ''}<button class="btn" id="rs-test">${icon('play')}${t('rs.test')}</button>`)}
     <div id="rs-live"></div>
     <div class="rs-cols">
       <section class="rs-sec">
@@ -39,8 +42,9 @@ async function renderRobloxStudio() {
         ${ra ? `<div class="panel rs-assets">
           <div class="rs-line"><div><b>${t('ra.auto')}</b><small>${t('rs.assetsAuto')}</small></div><label class="switch"><input type="checkbox" id="ra-auto" ${ra.auto ? 'checked' : ''}><span></span></label></div>
           <div class="rs-packs">${ra.packs.map((p) => `<span class="rs-pack" title="${esc(p.path)}">${icon('cube')}${esc(p.name)}</span>`).join('')}</div>
-          <p class="rs-note">${t('rs.assetsWhere')} <code>ReplicatedStorage.RovexAssets</code> · v${esc(String(ra.version))}${ra.items ? ' · ' + t('rs.assetsItems', { n: ra.items }) : ''}${ra.contentDirs ? '' : ' · ' + t('ra.noStudio')}</p>
-          <div class="row"><button class="btn" id="ra-now">${icon('download')}${t('rs.importAll')}</button><button class="btn" id="ra-folder">${icon('folders')}${t('ra.folder')}</button></div>
+          <p class="rs-note">${t('rs.assetsWhere')} <code>ReplicatedStorage.RovexAssets</code> · ${t('rs.packsV', { v: esc(String(ra.version)) })}${ra.items ? ' · ' + t('rs.assetsItems', { n: ra.items }) : ''}</p>
+          ${ra.contentDirs ? '' : `<div class="row">${uiChip(t('ra.noStudio'), 'warn', 'alert')}</div>`}
+          <div class="row"><button class="btn" id="ra-now" ${ra.contentDirs ? '' : 'disabled'}>${icon('download')}${t('rs.importAll')}</button><button class="btn" id="ra-folder">${icon('folders')}${t('ra.folder')}</button></div>
           <p class="rs-note">${t('ra.help')}</p>
         </div>` : `<div class="panel">${uiEmpty({ ico: 'alert', title: t('rs.err.generic'), text: '' })}</div>`}
         <div class="rs-sec-head" style="margin-top:22px"><h2>${icon('wrench')}${t('rs.toolsTitle')}</h2><p>${t('rs.toolsText', { prefix: esc(d.prefix) })}</p></div>
@@ -77,7 +81,7 @@ async function renderRobloxStudio() {
     try { await fn(); transition(renderRobloxStudio); } catch (e) { toast(rsErr(e), true); b.disabled = false; b.innerHTML = old; }
   };
   $('#rs-save').onclick = (e) => run(e.currentTarget, () => api('/robloxstudio', { method: 'PUT', body: { config: $('#rs-cfg').value, enabled: true } }));
-  $('#rs-retry').onclick = (e) => run(e.currentTarget, () => api('/robloxstudio/restart', { method: 'POST' }));
+  if ($('#rs-retry')) $('#rs-retry').onclick = (e) => run(e.currentTarget, () => api('/robloxstudio/restart', { method: 'POST' }));
   $('#rs-test').onclick = (e) => rsTest(e.currentTarget);
   if ($('#ra-auto')) $('#ra-auto').onchange = (e) => api('/robloxstudio/assets', { method: 'PUT', body: { auto: e.target.checked } }).then(() => toast(t('toast.saved'))).catch((er) => toast(rsErr(er), true));
   if ($('#ra-now')) $('#ra-now').onclick = (e) => rsImport(e.currentTarget, null);
@@ -132,6 +136,9 @@ function rsDrawLive(d, pl, quiet) {
       <span class="rs-check-ico">${icon(ok === true ? 'check' : ok === false ? 'x' : ico)}</span>
       <span class="rs-check-txt"><small>${label}</small><b>${value}</b></span></div>`;
   const server = st.server ? esc([st.server.name, st.server.version].filter(Boolean).join(' ')) : '';
+  // La section des places a pu être déplacée sous le guide au dessin précédent : on la retire avant de redessiner.
+  const moved = $('#rs-places-sec');
+  if (moved && !moved.closest('#rs-live')) moved.remove();
   $('#rs-live').innerHTML = `
     <section class="panel rs-hero ${tone} ${quiet ? 'quiet' : ''}">
       <div class="rs-hero-top">
@@ -148,19 +155,20 @@ function rsDrawLive(d, pl, quiet) {
       ${state === 'error' && st.error ? `<details class="rs-tech"><summary>${icon('terminal')}${t('rs.tech')}</summary><code>${esc(st.error)}</code></details>` : ''}
       <div id="rs-test-out">${rsTestHtml}</div>
     </section>
-    <section class="rs-sec">
+    <section class="rs-sec" id="rs-places-sec">
       <div class="rs-sec-head"><h2>${icon('cube')}${t('rs.placesTitle')}</h2><p>${t('rs.placesText')}</p></div>
       ${rsPlacesHtml(d, pl, state, why)}
     </section>`;
   // Guide : chaque étape cochée d'après l'état réel.
   const steps = [
-    ['download', 'rs.g1', 'rs.g1t', state === 'ready'],
+    ['download', 'rs.g1', 'rs.g1t', state === 'ready' || rsStudioFound],
     ['robloxstudio', 'rs.s1', 'rs.s1t', state === 'ready'],
     ['cube', 'rs.g3', 'rs.g3t', places.length > 0],
     ['connect', 'rs.g4', 'rs.g4t', Boolean(d.enabled)],
     ['chat', 'rs.s3', 'rs.s3t', null],
   ];
-  const next = steps.findIndex((s) => s[3] === false);
+  // Pont coupé : la prochaine étape est de l'allumer (étape 4), pas de réinstaller Studio.
+  const next = !d.enabled ? 3 : steps.findIndex((s) => s[3] === false);
   if ($('#rs-guide')) $('#rs-guide').innerHTML = steps.map(([ico, h, p, done], i) => `
     <li class="rs-step ${done ? 'done' : i === next ? 'next' : ''}">
       <span class="rs-step-ico">${icon(done ? 'check' : ico)}</span>
@@ -190,12 +198,16 @@ function rsDrawLive(d, pl, quiet) {
   $$('[data-act="test"]', $('#rs-live')).forEach((b) => b.onclick = () => rsTest($('#rs-test')));
   const dot = $('#rs-dot');
   if (dot) dot.hidden = state !== 'ready';
+  // Tant que tout n'est pas prêt, le guide passe avant « Places ouvertes » (qui n'a alors qu'un état vide).
+  const sec = $('#rs-places-sec');
+  const cols = $('#rs-page .rs-cols');
+  if (sec && cols && state !== 'ready') cols.after(sec);
 }
 
 // Cartes des places ouvertes (ou l'état vide qui dit quoi faire).
 function rsPlacesHtml(d, pl, state, why) {
   const places = (pl && pl.places) || [];
-  if (state === 'off') return uiEmpty({ ico: 'connect', title: t('rs.e.offTitle'), text: t('rs.e.offText'), action: `<button class="btn primary" data-act="on">${icon('connect')}${t('rs.e.offBtn')}</button>` });
+  if (state === 'off') return uiEmpty({ ico: 'connect', title: t('rs.e.offTitle'), text: t('rs.e.offText') });
   if (state === 'starting' || (state === 'ready' && pl === undefined)) return `<div class="rs-places"><div class="skel" style="min-height:150px"></div><div class="skel" style="min-height:150px"></div></div>`;
   if (state === 'error') return uiEmpty({ ico: 'alert', title: t('rs.e.errTitle'), text: `${why}<br>${t('rs.e.errText')}`, action: `<button class="btn" data-act="test">${icon('play')}${t('rs.test')}</button>` });
   if (!places.length && pl && pl.listError) return uiEmpty({ ico: 'clock', title: t('rs.e.busyTitle'), text: esc(rsErr({ key: pl.listError })), action: `<button class="btn" data-act="test">${icon('play')}${t('rs.test')}</button>` });
@@ -350,7 +362,7 @@ async function renderPlace(params) {
   const link = (t2) => `#/place?s=${encodeURIComponent(s)}${t2 === 'values' ? '&tab=values' : ''}`;
   view.innerHTML = `
     <div id="pl-page">
-    ${pageHead('ROBLOX STUDIO', esc(p.name), t('pl.sub'), `<a class="btn" href="#/robloxstudio">${icon('arrow-left')}${t('rs.allPlaces')}</a><button class="btn" id="pl-refresh">${icon('refresh')}${t('pl.refresh')}</button>`)}
+    ${pageHead(t('navsec.roblox'), esc(p.name), t('pl.sub'), `<a class="btn" href="#/robloxstudio">${icon('arrow-left')}${t('rs.allPlaces')}</a><button class="btn" id="pl-refresh">${icon('refresh')}${t('pl.refresh')}</button>`)}
     <div class="pl-bar">${uiTabs([['scripts', t('pl.scripts'), 'opensource'], ['values', t('pl.values'), 'sliders']], tab, 'pl-tabs2')}<div class="pl-meta" id="pl-meta"></div></div>
     <div id="pl-body"><div class="pl-grid"><div class="skel" style="min-height:420px"></div><div class="skel" style="min-height:420px"></div></div></div>
     </div>`;

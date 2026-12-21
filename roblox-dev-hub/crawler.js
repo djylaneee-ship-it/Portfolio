@@ -592,7 +592,9 @@ class Crawler {
   // Ajoute une chaîne aux chaînes suivies (sans doublon). Renvoie true si elle est nouvelle.
   follow(ch, category) {
     const st = this.getState();
-    if (!ch.channelId || st.channels.some((c) => c.channelId === ch.channelId)) return false;
+    // Même chaîne déjà suivie : même channelId, ou même @pseudo (sans tenir compte des majuscules).
+    const h = String(ch.handle || '').trim().toLowerCase();
+    if (!ch.channelId || st.channels.some((c) => c.channelId === ch.channelId || (h && String(c.handle || '').trim().toLowerCase() === h))) return false;
     st.channels.push({
       id: this.newId(), handle: ch.handle || ch.channelId, name: ch.name, avatar: ch.avatar || '',
       channelId: ch.channelId, category: category || '', subscribers: ch.subscribers || '',

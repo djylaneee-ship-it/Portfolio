@@ -83,7 +83,7 @@ const ICONS = {
  "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>",
  "pin": "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>"
 };
-const ICON_ALIAS = {"claude": "chat", "connect": "plug", "roblox": "robloxstudio", "settings": "sliders", "youtube": "youtube", "video": "video", "ai": "studio", "bolt": "explore", "shield": "admin", "star": "skills", "book": "library", "code": "opensource", "rss": "channels", "doc": "changelog"};
+const ICON_ALIAS = {"claude": "chat", "plug": "connect", "roblox": "robloxstudio", "settings": "sliders", "youtube": "youtube", "video": "video", "ai": "studio", "bolt": "explore", "shield": "admin", "star": "skills", "book": "library", "code": "opensource", "rss": "channels", "doc": "changelog"};
 function icon(name, cls = '') {
   const d = ICONS[name] || ICONS[ICON_ALIAS[name]] || ICONS.dot;
   return `<svg class="line ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;

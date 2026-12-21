@@ -75,9 +75,11 @@ function palRender() {
   const q = $('#pal-q').value;
   PAL.items = palItems(q);
   PAL.sel = Math.min(PAL.sel, Math.max(0, PAL.items.length - 1));
-  $('#pal-list').innerHTML = PAL.items.length ? PAL.items.map((x, i) => `<button class="pal-row ${i === PAL.sel ? 'on' : ''}" data-i="${i}" style="--i:${i}">
+  // Sans recherche : liste groupée par section (titre de section une fois) ; avec recherche, la section reste à droite.
+  const grouped = !q.trim();
+  $('#pal-list').innerHTML = PAL.items.length ? PAL.items.map((x, i) => `${grouped && x.sec && (i === 0 || PAL.items[i - 1].sec !== x.sec) ? `<div class="pal-sec">${esc(x.sec)}</div>` : ''}<button class="pal-row ${i === PAL.sel ? 'on' : ''}" data-i="${i}" style="--i:${i}">
       <span class="pal-ic">${x.icon || (x.kind === 'search' ? '<svg class="line" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' : '<svg class="line" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>')}</span>
-      <b>${esc(x.label)}</b><small>${esc(x.sec || '')}</small></button>`).join('') : `<p class="pal-empty">${t('shell.nothing')}</p>`;
+      <b>${esc(x.label)}</b>${grouped ? '' : `<small>${esc(x.sec || '')}</small>`}</button>`).join('') : `<p class="pal-empty">${t('shell.nothing')}</p>`;
   const on = $('#pal-list .pal-row.on');
   if (on) on.scrollIntoView({ block: 'nearest' });
 }
@@ -93,9 +95,9 @@ function palOpen() {
   el.className = 'pal';
   el.innerHTML = `<div class="pal-back"></div><div class="pal-card" role="dialog" aria-modal="true">
     <label class="pal-in"><svg class="line" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="pal-q" placeholder="${esc(t('shell.palPh'))}" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></label>
+      <input id="pal-q" placeholder="${esc(t('shell.palPh'))}" autocomplete="off" spellcheck="false"><kbd>${t('shell.kEsc')}</kbd></label>
     <div class="pal-list" id="pal-list"></div>
-    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> ${t('shell.move')}</span><span><kbd>Enter</kbd> ${t('shell.open')}</span></div></div>`;
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> ${t('shell.move')}</span><span><kbd>${t('shell.kEnter')}</kbd> ${t('shell.open')}</span></div></div>`;
   document.body.append(el);
   PAL = { el, items: [], sel: 0 };
   // Apparition animée ; la cascade des lignes ne joue qu'à l'ouverture (pas à chaque lettre tapée).

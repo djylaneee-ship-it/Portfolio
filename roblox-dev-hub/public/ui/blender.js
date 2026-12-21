@@ -44,7 +44,7 @@ function bxHero(d) {
     uiChip(esc(t('bl.fact.addon', { v: d.addon || '?' })), d.addonOld ? 'warn' : 'ok', d.addonOld ? 'alert' : 'check'),
     uiChip(esc(bxFile(d.file) || t('bl.noFile')), 'muted', 'folders'),
     d.latency !== null && d.latency !== undefined ? uiChip(esc(t('bl.ms', { n: d.latency })), 'muted', 'clock') : '',
-  ] : [uiChip(esc(`127.0.0.1:${d.port}`), 'muted', 'plug'), uiChip(esc(t('bl.fact.need', { v: d.addonVersion })), 'muted', 'download')];
+  ] : [uiChip(esc(`127.0.0.1:${d.port}`), 'muted', 'connect'), uiChip(esc(t('bl.fact.need', { v: d.addonVersion })), 'muted', 'download')];
   const last = d.last;
   return `<section class="bx-hero bx-${st}" data-spot>
     <div class="bx-orb" aria-hidden="true"><span class="bx-ring"></span>${icon('blender')}<i class="bx-badge">${icon(ico)}</i></div>
@@ -86,10 +86,10 @@ function bxGuide(d) {
   const steps = [
     ['download', 'bl.g1', 'bl.g1t', reach, `<button class="btn primary small" id="bx-addon">${icon('download')} ${t('bl.download')}</button>`],
     ['sliders', 'bl.g2', 'bl.g2t', reach, `<span class="bx-path">${['Edit', 'Preferences', 'Add-ons'].map((x) => `<kbd>${x}</kbd>`).join(icon('chevron-right'))}</span>`],
-    ['upload', 'bl.g3', 'bl.g3t', reach, `<span class="bx-path"><kbd>⌄</kbd>${icon('chevron-right')}<kbd>Install from Disk…</kbd></span>`],
-    ['check', 'bl.g4', 'bl.g4t', reach, '<span class="bx-path"><kbd>☑ Claude Blender MCP</kbd></span>'],
+    ['upload', 'bl.g3', 'bl.g3t', reach, `<span class="bx-path"><kbd>${icon('chevron-down')}</kbd>${icon('chevron-right')}<kbd>Install from Disk…</kbd></span>`],
+    ['check', 'bl.g4', 'bl.g4t', reach, `<span class="bx-path"><kbd>${icon('check')} Claude Blender MCP</kbd></span>`],
     ['play', 'bl.g5', 'bl.g5t', reach, `<span class="bx-path"><kbd>N</kbd>${icon('chevron-right')}<kbd>Claude</kbd>${icon('chevron-right')}<kbd>Start Server</kbd></span>`],
-    ['plug', 'bl.g6', 'bl.g6t', d.enabled, ''],
+    ['connect', 'bl.g6', 'bl.g6t', d.enabled, ''],
   ];
   const done = steps.filter((s) => s[3]).length;
   const open = bxGuideOpen === null ? done < steps.length : bxGuideOpen;
@@ -167,8 +167,7 @@ function bxMeshy(m) {
   const kindLabel = (k) => (['text', 'image', 'remesh', 'refine'].includes(k) ? t('bl.myKind.' + k) : k || '');
   const stOf = (s) => (s === 'SUCCEEDED' ? ['ok', 'bl.mySt.done'] : ['FAILED', 'CANCELED', 'EXPIRED'].includes(s) ? ['err', 'bl.mySt.failed'] : ['info', 'bl.mySt.running']);
   const links = `<div class="bx-links">
-      <a class="btn small" href="https://www.meshy.ai/settings/api" target="_blank" rel="noopener">${icon('key')} ${t('bl.myGetKey')}</a>
-      <a class="btn small" href="https://www.meshy.ai/" target="_blank" rel="noopener">${icon('external')} ${t('bl.mySite')}</a></div>`;
+      <a class="btn small" href="https://www.meshy.ai/settings/api" target="_blank" rel="noopener">${icon('key')} ${t('bl.myGetKey')}</a></div>`;
   return `<section class="bx-card bx-meshy" data-spot>
     <div class="bx-meshy-head">
       <span class="bx-fam-ico">${icon('wand')}</span>
@@ -183,7 +182,7 @@ function bxMeshy(m) {
       : `<ol class="bx-mini-steps"><li>${t('bl.myStep1')}</li><li>${t('bl.myStep2')}</li><li>${t('bl.myStep3')}</li></ol>
       <form class="bx-meshy-form" id="my-form"><input class="input mono" id="my-key" type="password" placeholder="msy_…" autocomplete="off" aria-label="${esc(t('bl.myKey'))}">
         <button class="btn primary">${t('save')}</button></form>
-      <small class="bx-help">${t('my.howKey')}</small>`}
+      <small class="bx-help">${t('bl.myRestart')}</small>`}
     ${links}
     <div class="bx-h bx-h-sub"><h4>${t('bl.myTasks')}</h4></div>
     ${tasks.length ? `<div class="bx-tasks">${tasks.map((x, i) => {
@@ -320,15 +319,17 @@ async function bxTest(btn) {
 
 async function renderBlender() {
   const [d, my] = await Promise.all([api('/blender'), api('/meshy').catch(() => null)]);
-  view.innerHTML = `<div class="bx-page" id="bx-root">
-    ${pageHead(t('bl.eyebrow'), 'Blender', t('bl.lead'), `<button class="btn" id="bx-test">${icon('refresh')} ${t('bl.test')}</button>`)}
-    <div id="bx-hero-slot"></div>
-    <section class="bx-diag" data-spot>
+  // Blender pas encore branché : le guide d'installation passe juste sous la carte d'état, avant le diagnostic.
+  const diag = `<section class="bx-diag" data-spot>
       <div class="bx-diag-head"><b>${icon('target')} ${t('bl.diag')}</b><span class="bx-test-out" id="bx-test-out">${t('bl.diagHint')}</span>
         <button class="btn small bx-report" id="bx-report" title="${esc(t('bl.reportHelp'))}">${icon('copy')} ${t('bl.report')}</button></div>
       <div id="bx-checks-slot"></div>
-    </section>
-    <div id="bx-guide-slot"></div>
+    </section>`;
+  const early = bxState(d) !== 'ready';
+  view.innerHTML = `<div class="bx-page" id="bx-root">
+    ${pageHead(t('bl.eyebrow'), 'Blender', t('bl.lead'), `<button class="btn" id="bx-test">${icon('refresh')} ${t('bl.test')}</button>`)}
+    <div id="bx-hero-slot"></div>
+    ${early ? `<div id="bx-guide-slot"></div>${diag}` : `${diag}<div id="bx-guide-slot"></div>`}
     ${bxFamilies(d)}
     ${bxSettings(d)}
     ${my ? bxMeshy(my) : ''}

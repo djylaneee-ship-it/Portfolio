@@ -16,10 +16,12 @@ const cwAvatar = (m, small) => m ? `<span class="cw-av ${small ? 'sm' : ''}" sty
 const cwMember = (id) => CW && CW.members.find((m) => m.id === id);
 const cwKids = (parent, kinds) => [...CW.nodes.values()].filter((n) => (n.parent || null) === (parent || null) && (!kinds || kinds.includes(n.kind))).sort((a, b) => a.pos - b.pos);
 
+// États d'erreur lisibles avec un bouton « Réessayer » (branché par cwBindRetry après l'affichage).
 function cwError(e) {
-  if (e && e.key === 'cwSetup') return `<div class="empty"><b>${t('cw.setupTitle')}</b>${t('cw.setupText')}</div>`;
-  if (e && e.key === 'cwOffline') return `<div class="empty"><b>${t('cw.offTitle')}</b>${t('cw.offText')}</div>`;
-  return `<div class="empty"><b>${t('cw.errTitle')}</b>${esc((e && e.message) || '')}</div>`;
+  const retry = `<button class="btn" type="button" data-cw-retry>${icon('refresh')}<span>${t('err.retry')}</span></button>`;
+  if (e && e.key === 'cwSetup') return uiEmpty({ ico: 'alert', title: t('cw.setupTitle'), text: t('cw.setupText'), action: retry });
+  if (e && e.key === 'cwOffline') return uiEmpty({ ico: 'globe', title: t('cw.offTitle'), text: t('cw.offText'), action: retry });
+  return uiEmpty({ ico: 'alert', title: t('cw.errTitle'), text: esc((e && e.message) || ''), action: retry });
 }
 
 // ---------- Liste des projets + mes tâches ----------
@@ -39,12 +41,13 @@ async function renderCowork() {
   clearInterval(CW_HOME);
   let d;
   try { d = await api('/cowork'); } catch (e) {
-    view.innerHTML = `${pageHead('CO-WORK', t('nav.cowork'), t('cw.sub'))}${cwError(e)}`;
+    view.innerHTML = `${pageHead(t('navsec.cowork'), t('nav.cowork'), t('cw.sub'))}${cwError(e)}`;
+    $$('[data-cw-retry]', view).forEach((b) => b.onclick = () => route());
     return;
   }
   const me = d.me;
   view.innerHTML = `
-    ${pageHead('CO-WORK', t('nav.cowork'), t('cw.sub'), `<button class="btn primary" id="cw-new">+ ${t('cw.new')}</button>`)}
+    ${pageHead(t('navsec.cowork'), t('nav.cowork'), t('cw.sub'), `<button class="btn primary" id="cw-new">${icon('plus')}<span>${t('cw.new')}</span></button>`)}
     <div class="panel cw-me" data-spot>
       ${cwAvatar(me)}
       <div class="cw-me-txt"><b>${esc(me.name)}</b><small>${t('cw.myId')}</small></div>
@@ -147,7 +150,8 @@ async function renderProject(params) {
     cwStop();
     let r;
     try { r = await api(`/cowork/${id}/sync`); } catch (e) {
-      view.innerHTML = `${pageHead('CO-WORK', t('nav.cowork'), '')}${cwError(e)}<div class="row"><a class="btn" href="#/cowork">← ${t('nav.cowork')}</a></div>`;
+      view.innerHTML = `${pageHead(t('navsec.cowork'), t('nav.cowork'), '')}${cwError(e)}<div class="row"><a class="btn" href="#/cowork">${icon('arrow-left')}<span>${t('nav.cowork')}</span></a></div>`;
+      $$('[data-cw-retry]', view).forEach((b) => b.onclick = () => route());
       return;
     }
     CW = { id, nodes: new Map(), pending: new Map(), members: r.members, me: r.me, project: r.project, since: r.now, tab: 'board', folder: null, filter: '' };

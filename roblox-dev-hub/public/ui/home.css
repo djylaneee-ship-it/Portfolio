@@ -94,12 +94,13 @@ a.hm-step:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px
 .hm-step-txt b { font-size: 13.5px; font-weight: 650; line-height: 1.3; }
 .hm-step.done .hm-step-txt b { color: var(--muted2); }
 .hm-step-txt small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
-.hm-step-txt .hm-link { margin-top: 4px; padding: 0; font-size: 12.5px; color: var(--accent3); }
+/* Actions posées en bas de chaque carte : alignées d'une carte à l'autre */
+.hm-step-txt .hm-link { margin-top: auto; padding: 6px 0 0; font-size: 12.5px; color: var(--accent3); }
 .hm-step-txt .hm-link svg.ico { width: 14px; height: 14px; }
-.hm-step-ok { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ok2); }
+.hm-step-ok { margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 600; color: var(--ok2); }
 
 /* ---------- Actions rapides ---------- */
-.hm-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hm-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .hm-tile { position: relative; display: flex; align-items: center; gap: 12px; min-height: 70px; padding: 12px 14px; border-radius: var(--r-md, 14px); background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: transform var(--dur-2, .24s) var(--ease, cubic-bezier(.2, .8, .2, 1)), border-color var(--dur-2, .24s), box-shadow var(--dur-2, .24s), background var(--dur-2, .24s); }
 .hm-tile::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 60%); opacity: 0; transition: opacity var(--dur-2, .24s); pointer-events: none; }
 .hm-tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 40%, var(--line2)); box-shadow: var(--shadow-1, 0 10px 28px rgba(0, 0, 0, .35)); }
@@ -120,10 +121,10 @@ a.hm-step:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px
 @keyframes hmIn { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Colonnes : journal de Claude + bibliothèque ---------- */
-.hm-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-4, 16px); align-items: start; }
+.hm-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-4, 16px); align-items: stretch; }
 .hm-act-panel, .hm-lib { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
 .hm-live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ok2); }
-.hm-act-all { align-self: flex-start; }
+.hm-act-all { align-self: flex-start; margin-top: auto; }
 
 .hm-acts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .hm-act { display: flex; align-items: center; gap: 12px; padding: 10px 8px; margin: 0 -8px; border-radius: 12px; transition: background var(--dur-1, .16s); }

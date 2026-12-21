@@ -49,7 +49,7 @@ async function renderStudio() {
   const q = g.quota && g.quota.image;
   if (!IM_TABS().some(([id]) => id === IM.tab)) IM.tab = 'thumb';
   view.innerHTML = `
-    ${pageHead(t('im.eyebrow'), t('im.title'), t('im.sub'), `<div class="im-head-chips" id="im-head">${imHead()}</div>`)}
+    ${pageHead(t('navsec.create'), t('im.title'), t('im.sub'), `<div class="im-head-chips" id="im-head">${imHead()}</div>`)}
     <div class="im-tabs-row">${uiTabs(IM_TABS(), IM.tab, 'im-tabs')}</div>
     <div class="im-body" id="im-body"></div>
     <section class="im-gallery-sec">
@@ -82,7 +82,7 @@ function imHead() {
   const g = IM.g;
   const q = g.quota && g.quota.image;
   const own = IM.th.cloudflare.set || IM.th.pollinations.set;
-  return `${g.available && q ? uiChip(esc(quotaText(q)), 'accent', 'clock') : ''}${g.available || own ? uiChip(t('im.ready'), 'ok') : uiChip(t('im.off'), 'warn')}`;
+  return `${g.available && q ? uiChip(esc(quotaText(q)), 'accent', 'clock') : ''}${g.available || own ? uiChip(t('im.ready'), 'ok') : `<a href="#" class="im-keys-go" title="${esc(t('im.keysGo'))}">${uiChip(t('im.off'), 'warn', 'alert')}</a>`}`;
 }
 
 // ---------- Corps de l'onglet ----------
@@ -116,13 +116,14 @@ function imThumbTab(box, format) {
           <div class="im-seg" id="im-count" title="${esc(t('im.f.count'))}">${[2, 3, 4].map((n) => `<button type="button" class="${(f.count || 4) === n ? 'on' : ''}" data-v="${n}">${n}</button>`).join('')}<span>${t('im.f.variants')}</span></div>
           <button class="btn primary" id="im-tgo" ${can ? '' : 'disabled'}>${icon('spark')} ${t('im.generate')}</button>
         </div>
-        ${can ? `<p class="im-note">${icon('info')} ${t(icon1 ? 'im.noteIcon' : 'im.noteThumb')}</p>` : `<p class="im-note warn">${icon('alert')} ${t('im.needEngine')}</p>`}
+        ${can ? `<p class="im-note">${icon('info')} ${t(icon1 ? 'im.noteIcon' : 'im.noteThumb')}</p>` : `<p class="im-note warn">${icon('alert')} <span>${t('im.needEngine')} <a href="#" class="im-keys-go">${t('im.keysGo')}</a></span></p>`}
       </form>
-      ${imKeysPanel()}
     </div>
     <div class="im-col">
+      ${can ? '' : imKeysPanel()}
       <div class="panel im-stage" id="im-stage"></div>
       ${imChecklist(format)}
+      ${can ? imKeysPanel() : ''}
     </div>
   </div>`;
   const pick = (sel, key) => $$(`#${sel} [data-v]`).forEach((b) => b.onclick = () => {
@@ -219,7 +220,7 @@ function imKeysPanel() {
   const cf = IM.th.cloudflare || {};
   const po = IM.th.pollinations || {};
   return `<details class="panel im-keys" ${cf.set || po.set || IM.g.available ? '' : 'open'}>
-    <summary>${icon('key')} ${t('im.keysTitle')} <span class="im-head-chips">${cf.set ? uiChip('Cloudflare', 'ok') : ''}${po.set ? uiChip('Pollinations', 'ok') : ''}${!cf.set && !po.set ? uiChip(t('im.keysNone'), 'muted') : ''}</span></summary>
+    <summary>${icon('key')} ${t('im.keysTitle')} <span class="im-head-chips">${cf.set ? uiChip('Cloudflare', 'ok') : ''}${po.set ? uiChip('Pollinations', 'ok') : ''}${!cf.set && !po.set ? (IM.g.available ? uiChip(t('im.keysNone'), 'muted') : uiChip(t('im.keysNeeded'), 'warn', 'alert')) : ''}</span></summary>
     <p class="muted">${t('im.keysText')}</p>
     <div class="im-key">
       <div class="row-between"><b>${t('im.cfTitle')}</b>${cf.set ? `<button type="button" class="btn small" data-clear="cloudflare">${t('im.keyClear')}</button>` : ''}</div>
@@ -239,6 +240,13 @@ function imKeysPanel() {
 }
 
 function imKeysBind() {
+  $$('.im-keys-go').forEach((a) => a.onclick = (e) => {
+    e.preventDefault();
+    const d = $('.im-keys');
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
   const save = $('#im-keys-save');
   if (!save) return;
   const done = (th) => {
@@ -247,6 +255,7 @@ function imKeysBind() {
     const h = $('#im-head');
     if (h) h.innerHTML = imHead();
     imBody();
+    imKeysBind();
   };
   save.onclick = async () => {
     try { done(await api('/gen/thumb/keys', { method: 'PUT', body: { cfAccount: $('#im-cf-acc').value, cfToken: $('#im-cf-tok').value, polliKey: $('#im-po-key').value } })); }
@@ -458,12 +467,12 @@ function imFreeTab(box, texture) {
           <button type="button" class="btn" id="gen-boost" ${g.text && g.text.available ? '' : 'disabled'} title="${esc(t('im.boostHint'))}">${icon('wand')} ${t('im.boost')}</button>
           <button class="btn primary" id="gen-go" ${can ? '' : 'disabled'}>${icon('spark')} ${t('st.generate')}</button>
         </div>
-        <p class="im-note ${can ? '' : 'warn'}">${icon(can ? 'info' : 'alert')} ${own ? t('im.ownNote') : g.available ? t('st.tryNote') : t('im.needEngine')}</p>
+        <p class="im-note ${can ? '' : 'warn'}">${icon(can ? 'info' : 'alert')} ${own ? t('im.ownNote') : g.available ? t('st.tryNote') : `<span>${t('im.needEngine')} <a href="#" class="im-keys-go">${t('im.keysGo')}</a></span>`}</p>
       </form>
       <a class="panel im-booster" href="#/prompts">${icon('prompts')}<span><b>${t('im.pbTitle')}</b><small>${t('im.pbText')}</small></span>${icon('chevron-right')}</a>
-      ${imKeysPanel()}
+      ${can ? imKeysPanel() : ''}
     </div>
-    <div class="im-col"><div class="panel im-stage" id="im-free-stage"></div></div>
+    <div class="im-col">${can ? '' : imKeysPanel()}<div class="panel im-stage" id="im-free-stage"></div></div>
   </div>`;
   imKeysBind();
   const keep = () => Object.assign(IM.form, { prompt: $('#gen-prompt').value, cat: $('#gen-cat').value });
@@ -585,14 +594,40 @@ const txPeekHide = () => { const pk = document.getElementById('tx-peek'); if (pk
 addEventListener('scroll', txPeekHide, { passive: true, capture: true });
 addEventListener('hashchange', txPeekHide);
 
+// Libellés lisibles des collections et des cartes (les données de vfx-textures.js, lues par le MCP, ne changent pas).
+const TX_MAPS = { ColorMap: 'color', NormalMap: 'normal', RoughnessMap: 'roughness', MetalnessMap: 'metalness', Texture: 'texture', TextureID: 'texture', TextureId: 'texture' };
+const TX_CLASS = /^(MaterialVariant|SurfaceAppearance|MeshPart|SpecialMesh|Decal|Texture) (ColorMap|NormalMap|RoughnessMap|MetalnessMap|Texture|TextureID|TextureId)$/;
+function txGroupLabel(label) {
+  const s = String(label || '');
+  const m = s.match(TX_CLASS);
+  if (m) return `${t('im.tx.map.' + TX_MAPS[m[2]])} (${m[1]})`;
+  const n = s.match(/^Map (\d+)$/);
+  if (n) return t('im.tx.g.map', { n: n[1] });
+  const key = 'im.tx.g.' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return has(key) ? t(key) : s;
+}
+// Nom de carte : « Kiki · MaterialVariant ColorMap » devient « Couleur » + « MaterialVariant ».
+function txCardName(x) {
+  let name = String(x.name || '');
+  if (x.folder && name.startsWith(x.folder + ' · ')) name = name.slice(x.folder.length + 3);
+  const m = name.match(TX_CLASS);
+  if (m) return { main: t('im.tx.map.' + TX_MAPS[m[2]]), sub: m[1] };
+  return { main: name, sub: '' };
+}
+const txNameHtml = (x) => {
+  const nm = txCardName(x);
+  const sub = [nm.sub, x.variant].filter(Boolean).join(' · ');
+  return `<b title="${esc(x.name || '')}">${esc(nm.main || t('tx.noName'))}${sub ? ` <small>${esc(sub)}</small>` : ''}</b>`;
+};
+
 async function renderTextures(params, build = false) {
   TEX = await api('/textures');
   const items = TEX.items.filter((x) => (x.kind === 'build') === build);
   const groups = TEX.groups.filter((g) => (g.kind === 'build') === build);
   const KINDS = ['particle', 'flipbook', 'decal', 'texture'];
   view.innerHTML = `
-    ${build ? pageHead('BUILD', t('nav.buildtex'), t('tx.subBuild', { n: num(items.length) }))
-      : pageHead('VFX', t('nav.textures'), t('tx.sub', { n: num(items.length) }), `<button class="btn primary admin-only" id="tx-add">${icon('plus')} ${t('tx.add')}</button>`)}
+    ${build ? pageHead(t('navsec.roblox'), t('nav.buildtex'), t('tx.subBuild', { n: num(items.length) }))
+      : pageHead(t('navsec.roblox'), t('nav.textures'), t('tx.sub', { n: num(items.length) }), `<button class="btn primary admin-only" id="tx-add">${icon('plus')} ${t('tx.add')}</button>`)}
     <div class="tx-filters">
     <div class="tx-bar">
       <label class="tx-search">${icon('search')}<input class="input" id="tx-q" placeholder="${t(build ? 'tx.searchBuild' : 'tx.search')}" value="${esc(params.get('q') || '')}"></label>
@@ -623,13 +658,19 @@ async function renderTextures(params, build = false) {
       <span class="tx-img ${x.thumb ? '' : 'loading'}" data-thumb="${x.id}" data-grid="${x.flipbook || ''}" ${x.thumb ? `style="background-image:url('${esc(x.thumb)}')"` : ''}></span>
       ${x.flipbook ? `<span class="tx-badge">${x.flipbook}</span>` : ''}
       <span class="tx-copy" data-done="${esc(t('im.tx.copied'))}">${icon('copy')} ${t('im.tx.copyId')}</span>
-      <b>${esc(x.name || t('tx.noName'))}${x.variant ? ` <small>${esc(x.variant)}</small>` : ''}</b>
+      ${txNameHtml(x)}
       <span class="mono">${x.id}</span>${x.tip ? `<small class="tx-tip">${esc(x.tip)}</small>` : ''}
       <span class="tx-fd" data-fd="${x.id}" title="${t('fd.addTo')}">${icon('folders')}</span>
     </button>`;
+  // Aperçus Roblox : si tout un lot échoue (hors ligne, API des miniatures refusée), une seule note l'explique.
+  const noThumbs = () => {
+    if ($('#tx-nothumbs') || !$('#tx-grid-box')) return;
+    $('#tx-grid-box').insertAdjacentHTML('beforebegin', `<p class="im-note warn" id="tx-nothumbs">${icon('alert')} ${t('im.tx.noThumbs')}</p>`);
+  };
   const loadThumbs = async (ids) => {
     for (let i = 0; i < ids.length; i += 200) {
       const map = await api('/textures/thumbs', { method: 'POST', body: { ids: ids.slice(i, i + 200) } }).catch(() => ({}));
+      if (!ids.slice(i, i + 200).some((id) => map[id])) noThumbs();
       for (const id of ids.slice(i, i + 200)) {
         const url = map[id];
         const it = items.find((x) => x.id === id);
@@ -663,7 +704,7 @@ async function renderTextures(params, build = false) {
   const chips = () => {
     const gs = groups.filter(inFolder);
     if (group && !gs.some((g) => g.id === group)) group = '';
-    $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} <small>${num(items.filter(inFolder).length)}</small></button>${gs.map((g) => `<button class="chip" data-g="${esc(g.id)}">${build && folder === '*' && g.folder ? `${esc(g.folder)} › ` : ''}${esc(g.label)} <small>${g.count}</small></button>`).join('')}`;
+    $('.tx-chips').innerHTML = `<button class="chip" data-g="">${t('tx.all')} <small>${num(items.filter(inFolder).length)}</small></button>${gs.map((g) => `<button class="chip" data-g="${esc(g.id)}">${build && folder === '*' && g.folder ? `${esc(g.folder)} › ` : ''}${esc(txGroupLabel(g.label))} <small>${g.count}</small></button>`).join('')}`;
     $$('.tx-chips .chip').forEach((b) => { b.classList.toggle('on', b.dataset.g === group); b.onclick = () => { group = b.dataset.g; $$('.tx-chips .chip').forEach((c) => c.classList.toggle('on', c === b)); draw(); }; });
     const box = $('.tx-chips');
     const mb = $('#tx-coll-more');
@@ -727,7 +768,7 @@ async function renderTextures(params, build = false) {
     peekTimer = setTimeout(() => {
       if (!c.isConnected || !img.style.backgroundImage) return;
       peek.innerHTML = `<span class="tx-peek-img"></span>
-        <b>${esc(x.name || t('tx.noName'))}${x.variant ? ` <small>${esc(x.variant)}</small>` : ''}</b>
+        ${txNameHtml(x)}
         <span class="mono">rbxassetid://${x.id}</span>${x.flipbook ? `<span class="tx-peek-meta">Flipbook ${x.flipbook}</span>` : ''}${x.tip ? `<small class="tx-tip">${esc(x.tip)}</small>` : ''}${x.where ? `<small class="muted">${esc(x.where)}</small>` : ''}
         <small class="tx-peek-hint">${icon('copy')} ${t('im.tx.clickCopy')}</small>`;
       $('.tx-peek-img', peek).style.backgroundImage = img.style.backgroundImage;

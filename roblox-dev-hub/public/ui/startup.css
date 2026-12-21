@@ -13,7 +13,10 @@
 @keyframes st-grid { to { transform: translate(44px, 44px); } }
 
 /* ---------- Mise en page : la marque à gauche, la carte à droite ---------- */
-.st-login { position: relative; z-index: 1; width: min(1040px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 410px); gap: clamp(40px, 7vw, 100px); align-items: center; margin: auto; }
+.st-login { position: relative; z-index: 1; width: min(1040px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 410px); gap: clamp(40px, 7vw, 100px); align-items: start; margin: auto; }
+/* La carte garde sa place quand un message d'erreur apparaît : elle grandit vers le bas au lieu de remonter */
+/* (marge basse négative : la hauteur du message d'erreur ne compte pas dans le centrage, donc rien ne remonte) */
+.st-login > .login-card { margin-top: 64px; margin-bottom: -120px; }
 .st-brand { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
 .st-brand-head { display: flex; align-items: center; gap: 16px; animation: st-rise .6s var(--ease, cubic-bezier(.2, .8, .2, 1)) both; }
 .st-logo { position: relative; width: 58px; height: 58px; flex: none; border-radius: 17px; }
@@ -138,12 +141,14 @@ body.st-enter .main { animation: st-main-in .7s var(--ease, cubic-bezier(.2, .8,
   .st-pitch { font-size: clamp(26px, 2.7vw, 34px); }
   .st-feats li { padding: 11px 14px; }
   .login-card { padding: 26px 26px 18px; }
+  .st-login > .login-card { margin-top: 40px; }
   .login-card p { margin-bottom: 18px; }
 }
 /* Moins de 900 px : tout s'empile, la carte reste lisible. */
 @media (max-width: 900px) {
   .login { place-items: start center; padding: 28px 16px; }
   .st-login { grid-template-columns: 1fr; gap: 26px; max-width: 460px; }
+  .st-login > .login-card { margin-top: 0; margin-bottom: 0; }
   .st-brand { gap: 16px; }
   .st-pitch { max-width: none; font-size: 24px; }
   .st-feats { gap: 8px; }

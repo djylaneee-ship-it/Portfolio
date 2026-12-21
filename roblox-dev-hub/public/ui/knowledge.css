@@ -54,8 +54,9 @@
 .kn-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 45%, var(--line2)); box-shadow: var(--shadow-1, 0 14px 34px rgba(0, 0, 0, .4)); }
 .kn-card:active { transform: scale(.98); }
 .kn-card:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
-.kn-card .thumb.ph { background: radial-gradient(120% 90% at 25% 15%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%), linear-gradient(160deg, #171026, #0F0B19); }
-.kn-card .thumb.ph .fb { width: 52px; height: 52px; border-radius: 15px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+/* Ressource sans image : bandeau court au lieu d'une grande vignette vide (les titres remontent à l'écran) */
+.kn-card .thumb.ph { aspect-ratio: auto; height: 84px; background: radial-gradient(120% 90% at 25% 15%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%), linear-gradient(160deg, #171026, #0F0B19); }
+.kn-card .thumb.ph .fb { width: 40px; height: 40px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
 .kn-card .thumb.ph svg.ico { fill: none; width: 24px; height: 24px; }
 .kn-dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(5, 3, 10, .82); color: #fff; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .kn-stars { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(5, 3, 10, .82); color: var(--warn); font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 11.5px; font-weight: 600; }
@@ -66,7 +67,7 @@
 .kn-type { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent3); white-space: nowrap; }
 .kn-type svg.ico { width: 14px; height: 14px; }
 .kn-cat { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--muted2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kn-card h3 { font-size: 14.5px; line-height: 1.4; }
+.kn-card h3 { font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .kn-card .meta { flex-wrap: wrap; gap: 6px 10px; font-size: 12.5px; }
 .kn-src { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kn-views { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; }
@@ -185,7 +186,10 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .kn-chc-id b { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color var(--dur-1, .16s); }
 .kn-chc-id small { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kn-chc-act { display: flex; align-items: center; gap: 6px; flex: none; }
-.kn-chc-act .icon-btn { width: 34px; height: 34px; }
+.kn-chc-act .icon-btn { width: 34px; height: 34px; opacity: 0; transition: opacity var(--dur-1, .16s), background-color var(--dur-1, .16s), border-color var(--dur-1, .16s); }
+/* Actualiser / supprimer : visibles au survol ou au clavier seulement (liste moins chargée, corbeille moins à portée) */
+.kn-chc:hover .kn-chc-act .icon-btn, .kn-chc:focus-within .kn-chc-act .icon-btn { opacity: 1; }
+@media (hover: none) { .kn-chc-act .icon-btn { opacity: 1; } }
 .kn-chc-act .icon-btn svg.ico { width: 16px; height: 16px; }
 .kn-chc-act .btn.small svg.ico { width: 15px; height: 15px; }
 .kn-danger:hover { color: #FCA5A5 !important; border-color: rgba(248, 113, 113, .4) !important; background: rgba(248, 113, 113, .08) !important; }
@@ -207,12 +211,6 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 .ex-item { transition: transform var(--dur-1, .16s) var(--ease, ease), border-color var(--dur-2, .24s), background var(--dur-2, .24s); }
 .ex-item:hover { transform: translateY(-1px); }
 
-/* Fenêtre étroite : chaque ligne de filtres tient sur une ligne et défile de côté. */
-@media (max-width: 1360px) {
-  .kn-filters .kn-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; margin: -2px 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
-  .kn-filters .kn-chips::-webkit-scrollbar { display: none; }
-  .kn-filters .kn-chips > :last-child { margin-right: 28px; }
-}
 
 /* Petits écrans */
 @media (max-width: 760px) {
@@ -243,7 +241,10 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 @media (max-width: 760px) { .kn-related .kn-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Exemples : sous-titres simples (les petites capitales restent pour les en-têtes de page) */
-.ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); }
+.ex-detail p.label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted2); margin: 26px 0 8px; }
+.ex-detail h2 + p.label { margin-top: 0; }
+/* Code des exemples : les lignes longues passent à la ligne au lieu d'être coupées au bord */
+.ex-detail .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fd-tree button > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .fd-tree button > span svg.ico { width: 15px; height: 15px; color: var(--accent3); flex: none; }
 .fd-card small svg.ico, .fd-item small svg.ico { width: 13px; height: 13px; vertical-align: -2px; color: var(--accent3); }
@@ -251,3 +252,17 @@ details[open] > summary .kn-chev, [aria-expanded="true"] .kn-chev { transform: r
 
 /* YouTube : bouton « trouver la chaîne » */
 .kn-yt-actions .kn-icon-only { flex: none; width: 34px; padding: 0; justify-content: center; }
+
+/* Chaînes : le bloc de tâche vide ne crée pas un second écart */
+#job:empty { display: none; }
+/* Bibliothèque et Favoris : un seul champ de recherche (celui de la page) */
+body:has(.kn-search:not([hidden]) #kn-q) .topbar .search { visibility: hidden; }
+/* Exploration auto, panneau Open source : texte en pleine largeur, puis sources et actions sur une ligne séparée
+   (!important : le bloc a un style en ligne « align-items:center » dans renderExplore) */
+.panel > .row:has(> #os-src) { flex-direction: column; align-items: stretch !important; gap: var(--s-3, 12px); }
+.panel > .row:has(> #os-src) > div:first-child { min-width: 0 !important; }
+.panel > .row:has(> #os-src) > div:first-child p { max-width: 90ch; }
+#os-src { align-items: center; flex-wrap: wrap; gap: 8px; padding-top: var(--s-3, 12px); border-top: 1px solid var(--line); }
+#os-src > #os-go { margin-left: auto; }
+/* Variante si renderExplore() range le panneau Open source dans .kn-os-box */
+.kn-os-box { display: grid; gap: 14px; }

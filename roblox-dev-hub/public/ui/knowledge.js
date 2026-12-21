@@ -100,7 +100,7 @@ async function renderLibrary(params, favorites = false) {
   const cc = st.cat && cat(st.cat);
   const chip = (f, v, label, on, extra = '') => `<button type="button" class="kn-chip ${extra} ${on ? 'on' : ''}" data-f="${f}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
   view.innerHTML = `
-    ${pageHead(cc && !favorites ? t('lib.category') : t('lib.eyebrow'), favorites ? t('nav.favorites') : cc ? esc(cc.label) : t('nav.library'), favorites ? t('kn.lib.favSub') : cc ? esc(cc.desc) : t('kn.lib.sub'))}
+    ${pageHead(favorites ? t('kn.fav.eyebrow') : cc ? t('lib.category') : t('lib.eyebrow'), favorites ? t('nav.favorites') : cc ? esc(cc.label) : t('nav.library'), favorites ? t('kn.lib.favSub') : cc ? esc(cc.desc) : t('kn.lib.sub'))}
     <div class="kn-search">
       <label class="kn-field">${icon('search')}<input id="kn-q" type="search" autocomplete="off" spellcheck="false" placeholder="${t('kn.lib.searchPh')}" value="${esc(st.q)}"></label>
       <label class="kn-sort" title="${t('kn.sort.label')}">${icon('sort')}<select id="kn-sort" aria-label="${t('kn.sort.label')}">
@@ -172,13 +172,19 @@ async function knLibLoad(st, favorites) {
   const filtered = Boolean(st.q || st.type || st.level || (st.cat && !favorites));
   $('#kn-count').innerHTML = st.q ? t('kn.lib.countQ', { n: total, num: num(total), q: esc(st.q) }) : t('lib.count', { n: total, num: num(total) });
   $('#kn-reset').hidden = !filtered;
+  // Aucun favori : rien à filtrer, la recherche, les filtres et le compteur s'effacent.
+  const bare = favorites && !filtered && !total;
+  for (const el of $$('.kn-search, .kn-filters, .kn-resbar', view)) el.hidden = bare;
+  // La barre du haut cache sa recherche tant que la page a #kn-q (knowledge.css) : sans favori, on la lui rend.
+  const qi = $('#kn-q') || $('#kn-q-off');
+  if (qi) qi.id = bare ? 'kn-q-off' : 'kn-q';
   if (!items.length) {
     const ytQ = st.q || (st.cat ? cat(st.cat).label + ' roblox' : 'roblox studio');
     const favEmpty = favorites && !filtered;
     box.innerHTML = uiEmpty({
       ico: favEmpty ? 'favorites' : 'search', title: favEmpty ? t('kn.lib.favEmptyT') : t('kn.lib.noneT'), text: favEmpty ? t('lib.favEmpty') : t('kn.lib.noneText'),
       action: `<div class="row" style="justify-content:center">${filtered ? `<button class="btn" data-kn-reset>${icon('x')}${t('kn.f.reset')}</button>` : ''}
-        ${favEmpty ? `<a class="btn primary" href="#/library">${icon('library')}${t('nav.library')}</a>` : `<a class="btn primary" href="#/youtube?q=${encodeURIComponent(ytQ)}">${icon('youtube')}${t('kn.lib.onYoutube')}</a>`}</div>`,
+        ${favEmpty ? `<a class="btn primary" href="#/library">${icon('library')}${t('kn.lib.browse')}</a>` : `<a class="btn primary" href="#/youtube?q=${encodeURIComponent(ytQ)}">${icon('youtube')}${t('kn.lib.onYoutube')}</a>`}</div>`,
     });
     const rb = $('[data-kn-reset]', box);
     if (rb) rb.onclick = () => $('#kn-reset').click();
@@ -293,13 +299,13 @@ const KN_YT_IDEAS = ['roblox vfx tutorial', 'roblox scripting tutorial', 'moon a
 async function renderYoutube(params) {
   const q = params.get('q') || '';
   view.innerHTML = `
-    ${pageHead(t('kn.yt.eyebrow'), t('nav.youtube'), t('yt.sub'))}
+    ${pageHead(t('kn.yt.eyebrow'), t('nav.youtube'), isAdmin() ? t('yt.sub') : t('kn.yt.subMember'))}
     <form class="kn-search" id="yt-form">
       <label class="kn-field">${icon('youtube')}<input id="yt-q" type="search" autocomplete="off" spellcheck="false" placeholder="${t('yt.ph')}" value="${esc(q)}"></label>
       <button class="btn primary">${icon('search')}${t('search')}</button>
     </form>
     <div class="kn-frow kn-ideas"><span class="kn-flabel">${t('kn.yt.ideas')}</span><div class="kn-chips">${KN_YT_IDEAS.map((x) => `<button type="button" class="kn-chip ${x === q ? 'on' : ''}" data-s="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
-    <div id="yt-res">${q ? '' : uiEmpty({ ico: 'youtube', title: t('kn.yt.startT'), text: t('kn.yt.startText') })}</div>`;
+    <div id="yt-res">${q ? '' : uiEmpty({ ico: 'youtube', title: t('kn.yt.startT'), text: isAdmin() ? t('kn.yt.startText') : t('kn.yt.startTextMember') })}</div>`;
   $('#yt-form').onsubmit = (e) => {
     e.preventDefault();
     const v = $('#yt-q').value.trim();
@@ -371,7 +377,7 @@ async function renderChannels(params) {
         <label class="kn-field">${icon('youtube')}<input id="kn-chq" autocomplete="off" spellcheck="false" placeholder="${t('kn.ch.ph')}"></label>
         <button class="btn primary" id="kn-chgo">${icon('search')}${t('kn.ch.go')}</button>
       </form>
-      <div class="kn-formats"><span>${t('kn.ch.formats')}</span>${['@TheDevKing', 'youtube.com/@…', 'youtube.com/channel/UC…', t('kn.ch.videoLink'), t('kn.ch.aName')].map((x) => `<code>${esc(x)}</code>`).join('')}</div>
+      <div class="kn-formats"><span>${t('kn.ch.formats')}</span>${['@TheDevKing', 'youtube.com/@…', 'youtube.com/channel/UC…'].map((x) => `<code>${esc(x)}</code>`).join('')}<span>${esc(t('kn.ch.videoLink'))}</span><span>${esc(t('kn.ch.aName'))}</span>${''}</div>
       <div id="kn-chprev"></div>
     </section>
     <div id="job"></div>
@@ -416,7 +422,7 @@ async function renderChannels(params) {
 // Remplit la liste des chaînes suivies (titre, cartes, « Charger plus »).
 function knChFill(st, { total, followed, items }) {
   const filtered = Boolean(st.q || st.cat);
-  $('#kn-chcount').textContent = filtered ? t('kn.ch.matches', { n: total, num: num(total) }) : t('kn.ch.followed', { n: num(followed) });
+  $('#kn-chcount').textContent = filtered ? t('kn.ch.matches', { n: total, num: num(total) }) : t(isAdmin() ? 'kn.ch.followed' : 'kn.ch.listed', { n: num(followed) });
   const grid = $('#ch-grid');
   grid.innerHTML = items.length ? items.map(chCard).join('') : knChEmpty(st);
   grid.classList.add('stagger');
@@ -456,6 +462,15 @@ const knAvatar = (src, name, cls = 'kn-av') => {
     : `<span class="${cls}"><b>${letter}</b></span>`;
 };
 
+// « 295K subscribers » (texte anglais de YouTube) → « 295 k abonnés » dans la langue de l'interface.
+function knSubs(s) {
+  const m = String(s || '').match(/([\d.,]+)\s*([KMB])?/i);
+  if (!m) return '';
+  const n = parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1);
+  if (!Number.isFinite(n)) return '';
+  return t('kn.ch.subs', { n, num: new Intl.NumberFormat(locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(n) });
+}
+
 function chCard(c) {
   const name = c.name || c.handle || '?';
   const handle = String(c.handle || '').startsWith('@') ? c.handle : '';
@@ -464,7 +479,7 @@ function chCard(c) {
     <div class="kn-chc-row">
       <a class="kn-chc-main" href="${c.channelId ? `https://www.youtube.com/channel/${esc(c.channelId)}` : handle ? `https://www.youtube.com/${esc(handle)}` : '#'}" target="_blank" rel="noopener" title="${t('kn.ch.openYt')}">
         ${knAvatar(c.avatar, name)}
-        <span class="kn-chc-id"><b>${esc(name)}</b><small>${[handle, c.subscribers].filter(Boolean).map((x) => esc(x)).join(' · ') || '&nbsp;'}</small></span>
+        <span class="kn-chc-id"><b>${esc(name)}</b><small>${[handle, knSubs(c.subscribers)].filter(Boolean).map((x) => esc(x)).join(' · ') || '&nbsp;'}</small></span>
       </a>
       <div class="kn-chc-act">
         <button type="button" class="btn small" data-vids="${c.id}" aria-expanded="false">${icon('video')}<span>${t('kn.ch.videos')}</span>${icon('chevron-down', 'kn-chev')}</button>
@@ -562,7 +577,7 @@ async function knChPreview(input) {
   }
   if (seq !== KN_PREV_SEQ || !document.body.contains(box)) return;
   btn.disabled = false;
-  const meta = [p.handle, p.subscribers].filter(Boolean).map((x) => esc(x)).join(' · ');
+  const meta = [p.handle, knSubs(p.subscribers)].filter(Boolean).map((x) => esc(x)).join(' · ');
   box.innerHTML = `<div class="kn-prev">
     <div class="kn-prev-main">
       ${knAvatar(p.avatar, p.name, 'kn-av kn-av-lg')}

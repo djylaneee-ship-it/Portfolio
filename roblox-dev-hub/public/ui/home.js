@@ -14,8 +14,6 @@ const HM_QUICK = [
   ['textures', '#/textures', 'textures', '#FDBA74'],
   ['video', '#/video', 'film', '#FDA4AF'],
   ['forge', '#/forge', 'forge', '#FCD34D'],
-  ['rstudio', '#/robloxstudio', 'robloxstudio', '#6EE7B7'],
-  ['blender', '#/blender', 'blender', '#FB923C'],
 ];
 
 // Petits réglages gardés dans le navigateur (guide masqué, outils déjà essayés).
@@ -52,23 +50,16 @@ async function renderHome() {
         <p class="eyebrow">${t('hm.eyebrow')} · ${esc(new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
         <h1 class="hm-title">${hmGreeting()}</h1>
         <p class="hm-status" id="hm-status" aria-live="polite"><span class="hm-status-dot"></span><span>${t('hm.status.loading')}</span></p>
-      </div>
-      <div class="hm-head-side">
-        <form class="hm-search" id="hm-search" role="search">
-          ${icon('search')}
-          <input id="hm-q" type="search" placeholder="${esc(t('hm.searchPh'))}" autocomplete="off" aria-label="${esc(t('hm.searchPh'))}">
-          <button class="hm-search-go" type="submit" aria-label="${esc(t('hm.searchGo'))}">${icon('arrow-right')}</button>
-        </form>
         <div class="hm-sugg"><span>${t('hm.try')}</span>${t('hm.sugg').split('|').map((q) => `<a href="#/library?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join('')}</div>
       </div>
     </header>
-    <section class="hm-sec">
+    ${showStart ? `<section class="hm-start panel" id="hm-start"><div class="skel" style="min-height:150px;border-radius:14px"></div></section>` : ''}
+    <section class="hm-sec" id="hm-state-sec">
       <div class="hm-sec-head"><h2>${t('hm.stateTitle')}</h2><button class="hm-link" id="hm-refresh" type="button">${icon('refresh')}${t('hm.refresh')}</button></div>
       <div class="hm-state" id="hm-state">
         ${['claude', 'rstudio', 'blender'].map((k) => `<article class="hm-svc" data-svc="${k}">${hmSvcSkeleton(k)}</article>`).join('')}
       </div>
     </section>
-    ${showStart ? `<section class="hm-start panel" id="hm-start"><div class="skel" style="min-height:150px;border-radius:14px"></div></section>` : ''}
     <section class="hm-sec">
       <div class="hm-sec-head"><h2>${t('hm.quick')}</h2></div>
       <div class="hm-quick" id="hm-quick">${HM_QUICK.map(([k, href, ico, c]) => `
@@ -81,7 +72,7 @@ async function renderHome() {
     <div class="hm-cols">
       <section class="panel hm-act-panel">
         <div class="hm-sec-head"><h2>${t('hm.act.title')}</h2>
-          <span class="hm-live"><span class="pulse"></span>${t('hm.live')}</span></div>
+          <span class="hm-live" id="hm-live" hidden><span class="pulse"></span>${t('hm.live')}</span></div>
         <div id="act-list">${activityList((mcp && mcp.log) || [])}</div>
         <a class="hm-link hm-act-all" href="#/connect">${t('hm.act.all')}${icon('arrow-right')}</a>
       </section>
@@ -96,7 +87,7 @@ async function renderHome() {
         </div>
         ${lv ? `<a class="hm-level" href="#/level">${ring(lv.progress, `<b>${lv.level}</b>`, true)}<span><small>${t('nav.level')}</small><b>${t('lvt.' + lv.title)}</b><em>${t('lv.understanding', { n: lv.overall })} · ${num(lv.xp)} XP</em></span>${icon('chevron-right')}</a>` : ''}
         <h3 class="hm-h3">${t('hm.lib.cats')}</h3>
-        <div class="hm-cats">${META.categories.map((x) => cat(x.id)).map((c) => `
+        <div class="hm-cats">${META.categories.map((x) => cat(x.id)).filter((c) => ((STATS.learnByCategory || STATS.byCategory || {})[c.id] || 0) > 0).map((c) => `
           <a class="hm-cat" style="--c:${c.color}" href="#/library?cat=${c.id}" title="${esc(c.desc)}"><i></i>${esc(c.label)}<span>${num((STATS.learnByCategory || STATS.byCategory || {})[c.id])}</span></a>`).join('')}</div>
       </section>
     </div>
@@ -111,11 +102,6 @@ async function renderHome() {
       <a class="btn small" href="#/explore">${icon('explore')}${t('nav.explore')}</a>
     </div>`;
   for (const g of $$('.hm-state, .hm-quick, .hm-recent, .hm-cats', view)) stagger(g);
-  $('#hm-search').onsubmit = (e) => {
-    e.preventDefault();
-    const q = $('#hm-q').value.trim();
-    location.hash = '#/library' + (q ? '?q=' + encodeURIComponent(q) : '');
-  };
   $('#hm-refresh').onclick = async (e) => {
     const b = e.currentTarget;
     b.classList.add('spin');
@@ -187,8 +173,9 @@ function hmClaudeInfo(m) {
   const calls = n ? t('hm.cl.calls', { n: n >= 30 ? '30+' : n }) : t('hm.cl.noCalls');
   if (st === 'active') return { tone: 'ok', chip: t('hm.cl.active'), detail: `${esc(claudeStateLabel(m))} · ${calls}`, href: '#/connect', label: t('hm.seeActivity') };
   if (st === 'recent') return { tone: 'info', chip: t('hm.cl.recent'), detail: `${esc(claudeStateLabel(m))} · ${calls}`, href: '#/connect', label: t('hm.seeActivity') };
-  if (st === 'linked') return { tone: 'warn', chip: t('hm.cl.linked'), detail: t('hm.cl.linkedT'), href: '#/connect', label: t('hm.connect'), primary: true };
-  return { tone: 'muted', chip: t('hm.cl.none'), detail: t('hm.cl.noneT'), href: '#/connect', label: t('hm.connect'), primary: true };
+  const primary = !document.getElementById('hm-start');
+  if (st === 'linked') return { tone: 'warn', chip: t('hm.cl.linked'), detail: t('hm.cl.linkedT'), href: '#/connect', label: t('hm.connect'), primary };
+  return { tone: 'muted', chip: t('hm.cl.none'), detail: t('hm.cl.noneT'), href: '#/connect', label: t('hm.connect'), primary };
 }
 
 // Roblox Studio : le pont MCP (/api/robloxstudio) et les places ouvertes (/api/place/studios).
@@ -228,7 +215,8 @@ function hmSteps() {
   const st = hmClaudeState(HM.mcp);
   const m = HM.mcp || {};
   return [
-    ['claude', st !== 'none' && st !== 'unknown', '#/connect', 'connect'],
+    // Une question déjà posée prouve que Claude a été branché : l'étape 1 est cochée aussi.
+    ['claude', (st !== 'none' && st !== 'unknown') || Boolean((m.log && m.log.length) || m.lastCall), '#/connect', 'connect'],
     ['ask', Boolean((m.log && m.log.length) || m.lastCall), '#/chat', 'chat'],
     ['studio', hmStudioOn(HM.rs, HM.places), '#/robloxstudio', 'robloxstudio'],
     ['try', hmGet('rovex-hm-tried') === '1', '#/studio', 'image'],
@@ -260,6 +248,9 @@ function hmRenderStart() {
   box.dataset.sig = html;
   box.classList.toggle('all', all);
   box.innerHTML = html;
+  // Guide terminé : il repasse sous les connexions.
+  const sec = $('#hm-state-sec');
+  if (all && sec && (box.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING)) sec.after(box);
   const hide = $('#hm-start-hide');
   if (hide) hide.onclick = async () => {
     hmSet('rovex-hm-start-hidden', '1');
@@ -274,10 +265,16 @@ function hmRenderStatus() {
   if (!el) return;
   const st = hmClaudeState(HM.mcp);
   const studio = hmStudioOn(HM.rs, HM.places);
-  const key = st === 'active' && studio ? 'ready' : st === 'unknown' ? 'loading' : st;
+  const m = HM.mcp || {};
+  // Déjà utilisé mais plus branché : on le dit, au lieu de « Commence par brancher Claude ».
+  const lost = st === 'none' && Boolean((m.log && m.log.length) || m.lastCall);
+  const key = st === 'active' && studio ? 'ready' : st === 'unknown' ? 'loading' : lost ? 'lost' : st;
   const tone = key === 'ready' || key === 'active' ? 'ok' : key === 'recent' ? 'info' : key === 'linked' ? 'warn' : 'muted';
   el.dataset.tone = tone;
   el.innerHTML = `<span class="hm-status-dot"></span><span>${st === 'unknown' ? t('hm.unknownT') : t('hm.status.' + key)}</span>`;
+  // « En direct » seulement quand Claude est vraiment branché et actif.
+  const live = $('#hm-live');
+  if (live) live.hidden = st !== 'active';
 }
 
 // Charge l'état réel des trois services (la page s'affiche avant, avec des squelettes).
@@ -330,7 +327,13 @@ function activityList(log) {
   }
   const prev = hmSeen;
   hmSeen = log[0].t || '';
-  return `<ul class="hm-acts">${log.slice(0, 6).map((l) => {
+  const rows = [];
+  for (const l of log) {
+    const last = rows[rows.length - 1];
+    if (last && last.tool === l.tool && (last.q || '') === (l.q || '')) { last.n++; continue; }
+    rows.push({ ...l, n: 1 });
+  }
+  return `<ul class="hm-acts">${rows.slice(0, 6).map((l) => {
     const { fam, ico } = hmToolInfo(l.tool);
     const label = t('hm.tool.' + fam, { tool: l.tool });
     // Les identifiants bruts (ex. « afed524e ») ne sont pas des recherches lisibles : on les cache.
@@ -338,13 +341,12 @@ function activityList(log) {
     // Catégorie inconnue (texte libre) : on garde son nom plutôt que la clé de traduction.
     const cats = l.category ? l.category.split(' + ').map((x) => { const lb = cat(x).label; return lb === 'cat.' + x ? x : lb; }).join(' + ') : '';
     const isNew = prev && l.t > prev;
-    return `<li class="hm-act ${isNew ? 'is-new' : ''}">
+    return `<li class="hm-act ${isNew ? 'is-new' : ''}" title="${esc(l.tool)}">
       <span class="hm-act-ico">${icon(ico)}</span>
       <div class="hm-act-main">
-        <b>${esc(label)}${q ? ` <q>${esc(q)}</q>` : ''}</b>
+        <b>${esc(label)}${q ? ` <q>${esc(q)}</q>` : ''}${l.n > 1 ? ` <span class="hm-act-n">×${l.n}</span>` : ''}</b>
         <small>${[cats ? `<span class="hm-act-cat">${esc(cats)}</span>` : '', typeof l.count === 'number' ? esc(t('act.results', { n: l.count })) : '', `<span title="${esc(dateTime(l.t))}">${esc(ago(l.t))}</span>`].filter(Boolean).join('<i>·</i>')}</small>
       </div>
-      <code class="hm-act-tool" title="${esc(l.tool)}">${esc(l.tool)}</code>
     </li>`;
   }).join('')}</ul>`;
 }

@@ -2,7 +2,8 @@
 // Les images clés sont tirées ici (comme dans le Chat Claude), envoyées par lots, puis Claude les étudie par MCP
 // (lesson_frames → lesson_save). L'utilisateur relit, corrige et valide ; Claude retrouve ensuite les recettes
 // validées avec find_lessons et load_skill. Utilise les outils de app.js.
-const LN_STATUS = { pending: '⏳', draft: '📝', validated: '✅' };
+// Icône du kit par statut de leçon.
+const LN_STATUS = { pending: 'clock', draft: 'edit', validated: 'check' };
 let LN_FILTER = { status: '', category: '' };
 
 async function lnVideoFrames(file, count, onStep) {
@@ -48,34 +49,34 @@ async function renderLearn(params) {
   view.innerHTML = `
     ${pageHead(t('ln.eyebrow'), t('nav.learn'), t('ln.sub'))}
     <div class="flow">
-      ${[['🎬', 'ln.f1'], ['🧠', 'ln.f2'], ['✅', 'ln.f3']].map(([ico, k], i) => `<div class="flow-step" style="--i:${i}"><span>${ico}</span><b>${t(k + 't')}</b><small>${t(k)}</small></div>`).join('<i class="flow-arrow">→</i>')}
+      ${[['video', 'ln.f1'], ['spark', 'ln.f2'], ['check', 'ln.f3']].map(([ico, k], i) => `<div class="flow-step" style="--i:${i}"><span>${icon(ico)}</span><b>${t(k + 't')}</b><small>${t(k)}</small></div>`).join('<i class="flow-arrow">→</i>')}
     </div>
     <form class="panel ln-new" id="ln-form" data-spot>
-      <h3>➕ ${t('ln.newTitle')}</h3>
+      <h3>${icon('plus')} ${t('ln.newTitle')}</h3>
       <label class="ln-drop" id="ln-drop"><input type="file" id="ln-file" accept="video/*,image/*" multiple hidden>
         <b>${t('ln.drop')}</b><small>${t('ln.dropHelp')}</small><span id="ln-picked"></span></label>
       <div class="ln-fields">
         <label>${t('ln.title')}<input class="input" id="ln-title" maxlength="120" placeholder="${t('ln.titlePh')}"></label>
-        <label>${t('ln.category')}<select class="select" id="ln-cat">${cats.map((c) => `<option value="${c.id}" ${c.id === 'modeling' ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></label>
+        <label>${t('ln.category')}<select class="select" id="ln-cat">${cats.map((c) => `<option value="${c.id}" ${c.id === 'modeling' ? 'selected' : ''}>${esc(t('cat.' + c.id))}</option>`).join('')}</select></label>
         <label>${t('ln.software')}<select class="select" id="ln-soft"><option value="Blender">Blender</option><option value="Roblox Studio">Roblox Studio</option><option value="">${t('ln.other')}</option></select></label>
         <label>${t('ln.frames')}<select class="select" id="ln-count">${[16, 24, 32, 48, 64].map((n) => `<option value="${n}" ${n === 32 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       </div>
       <label class="ln-note">${t('ln.note')}<textarea class="input" id="ln-note" rows="2" placeholder="${t('ln.notePh')}"></textarea></label>
       <div class="row"><button class="btn primary" id="ln-go">${t('ln.add')}</button><span class="sub" id="ln-progress"></span></div>
     </form>
-    <div class="row ln-filters">
-      <div class="chips">${[['', t('ln.all') + ' · ' + items.length], ['pending', `${LN_STATUS.pending} ${t('ln.st.pending')} · ${count('pending')}`], ['draft', `${LN_STATUS.draft} ${t('ln.st.draft')} · ${count('draft')}`], ['validated', `${LN_STATUS.validated} ${t('ln.st.validated')} · ${count('validated')}`]]
+    ${items.length ? `<div class="row ln-filters">
+      <div class="chips">${[['', t('ln.all') + ' · ' + items.length], ['pending', `${icon(LN_STATUS.pending)} ${t('ln.st.pending')} · ${count('pending')}`], ['draft', `${icon(LN_STATUS.draft)} ${t('ln.st.draft')} · ${count('draft')}`], ['validated', `${icon(LN_STATUS.validated)} ${t('ln.st.validated')} · ${count('validated')}`]]
         .map(([v, label]) => `<button class="chip ${LN_FILTER.status === v ? 'on' : ''}" data-st="${v}">${label}</button>`).join('')}</div>
-      <select class="select" id="ln-fcat"><option value="">${t('ln.allCats')}</option>${cats.map((c) => `<option value="${c.id}" ${LN_FILTER.category === c.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select>
-    </div>
+      <select class="select" id="ln-fcat"><option value="">${t('ln.allCats')}</option>${cats.map((c) => `<option value="${c.id}" ${LN_FILTER.category === c.id ? 'selected' : ''}>${esc(t('cat.' + c.id))}</option>`).join('')}</select>
+    </div>` : ''}
     ${shown.length ? `<div class="ln-grid">${shown.map((l) => `<a class="ln-card" href="#/learn?id=${l.id}" style="--c:${cat(l.category).color}">
-        <span class="ln-cover" ${l.cover ? `style="background-image:url('/media/${esc(l.cover)}')"` : ''}>${l.cover ? '' : '🎬'}</span>
-        <span class="ln-badge st ${l.status === 'validated' ? 'validated' : l.status === 'draft' ? 'review' : 'draft'}">${LN_STATUS[l.status]} ${t('ln.st.' + l.status)}</span>
+        <span class="ln-cover" ${l.cover ? `style="background-image:url('/media/${esc(l.cover)}')"` : ''}>${l.cover ? '' : icon('video')}</span>
+        <span class="ln-badge st ${l.status === 'validated' ? 'validated' : l.status === 'draft' ? 'review' : 'draft'}">${icon(LN_STATUS[l.status])} ${t('ln.st.' + l.status)}</span>
         <b>${esc(l.title)}</b>
-        <small><span class="dot" style="background:${cat(l.category).color}"></span>${esc(cat(l.category).label)}${l.software ? ' · ' + esc(l.software) : ''}${l.source && l.source.kind === 'shared' ? ' · 🌍' : ''}</small>
+        <small><span class="dot" style="background:${cat(l.category).color}"></span>${esc(cat(l.category).label)}${l.software ? ' · ' + esc(l.software) : ''}${l.source && l.source.kind === 'shared' ? ` · ${icon('globe')}` : ''}</small>
         <small>${l.steps ? t('ln.nSteps', { n: l.steps }) : t('ln.nFrames', { n: l.frames })}</small>
       </a>`).join('')}</div>`
-      : `<div class="empty"><b>${t('ln.emptyTitle')}</b>${t('ln.emptyText')}</div>`}`;
+      : uiEmpty({ ico: 'learn', title: t('ln.emptyTitle'), text: t('ln.emptyText') })}`;
   stagger($('.ln-grid') || view);
   let picked = [];
   const showPicked = () => {
@@ -88,7 +89,7 @@ async function renderLearn(params) {
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); picked = [...e.dataTransfer.files].filter((f) => /^(video|image)\//.test(f.type)); showPicked(); };
   $$('[data-st]').forEach((b) => b.onclick = () => { LN_FILTER.status = b.dataset.st; renderLearn(params); });
-  $('#ln-fcat').onchange = (e) => { LN_FILTER.category = e.target.value; renderLearn(params); };
+  if ($('#ln-fcat')) $('#ln-fcat').onchange = (e) => { LN_FILTER.category = e.target.value; renderLearn(params); };
   $('#ln-form').onsubmit = async (e) => {
     e.preventDefault();
     if (!picked.length) return toast(t('ln.pickFirst'), true);
@@ -149,14 +150,14 @@ async function renderLesson(id) {
   view.innerHTML = `
     <div class="ln-head">
       <a class="btn small" href="#/learn">←</a>
-      <span class="st ${l.status === 'validated' ? 'validated' : l.status === 'draft' ? 'review' : 'draft'}">${LN_STATUS[l.status]} ${t('ln.st.' + l.status)}</span>
+      <span class="st ${l.status === 'validated' ? 'validated' : l.status === 'draft' ? 'review' : 'draft'}">${icon(LN_STATUS[l.status])} ${t('ln.st.' + l.status)}</span>
       <h1 class="cw-title">${esc(l.title)}</h1>
       <small class="sub"><span class="dot" style="background:${cat(l.category).color}"></span> ${esc(cat(l.category).label)}${l.software ? ' · ' + esc(l.software) : ''} · ${t('ln.nFrames', { n: l.frames.length })}${l.source && l.source.duration ? ' · ' + Math.round(l.source.duration / 60) + ' min' : ''}${l.shared ? ' · 🌍 ' + t('ln.isShared') : ''}</small>
     </div>
     <div class="row ln-actions">
-      ${readOnly ? '' : `<button class="btn ${l.status === 'pending' ? 'primary' : ''}" id="ln-an">🧠 ${t(l.recipe ? 'ln.reanalyze' : 'ln.analyze')}</button>`}
-      ${readOnly || !l.recipe ? '' : l.status === 'validated' ? `<button class="btn" id="ln-unval">↺ ${t('ln.toDraft')}</button>` : `<button class="btn primary" id="ln-val">✅ ${t('ln.validate')}</button>`}
-      ${isAdmin() && l.status === 'validated' && !l.fromShare ? `<button class="btn" id="ln-share">🌍 ${t(l.shared ? 'ln.unshare' : 'ln.share')}</button>` : ''}
+      ${readOnly ? '' : `<button class="btn ${l.status === 'pending' ? 'primary' : ''}" id="ln-an">${icon('spark')} ${t(l.recipe ? 'ln.reanalyze' : 'ln.analyze')}</button>`}
+      ${readOnly || !l.recipe ? '' : l.status === 'validated' ? `<button class="btn" id="ln-unval">${icon('refresh')} ${t('ln.toDraft')}</button>` : `<button class="btn primary" id="ln-val">${icon('check')} ${t('ln.validate')}</button>`}
+      ${isAdmin() && l.status === 'validated' && !l.fromShare ? `<button class="btn" id="ln-share">${icon('globe')} ${t(l.shared ? 'ln.unshare' : 'ln.share')}</button>` : ''}
       ${readOnly ? '' : `<button class="btn danger" id="ln-del">${t('delete')}</button>`}
     </div>
     ${l.status === 'pending' ? `<div class="panel ln-tip" data-spot>💡 ${t('ln.pendingHelp')}</div>` : ''}

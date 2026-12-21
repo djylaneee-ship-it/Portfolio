@@ -57,7 +57,7 @@
 .im-ed { margin-top: var(--s-4, 16px); }
 .im-ed-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5, 24px); align-items: end; }
 .im-ed-row .field { margin-bottom: var(--s-3, 12px); gap: 8px; min-width: 0; }
-.im-ed input[type=range] { width: 100%; accent-color: var(--accent, #7C3AED); }
+.im-ed input[type=range] { width: 100%; accent-color: var(--accent2, #A78BFA); }
 .im-form .im-ed-row .select { width: 100%; }
 .im-colors { display: flex; gap: 6px; }
 .im-colors button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4) inset; cursor: pointer; transition: transform var(--dur-1, .16s); }
@@ -95,7 +95,9 @@
 .im-key a { color: var(--accent3, #C4B5FD); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
 .im-key a:hover { text-decoration: underline; }
 .im-key-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.im-key-row .input { flex: 1 1 160px; min-width: 0; font-family: var(--mono, monospace); font-size: 12.5px; }
+/* Un champ par ligne : le texte d'aide (« ID de compte (32 caractères) ») n'est plus coupé */
+.im-key-row .input { flex: 1 1 100%; min-width: 0; font-family: var(--mono, monospace); font-size: 12.5px; }
+.im-key-row .input::placeholder { font-family: Inter, system-ui, sans-serif; }
 .im-admin { margin-top: var(--s-5, 24px); }
 .im-admin p { font-size: 13px; }
 /* Carte Prompt Booster */
@@ -106,7 +108,8 @@
 .im-booster:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, .5); box-shadow: var(--shadow-1, 0 14px 30px rgba(0, 0, 0, .35)); }
 /* Galerie */
 .im-gallery-sec { margin-top: var(--s-6, 32px); }
-.im-gal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.im-gal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: var(--s-3, 12px); }
+.im-gal-head h2 { font-family: var(--display); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .im-gallery { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s-4, 16px); }
 .im-gallery > .ui-empty { grid-column: 1 / -1; }
 .im-card { position: relative; transition: transform var(--dur-2, .24s) var(--ease, ease), border-color var(--dur-2, .24s), box-shadow var(--dur-2, .24s), opacity .2s; animation: imIn var(--dur-3, .38s) var(--ease, ease) both; }
@@ -139,6 +142,8 @@
 .tx-search .input { width: 100%; padding-left: 40px; }
 .tx-count { font: 600 12.5px var(--mono, monospace); color: var(--muted2, #B9B0D6); white-space: nowrap; }
 .tx-row { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+/* Type + Grille : chaque libellé reste collé à ses pastilles (2 lignes alignées, comme « Collection ») */
+.tx-row:has(> .tx-grids) { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
 .tx-lab { font-size: 12.5px; font-weight: 600; color: var(--muted, #8B82A8); min-width: 78px; }
 .tx-row .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tx-row .chip { min-height: 30px; padding: 0 12px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
@@ -181,3 +186,12 @@
   .tx-img.loading { animation: none; }
   .im-var, .im-card, .tx-card, .tx-peek, .im-booster, .im-chip { transition: none !important; }
 }
+
+/* Conseils CTR : la note finale est séparée des conseils (et plus collée au dernier) */
+.im-check > .im-note { margin-top: var(--s-3, 12px); padding-top: var(--s-3, 12px); border-top: 1px solid var(--line); font-size: 13px; }
+.im-check > .im-note svg.ico { margin-top: 3px; }
+
+/* Si renderTextures() regroupe libellé + pastilles dans .tx-grp : chaque groupe reste d'un seul tenant */
+.tx-grp { display: flex; align-items: center; gap: 10px 12px; min-width: 0; }
+.tx-grp .chips { min-width: 0; }
+.tx-row:has(> .tx-grp) { column-gap: var(--s-5, 24px); }

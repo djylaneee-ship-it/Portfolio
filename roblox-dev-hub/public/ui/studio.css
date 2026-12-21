@@ -247,3 +247,6 @@
 .rs-tech summary svg.ico { width: 14px; height: 14px; }
 .rs-tech code { display: block; padding: 0 12px 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted2); overflow-wrap: anywhere; white-space: pre-wrap; }
 .rs-test-title .btn svg.ico { width: 14px; height: 14px; }
+
+/* État vide des outils Studio : sur toute la largeur de la grille (plus coupé en deux) */
+.rs-tools > .rs-note { grid-column: 1 / -1; }

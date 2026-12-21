@@ -283,9 +283,10 @@ const routes = [
     const p = url.searchParams;
     const q = (p.get('q') || '').toLowerCase();
     const category = p.get('category') || '';
-    const all = state.channels.filter((c) => (!q || `${c.name} ${c.handle}`.toLowerCase().includes(q)) && (!category || c.category === category));
+    const list = channelList();
+    const all = list.filter((c) => (!q || `${c.name} ${c.handle}`.toLowerCase().includes(q)) && (!category || c.category === category));
     const offset = Number(p.get('offset')) || 0;
-    return { total: all.length, followed: state.channels.length, items: all.slice(offset, offset + (Number(p.get('limit')) || 120)) };
+    return { total: all.length, followed: list.length, items: all.slice(offset, offset + (Number(p.get('limit')) || 120)) };
   }],
   // Aperçu d'une chaîne avant de la suivre (nom, @pseudo, lien de chaîne ou de vidéo).
   ['GET', /^\/api\/channels\/preview$/, async (req, m, url) => {
@@ -876,6 +877,34 @@ routes.push(
 );
 
 const MEMBER_ACTIONS = [/^\/api\/video(\/.*)?$/, /^\/api\/team(\/(prompt|send|clear|tasks(\/[\w-]+)?|agents\/[\w-]+))?$/, /^\/api\/lessons(\/[\w-]+(\/(frames|analyze))?)?$/, /^\/api\/meshy(\/thumb\/[\w-]+)?$/, /^\/api\/cowork(\/[\w-]+(\/(sync|nodes|files|members)(\/[\w-]+)?)?)?$/, /^\/api\/folders(\/[\w-]+(\/(items|upload))?)?$/, /^\/api\/folder-items\/[\w-]+(\/previews)?$/, /^\/api\/agents(\/[\w-]+)?$/, /^\/api\/blender(\/addon)?$/, /^\/api\/custom(\/background)?$/, /^\/api\/textures\/thumbs$/, /^\/api\/place\/(read|write|value)$/, /^\/api\/robloxstudio(\/restart|\/test|\/active|\/assets(\/folder)?)?$/, /^\/api\/claude\/(desktop|code|send)$/, /^\/api\/mcp\/test$/, /^\/api\/update\/(check|install)$/, /^\/api\/perf\/show$/, /^\/api\/errors$/, /^\/api\/gen(\/.*)?$/];
+// Chaînes vues par l'interface : une seule fiche par chaîne (même channelId ou même @pseudo, on garde la plus complète),
+// les plus suivies d'abord ; les fiches sans nombre d'abonnés vont à la fin. state.channels n'est pas modifié.
+function channelSubs(c) {
+  const m = String(c.subscribers || '').match(/([\d.,]+)\s*([KMB])?/i);
+  return m ? parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1) || 0 : -1;
+}
+function channelList() {
+  const keysOf = (c) => {
+    const k = [c.channelId && 'id:' + c.channelId, c.handle && 'h:' + String(c.handle).trim().toLowerCase()].filter(Boolean);
+    return k.length ? k : ['x:' + c.id];
+  };
+  const score = (c) => (c.channelId ? 2 : 0) + (c.subscribers ? 1 : 0);
+  const byKey = new Map();
+  for (const c of state.channels || []) {
+    const keys = keysOf(c);
+    const prev = keys.map((k) => byKey.get(k)).find(Boolean);
+    const keep = prev && score(prev) >= score(c) ? prev : c;
+    for (const k of [...keys, ...(prev ? keysOf(prev) : [])]) byKey.set(k, keep);
+  }
+  const seen = new Set();
+  const out = [];
+  for (const c of byKey.values()) if (!seen.has(c)) { seen.add(c); out.push(c); }
+  // Ordre d'origine gardé à égalité (tri stable).
+  const order = new Map((state.channels || []).map((c, i) => [c, i]));
+  out.sort((a, b) => order.get(a) - order.get(b));
+  return out.sort((a, b) => channelSubs(b) - channelSubs(a));
+}
+
 const USER_ROUTES = [/^\/api\/custom$/, /^\/api\/textures$/, /^\/api\/place\/(studios|scripts|values)$/, /^\/api\/robloxstudio(\/assets|\/places)?$/, /^\/api\/claude$/, /^\/api\/claude\/diagnose$/, /^\/api\/version$/, /^\/api\/perf$/, /^\/api\/errors$/, /^\/api\/prompts$/, /^\/api\/skills$/, /^\/api\/skills\/\w+$/, /^\/api\/level$/, /^\/api\/meta$/, /^\/api\/stats$/, /^\/api\/resources$/, /^\/api\/channels$/, /^\/api\/channels\/preview$/, /^\/api\/channels\/\w+\/videos$/, /^\/api\/youtube$/, /^\/api\/crawl$/, /^\/api\/examples$/, /^\/api\/mcp$/];
 
 const cookies = (req) => Object.fromEntries(String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
@@ -935,10 +964,14 @@ async function cloudSync() {
       added++;
     }
     const ids = new Set(state.channels.map((c) => c.channelId).filter(Boolean));
+    // Aussi par @pseudo : une fiche de départ sans channelId ne doit pas être doublée par la chaîne partagée.
+    const handles = new Set(state.channels.map((c) => String(c.handle || '').trim().toLowerCase()).filter((h) => h.startsWith('@')));
     let chans = 0;
     for (const c of cloud.channels || []) {
-      if (!c.channelId || ids.has(c.channelId) || c.category === 'gameplay') continue;
+      const h = String(c.handle || '').trim().toLowerCase();
+      if (!c.channelId || ids.has(c.channelId) || (h && handles.has(h)) || c.category === 'gameplay') continue;
       ids.add(c.channelId);
+      if (h) handles.add(h);
       state.channels.push({ ...c, id: db.newId() });
       chans++;
     }

@@ -18,7 +18,7 @@ function tmAgents() {
     return `<div class="panel tm-agent ${st}" data-spot>
       <div class="tm-agent-top"><span class="tm-av" style="--h:${cwHue(a.name)}">${esc(cwInitials(a.name))}</span>
         <div><b>${esc(a.name)}</b><small>${esc([a.app, a.role].filter(Boolean).join(' · ') || '—')}</small></div>
-        <button class="icon-btn tm-kick" data-kick="${esc(a.id)}" title="${t('tm.remove')}">×</button></div>
+        <button class="icon-btn tm-kick" data-kick="${esc(a.id)}" title="${t('tm.remove')}" aria-label="${t('tm.remove')}">${icon('x')}</button></div>
       <p class="tm-state"><i></i>${t('tm.st.' + st)}${a.working_on ? ` · ${esc(a.working_on)}` : ''}</p>
       <small class="muted">${t('tm.seen', { when: ago(a.lastSeen) })}</small></div>`;
   }).join('')}</div>`;
@@ -28,8 +28,8 @@ function tmBoard() {
   return `<div class="tm-board">${TM_COLS.map((c) => {
     const list = TM.tasks.filter((x) => x.status === c);
     return `<div class="tm-col ${c}"><header><b>${t('tm.col.' + c)}</b><small>${list.length}</small></header>
-      ${list.map((x) => `<button class="tm-card prio-${x.priority}" data-task="${esc(x.id)}"><b>${esc(x.title)}</b>
-        <span class="tm-card-meta">${tmWho(x.fromName)} → ${x.to ? tmWho(x.toName) : `<span class="tm-any">${t('tm.anyone')}</span>`}${x.notes.length ? ` · 💬 ${x.notes.length}` : ''}</span></button>`).join('')
+      ${list.map((x) => `<button class="tm-card prio-${x.priority}" data-task="${esc(x.id)}"${x.priority === 'high' ? ` title="${esc(t('tm.prio.high'))}"` : ''}><b>${esc(x.title)}</b>
+        <span class="tm-card-meta">${tmWho(x.fromName)} → ${x.to ? tmWho(x.toName) : `<span class="tm-any">${t('tm.anyone')}</span>`}${x.notes.length ? ` · ${icon('chat')} ${x.notes.length}` : ''}${x.priority === 'high' ? ` ${uiChip(t('tm.prio.high'), 'err', 'alert')}` : ''}</span></button>`).join('')
         || `<p class="muted small tm-none">${t('tm.colEmpty')}</p>`}</div>`;
   }).join('')}</div>`;
 }
@@ -120,16 +120,16 @@ async function renderTeam() {
   TM = await api('/team');
   const cfg = JSON.stringify({ mcpServers: { 'rovex-hub': { command: TM.stdio.command, args: TM.stdio.args, ...(TM.stdio.env && { env: TM.stdio.env }) } } }, null, 2);
   view.innerHTML = `
-    ${pageHead('MCP', t('tm.title'), t('tm.sub'), `<button class="btn" id="tm-clear">${t('tm.clear')}</button><button class="btn primary" id="tm-new">＋ ${t('tm.newTask')}</button>`)}
+    ${pageHead(t('navsec.claude'), t('tm.title'), t('tm.sub'), `<button class="btn" id="tm-clear">${icon('trash')}<span>${t('tm.clear')}</span></button><button class="btn primary" id="tm-new">${icon('plus')}<span>${t('tm.newTask')}</span></button>`)}
     <div class="two-col">
-      <div class="panel" data-spot><h3>🤝 ${t('tm.joinTitle')}</h3><p>${t('tm.joinText')}</p>
+      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('team')}</span><div><h3>${t('tm.joinTitle')}</h3><p>${t('tm.joinText')}</p></div></div>
         <form class="tm-form" id="tm-join">
           <div class="row"><input class="input" id="tm-name" placeholder="${t('tm.namePh')}" required>
             <select class="select" id="tm-app">${TM_APPS.map((a) => `<option>${esc(a)}</option>`).join('')}</select></div>
           <input class="input" id="tm-role" placeholder="${t('tm.rolePh')}">
-          <button class="btn primary">📋 ${t('tm.copyPrompt')}</button>
+          <button class="btn primary">${icon('copy')}<span>${t('tm.copyPrompt')}</span></button>
         </form></div>
-      <div class="panel" data-spot><h3>🔌 ${t('tm.otherTitle')}</h3><p>${t('tm.otherText')}</p>
+      <div class="panel cx-card" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('connect')}</span><div><h3>${t('tm.otherTitle')}</h3><p>${t('tm.otherText')}</p></div></div>
         <p class="sub" style="font-size:13px">${t('tm.httpUrl')}</p>${codeBox(TM.mcpUrl)}
         <details class="tm-cfg"><summary>${t('tm.stdioCfg')}</summary>${codeBox(cfg)}</details></div>
     </div>
@@ -137,7 +137,7 @@ async function renderTeam() {
     <div id="tm-agents-box"></div>
     <div class="section-head"><h2>${t('tm.tasks')}</h2></div>
     <div id="tm-board-box"></div>
-    <div class="panel tm-feed-panel" data-spot><h3>💬 ${t('tm.feed')}</h3>
+    <div class="panel cx-card tm-feed-panel" data-spot><div class="cx-card-head"><span class="cx-tile">${icon('chat')}</span><div><h3>${t('tm.feed')}</h3></div></div>
       <form class="row tm-send" id="tm-send"><select class="select" id="tm-to"></select>
         <input class="input" id="tm-text" placeholder="${t('tm.sendPh')}" style="flex:1;min-width:200px"><button class="btn primary">${t('ag.send')}</button></form>
       <div class="tm-feed" id="tm-feed"></div></div>`;

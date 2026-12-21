@@ -253,7 +253,13 @@ function searchAll(db, { q = '', category = '', type = '', types = [], exclude =
     }
     out.push({ r, score });
   }
-  if (sort === 'stars') out.sort((a, b) => b.score - a.score || (b.r.stars || 0) - (a.r.stars || 0));
+  if (sort === 'stars') {
+    // Les dépôts GitHub qui ne parlent ni de Roblox ni de Luau passent après le reste (ex. listes « awesome » géantes).
+    const RBX = /roblox|luau|rbx|rojo|wally|roact|\bknit\b/;
+    const off = (r) => ((r.tags || []).includes('github') && !RBX.test(`${hay(r).title} ${hay(r).tags} ${hay(r).rest}`) ? 1 : 0);
+    const offOf = new Map(out.map((o) => [o, off(o.r)]));
+    out.sort((a, b) => b.score - a.score || offOf.get(a) - offOf.get(b) || (b.r.stars || 0) - (a.r.stars || 0));
+  }
   // Dates ISO : comparaison directe des textes (bien plus rapide que localeCompare sur des centaines de milliers).
   else out.sort((a, b) => b.score - a.score || (b.r.favorite - a.r.favorite) || (a.r.createdAt < b.r.createdAt ? 1 : a.r.createdAt > b.r.createdAt ? -1 : 0));
   out = out.map((x) => x.r);

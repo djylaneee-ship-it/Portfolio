@@ -46,14 +46,14 @@ async function renderVideo(params) {
   if (id) return renderVideoEditor(id);
   const { projects } = await api('/video');
   view.innerHTML = `
-    ${pageHead('VIDEO', t('vd.title'), t('vd.sub'), `<button class="btn" id="vd-keys">🔑 ${t('vd.libraries')}</button><button class="btn" id="vd-export-any">🎬 ${t('vd.export')}</button><button class="btn primary" id="vd-new">＋ ${t('vd.new')}</button>`)}
-    <div class="panel vd-claude" data-spot><b>🤖 ${t('vd.claudeTitle')}</b><p class="muted">${t('vd.claudeText')}</p></div>
+    ${pageHead(t('navsec.create'), t('vd.title'), t('vd.sub'), `<button class="btn" id="vd-keys">${icon('key')}<span>${t('vd.libraries')}</span></button><button class="btn" id="vd-export-any">${icon('film')}<span>${t('vd.exportProject')}…</span></button><button class="btn primary" id="vd-new">${icon('plus')}<span>${t('vd.new')}</span></button>`)}
+    <div class="panel vd-claude" data-spot><b>${icon('chat')} ${t('vd.claudeTitle')}</b><p class="muted">${t('vd.claudeText')}</p></div>
     ${projects.length ? `<div class="vd-projects">${projects.map((p) => `<a class="vd-proj panel" href="#/video?p=${esc(p.id)}" data-spot>
-        <span class="vd-cover" style="aspect-ratio:${p.width}/${p.height}">${p.cover ? (p.cover.kind === 'video' ? `<video src="${esc(p.cover.url)}#t=0.5" muted preload="metadata"></video>` : `<img src="${esc(p.cover.url)}" alt="">`) : '🎬'}</span>
-        <b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)} · ${t('vd.nClips', { n: p.clips })}${p.exports ? ` · ⬇ ${p.exports}` : ''}</small>
+        <span class="vd-cover" style="aspect-ratio:${p.width}/${p.height}">${p.cover ? (p.cover.kind === 'video' ? `<video src="${esc(p.cover.url)}#t=0.5" muted preload="metadata"></video>` : `<img src="${esc(p.cover.url)}" alt="">`) : icon('film')}</span>
+        <b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)} · ${t('vd.nClips', { n: p.clips })}${p.exports ? ` · ${icon('download')} ${p.exports}` : ''}</small>
         <small class="muted">${ago(p.updatedAt)}</small>
-        <span class="vd-proj-acts"><button class="btn" data-exp="${esc(p.id)}" ${p.clips ? '' : 'disabled'}>🎬 ${t('vd.export')}</button></span>
-        <button class="icon-btn vd-del" data-del="${esc(p.id)}" title="${t('vd.delete')}">×</button></a>`).join('')}</div>`
+        <span class="vd-proj-acts"><button class="btn" data-exp="${esc(p.id)}" ${p.clips ? '' : 'disabled'}>${icon('film')}<span>${t('vd.export')}</span></button></span>
+        <button class="icon-btn vd-del" data-del="${esc(p.id)}" title="${t('vd.delete')}" aria-label="${t('vd.delete')}">${icon('x')}</button></a>`).join('')}</div>`
       : `<div class="empty"><b>${t('vd.empty')}</b><p>${t('vd.emptyText')}</p></div>`}`;
   $('#vd-new').onclick = vdNewProject;
   $('#vd-keys').onclick = vdKeysModal;
@@ -65,7 +65,7 @@ async function renderVideo(params) {
   $('#vd-export-any').onclick = () => {
     const ok = projects.filter((p) => p.clips);
     if (!ok.length) return toast(t('vd.emptyTimeline'), true);
-    openModal(`<h2>🎬 ${t('vd.exportProject')}</h2><p class="muted">${t('vd.pickProject')}</p>
+    openModal(`<h2>${icon('film')} ${t('vd.exportProject')}</h2><p class="muted">${t('vd.pickProject')}</p>
       <div class="vd-pick">${ok.map((p) => `<button class="vd-pick-row" data-pick="${esc(p.id)}"><b>${esc(p.name)}</b><small class="muted">${p.width}×${p.height} · ${vdTime(p.duration)}</small></button>`).join('')}</div>`);
     $$('[data-pick]').forEach((b) => b.onclick = () => exportProject(b.dataset.pick));
   };
@@ -99,7 +99,7 @@ function vdNewProject() {
 // Clés gratuites des banques (gardées sur ce PC).
 async function vdKeysModal() {
   const k = await api('/video/keys');
-  openModal(`<h2>🔑 ${t('vd.libraries')}</h2><p class="muted">${t('vd.keysText')}</p>
+  openModal(`<h2>${icon('key')} ${t('vd.libraries')}</h2><p class="muted">${t('vd.keysText')}</p>
     <div class="vd-keys">${k.sources.map((s) => `<div class="vd-key"><b>${esc(s.name)}</b><small class="muted">${s.kinds.map((x) => t('vd.kind.' + x)).join(' · ')}</small>
       ${s.needsKey ? `<input class="input" type="password" data-key="${s.id}" placeholder="${s.hasKey ? '••••••••  ' + t('vd.keySaved') : t('vd.keyPh')}"><a href="${esc(s.site)}" target="_blank" rel="noopener">${t('vd.getKey')}</a>` : `<span class="vd-ok">✓ ${t('vd.noKey')}</span>`}</div>`).join('')}</div>
     <p class="muted small">${t('vd.pixabayMusic')}</p>
@@ -124,8 +124,8 @@ async function renderVideoEditor(id) {
         <span class="muted small" id="vd-size"></span>
         <span style="flex:1"></span>
         <span class="muted small" id="vd-saved"></span>
-        <button class="btn" id="vd-exports">⬇ ${t('vd.exports')}</button>
-        <button class="btn primary" id="vd-export">🎬 ${t('vd.export')}</button>
+        <button class="btn" id="vd-exports">${icon('download')}<span>${t('vd.exports')}</span></button>
+        <button class="btn primary" id="vd-export">${icon('film')}<span>${t('vd.export')}</span></button>
       </div>
       <div class="vd-main">
         <aside class="vd-side panel">
@@ -148,8 +148,8 @@ async function renderVideoEditor(id) {
           <button class="btn" id="vd-split" title="S">✂ ${t('vd.split')}</button>
           <button class="btn" id="vd-dup">⧉ ${t('vd.duplicate')}</button>
           <button class="btn" id="vd-del" title="Suppr">🗑 ${t('vd.remove')}</button>
-          <button class="btn" id="vd-addv">＋ ${t('vd.addLayer')}</button>
-          <button class="btn" id="vd-adda">＋ ${t('vd.addAudio')}</button>
+          <button class="btn" id="vd-addv">${icon('plus')}<span>${t('vd.addLayer')}</span></button>
+          <button class="btn" id="vd-adda">${icon('plus')}<span>${t('vd.addAudio')}</span></button>
           <span style="flex:1"></span>
           <label class="muted small">🔍 <input type="range" id="vd-zoom" min="10" max="240" value="60"></label>
         </div>
@@ -416,7 +416,7 @@ function vdSide() {
       <div class="vd-media">${p.media.map((m) => `<div class="vd-m" draggable="true" data-m="${m.id}" title="${esc(m.name)}${m.source ? `\n${esc(m.source.site)} · ${esc(m.source.author)} · ${esc(m.source.license)}` : ''}">
         <span class="vd-thumb">${m.kind === 'video' ? `<video src="${esc(m.url)}#t=0.5" muted preload="metadata"></video>` : m.kind === 'image' ? `<img src="${esc(m.url)}" alt="">` : '<i>♪</i>'}</span>
         <small>${esc(m.name)}</small><small class="muted">${m.duration ? vdTime(m.duration) : m.kind === 'image' ? '🖼' : ''}</small>
-        <span class="vd-m-acts"><button class="icon-btn" data-madd="${m.id}" title="${t('vd.addToTimeline')}">＋</button><button class="icon-btn" data-mdel="${m.id}" title="${t('vd.delete')}">×</button></span></div>`).join('') || `<p class="muted">${t('vd.noMedia')}</p>`}</div>`;
+        <span class="vd-m-acts"><button class="icon-btn" data-madd="${m.id}" title="${t('vd.addToTimeline')}">${icon('plus')}</button><button class="icon-btn" data-mdel="${m.id}" title="${t('vd.delete')}">×</button></span></div>`).join('') || `<p class="muted">${t('vd.noMedia')}</p>`}</div>`;
     $('#vd-file').onchange = (e) => vdUpload([...e.target.files]);
     $$('[data-m]').forEach((el) => { el.ondragstart = (e) => { e.dataTransfer.setData('text/x-vd-media', el.dataset.m); e.dataTransfer.effectAllowed = 'copy'; }; });
     $$('[data-madd]').forEach((b) => b.onclick = () => vdAddMedia(b.dataset.madd, { start: VD.engine.time }));
@@ -514,7 +514,7 @@ function vdResult(r) {
     <span class="vd-thumb ${audio ? 'audio' : ''}">${r.thumb ? `<img src="${esc(r.thumb)}" alt="" loading="lazy">` : '<i>♪</i>'}${audio ? `<button class="vd-listen" data-listen="${esc(r.preview || '')}">▶</button>` : ''}${r.kind === 'video' && r.preview ? `<video data-hover="${esc(r.preview)}" muted loop playsinline></video>` : ''}</span>
     <small title="${esc(r.title)}">${esc(r.title)}</small><small class="muted">${esc(r.author)}${r.duration ? ' · ' + vdTime(r.duration) : ''}</small>
     <small class="muted vd-lic">${esc(r.source)} · ${esc(r.license)}</small>
-    <button class="btn vd-r-add" data-radd="${esc(r.id)}">＋ ${t('vd.add')}</button></div>`;
+    <button class="btn vd-r-add" data-radd="${esc(r.id)}">${icon('plus')}<span>${t('vd.add')}</span></button></div>`;
 }
 function vdBindResults() {
   let audio = VD.audio || (VD.audio = new Audio());
@@ -540,7 +540,7 @@ function vdBindResults() {
       VD.p.media.push(r.media);
       await vdAddMedia(r.media.id, { start: Math.round(VD.engine.time * 10) / 10 });
       b.textContent = '✓';
-    } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = '＋ ' + t('vd.add'); }
+    } catch (e) { toast(e.message, true); b.disabled = false; b.innerHTML = `${icon('plus')}<span>${t('vd.add')}</span>`; }
   });
 }
 
@@ -648,7 +648,7 @@ function vdInspector() {
 // pid : projet à exporter (celui ouvert dans l'éditeur par défaut, ou choisi dans la liste des projets).
 async function vdExport(format, opts = {}, pid = VD && VD.p.id) {
   let stop = false;
-  openModal(`<h2>🎬 ${t('vd.exporting')}</h2><p class="muted">${t('vd.exportText')}</p>
+  openModal(`<h2>${icon('film')} ${t('vd.exporting')}</h2><p class="muted">${t('vd.exportText')}</p>
     <div class="vd-progress"><i id="vde-bar"></i></div><p class="mono" id="vde-pct">0 %</p>
     <button class="btn" id="vde-cancel">${t('vd.cancel')}</button>`);
   $('#vde-cancel').onclick = () => { stop = true; };
@@ -676,10 +676,10 @@ async function vdRender(pid, format, { onProgress, shouldStop, job, scale, fps, 
 async function vdExportsModal(fresh, pid) {
   const p = await api('/video/' + (pid || VD.p.id));
   const list = p.exports || [];
-  openModal(`<h2>⬇ ${t('vd.exports')}</h2>${fresh ? `<p class="vd-ok">✓ ${t('vd.exported')}</p>` : ''}
+  openModal(`<h2>${icon('download')} ${t('vd.exports')}</h2>${fresh ? `<p class="vd-ok">✓ ${t('vd.exported')}</p>` : ''}
     ${list.length ? list.map((x) => `<div class="vd-exp"><video src="${esc(x.url)}" controls preload="metadata"></video>
       <div><b>${esc(x.file)}</b><small class="muted">${x.width}×${x.height} · ${vdTime(x.duration)} · ${(x.size / 1048576).toFixed(1)} Mo · ${ago(x.at)}</small>
-      <span class="row"><a class="btn" href="${esc(x.url)}" download="${esc(x.file)}">⬇ ${t('vd.download')}</a><button class="btn" data-show="${esc(x.file)}">📂 ${t('vd.showFile')}</button></span></div></div>`).join('') : `<p class="muted">${t('vd.noExports')}</p>`}`);
+      <span class="row"><a class="btn" href="${esc(x.url)}" download="${esc(x.file)}">${icon('download')}<span>${t('vd.download')}</span></a><button class="btn" data-show="${esc(x.file)}">${icon('external')}<span>${t('vd.showFile')}</span></button></span></div></div>`).join('') : `<p class="muted">${t('vd.noExports')}</p>`}`);
   $$('[data-show]').forEach((b) => b.onclick = () => api(`/video/${p.id}/exports/${encodeURIComponent(b.dataset.show)}/show`, { method: 'POST' }).catch((e) => toast(e.message, true)));
 }
 
