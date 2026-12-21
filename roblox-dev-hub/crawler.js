@@ -1,6 +1,6 @@
 // Moteur d'exploration : parcourt YouTube, le DevForum Roblox et Reddit pour référencer
 // des milliers de vidéos, tutos et images. On ne stocke que des liens, titres et miniatures.
-const { guessCategory, resolveChannel } = require('./web');
+const { guessCategory } = require('./web');
 const quality = require('./quality');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
@@ -181,6 +181,151 @@ function parseChannelFeed(xml) {
 
 async function channelFeed(channelId) {
   return parseChannelFeed(await (await http(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)).text());
+}
+
+// ---------- Chaînes YouTube : retrouver une chaîne depuis n'importe quel format ----------
+// Accepte : UC…, @pseudo, un nom, youtube.com/@…, /channel/UC…, /c/…, /user/…, /nom, ou un lien de vidéo
+// (watch, youtu.be, shorts, live, embed). Les erreurs ont une clé (err.key) que l'interface traduit.
+const chanErr = (key, msg, vars) => Object.assign(new Error(msg), { key, vars });
+const YT_RESERVED = new Set(['watch', 'results', 'feed', 'playlist', 'shorts', 'live', 'embed', 'channel', 'c', 'user', 'hashtag', 'gaming', 'premium', 'music', 'kids', 'account', 'redirect', 'post', 'clip', 'source', 'v', 'signin', 'logout', 'about', 't']);
+const VIDEO_ID = /^[\w-]{11}$/;
+const jsonStr = (s) => { try { return JSON.parse(`"${s}"`); } catch { return s; } };
+
+function parseChannelInput(input) {
+  const s = String(input || '').trim().replace(/^<|>$/g, '');
+  if (!s) return { error: 'channelMissing' };
+  if (/^UC[\w-]{22}$/.test(s)) return { kind: 'id', value: s };
+  if (/^(https?:\/\/)?([\w-]+\.)*(youtube\.com|youtu\.be|youtube-nocookie\.com)(\/|\?|$)/i.test(s)) {
+    let u;
+    try { u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s); } catch { return { error: 'channelBadUrl' }; }
+    const parts = u.pathname.split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+    const first = (parts[0] || '').toLowerCase();
+    if (u.hostname.toLowerCase().endsWith('youtu.be')) return VIDEO_ID.test(parts[0] || '') ? { kind: 'video', value: parts[0] } : { error: 'channelBadUrl' };
+    const v = u.searchParams.get('v');
+    if (first === 'watch' && VIDEO_ID.test(v || '')) return { kind: 'video', value: v };
+    if (['shorts', 'live', 'embed', 'v'].includes(first) && VIDEO_ID.test(parts[1] || '')) return { kind: 'video', value: parts[1] };
+    if (first === 'channel' && /^UC[\w-]{22}$/.test(parts[1] || '')) return { kind: 'id', value: parts[1] };
+    if (parts[0] && parts[0].startsWith('@') && parts[0].length > 1) return { kind: 'handle', value: parts[0].slice(1) };
+    if (first === 'c' && parts[1]) return { kind: 'custom', value: parts[1] };
+    if (first === 'user' && parts[1]) return { kind: 'user', value: parts[1] };
+    if (first === 'playlist' || u.searchParams.get('list')) return { error: 'channelPlaylist' };
+    if (parts[0] && !YT_RESERVED.has(first) && /^[\w.-]+$/.test(parts[0])) return { kind: 'custom', value: parts[0] };
+    return { error: 'channelBadUrl' };
+  }
+  if (/^https?:\/\//i.test(s) || /^[\w-]+(\.[\w-]+)+\//.test(s)) return { error: 'channelNotYoutube' };
+  if (s.startsWith('@')) {
+    const h = s.slice(1).trim();
+    if (!h) return { error: 'channelMissing' };
+    return /^[^\s/?#@]{1,100}$/.test(h) ? { kind: 'handle', value: h } : { kind: 'name', value: h };
+  }
+  // Un seul mot : peut-être un @pseudo écrit sans @ (on essaie, sinon on cherche par nom).
+  if (/^[\w.-]{3,30}$/.test(s)) return { kind: 'handle', value: s, loose: true };
+  return { kind: 'name', value: s };
+}
+
+function channelUrl(p) {
+  const v = encodeURIComponent(p.value);
+  return { id: `https://www.youtube.com/channel/${p.value}`, handle: `https://www.youtube.com/@${v}`, custom: `https://www.youtube.com/c/${v}`, user: `https://www.youtube.com/user/${v}` }[p.kind];
+}
+
+// Infos d'une page de chaîne (HTML) : identifiant, nom, avatar, @pseudo, abonnés.
+function channelInfoFromHtml(html) {
+  html = String(html || '');
+  const pick = (...res) => { for (const re of res) { const m = html.match(re); if (m) return m[1]; } return ''; };
+  const meta = (name) => decode(pick(new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]*content=["']([^"']*)["']`, 'i'), new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${name}["']`, 'i')));
+  const channelId = pick(/"externalId":"(UC[\w-]{22})"/, /<meta itemprop="(?:identifier|channelId)" content="(UC[\w-]{22})"/, /<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/, /"channelId":"(UC[\w-]{22})"/, /channel_id=(UC[\w-]{22})/);
+  const handle = jsonStr(pick(/"vanityChannelUrl":"https?:\/\/(?:www\.)?youtube\.com\/(@[^"\\]+(?:\\.[^"\\]*)*)"/, /"canonicalBaseUrl":"\/(@[^"\\]+(?:\\.[^"\\]*)*)"/));
+  const subscribers = jsonStr(pick(/"subscriberCountText":\{[^{}]*?"simpleText":"([^"]+)"/, /"content":"([^"]{1,40}(?:subscribers|abonnés|abonné|suscriptores|inscritos)[^"]{0,10})"/i));
+  let avatar = meta('og:image');
+  if (avatar.startsWith('//')) avatar = 'https:' + avatar;
+  return {
+    channelId,
+    name: meta('og:title') || jsonStr(pick(/"channelMetadataRenderer":\{"title":"([^"]+)"/)),
+    avatar, handle, subscribers,
+    description: meta('og:description').slice(0, 300),
+  };
+}
+
+// Identifiant de la chaîne d'une vidéo (page watch).
+function channelIdFromWatch(html) {
+  const m = String(html || '').match(/<meta itemprop="channelId" content="(UC[\w-]{22})"/) || String(html || '').match(/"videoDetails":\{[\s\S]{0,4000}?"channelId":"(UC[\w-]{22})"/) || String(html || '').match(/"(?:externalChannelId|channelId)":"(UC[\w-]{22})"/);
+  return m ? m[1] : '';
+}
+
+// Page YouTube avec un délai court et des erreurs lisibles (null si la page n'existe pas).
+async function ytText(url, ms = 10000) {
+  let res;
+  try {
+    res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.8,fr;q=0.6', Cookie: YT_COOKIE }, signal: AbortSignal.timeout(ms) });
+  } catch (e) {
+    if (e.name === 'TimeoutError' || e.name === 'AbortError') throw chanErr('channelTimeout', 'YouTube took too long to answer, try again');
+    throw chanErr('channelOffline', 'YouTube could not be reached (internet connection?)');
+  }
+  if (res.status === 404 || res.status === 410) return null;
+  if (res.status === 429) throw chanErr('channelBusy', 'YouTube is limiting requests, try again in a minute');
+  if (!res.ok) throw chanErr('channelOffline', `YouTube answered HTTP ${res.status}`);
+  const html = await res.text();
+  if (/consent\.(youtube|google)\.com/.test(res.url || '')) throw chanErr('channelUnreadable', 'YouTube showed a consent page');
+  return html;
+}
+
+async function channelByUrl(url) {
+  const html = await ytText(url);
+  if (html === null) return null;
+  const info = channelInfoFromHtml(html);
+  if (!info.channelId) return null;
+  return { ...info, url: `https://www.youtube.com/channel/${info.channelId}` };
+}
+
+// Recherche par nom : la meilleure chaîne + quelques autres propositions.
+async function searchChannelByName(name) {
+  const html = await ytText(`https://www.youtube.com/results?search_query=${encodeURIComponent(name)}&sp=EgIQAg%253D%253D`);
+  let found = [];
+  try { found = html ? parseChannelRenderers(extractInitialData(html)) : []; } catch { throw chanErr('channelUnreadable', 'YouTube search page unreadable'); }
+  if (!found.length) return null;
+  const norm = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const n = norm(name);
+  found.sort((a, b) => (norm(b.name) === n || norm(b.handle) === n) - (norm(a.name) === n || norm(a.handle) === n));
+  const [best, ...others] = found;
+  return { ...best, url: `https://www.youtube.com/channel/${best.channelId}`, others: others.slice(0, 4).map((c) => ({ channelId: c.channelId, name: c.name, avatar: c.avatar, handle: c.handle, subscribers: c.subscribers })) };
+}
+
+async function resolveChannel(input) {
+  const p = parseChannelInput(input);
+  const label = String(input || '').trim().slice(0, 80);
+  if (p.error) throw chanErr(p.error, { channelMissing: 'Enter a name, @handle or channel link', channelBadUrl: 'This YouTube link does not point to a channel or a video', channelNotYoutube: 'This is not a YouTube link', channelPlaylist: 'This is a playlist link: paste a video or channel link' }[p.error] || 'Invalid channel', { name: label });
+  let info = null;
+  if (p.kind === 'video') {
+    const html = await ytText(`https://www.youtube.com/watch?v=${p.value}`);
+    const id = channelIdFromWatch(html);
+    if (!id) throw chanErr('channelNotFound', 'Channel not found: ' + label, { name: label });
+    info = await channelByUrl(`https://www.youtube.com/channel/${id}`);
+    if (!info) info = { channelId: id, name: '', avatar: '', handle: '', subscribers: '', description: '', url: `https://www.youtube.com/channel/${id}` };
+  } else if (p.kind === 'name') {
+    info = await searchChannelByName(p.value);
+  } else {
+    info = await channelByUrl(channelUrl(p));
+    // Pseudo écrit sans @ ou ancien nom personnalisé : on tente /c/ puis la recherche par nom.
+    if (!info && p.kind === 'custom') info = await channelByUrl(`https://www.youtube.com/@${encodeURIComponent(p.value)}`);
+    if (!info && (p.loose || p.kind !== 'id')) info = await searchChannelByName(p.value);
+  }
+  if (!info || !info.channelId) throw chanErr('channelNotFound', 'Channel not found: ' + label, { name: label });
+  return { ...info, name: info.name || info.handle || label, handle: info.handle || (p.kind === 'handle' ? '@' + p.value : '') };
+}
+
+// Les dernières vidéos d'une chaîne (flux RSS public), avec un délai court.
+async function channelLatest(channelId, ms = 8000) {
+  const xml = await ytText(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, ms);
+  return xml ? parseChannelFeed(xml) : [];
+}
+
+// Aperçu avant d'ajouter : la chaîne + ses dernières vidéos (si le flux répond).
+async function channelPreview(input) {
+  const info = await resolveChannel(input);
+  let videos = [];
+  let videosError = '';
+  try { videos = (await channelLatest(info.channelId)).slice(0, 6); } catch (e) { videosError = e.key || 'channelOffline'; }
+  return { ...info, videos, videosError };
 }
 
 // DevForum (Discourse) : API JSON publique.
@@ -776,4 +921,4 @@ class Crawler {
   }
 }
 
-module.exports = { DEEP_FEEDS, blueskySearch, sketchfabSearch, devtoTag, storePage, forumPage, redditNew, githubRepo, githubSearch, storeSearch, Crawler, youtubeSearch, QUERIES, CHANNEL_QUERIES, INTENSITY, parseVideoRenderers, parseChannelRenderers, parseChannelFeed, parseReddit, forumTopic, extractInitialData };
+module.exports = { parseChannelInput, channelInfoFromHtml, channelIdFromWatch, resolveChannel, channelPreview, channelLatest, DEEP_FEEDS, blueskySearch, sketchfabSearch, devtoTag, storePage, forumPage, redditNew, githubRepo, githubSearch, storeSearch, Crawler, youtubeSearch, QUERIES, CHANNEL_QUERIES, INTENSITY, parseVideoRenderers, parseChannelRenderers, parseChannelFeed, parseReddit, forumTopic, extractInitialData };
