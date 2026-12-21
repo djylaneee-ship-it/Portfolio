@@ -49,7 +49,9 @@ const catOptions = (sel) => META.categories.map((c) => `<option value="${c.id}" 
 const svgPath = (d) => `<svg class="fill" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 
 function ago(d) {
-  const s = Math.max(1, (Date.now() - Date.parse(d)) / 1000);
+  const at = typeof d === 'number' ? d : Date.parse(d);
+  if (!Number.isFinite(at)) return ''; // date absente ou illisible : rien plutôt qu'une erreur
+  const s = Math.max(1, (Date.now() - at) / 1000);
   const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
   if (s < 60) return rtf.format(-Math.round(s), 'second');
   if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
