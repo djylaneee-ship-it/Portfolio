@@ -17,12 +17,12 @@ const rsKb = (n) => (n >= 1024 ? (n / 1024).toFixed(n >= 10240 ? 0 : 1) + ' Ko' 
 
 // ---------- Roblox Studio : Rovex se branche sur le serveur MCP de Studio et repasse ses outils à Claude ----------
 let rsPollTimer = null;
+let rsTestHtml = ''; // dernier résultat du test, gardé quand l'état se met à jour
 async function renderRobloxStudio() {
-  const [d, ra, pl] = await Promise.all([
-    api('/robloxstudio'),
-    api('/robloxstudio/assets').catch(() => null),
-    api('/robloxstudio/places').catch(() => null),
-  ]);
+  rsTestHtml = '';
+  // Les places arrivent après coup : Studio peut être lent, la page s'affiche tout de suite.
+  const plReq = api('/robloxstudio/places').catch(() => null);
+  const [d, ra] = await Promise.all([api('/robloxstudio'), api('/robloxstudio/assets').catch(() => null)]);
   const st = d.status || {};
   const tools = st.tools || [];
   view.innerHTML = `
@@ -66,7 +66,8 @@ async function renderRobloxStudio() {
       </details>
     </section>
     </div>`;
-  rsDrawLive(d, pl);
+  rsDrawLive(d, undefined);
+  plReq.then((pl) => { if ($('#rs-page') && !$('#rs-live .spinner')) rsDrawLive(d, pl, true); });
 
   // Bouton occupé le temps d'une action, puis la page est redessinée.
   const run = async (b, fn) => {
@@ -122,6 +123,8 @@ function rsDrawLive(d, pl, quiet) {
   if (state === 'off') { head = t('rs.h.off'); text = t('rs.h.offText'); tone = 'off'; }
   else if (state === 'starting') { head = t('rs.h.starting'); text = t('rs.h.startingText'); tone = 'wait'; }
   else if (state === 'error') { head = t('rs.h.error'); text = why + (retryIn ? ' ' + t('rs.retryIn', { n: retryIn }) : ''); tone = 'err'; }
+  else if (pl === undefined) { head = t('rs.h.loading'); text = t('rs.h.loadingText'); tone = 'wait'; }
+  else if (!places.length && pl && pl.listError) { head = t('rs.h.busy'); text = rsErr({ key: pl.listError }); tone = 'err'; }
   else if (!places.length) { head = t('rs.h.noPlace'); text = t('rs.h.noPlaceText'); tone = 'wait'; }
   else if (!active) { head = t('rs.h.pick'); text = t('rs.h.pickText', { n: places.length }); tone = 'wait'; }
   else { head = t('rs.h.ready', { name: esc(active.name) }); text = t('rs.h.readyText', { n: places.length, tools }); tone = 'ok'; }
@@ -137,12 +140,12 @@ function rsDrawLive(d, pl, quiet) {
         <label class="rs-switch"><span>${d.enabled ? t('rs.bridgeOn') : t('rs.bridgeOff')}</span><span class="switch"><input type="checkbox" id="rs-on" ${d.enabled ? 'checked' : ''}><span></span></span></label>
       </div>
       <div class="rs-checks">
-        ${check('plug', t('rs.ck.bridge'), d.enabled ? t('rs.ck.on') : t('rs.ck.off'), d.enabled ? true : false)}
+        ${check('connect', t('rs.ck.bridge'), d.enabled ? t('rs.ck.on') : t('rs.ck.off'), d.enabled ? true : null)}
         ${check('robloxstudio', t('rs.ck.server'), state === 'ready' ? (server || t('rs.ck.reached')) : state === 'starting' ? t('rs.ck.starting') : state === 'off' ? '—' : t('rs.ck.unreached'), state === 'ready' ? true : state === 'error' ? false : null)}
-        ${check('layers', t('rs.ck.places'), state !== 'ready' ? '—' : places.length ? t('rs.ck.nPlaces', { n: places.length }) : t('rs.ck.none'), state !== 'ready' ? null : places.length ? true : false)}
+        ${check('layers', t('rs.ck.places'), state !== 'ready' || pl === undefined || (pl && pl.listError) ? '—' : places.length ? t('rs.ck.nPlaces', { n: places.length }) : t('rs.ck.none'), state !== 'ready' || pl === undefined || (pl && pl.listError) ? null : places.length ? true : false)}
         ${check('target', t('rs.ck.active'), active ? esc(active.name) : places.length ? t('rs.ck.pick') : '—', active ? true : null)}
       </div>
-      <div id="rs-test-out"></div>
+      <div id="rs-test-out">${rsTestHtml}</div>
     </section>
     <section class="rs-sec">
       <div class="rs-sec-head"><h2>${icon('cube')}${t('rs.placesTitle')}</h2><p>${t('rs.placesText')}</p></div>
@@ -153,7 +156,7 @@ function rsDrawLive(d, pl, quiet) {
     ['download', 'rs.g1', 'rs.g1t', state === 'ready'],
     ['robloxstudio', 'rs.s1', 'rs.s1t', state === 'ready'],
     ['cube', 'rs.g3', 'rs.g3t', places.length > 0],
-    ['plug', 'rs.g4', 'rs.g4t', Boolean(d.enabled)],
+    ['connect', 'rs.g4', 'rs.g4t', Boolean(d.enabled)],
     ['chat', 'rs.s3', 'rs.s3t', null],
   ];
   const next = steps.findIndex((s) => s[3] === false);
@@ -190,9 +193,10 @@ function rsDrawLive(d, pl, quiet) {
 // Cartes des places ouvertes (ou l'état vide qui dit quoi faire).
 function rsPlacesHtml(d, pl, state, why) {
   const places = (pl && pl.places) || [];
-  if (state === 'off') return uiEmpty({ ico: 'plug', title: t('rs.e.offTitle'), text: t('rs.e.offText'), action: `<button class="btn primary" data-act="on">${icon('plug')}${t('rs.e.offBtn')}</button>` });
-  if (state === 'starting') return `<div class="rs-places"><div class="skel" style="min-height:150px"></div><div class="skel" style="min-height:150px"></div></div>`;
+  if (state === 'off') return uiEmpty({ ico: 'connect', title: t('rs.e.offTitle'), text: t('rs.e.offText'), action: `<button class="btn primary" data-act="on">${icon('connect')}${t('rs.e.offBtn')}</button>` });
+  if (state === 'starting' || (state === 'ready' && pl === undefined)) return `<div class="rs-places"><div class="skel" style="min-height:150px"></div><div class="skel" style="min-height:150px"></div></div>`;
   if (state === 'error') return uiEmpty({ ico: 'alert', title: t('rs.e.errTitle'), text: `${why}<br>${t('rs.e.errText')}`, action: `<button class="btn" data-act="test">${icon('play')}${t('rs.test')}</button>` });
+  if (!places.length && pl && pl.listError) return uiEmpty({ ico: 'clock', title: t('rs.e.busyTitle'), text: esc(rsErr({ key: pl.listError })), action: `<button class="btn" data-act="test">${icon('play')}${t('rs.test')}</button>` });
   if (!places.length) return uiEmpty({ ico: 'cube', title: t('rs.e.noPlaceTitle'), text: t('rs.e.noPlaceText') });
   const cur = (pl && pl.assetsVersion) || 1;
   const single = places.length === 1;
@@ -270,8 +274,13 @@ async function rsTest(b) {
   } catch (e) {
     out.innerHTML = `<div class="rs-test bad"><div class="rs-test-title">${icon('alert')}<b>${t('rs.t.someBad')}</b></div><div class="rs-test-row bad"><span class="rs-test-ico">${icon('x')}</span><div><b>${t('rs.t.bridge')}</b><small>${esc(rsErr(e))}</small></div></div></div>`;
   }
+  rsTestHtml = out.innerHTML.replace(/class="rs-test /, 'class="rs-test quiet ');
   b.disabled = false;
   b.innerHTML = old;
+  try {
+    const [d, pl] = await Promise.all([api('/robloxstudio'), api('/robloxstudio/places').catch(() => null)]);
+    if ($('#rs-page')) rsDrawLive(d, pl, true);
+  } catch {}
 }
 
 // Import des packs d'assets : une place (id) ou toutes (null).
@@ -455,7 +464,7 @@ async function placeValues(s) {
   const input = (v, gi, vi) => {
     const id = `pv-${gi}-${vi}`;
     if (v.kind === 'bool') return `<label class="switch"><input type="checkbox" id="${id}" ${v.value ? 'checked' : ''}><span></span></label>`;
-    return `<input class="input pv-in ${v.kind === 'number' ? 'num' : ''}" id="${id}" type="${v.kind === 'number' ? 'number' : 'text'}" step="any" value="${esc(String(v.value))}">`;
+    return `<input class="input pv-in ${v.kind === 'number' ? 'pv-num' : ''}" id="${id}" type="${v.kind === 'number' ? 'number' : 'text'}" step="any" value="${esc(String(v.value))}">`;
   };
   const draw = () => {
     const q = $('#pv-q').value.trim().toLowerCase();

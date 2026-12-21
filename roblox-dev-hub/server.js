@@ -1087,7 +1087,7 @@ async function robloxStudioPlaces(force) {
     let error = null;
     if (!force && c && Date.now() - c.at < 20e3) ({ info, error } = c);
     else {
-      try { info = await place.probe(p.id); } catch (e) { error = { message: e.message, key: e.key || '' }; }
+      try { info = await place.probe(p.id, { timeout: 8e3, tries: 1 }); } catch (e) { error = { message: e.message, key: e.key || '' }; }
       probeCache.set(p.id, { at: Date.now(), info, error });
     }
     const imp = assets.places.find((x) => x.id === p.id) || null;
@@ -1095,6 +1095,7 @@ async function robloxStudioPlaces(force) {
   }));
   return {
     ready, state: studio.bridge.state, places, active: active || null, multiple: places.length > 1,
+    listError: ready && !places.length ? place.studiosError() : null,
     assetsVersion: assets.version, assetsAuto: assets.auto,
   };
 }

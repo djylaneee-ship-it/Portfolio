@@ -68,7 +68,10 @@
 .rs-test-row.wait b { color: var(--muted2); }
 
 /* ---------- Places ouvertes ---------- */
-.rs-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s-3, 12px); }
+.rs-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--s-3, 12px); }
+@media (max-width: 900px) { .rs-places { grid-template-columns: 1fr; } }
+#rs-live { display: grid; gap: var(--s-5, 24px); }
+.rs-assets .row { margin: 0; }
 .rs-place { display: grid; gap: 14px; padding: 18px; border-radius: var(--r-lg, 20px); transition: transform var(--dur-2, .24s) var(--ease, ease), box-shadow var(--dur-2, .24s) var(--ease, ease), border-color var(--dur-2, .24s); animation: rsIn var(--dur-3, .38s) var(--ease, ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
 .rs-place:hover { transform: translateY(-2px); box-shadow: var(--shadow-1, 0 12px 30px rgba(0, 0, 0, .3)); border-color: var(--line2); }
 .rs-place.on { border-color: rgba(167, 139, 250, .38); background: linear-gradient(180deg, rgba(124, 58, 237, .08), transparent 60%), var(--panel); }
@@ -163,6 +166,8 @@
 #pl-page .pl-item:hover { transform: translateX(2px); }
 #pl-page .pl-item.active { box-shadow: inset 2px 0 0 var(--accent2); }
 .pl-size { flex: none; color: var(--muted); font-size: 10.5px; }
+#pl-page .pl-name { flex: 1; }
+.rs-test.quiet, .rs-test.quiet .rs-test-row { animation: none; }
 .rs-sico { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; }
 .rs-sico svg.ico { width: 14px; height: 14px; }
 .rs-sico.srv { color: #93C5FD; background: rgba(96, 165, 250, .12); }
@@ -203,8 +208,9 @@
 .pv-kind .ui-chip > i { width: 5px; height: 5px; }
 .pv-kind small { color: var(--muted); font-size: 10.5px; }
 .pv-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
-.pv-ctl .pv-in { width: 100%; min-height: 36px; padding: 0 10px; font-size: 13px; }
-.pv-ctl .pv-in.num { font-family: var(--mono); text-align: right; }
+.pv-ctl .pv-in { width: 100%; max-width: none; min-height: 36px; padding: 0 10px; font-size: 13px; }
+.pv-ctl .pv-in.pv-num { font-family: var(--mono); text-align: right; }
+#pl-body > .pv-top { margin-bottom: var(--s-4, 16px); }
 .pv-ctl .btn[hidden] { display: none; }
 
 /* ---------- Mouvement ---------- */
@@ -217,3 +223,6 @@
   .rs-place, #pl-page .pl-item { transition: none !important; }
   .rs-place:hover { transform: none; }
 }
+
+/* .panel p a une marge basse : annulée dans la zone (la grille gère l'espace). */
+.panel .rs-note, .panel .rs-place-err, .panel .rs-hero-text p { margin: 0; }

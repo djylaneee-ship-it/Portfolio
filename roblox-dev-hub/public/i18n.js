@@ -1495,6 +1495,10 @@ const I18N = {
     "rs.err.rsOff": "The bridge is off: turn it on at the top of the page.",
     "rs.err.rsNoTools": "Roblox Studio gave no tools to Rovex. Update Studio, then reconnect.",
     "rs.err.rsTooBig": "Studio’s answer was too big. Try a smaller script.",
+    "rs.h.loading": "Looking for open places…",
+    "rs.h.loadingText": "Rovex is asking Roblox Studio which places are open.",
+    "rs.h.busy": "Roblox Studio is slow to answer",
+    "rs.e.busyTitle": "Studio is not answering right now",
   },
 
   fr: {
@@ -2988,6 +2992,10 @@ const I18N = {
     "rs.err.rsOff": "Le pont est coupé : active-le en haut de la page.",
     "rs.err.rsNoTools": "Roblox Studio n’a donné aucun outil à Rovex. Mets Studio à jour, puis reconnecte.",
     "rs.err.rsTooBig": "La réponse de Studio est trop grosse. Essaie avec un script plus petit.",
+    "rs.h.loading": "Recherche des places ouvertes…",
+    "rs.h.loadingText": "Rovex demande à Roblox Studio quelles places sont ouvertes.",
+    "rs.h.busy": "Roblox Studio met du temps à répondre",
+    "rs.e.busyTitle": "Studio ne répond pas en ce moment",
   },
 
   es: {
@@ -4481,6 +4489,10 @@ const I18N = {
     "rs.err.rsOff": "El puente está apagado: actívalo arriba de la página.",
     "rs.err.rsNoTools": "Roblox Studio no dio ninguna herramienta a Rovex. Actualiza Studio y vuelve a conectar.",
     "rs.err.rsTooBig": "La respuesta de Studio es demasiado grande. Prueba con un script más pequeño.",
+    "rs.h.loading": "Buscando los places abiertos…",
+    "rs.h.loadingText": "Rovex pregunta a Roblox Studio qué places están abiertos.",
+    "rs.h.busy": "Roblox Studio tarda en responder",
+    "rs.e.busyTitle": "Studio no responde ahora mismo",
   },
 
   pt: {
@@ -5974,6 +5986,10 @@ const I18N = {
     "rs.err.rsOff": "A ponte está desligada: ligue-a no topo da página.",
     "rs.err.rsNoTools": "O Roblox Studio não deu nenhuma ferramenta ao Rovex. Atualize o Studio e volte a ligar.",
     "rs.err.rsTooBig": "A resposta do Studio é demasiado grande. Tente com um script mais pequeno.",
+    "rs.h.loading": "A procurar places abertos…",
+    "rs.h.loadingText": "O Rovex pergunta ao Roblox Studio que places estão abertos.",
+    "rs.h.busy": "O Roblox Studio está a demorar a responder",
+    "rs.e.busyTitle": "O Studio não responde neste momento",
   },
 };
 

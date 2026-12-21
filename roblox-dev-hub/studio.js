@@ -323,7 +323,13 @@ class Bridge {
     const idKey = Object.keys(p).find((k) => /^studio_?id$/i.test(k));
     const active = idKey && !a[idKey] ? this.activeStudio() : null;
     if (active) a[idKey] = active.id;
-    return this.request('tools/call', { name: tool._studio, arguments: a });
+    const out = await this.request('tools/call', { name: tool._studio, arguments: a });
+    // Liste des Studio : Claude apprend aussi quelle place l'utilisateur a choisie dans Rovex.
+    const chosen = /^list_roblox_studios$/.test(tool._studio) && this.activeStudio();
+    if (chosen && out && Array.isArray(out.content)) {
+      out.content.push({ type: 'text', text: `Rovex Hub: the user chose "${chosen.name}" (studio_id: ${chosen.id}) on the Roblox Studio page. Work on this place unless they say otherwise.` });
+    }
+    return out;
   }
 }
 

@@ -51,7 +51,7 @@ async function retry(fn, tries = 2) {
 }
 
 // --- Studio ouverts ---
-let studiosCache = { at: 0, list: [] };
+let studiosCache = { at: 0, list: [], error: null };
 
 // Lit la réponse de list_roblox_studios (JSON ou texte) en [{ id, name, placeId }].
 function parseStudios(text) {
@@ -87,21 +87,24 @@ async function studios(force) {
   studiosFlight = (async () => {
     let list = [];
     let failed = false;
+    let error = null;
     const lister = toolOf(/^list_roblox_studios$/);
     if (lister) {
-      try { list = parseStudios((await retry(() => callTool(lister, {}, 10e3))).text); } catch { failed = true; }
+      try { list = parseStudios((await retry(() => callTool(lister, {}, 6e3))).text); } catch (e) { failed = true; error = e.key || 'rsTool'; }
     }
     // Serveur sans liste (ancien serveur, un seul Studio) : on demande le nom de la place à Studio.
-    if (!list.length && toolOf(/^(execute_luau|run_code)$/)) {
+    // Studio qui ne répond déjà pas à la liste : inutile d'attendre une deuxième fois.
+    if (!list.length && error !== 'rsTimeout' && toolOf(/^(execute_luau|run_code)$/)) {
       try {
         const r = await luau(null, 'result = { name = game.Name, placeId = game.PlaceId }', {}, 10e3);
         list = [{ id: '', name: r.name || 'Place', placeId: r.placeId || null }];
         failed = false;
-      } catch { failed = failed || !lister; }
+      } catch (e) { failed = failed || !lister; error = error || e.key || 'rsTool'; }
     }
+    if (list.length) error = null;
     // Studio occupé un instant : on garde la dernière liste connue (moins d'une minute) plutôt que de tout vider.
-    if (failed && !list.length && Date.now() - studiosCache.at < 60e3) return studiosCache.list;
-    studiosCache = { at: Date.now(), list };
+    if (failed && !list.length && studiosCache.list.length && Date.now() - studiosCache.at < 60e3) return studiosCache.list;
+    studiosCache = { at: Date.now(), list, error: failed && !list.length ? error : null };
     bridge.knownStudios = list;
     return list;
   })().finally(() => { studiosFlight = null; });
@@ -316,9 +319,9 @@ local okR, running = pcall(function() return RunS:IsRunning() end)
 result = { name = game.Name, placeId = game.PlaceId, gameId = game.GameId, creatorId = game.CreatorId,
   studioVersion = okV and ver or "", running = okR and running or false, assets = assets }
 `;
-async function probe(studioId) {
+async function probe(studioId, { timeout = 15e3, tries = 2 } = {}) {
   const t0 = Date.now();
-  const r = await retry(() => luau(studioId, PROBE_BODY, {}, 15e3));
+  const r = await retry(() => luau(studioId, PROBE_BODY, {}, timeout), tries);
   return { ...r, published: Number(r.placeId) > 0, ms: Date.now() - t0 };
 }
 
@@ -439,4 +442,7 @@ async function setValue(studioId, { path, line, text, kind, value }) {
   return { ok: true, text: lines[i].replace(/\r$/, '') };
 }
 
-module.exports = { luaLit, LUAU_HEAD, LUAU_TAIL, studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf, probe, toolKey, ensureReady };
+// Dernière erreur de la liste des Studio (Studio occupé, fermé…), null si tout va bien.
+const studiosError = () => studiosCache.error;
+
+module.exports = { studiosError, luaLit, LUAU_HEAD, LUAU_TAIL, studios, scripts, readScript, writeScript, values, setValue, parseValues, parseStudios, replaceValue, luau, callTool, toolOf, probe, toolKey, ensureReady };
