@@ -51,15 +51,12 @@ const cxWantTab = (list, fallback) => {
 // ---------- Connexion Claude : grande carte d'état, puis Diagnostic / Mes applis / Avancé / Activité ----------
 let CX_TAB = 'diag';
 const CX_TABS = ['diag', 'apps', 'adv', 'log'];
+let CX_SHOW = null; // change d'onglet (page Connexion)
+let CX_DIAG = null; // dernier diagnostic (réparations possibles)
 
-async function renderConnect() {
-  await refreshMcp();
-  const m = MCP;
+// Grande carte d'état : état réel, appli, dernier signe, adresse du serveur et l'action principale.
+function cxHero(m) {
   const st = m.state || (m.connected ? 'active' : 'none');
-  CX_TAB = cxWantTab(CX_TABS, CX_TAB);
-  // Claude Desktop n'accepte que des serveurs lancés par une commande (pas d'adresse http dans son fichier).
-  const cfg = JSON.stringify({ mcpServers: { 'rovex-hub': m.desktopEntry || { command: 'node', args: [m.mcpPath] } } }, null, 2);
-  const cmd = `claude mcp add --transport http rovex-hub ${m.url}`;
   const when = m.lastSeen && m.lastCall ? (m.lastSeen > m.lastCall ? m.lastSeen : m.lastCall) : (m.lastSeen || m.lastCall);
   const tone = { active: 'ok', recent: 'info', linked: 'warn', none: 'muted' }[st] || 'muted';
   const main = st === 'active' || st === 'recent'
@@ -69,15 +66,8 @@ async function renderConnect() {
   const second = st === 'active'
     ? `<button class="btn" data-goto="log">${icon('clock')}<span>${t('cx.seeLog')}</span></button>`
     : `<button class="btn" data-goto="diag">${icon('target')}<span>${t('cx.seeDiag')}</span></button>`;
-  const clients = [
-    ['Cursor', 'C', '~/.cursor/mcp.json', JSON.stringify({ mcpServers: { 'rovex-hub': { url: m.url } } }, null, 2)],
-    ['Windsurf', 'W', '~/.codeium/windsurf/mcp_config.json', JSON.stringify({ mcpServers: { 'rovex-hub': { serverUrl: m.url } } }, null, 2)],
-    ['VS Code (Copilot)', 'VS', '.vscode/mcp.json', JSON.stringify({ servers: { 'rovex-hub': { type: 'http', url: m.url } } }, null, 2)],
-    ['Codex CLI', 'Cx', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
-  ];
-  view.innerHTML = `
-    ${pageHead(t('cn.eyebrow'), t('nav.connect'), t('cx.cnSub'))}
-    <section class="cx-hero ${st}" data-spot>
+  const host = String(m.url || '').replace(/^https?:\/\//, '');
+  return `<section class="cx-hero ${st}" data-st="${st}" data-spot>
       <div class="cx-hero-ico"><span class="cx-orbit"></span><span class="cx-orbit two"></span>${icon('connect')}</div>
       <div class="cx-hero-body">
         ${uiChip(t('cx.st.' + st), tone)}
@@ -86,11 +76,62 @@ async function renderConnect() {
         <div class="cx-meta">
           <span>${icon('monitor')}${t('cx.client')} <b>${esc(m.client || '—')}</b></span>
           <span>${icon('clock')}${t('cx.seen')} <b>${when ? ago(when) : t('dg.never')}</b></span>
-          <span>${icon('globe')}${t('cx.server')} <code>${esc(String(m.url || '').replace(/^https?:\/\//, ''))}</code><button type="button" class="cx-mini" data-cxcopy="${esc(m.url)}" title="${t('copy')}">${icon('copy')}</button></span>
+          <span>${icon('globe')}${t('cx.server')} <code>${esc(host)}</code><button type="button" class="cx-mini" data-cxcopy="${esc(m.url)}" title="${t('copy')}">${icon('copy')}</button></span>
         </div>
       </div>
       <div class="cx-hero-act">${main}${second}</div>
-    </section>
+    </section>`;
+}
+function cxBindHero() {
+  const hero = $('.cx-hero');
+  if (!hero) return;
+  cxBindCopy(hero);
+  $$('[data-goto]', hero).forEach((b) => b.onclick = () => { if (CX_SHOW) CX_SHOW(b.dataset.goto, true); $('#cx-tabbar').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
+  // « Connecter automatiquement » : les mêmes réparations que le diagnostic (Claude Desktop et/ou Claude Code).
+  const link = $('#cx-link', hero);
+  if (link) link.onclick = async () => {
+    link.disabled = true;
+    try {
+      const fixes = CX_DIAG ? CX_DIAG.checks.filter((c) => c.fix) : [];
+      if (fixes.length) for (const x of fixes) await api('/claude/' + x.fix, { method: 'POST' });
+      else await api('/claude/desktop', { method: 'POST' });
+      toast(t('toast.saved'));
+      transition(renderConnect);
+    } catch (e) { toast(e.message, true); link.disabled = false; if (CX_SHOW) CX_SHOW('apps', true); }
+  };
+  const re = $('#cx-recheck', hero);
+  if (re) re.onclick = () => transition(renderConnect);
+}
+// État en direct : quand Claude se connecte ou se déconnecte, la carte (et le diagnostic) se mettent à jour seuls.
+setInterval(async () => {
+  const hero = $('.cx-hero');
+  if (!hero || document.hidden) return;
+  await refreshMcp();
+  const st = MCP.state || (MCP.connected ? 'active' : 'none');
+  if (!hero.isConnected || st === hero.dataset.st) return;
+  hero.outerHTML = cxHero(MCP);
+  cxBindHero();
+  cxReveal($('.cx-hero'));
+  loadDiag(); loadClaudeApps();
+}, 8000);
+
+async function renderConnect() {
+  await refreshMcp();
+  const m = MCP;
+  CX_TAB = cxWantTab(CX_TABS, CX_TAB);
+  CX_DIAG = null;
+  // Claude Desktop n'accepte que des serveurs lancés par une commande (pas d'adresse http dans son fichier).
+  const cfg = JSON.stringify({ mcpServers: { 'rovex-hub': m.desktopEntry || { command: 'node', args: [m.mcpPath] } } }, null, 2);
+  const cmd = `claude mcp add --transport http rovex-hub ${m.url}`;
+  const clients = [
+    ['Cursor', 'C', '~/.cursor/mcp.json', JSON.stringify({ mcpServers: { 'rovex-hub': { url: m.url } } }, null, 2)],
+    ['Windsurf', 'W', '~/.codeium/windsurf/mcp_config.json', JSON.stringify({ mcpServers: { 'rovex-hub': { serverUrl: m.url } } }, null, 2)],
+    ['VS Code (Copilot)', 'VS', '.vscode/mcp.json', JSON.stringify({ servers: { 'rovex-hub': { type: 'http', url: m.url } } }, null, 2)],
+    ['Codex CLI', 'Cx', '~/.codex/config.toml', `[mcp_servers.rovex-hub]\nurl = "${m.url}"`],
+  ];
+  view.innerHTML = `
+    ${pageHead(t('cn.eyebrow'), t('nav.connect'), t('cx.cnSub'))}
+    ${cxHero(m)}
     <div class="cx-tabbar" id="cx-tabbar">${uiTabs([['diag', t('cx.tDiag'), 'target'], ['apps', t('cx.tApps'), 'monitor'], ['adv', t('cx.tAdv'), 'sliders'], ['log', t('cx.tLog'), 'clock']], CX_TAB, 'cx-tabs')}</div>
     <div class="cx-pane" data-pane="diag"><div class="panel cx-diag" id="cn-diag"><div class="skel" style="min-height:260px"></div></div></div>
     <div class="cx-pane" data-pane="apps" hidden>
@@ -129,16 +170,8 @@ async function renderConnect() {
         <div id="cn-log">${activityList(m.log || [])}</div></div>
     </div>`;
   cxBindCopy(view);
-  const show = cxTabs($('#cx-tabbar'), 'connect', CX_TAB, (id) => { CX_TAB = id; });
-  $$('[data-goto]', view).forEach((b) => b.onclick = () => { show(b.dataset.goto, true); $('#cx-tabbar').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
-  const link = $('#cx-link');
-  if (link) link.onclick = async () => {
-    link.disabled = true;
-    try { await api('/claude/desktop', { method: 'POST' }); toast(t('toast.saved')); transition(renderConnect); }
-    catch (e) { toast(e.message, true); link.disabled = false; show('apps', true); }
-  };
-  const re = $('#cx-recheck');
-  if (re) re.onclick = () => transition(renderConnect);
+  CX_SHOW = cxTabs($('#cx-tabbar'), 'connect', CX_TAB, (id) => { CX_TAB = id; });
+  cxBindHero();
   loadClaudeApps();
   loadDiag();
   $$('[data-tool]').forEach((i) => i.onchange = async () => {
@@ -174,7 +207,7 @@ async function loadDiag() {
   const box = $('#cn-diag');
   if (!box) return;
   let r;
-  try { r = await api('/claude/diagnose'); }
+  try { r = await api('/claude/diagnose'); CX_DIAG = r; }
   catch (e) {
     box.innerHTML = uiEmpty({ ico: 'alert', title: t('cx.diagErr'), text: esc(e.message), action: `<button class="btn" id="dg-run">${icon('refresh')}<span>${t('cn.diagRun')}</span></button>` });
     $('#dg-run').onclick = () => { box.innerHTML = '<div class="skel" style="min-height:260px"></div>'; loadDiag(); };
