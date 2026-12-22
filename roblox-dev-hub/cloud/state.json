@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 5744,
- "runs": 1500,
+ "cursor": 5750,
+ "runs": 1501,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -41091,20 +41091,18 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 675,
-  "forum:help-and-feedback/art-design-support": 480,
-  "forum:help-and-feedback/game-design-support": 350,
-  "sketchfab:roblox": "5280",
-  "forum:help-and-feedback/building-support": 150,
-  "devto:gamedev": 140,
-  "forum:resources/community-tutorials": 80,
-  "sketchfab:roblox low poly": "1920",
-  "forum:resources/community-resources": 10,
-  "forum:updates/announcements": 10,
-  "sketchfab:roblox ugc": "240",
-  "sketchfab:roblox map": "240",
-  "sketchfab:roblox character": "240",
+  "forum:help-and-feedback/creations-feedback": 710,
+  "forum:help-and-feedback/art-design-support": 515,
+  "forum:help-and-feedback/game-design-support": 385,
+  "sketchfab:roblox": "5760",
+  "forum:help-and-feedback/building-support": 185,
+  "forum:resources/community-resources": 45,
+  "forum:updates/announcements": 45,
+  "sketchfab:roblox ugc": "1080",
+  "sketchfab:roblox character": "1080",
+  "sketchfab:roblox low poly": "240",
   "sketchfab:roblox pet": "240",
+  "devto:gamedev": 10,
   "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
   "store:decal:logo": "MTBfMV8xXzMw_ca292db5c9bd64891b03a302fe1f073c",
   "store:decal:emoji": "MTBfMV8xXzMw_aaaa0cbca9fc890f91773d296147e433",
@@ -41123,8 +41121,9 @@
   "store:mesh:car": "MTBfMV8xXzMw_81fad5e80f2da6d93860ea91168c7bda",
   "store:mesh:pet": "MTBfMV8xXzMw_55349eedf813d501b9b9ea3a6a647a74",
   "store:mesh:egg": "MTBfMV8xXzMw_0471c6ab6db52fdb23c087c6b56115b3",
-  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b"
+  "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-22T15:25:53.374Z"
+ "updatedAt": "2026-12-22T16:19:32.352Z"
 }
