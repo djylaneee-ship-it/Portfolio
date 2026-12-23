@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 5793,
- "runs": 1513,
+ "cursor": 5799,
+ "runs": 1514,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -42033,24 +42033,54 @@
    "subscribers": "32 subscribers",
    "lastFetch": "2026-12-23T01:04:55.215Z",
    "auto": true
+  },
+  {
+   "id": "c693578c12ab",
+   "handle": "@Redman-x4z",
+   "name": "Mr red Roblox animator",
+   "avatar": "https://yt3.ggpht.com/koLZ695ddIPJlSRdE5JyB3mPaBVGR8Uhu76LIgDXyCZpT8e4D1RRveyEyvJ_4Gnfv2atnT5Gsg=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UC_rMumsjMbDOLvhxCG7g76w",
+   "category": "animation",
+   "subscribers": "",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "a2010fadd139",
+   "handle": "@Animatorroblox",
+   "name": "Animator roblox",
+   "avatar": "https://yt3.ggpht.com/ytc/AIdro_nHNmhgK4mtwlkvbYzWQNsHe7dvV4nJKisK6SmVW8O7u9Pa8T0cWxyinae9f8_eisKzEw=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCuetb4Q2ffz0nrMpotX54Bw",
+   "category": "animation",
+   "subscribers": "",
+   "lastFetch": null,
+   "auto": true
+  },
+  {
+   "id": "ac8e4b0c4539",
+   "handle": "@anthonyrobloxanimator8195",
+   "name": "Anthony Roblox Animator",
+   "avatar": "https://yt3.ggpht.com/jvkT7eaqLAmSGmDuofCs38iM2LA8KqVMjsatPRsh0jO34WCbZCjDvBjZ7calaAI3B0tYu8AFnA=s176-c-k-c0x00ffffff-no-rj-mo",
+   "channelId": "UCYxs_bC7kCyYgKn8xLGBpSQ",
+   "category": "animation",
+   "subscribers": "1 subscriber",
+   "lastFetch": null,
+   "auto": true
   }
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/creations-feedback": 1025,
-  "forum:help-and-feedback/building-support": 500,
-  "forum:help-and-feedback/art-design-support": 160,
-  "forum:help-and-feedback/game-design-support": 115,
-  "sketchfab:roblox": "2760",
-  "forum:resources/community-tutorials": 80,
-  "forum:updates/announcements": 70,
-  "sketchfab:roblox low poly": "840",
-  "sketchfab:roblox ugc": "840",
-  "sketchfab:roblox character": "840",
-  "forum:resources/community-resources": 10,
-  "sketchfab:roblox map": "240",
+  "forum:help-and-feedback/creations-feedback": 1060,
+  "forum:help-and-feedback/building-support": 535,
+  "forum:help-and-feedback/art-design-support": 195,
+  "forum:help-and-feedback/game-design-support": 150,
+  "sketchfab:roblox": "3600",
+  "sketchfab:roblox low poly": "1680",
+  "forum:resources/community-resources": 45,
+  "devto:gamedev": 45,
+  "forum:updates/announcements": 10,
+  "sketchfab:roblox ugc": "240",
   "sketchfab:roblox pet": "240",
-  "devto:gamedev": 10,
   "store:decal:vfx": "MTBfMV8xXzMw_9e4a0ac7e752347f1caab942c3b12b62",
   "store:decal:slash": "MTBfMV8xXzMw_0bd7b39e9d48a6c3043d6d4583e0819d",
   "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
@@ -42081,5 +42111,5 @@
   "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
  },
  "migrated": false,
- "updatedAt": "2026-12-23T03:05:56.313Z"
+ "updatedAt": "2026-12-23T03:58:59.967Z"
 }
