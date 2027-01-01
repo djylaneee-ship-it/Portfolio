@@ -1,7 +1,7 @@
 {
  "version": 2,
- "cursor": 6653,
- "runs": 1757,
+ "cursor": 6655,
+ "runs": 1758,
  "channels": [
   {
    "id": "ff1bc5c8316c",
@@ -24189,7 +24189,7 @@
    "channelId": "UCwHZ-_18WzLg1adrUELWogQ",
    "category": "tools",
    "subscribers": "3.44K subscribers",
-   "lastFetch": "2027-01-01T03:08:21.016Z",
+   "lastFetch": "2027-01-01T07:10:23.532Z",
    "auto": true
   },
   {
@@ -24915,7 +24915,7 @@
    "channelId": "UCwr7OCNLpPQv8IJi6T5tLJg",
    "category": "gfx",
    "subscribers": "8 subscribers",
-   "lastFetch": "2027-01-01T03:08:53.846Z",
+   "lastFetch": "2027-01-01T07:10:50.811Z",
    "auto": true
   },
   {
@@ -25751,7 +25751,7 @@
    "channelId": "UCehsb2188udWnsrhQznkpcg",
    "category": "gfx",
    "subscribers": "",
-   "lastFetch": "2026-12-31T23:07:58.223Z",
+   "lastFetch": "2027-01-01T07:11:20.938Z",
    "auto": true
   },
   {
@@ -25872,7 +25872,7 @@
    "channelId": "UCM908Q7vRV1yt4Nu856JBnA",
    "category": "modeling",
    "subscribers": "99 subscribers",
-   "lastFetch": "2026-12-31T23:08:02.984Z",
+   "lastFetch": "2027-01-01T07:11:25.234Z",
    "auto": true
   },
   {
@@ -33231,7 +33231,7 @@
    "channelId": "UCjUwBMccy9N-BS-RiZFE-Ew",
    "category": "tools",
    "subscribers": "7 subscribers",
-   "lastFetch": "2026-12-31T23:13:03.716Z",
+   "lastFetch": "2027-01-01T07:15:43.413Z",
    "auto": true
   },
   {
@@ -37114,7 +37114,7 @@
    "channelId": "UCewiovfJAZrpBOfv2uBz8jg",
    "category": "tools",
    "subscribers": "3 subscribers",
-   "lastFetch": "2026-12-31T23:15:43.174Z",
+   "lastFetch": "2027-01-01T07:17:59.933Z",
    "auto": true
   },
   {
@@ -37532,7 +37532,7 @@
    "channelId": "UCaBELwFKR_LYZRjvER5GmKg",
    "category": "scripting",
    "subscribers": "16 subscribers",
-   "lastFetch": "2026-12-31T23:16:00.693Z",
+   "lastFetch": "2027-01-01T07:18:15.000Z",
    "auto": true
   },
   {
@@ -37697,7 +37697,7 @@
    "channelId": "UCVHgqgsUVkaQ8HrmU2KzElw",
    "category": "scripting",
    "subscribers": "35 subscribers",
-   "lastFetch": "2026-12-31T23:16:07.701Z",
+   "lastFetch": "2027-01-01T07:18:20.998Z",
    "auto": true
   },
   {
@@ -37818,7 +37818,7 @@
    "channelId": "UC-0Cqhf_TBjXpvLX9wuFDwQ",
    "category": "tools",
    "subscribers": "299 subscribers",
-   "lastFetch": "2027-01-01T03:47:03.903Z",
+   "lastFetch": "2027-01-01T07:18:25.592Z",
    "auto": true
   },
   {
@@ -37950,7 +37950,7 @@
    "channelId": "UCPOQPWwNXoOfEvRMsqNo0Cg",
    "category": "tools",
    "subscribers": "23 subscribers",
-   "lastFetch": "2026-12-31T23:16:17.795Z",
+   "lastFetch": "2027-01-01T07:18:30.360Z",
    "auto": true
   },
   {
@@ -38214,7 +38214,7 @@
    "channelId": "UC8Ymkv4qzoFRVS6jhXT6fEw",
    "category": "building",
    "subscribers": "518 subscribers",
-   "lastFetch": "2026-12-31T23:16:28.702Z",
+   "lastFetch": "2027-01-01T07:18:39.656Z",
    "auto": true
   },
   {
@@ -38225,7 +38225,7 @@
    "channelId": "UCc8rSj87jWGqft191l34E7Q",
    "category": "gui",
    "subscribers": "4 subscribers",
-   "lastFetch": "2026-12-31T23:16:29.142Z",
+   "lastFetch": "2027-01-01T07:18:40.140Z",
    "auto": true
   },
   {
@@ -38456,7 +38456,7 @@
    "channelId": "UCosuTlG1VKAM5Mo5lh9NLlA",
    "category": "vfx",
    "subscribers": "827 subscribers",
-   "lastFetch": "2026-12-31T23:16:40.825Z",
+   "lastFetch": "2027-01-01T07:18:48.424Z",
    "auto": true
   },
   {
@@ -38841,7 +38841,7 @@
    "channelId": "UCPqmKxQSL95sxGN2qCaWP_A",
    "category": "scripting",
    "subscribers": "",
-   "lastFetch": "2026-12-31T23:16:59.580Z",
+   "lastFetch": "2027-01-01T07:19:02.486Z",
    "auto": true
   },
   {
@@ -45551,7 +45551,7 @@
    "channelId": "UCeLdQQK-KOMDSFKyNbqX0jQ",
    "category": "building",
    "subscribers": "1 subscriber",
-   "lastFetch": "2026-12-31T23:21:38.140Z",
+   "lastFetch": "2027-01-01T07:22:58.167Z",
    "auto": true
   },
   {
@@ -49088,28 +49088,14 @@
  ],
  "cursors": {
   "forum:help-and-feedback/scripting-support": 4665,
-  "forum:help-and-feedback/game-design-support": 295,
-  "forum:help-and-feedback/building-support": 200,
-  "forum:resources/community-resources": 200,
-  "devto:gamedev": 150,
-  "forum:resources/community-tutorials": 105,
-  "forum:help-and-feedback/art-design-support": 80,
-  "forum:help-and-feedback/creations-feedback": 60,
-  "forum:updates/announcements": 60,
-  "sketchfab:roblox": "1440",
-  "sketchfab:roblox ugc": "840",
-  "sketchfab:roblox map": "840",
-  "sketchfab:roblox low poly": "240",
-  "sketchfab:roblox pet": "240",
-  "store:decal:frame": "MTBfMV8xXzMw_2421d2db40f9fd00d441ea836d1aa8d1",
-  "store:decal:background": "MTBfMV8xXzMw_a574aad5f14652e7daf4c360a3130954",
-  "store:decal:texture": "MTBfMV8xXzMw_4bb7b74fd992c4011dce38ed1be687d7",
-  "store:decal:particle": "MTBfMV8xXzMw_012e3344259a06438d9fdadcbf7d975a",
-  "store:decal:vfx": "MTBfMV8xXzMw_9e4a0ac7e752347f1caab942c3b12b62",
-  "store:decal:slash": "MTBfMV8xXzMw_0bd7b39e9d48a6c3043d6d4583e0819d",
-  "store:decal:smoke": "MTBfMV8xXzMw_78fb0dc832f820317e52961dc3b415d3",
-  "store:decal:fire": "MTBfMV8xXzMw_63dcaf1f99fcbd86f56123ae31899a46",
-  "store:decal:glow": "MTBfMV8xXzMw_43c8ce564a9390e04cd5bf2f7f6c9470",
+  "forum:help-and-feedback/game-design-support": 320,
+  "forum:help-and-feedback/building-support": 225,
+  "forum:resources/community-resources": 225,
+  "forum:help-and-feedback/art-design-support": 105,
+  "forum:help-and-feedback/creations-feedback": 85,
+  "sketchfab:roblox": "2040",
+  "sketchfab:roblox low poly": "840",
+  "store:decal:glow": "MTFfMV8xXzMw_3623cf92e5f224ad10b5a88fcf21fcde",
   "store:decal:sparkle": "MTBfMV8xXzMw_4244162d0e2c1716f17325bb95572674",
   "store:decal:aura": "MTBfMV8xXzMw_83bd7c91a022b57e578f0dc4d0515a9c",
   "store:decal:gradient": "MTBfMV8xXzMw_1ca8bc484c4ea08588f41879cc5762ea",
@@ -49132,8 +49118,13 @@
   "store:mesh:chest": "MTBfMV8xXzMw_8074213b8b873a99498d5c168de09ed0",
   "store:mesh:weapon": "MTBfMV8xXzMw_232bd806545e807cb612435a1806b46b",
   "store:mesh:low poly": "MTBfMV8xXzMw_19046767010deee2ef96e6985d3ceef5",
-  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36"
+  "store:mesh:furniture": "MTBfMV8xXzMw_b747e33c444cc07de35a4a1e5ec40b36",
+  "sketchfab:roblox weapon": "600",
+  "sketchfab:roblox character": "600",
+  "store:decal:ui": "MjVfMV8xXzMw_6d8248cd962fcd00977cd0db5fee54aa",
+  "store:decal:icon": "MjVfMV8xXzMw_bde172587fad596c9c9480317dd8a5b0",
+  "store:decal:button": "MjVfMV8xXzMw_cb33c955263f10ef0c51d08daae87c1b"
  },
  "migrated": false,
- "updatedAt": "2027-01-01T06:54:44.534Z"
+ "updatedAt": "2027-01-01T07:48:17.389Z"
 }
